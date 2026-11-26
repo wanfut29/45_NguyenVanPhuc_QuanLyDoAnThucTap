@@ -1,0 +1,17 @@
+{
+  "dataset_version": "1.0-synthetic",
+  "schema_version": "v1",
+  "normalization_version": "corpus-normalization/v1",
+  "record_count": 3,
+  "source_classification": "SYNTHETIC",
+  "permission_reference": "NONE",
+  "creation_timestamp": "2026-10-04T10:37:00+07:00",
+  "PII_status": "CLEAN",
+  "deidentification_status": "SYNTHETIC",
+  "hashes": {
+    "corpus.jsonl": "7fda7d8a5bc428eedef5ed76b775e66562774db8fed75ade58b56f5415725d17",
+    "queries.jsonl": "4ecefcd2204cf0e11ca9057823809d8b2de0b76cf2b7f6da3b5c446702e863f2",
+    "qrels.csv": "599b9d4a01f8fc17155e3f4b7ee4c93936a67861dc658716b122fe9cb19c9fa8",
+    "authorization_snapshot.json": "0055a4f583ad73274cfe643d210129a4c03b62ba736aa8585087ff434ab1eb52"
+  }
+}

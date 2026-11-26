@@ -1,0 +1,81 @@
+@startuml
+title Sơ đồ Hoạt động: Quy trình Quản lý ĐATN / KLTN Toàn trình (ACT-01: BP-01)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#EFF6FF|Quản trị viên (admin)|
+start
+:Khởi tạo đợt đăng ký (registration_rounds)\nvà đồng bộ dữ liệu sinh viên (sync_erp);
+
+|#FEF3C7|Trưởng khoa (dean)|
+:Thiết lập hạn ngạch giảng viên (quotas)\nvà giải quyết ngoại lệ học vụ (exception_requests);
+
+|#F8FAFC|Giảng viên (lecturer)|
+:Đề xuất đề tài mới (topics) hoặc nhận\nđề xuất đề tài từ sinh viên;
+
+|#FEF3C7|Trưởng khoa (dean)|
+:Thẩm định và phê duyệt công bố đề tài\n(approval_status = approved, status = open);
+
+|#F1F5F9|Sinh viên (student)|
+if (Đạt điều kiện GPA & Tín chỉ?) then (Chưa đạt)
+  :Nộp đơn xin ngoại lệ học vụ;
+  |#FEF3C7|Trưởng khoa (dean)|
+  if (Chấp thuận ngoại lệ?) then (Từ chối)
+    stop
+  else (Phê duyệt)
+  endif
+else (Đạt điều kiện)
+endif
+
+|#F1F5F9|Sinh viên (student)|
+:Tìm kiếm đề tài (BM25/Hybrid AI_SUGGESTED)\nvà đăng ký nguyện vọng (registrations: pending);
+
+|#F8FAFC|Giảng viên (lecturer)|
+if (Xét duyệt trực tiếp trong hạn ngạch?) then (Chấp nhận)
+  :Duyệt đăng ký (approved) & triệt tiêu\nnguyện vọng khác (INV-REG-07);
+else (Chờ hết hạn đợt)
+  |#EFF6FF|Quản trị viên (admin)|
+  :Chạy phân bổ dự thảo Gale-Shapley\n(non-authoritative) và xác nhận ghi CSDL;
+endif
+
+|#F1F5F9|Sinh viên (student)|
+:Nộp đề cương nghiên cứu (outline_status = submitted);
+|#F8FAFC|Giảng viên (lecturer)|
+:Thẩm định và phê duyệt đề cương\n(outline_status = approved, start_date);
+
+|#F1F5F9|Sinh viên (student)|
+repeat
+  :Nộp báo cáo tiến độ tuần (weekly_reports);
+  |#F8FAFC|Giảng viên (lecturer)|
+  :Phản hồi & duyệt nhật ký tuần\n(tham khảo AnalyzeProjectHealth AI_SUGGESTED);
+repeat while (Chưa kết thúc chu kỳ 10-15 tuần?) is (Tiếp tục)
+->Hoàn thành tiến độ;
+
+|#F1F5F9|Sinh viên (student)|
+:Nộp báo cáo & sản phẩm cuối kỳ\n(final_submission_status = submitted);
+|#F8FAFC|Giảng viên (lecturer)|
+:Xác nhận sản phẩm cuối kỳ (approved);
+
+|#EFF6FF|Quản trị viên (admin)|
+:Kiểm tra điều kiện bảo vệ (eligible_for_defense = 1)\nvà lập lịch bảo vệ dự thảo bằng CSP;
+
+|#FEF3C7|Trưởng khoa (dean)|
+:Phân công hội đồng (3 TV khác GVHD)\nvà cấp Dean Approval Token (approved);
+
+|#F8FAFC|Giảng viên (lecturer)|
+:Tổ chức bảo vệ, nhập điểm thành phần\nvà kiểm tra độ lệch <= 2.0 điểm;
+
+|#FEF3C7|Trưởng khoa (dean)|
+:Chốt & khóa bảng điểm (grading_status = finalized);
+if (Có đơn phúc khảo / chỉnh sửa sau BV?) then (Có)
+  :Giải quyết phúc khảo & xác nhận\nchỉnh sửa sau bảo vệ (post_defense_status = verified);
+else (Không)
+endif
+
+|#ECFDF5|Hệ thống Core / E-Profile / Trust|
+:Ghi nhận hoàn tất (status = completed)\nvà phản chiếu chỉ đọc lên E-Profile (G13);
+:Thực hiện hậu kiểm Trust (VERIFICATION_ONLY):\nKý Ed25519 -> TSA -> Merkle -> Sepolia;
+stop
+@enduml

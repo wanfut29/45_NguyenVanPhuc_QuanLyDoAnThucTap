@@ -1,0 +1,91 @@
+@startuml
+title Sơ đồ Use Case Chi tiết: Nhóm G06 - G09 (Đề cương, Tiến độ, Sản phẩm & Hỗ trợ Hướng dẫn)
+!pragma layout smetana
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam usecase<<AI_SUGGESTED>> {
+  BackgroundColor #FEF3C7
+  BorderColor #B45309
+}
+
+actor "Sinh viên\n(student)" as Student
+actor "Giảng viên\n(lecturer)" as Lecturer
+actor "Trưởng khoa\n(dean)" as Dean
+actor "Quản trị viên\n(admin)" as Admin
+actor "Doanh nghiệp\n(enterprise)" as Enterprise
+actor "Hệ thống nền & Dịch vụ ngoài\n(Cron / Google Drive / AI)" as External
+
+rectangle "Phân hệ G06 - G09" {
+  package "G06: Quản lý Đề cương" {
+    usecase "FN-G06-01: Nộp đề cương &\ncấp biên nhận theo phiên bản" as UC_G06_01
+    usecase "FN-G06-02: Quét toàn vẹn / trùng lặp\nđề cương & tái quét" <<AI_SUGGESTED>> as UC_G06_02
+    usecase "FN-G06-03: Nhận xét, yêu cầu sửa\n& phê duyệt đề cương" as UC_G06_03
+  }
+
+  package "G07: Quản lý Tiến độ thực hiện" {
+    usecase "FN-G07-01: Khởi tạo khung tuần &\nnộp nhật ký tuần (QR offline)" as UC_G07_01
+    usecase "FN-G07-02: GV & Mentor DN phản hồi,\nxác nhận nhật ký tuần" as UC_G07_02
+    usecase "FN-G07-03: Nhắc nhở hạn nộp &\nnhật ký hàng tuần tự động" as UC_G07_03
+    usecase "FN-G07-04: Phân tích sức khỏe tiến độ\n& cảnh báo sớm" <<AI_SUGGESTED>> as UC_G07_04
+  }
+
+  package "G08: Quản lý Báo cáo & Sản phẩm" {
+    usecase "FN-G08-01: Nộp báo cáo & sản phẩm\ncuối kỳ (Khóa luận / Thực tập)" as UC_G08_01
+    usecase "FN-G08-02: Thẩm định sản phẩm cuối kỳ\n& xử lý ngoại lệ nộp muộn" as UC_G08_02
+    usecase "FN-G08-03: Lưu trữ đa tầng (Local/Drive)\n& tải tệp có phân quyền" as UC_G08_03
+    usecase "FN-G08-04: Quét kiểm tra mã nguồn\n& đạo văn cuối kỳ" <<AI_SUGGESTED>> as UC_G08_04
+  }
+
+  package "G09: Hỗ trợ Hướng dẫn Sinh viên" {
+    usecase "FN-G09-01: Sinh viên gửi yêu cầu\nhỗ trợ & trao đổi học thuật" as UC_G09_01
+    usecase "FN-G09-02: Giảng viên tiếp nhận,\nphản hồi & giải trình" as UC_G09_02
+    usecase "FN-G09-03: Trưởng khoa điều phối\ncác ca hỗ trợ leo thang" as UC_G09_03
+  }
+}
+
+' G06
+Student --> UC_G06_01
+Lecturer --> UC_G06_03
+Admin --> UC_G06_03
+UC_G06_02 .> UC_G06_01 : <<extend>>
+
+' G07
+Student --> UC_G07_01
+Lecturer --> UC_G07_02
+Lecturer --> UC_G07_04
+Enterprise --> UC_G07_02
+External --> UC_G07_03 : Cron weekly_logbook_reminder.php
+
+' G08
+Student --> UC_G08_01
+Student --> UC_G08_03
+Lecturer --> UC_G08_02
+Lecturer --> UC_G08_03
+Admin --> UC_G08_02
+Admin --> UC_G08_03
+UC_G08_01 ..> UC_G08_03 : <<include>>
+UC_G08_04 .> UC_G08_01 : <<extend>>
+UC_G08_03 --> External : Google Drive (tùy cấu hình)
+
+' G09
+Student --> UC_G09_01
+Lecturer --> UC_G09_02
+Dean --> UC_G09_03
+UC_G09_03 .> UC_G09_02 : <<extend>>\nKhi ca vượt phạm vi GVHD
+
+note bottom of UC_G08_04
+  FN-G08-04 (CodePlagiarismScanner / ComplianceFinalChecker):
+  Cảnh báo chỉ mang tính tham khảo; hiện tồn tại chuỗi mock mẫu
+  trong api/proctoring/scan_code.php.
+end note
+@enduml

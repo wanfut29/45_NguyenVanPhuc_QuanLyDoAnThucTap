@@ -1,0 +1,100 @@
+@startuml
+title Sơ đồ Tuần tự: Phân bổ Đề tài Tự động Gale-Shapley (SEQ-03: G04)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Quản trị viên /\nCron check_deadline" as Trigger
+boundary "admin/allocation.php /\ncron/check_deadline.php" as Entry
+control "RegistrationBridge" as Bridge
+control "AllocateRegistrations\n(Application)" as UseCase
+control "AcademicGateway\n(Bridge sang M2)" as AcadGW
+entity "RegistrationRepository" as RegRepo
+control "GaleShapleyMatcher\n(Domain Thuần túy)" as Matcher
+database "MySQL\n(registrations / round)" as DB
+
+Trigger -> Entry : Kích hoạt phân bổ (xem nháp hoặc chốt đợt)
+activate Entry
+Entry -> Bridge : runAutoAllocation(confirmCommit)
+activate Bridge
+Bridge -> UseCase : execute()
+activate UseCase
+
+UseCase -> AcadGW : isRegistrationRoundOpen()
+activate AcadGW
+AcadGW -> DB : Kiểm tra registration_rounds.status = 'open'
+activate DB
+DB --> AcadGW : true / false
+deactivate DB
+AcadGW --> UseCase : roundOpen
+deactivate AcadGW
+
+alt Không có đợt đang mở
+  UseCase --> Bridge : Result::failure("Không có đợt học vụ nào đang mở")
+  Bridge --> Entry : Thông báo từ chối
+  Entry --> Trigger : Dừng xử lý
+else Đợt đang mở
+  UseCase -> RegRepo : findAllPending()
+  activate RegRepo
+  RegRepo -> DB : SELECT * FROM registrations WHERE status = 'pending'
+  activate DB
+  DB --> RegRepo : Danh sách Registration[]
+  deactivate DB
+  RegRepo --> UseCase : pendingRegistrations
+  deactivate RegRepo
+
+  loop từng Registration trong pendingRegistrations
+    UseCase -> AcadGW : studentGpa(studentId)
+    activate AcadGW
+    AcadGW --> UseCase : gpa
+    deactivate AcadGW
+    UseCase -> UseCase : Xây dựng studentPrefs[sId]\nvà lecturerCandidates[lId]
+  end
+
+  loop từng Giảng viên lId trong lecturerCandidates
+    UseCase -> UseCase : Sắp xếp lecturerPrefs[lId]\n(GPA giảm dần, FIFO theo ngày đăng ký)
+    UseCase -> AcadGW : lecturerMaxQuota(lId)
+    activate AcadGW
+    AcadGW --> UseCase : maxQuota (mặc định an toàn 5 nếu null)
+    deactivate AcadGW
+    UseCase -> RegRepo : countApprovedStudentsByLecturerId(lId)
+    activate RegRepo
+    RegRepo --> UseCase : currentApproved
+    deactivate RegRepo
+    UseCase -> UseCase : availableQuota = max(0, maxQuota - currentApproved)
+  end
+
+  UseCase -> Matcher : match(studentPrefs, lecturerPrefs, lecturerQuotas)
+  activate Matcher
+  Matcher -> Matcher : precalculateRanks(lecturerPrefs) [O(1) lookup]\nVòng lặp đề xuất & thay thế getWorstMatch / isBetterMatch
+  Matcher --> UseCase : studentMatches [studentId => lecturerId]
+  deactivate Matcher
+
+  alt Chế độ xem trước (Preview / Non-Authoritative)
+    UseCase --> Bridge : Kết quả đề xuất dự thảo (chưa ghi DB)
+    Bridge --> Entry : Render bảng phân bổ dự kiến
+    Entry --> Trigger : Hiển thị đề xuất chờ xác nhận
+  else Xác nhận chốt chính thức (Authoritative Commit)
+    UseCase -> DB : BEGIN TRANSACTION (SELECT ... FOR UPDATE)
+    activate DB
+    loop từng cặp (sId => lId) trúng tuyển
+      UseCase -> RegRepo : updateStatus(matchedRegId, 'approved')
+      RegRepo -> DB : UPDATE registrations SET status='approved', approved_at=NOW()
+      UseCase -> RegRepo : rejectOtherPendingForStudent(sId, matchedRegId)
+      RegRepo -> DB : UPDATE registrations SET status='rejected' (INV-REG-07)
+    end
+    UseCase -> DB : Ghi audit_logs & đánh dấu auto_assignment_executed = 1
+    DB --> UseCase : COMMIT
+    deactivate DB
+    UseCase --> Bridge : Result::success(matched_count)
+    Bridge --> Entry : Hoàn tất phân bổ chính thức
+    Entry --> Trigger : Thông báo phân bổ thành công
+  end
+end
+deactivate UseCase
+deactivate Bridge
+deactivate Entry
+@enduml

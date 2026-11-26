@@ -1,0 +1,97 @@
+@startuml
+title Sơ đồ Tuần tự: Xác thực Người dùng, Quản lý Phiên 300s & Kiểm soát RBAC (SEQ-01: G01)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Người dùng\n(7 Vai trò)" as User
+boundary "login.php /\nTrang bảo vệ" as Endpoint
+control "IdentityBridge\n(Presentation)" as Bridge
+control "AuthenticateUser\n(Application)" as AuthUC
+entity "UserRepository\n(users)" as UserRepo
+control "SessionManager\n(Infrastructure)" as SessMgr
+control "AuthorizeAction &\nRole (RBAC)" as Authz
+control "CsrfManager" as Csrf
+
+== Pha 1: Đăng nhập & Khởi tạo phiên an toàn ==
+User -> Endpoint : POST /login.php (username, password, csrf_token)
+activate Endpoint
+Endpoint -> Csrf : validateToken(csrf_token)
+activate Csrf
+Csrf --> Endpoint : true / false
+deactivate Csrf
+
+alt CSRF không hợp lệ
+  Endpoint --> User : HTTP 403 / Từ chối đăng nhập
+else CSRF hợp lệ
+  Endpoint -> Bridge : login(username, password)
+  activate Bridge
+  Bridge -> AuthUC : execute(username, password)
+  activate AuthUC
+  AuthUC -> UserRepo : findByUsername(username)
+  activate UserRepo
+  UserRepo --> AuthUC : UserIdentity (role, account_status, deleted_at, password_hash)
+  deactivate UserRepo
+
+  alt Tài khoản không tồn tại / soft-deleted / suspended
+    AuthUC --> Bridge : Result::failure("Thông tin hoặc trạng thái tài khoản không hợp lệ")
+    Bridge --> Endpoint : Failure
+    Endpoint --> User : Hiển thị lỗi đăng nhập
+  else password_verify() thành công & account_status == 'active'
+    AuthUC -> SessMgr : login(userId, role, fullName)
+    activate SessMgr
+    SessMgr -> SessMgr : session_regenerate_id(true)\nLưu user_id, role, last_status_check = now()
+    SessMgr --> AuthUC : Session established
+    deactivate SessMgr
+    AuthUC --> Bridge : Result::success(UserIdentity)
+    Bridge --> Endpoint : Redirect tới cổng vai trò tương ứng
+    Endpoint --> User : HTTP 302 Dashboard (vd: /student/dashboard.php)
+  end
+  deactivate AuthUC
+  deactivate Bridge
+end
+deactivate Endpoint
+
+== Pha 2: Kiểm tra Phiên định kỳ 300s & Ủy quyền RBAC trên các Request tiếp theo ==
+User -> Endpoint : GET/POST Endpoint bảo vệ (Cookie PHPSESSID)
+activate Endpoint
+Endpoint -> Bridge : checkRole(requiredRoles) / requirePermission(perm)
+activate Bridge
+Bridge -> SessMgr : isLoggedIn() & refreshStatusIfExpired(300s)
+activate SessMgr
+opt Quá 300 giây kể từ last_status_check
+  SessMgr -> UserRepo : SELECT account_status, deleted_at FROM users WHERE id = ?
+  activate UserRepo
+  UserRepo --> SessMgr : status row
+  deactivate UserRepo
+  opt account_status != 'active' hoặc deleted_at IS NOT NULL
+    SessMgr -> SessMgr : destroySession() (Force Logout)
+  end
+end
+SessMgr --> Bridge : active session / unauthenticated
+deactivate SessMgr
+
+alt Chưa đăng nhập hoặc phiên bị thu hồi
+  Bridge --> Endpoint : Redirect /login.php (HTTP 302)
+  Endpoint --> User : Yêu cầu đăng nhập lại
+else Phiên hợp lệ
+  Bridge -> Authz : hasRole(requiredRoles) / can(permission)
+  activate Authz
+  Authz -> Authz : Kiểm tra Role::PERMISSIONS_MAP\n[Lưu ý: admin & it_admin bypass hasRole]
+  Authz --> Bridge : true / false
+  deactivate Authz
+
+  alt Không đủ thẩm quyền vai trò
+    Bridge --> Endpoint : HTTP 403 Forbidden
+    Endpoint --> User : Từ chối truy cập
+  else Được phép
+    Bridge --> Endpoint : Cho phép thực thi nghiệp vụ
+    Endpoint --> User : HTTP 200 Nội dung trang
+  end
+end
+deactivate Bridge
+deactivate Endpoint
+@enduml

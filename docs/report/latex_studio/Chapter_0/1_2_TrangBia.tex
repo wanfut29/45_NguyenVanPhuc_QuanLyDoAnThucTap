@@ -1,0 +1,128 @@
+% =========================================================================
+% ĐỊNH NGHĨA KHUNG VÀ THIẾT KẾ TRANG BÌA CHUNG (MẪU 2 · HIỆN ĐẠI HÌNH HỌC)
+% =========================================================================
+\definecolor{ctutnavy}{HTML}{1F4278}
+\newcommand{\TitleFont}{\fontsize{18pt}{22pt}\selectfont\bfseries}
+\newcommand{\SubTitleFont}{\fontsize{14pt}{16pt}\selectfont}
+\newcommand{\InTrangBia}[1]{
+
+% =========================================================
+% VẼ KHUNG TRANG BẰNG TIKZ (ART-DECO GÓC BẬC THANG & HÌNH THOI CTUT NAVY)
+% =========================================================
+\AddToShipoutPictureBG*{
+    \begin{tikzpicture}[remember picture, overlay, line join=miter]
+        % Khung ngoài chừa khoảng thở 0.5cm quanh vùng chữ (Trái: 2.5cm giữ lề đóng gáy, Phải/Trên/Dưới: 1.5cm)
+        \coordinate (TL) at ($(current page.north west) + (2.5cm,-1.5cm)$);
+        \coordinate (TR) at ($(current page.north east) + (-1.5cm,-1.5cm)$);
+        \coordinate (BL) at ($(current page.south west) + (2.5cm,1.5cm)$);
+        \coordinate (BR) at ($(current page.south east) + (-1.5cm,1.5cm)$);
+
+        % Khung mảnh bên trong cách khung ngoài 0.42cm
+        \coordinate (ITL) at ($(TL) + (0.42cm,-0.42cm)$);
+        \coordinate (ITR) at ($(TR) + (-0.42cm,-0.42cm)$);
+        \coordinate (IBL) at ($(BL) + (0.42cm,0.42cm)$);
+        \coordinate (IBR) at ($(BR) + (-0.42cm,0.42cm)$);
+
+        % Đường viền ngoài giật cấp bậc thang kiến trúc 4 góc (dx=1.05cm, dy=0.72cm)
+        \draw[line width=1.8pt, ctutnavy]
+            ($(TL) + (1.05cm,0)$) -- ($(TR) + (-1.05cm,0)$)
+            -- ($(TR) + (-1.05cm,-0.72cm)$) -- ($(TR) + (0,-0.72cm)$)
+            -- ($(BR) + (0,0.72cm)$) -- ($(BR) + (-1.05cm,0.72cm)$)
+            -- ($(BR) + (-1.05cm,0)$) -- ($(BL) + (1.05cm,0)$)
+            -- ($(BL) + (1.05cm,0.72cm)$) -- ($(BL) + (0,0.72cm)$)
+            -- ($(TL) + (0,-0.72cm)$) -- ($(TL) + (1.05cm,-0.72cm)$) -- cycle;
+
+        % Khung mảnh sắc nét bên trong
+        \draw[line width=0.75pt, ctutnavy] (ITL) rectangle (IBR);
+
+        % 4 góc nhấn kiến trúc đậm ôm theo bậc thang
+        \draw[line width=2.8pt, ctutnavy]
+            ($(TL) + (0,-1.85cm)$) -- ($(TL) + (0,-0.72cm)$) -- ($(TL) + (1.05cm,-0.72cm)$) -- ($(TL) + (1.05cm,0)$) -- ($(TL) + (2.25cm,0)$);
+        \draw[line width=2.8pt, ctutnavy]
+            ($(TR) + (0,-1.85cm)$) -- ($(TR) + (0,-0.72cm)$) -- ($(TR) + (-1.05cm,-0.72cm)$) -- ($(TR) + (-1.05cm,0)$) -- ($(TR) + (-2.25cm,0)$);
+        \draw[line width=2.8pt, ctutnavy]
+            ($(BL) + (0,1.85cm)$) -- ($(BL) + (0,0.72cm)$) -- ($(BL) + (1.05cm,0.72cm)$) -- ($(BL) + (1.05cm,0)$) -- ($(BL) + (2.25cm,0)$);
+        \draw[line width=2.8pt, ctutnavy]
+            ($(BR) + (0,1.85cm)$) -- ($(BR) + (0,0.72cm)$) -- ($(BR) + (-1.05cm,0.72cm)$) -- ($(BR) + (-1.05cm,0)$) -- ($(BR) + (-2.25cm,0)$);
+
+        % 4 điểm nhấn hình thoi (diamond) tại 4 góc khung trong
+        \foreach \pt in {ITL, ITR, IBL, IBR} {
+            \fill[ctutnavy]
+                ($(\pt) + (0,2.8pt)$) -- ($(\pt) + (2.8pt,0)$) -- ($(\pt) + (0,-2.8pt)$) -- ($(\pt) + (-2.8pt,0)$) -- cycle;
+        }
+    \end{tikzpicture}
+}
+
+% !TeX root = ../main.tex
+\begin{titlepage}
+\begin{center}
+    \vspace*{-0.2cm}
+    \SubTitleFont TRƯỜNG ĐẠI HỌC KỸ THUẬT - CÔNG NGHỆ CẦN THƠ \\[0.2cm]
+
+    \textbf{\textcolor{ctutnavy}{KHOA CÔNG NGHỆ THÔNG TIN}} \\[0.25cm]
+
+    \begin{tikzpicture}[baseline]
+        \draw[ctutnavy, line width=0.8pt] (-3.2cm,0) -- (3.2cm,0);
+        \fill[ctutnavy] (-0.85cm,-1.3pt) rectangle (0.85cm,1.3pt);
+    \end{tikzpicture}
+
+    \vspace{1.45cm}
+
+    \includegraphics[width=0.22\textwidth]{Chapter_0/logo.png}
+
+    \vspace{1.5cm}
+
+    \textbf{\fontsize{16pt}{20pt}\selectfont
+    ĐỒ ÁN 3} \\[0.3cm]
+
+    \textbf{\fontsize{14pt}{16pt}\selectfont
+    NGÀNH: KỸ THUẬT PHẦN MỀM}
+
+    \vspace{1.5cm}
+
+    \begin{minipage}{0.9\textwidth}
+        \centering
+        {\TitleFont
+        ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ CÔNG NGHỆ BLOCKCHAIN TRONG QUẢN LÝ, XÁC THỰC ĐỒ ÁN VÀ THỰC TẬP ĐẠI HỌC}
+    \end{minipage}
+
+    \vspace{1.5cm}
+
+    % Nội dung thay đổi
+    #1
+
+    \vfill
+
+    \textbf{\SubTitleFont
+    Cần Thơ, Năm 2026}
+
+\end{center}
+
+\end{titlepage}
+}
+% =========================================================================
+% VẬN HÀNH XUẤT RA 2 TRANG BÌA
+% =========================================================================
+
+% 1. XUẤT TRANG BÌA CHÍNH (BÌA CỨNG IN NGOÀI)
+\InTrangBia{
+         \textbf{\fontsize{14pt}{16pt}\selectfont SINH VIÊN THỰC HIỆN: NGUYỄN VĂN PHÚC}
+}
+
+% 2. XUẤT TRANG BÌA PHỤ (BÌA LÓT GIẤY TRẮNG BÊN TRONG)
+\InTrangBia{
+    \nopagebreak
+    \hspace*{0.06\textwidth}
+    \begin{minipage}[t]{0.42\textwidth}
+        \flushleft
+        \fontsize{13pt}{17pt}\selectfont Cán bộ hướng dẫn:\\
+        \textbf{ThS. PHẠM THỊ THÙY LINH}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \flushleft
+        \fontsize{13pt}{17pt}\selectfont Sinh viên thực hiện:\\
+        \textbf{NGUYỄN VĂN PHÚC}\\
+        \textbf{MSSV: KTPM2311006}
+   \end{minipage}
+
+}

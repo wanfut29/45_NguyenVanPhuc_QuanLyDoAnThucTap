@@ -1,0 +1,46 @@
+@startuml
+title Sơ đồ Trạng thái: Vòng đời Đề tài (topics) & Yêu cầu Đổi đề tài (topic_change_requests) (STM-01)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+state "Thực thể 1: Đề tài (topics)" as TopicState {
+  [*] --> PendingApproval : CreateTopic / ProposeTopic\n[approval_status='pending', status='open']
+
+  state "Chờ thẩm định\n(approval_status = 'pending')" as PendingApproval
+  state "Đã duyệt & Mở đăng ký\n(approval_status = 'approved',\nstatus = 'open')" as ApprovedOpen
+  state "Đã duyệt & Đóng slots\n(approval_status = 'approved',\nstatus = 'closed')" as ApprovedClosed
+  state "Bị từ chối\n(approval_status = 'rejected')" as Rejected
+  state "Đã xóa mềm\n(is_deleted = 1, deleted_at != NULL)" as SoftDeleted
+
+  PendingApproval --> ApprovedOpen : ApproveTopic\n[Actor là Dean/Admin & kiểm tra hợp lệ]
+  PendingApproval --> Rejected : RejectTopic\n[Cung cấp rejection_reason]
+  ApprovedOpen --> ApprovedClosed : Đủ max_slots hoặc hết đợt\n/ Đóng nhận sinh viên mới
+  ApprovedClosed --> ApprovedOpen : Mở lại slots hoặc điều chỉnh quota
+  ApprovedOpen --> SoftDeleted : DeleteTopic\n[Chưa có registration active]
+  PendingApproval --> SoftDeleted : DeleteTopic
+  Rejected --> [*]
+  SoftDeleted --> [*]
+
+  note right of ApprovedClosed
+    Cơ chế Clone Branching (ApproveTopicChange):
+    Tạo bản ghi topics nhánh mới với
+    approval_status='approved', status='closed'
+    để bảo toàn đề tài mẫu gốc không bị ghi đè.
+  end note
+}
+
+state "Thực thể 2: Yêu cầu điều chỉnh đề tài (topic_change_requests)" as ChangeReqState {
+  [*] --> ChangePending : RequestTopicChange\n[status = 'pending']
+
+  state "Chờ GVHD duyệt\n(status = 'pending')" as ChangePending
+  state "Đã chấp thuận & Clone nhánh\n(status = 'approved')" as ChangeApproved
+  state "Đã từ chối\n(status = 'rejected')" as ChangeRejected
+
+  ChangePending --> ChangeApproved : ApproveTopicChange\n[Actor = registrations.lecturer_id]\n/ Tạo nhánh topics mới & trỏ registration
+  ChangePending --> ChangeRejected : RejectTopicChange\n[Actor = registrations.lecturer_id]
+  ChangeApproved --> [*]
+  ChangeRejected --> [*]
+}
+@enduml

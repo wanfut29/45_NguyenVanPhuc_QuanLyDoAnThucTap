@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "evidence_id": "E001",
+      "source_type": "journal_article",
+      "title": "Blockchain-Based Applications in Education: A Systematic Review",
+      "authors": [
+        "Alammary A",
+        "Alhazmi S",
+        "Almasri M",
+        "Gillani S"
+      ],
+      "year": 2019,
+      "identifiers": {
+        "doi": "10.3390/app9122400",
+        "url": "https://doi.org/10.3390/app9122400"
+      },
+      "locator": "Applied Sciences 9(12): 2400 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E002",
+      "source_type": "journal_article",
+      "title": "EduCTX: A Blockchain-Based Higher Education Credit Platform",
+      "authors": [
+        "Turkanovic M",
+        "Holbl M",
+        "Kosic K",
+        "Hericko M",
+        "Kamisalic A"
+      ],
+      "year": 2018,
+      "identifiers": {
+        "doi": "10.1109/ACCESS.2018.2789929",
+        "url": "https://doi.org/10.1109/ACCESS.2018.2789929"
+      },
+      "locator": "IEEE Access 6: 5112-5127 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E003",
+      "source_type": "journal_article",
+      "title": "Towards a blockchain-based certificate authentication system in Vietnam",
+      "authors": [
+        "Nguyen BM",
+        "Dao T",
+        "Do B"
+      ],
+      "year": 2020,
+      "identifiers": {
+        "doi": "10.7717/peerj-cs.266",
+        "url": "https://doi.org/10.7717/peerj-cs.266"
+      },
+      "locator": "PeerJ Computer Science 6: e266 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E004",
+      "source_type": "journal_article",
+      "title": "Cerberus: A Blockchain-Based Accreditation and Degree Verification System",
+      "authors": [
+        "Tariq A",
+        "Binte Haq H",
+        "Ali ST"
+      ],
+      "year": 2023,
+      "identifiers": {
+        "doi": "10.1109/TCSS.2022.3188453",
+        "url": "https://doi.org/10.1109/TCSS.2022.3188453"
+      },
+      "locator": "IEEE Trans. Comput. Soc. Syst. 10(4): 1503-1514 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E005",
+      "source_type": "journal_article",
+      "title": "Educational Blockchain: A Secure Degree Attestation and Verification Traceability Architecture for Higher Education Commission",
+      "authors": [
+        "Ayub Khan A",
+        "Laghari AA",
+        "Shaikh AA",
+        "Bourouis S",
+        "Mamlouk AM",
+        "Alshazly H"
+      ],
+      "year": 2021,
+      "identifiers": {
+        "doi": "10.3390/app112210917",
+        "url": "https://doi.org/10.3390/app112210917"
+      },
+      "locator": "Applied Sciences 11(22): 10917 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E006",
+      "source_type": "journal_article",
+      "title": "BlockMEDC: Blockchain Smart Contracts System for Securing Moroccan Higher Education Digital Certificates",
+      "authors": [
+        "Fartitchou M",
+        "Lamaakal I",
+        "Makkaoui KE",
+        "Allali ZE",
+        "Maleh Y"
+      ],
+      "year": 2025,
+      "identifiers": {
+        "doi": "10.1109/access.2025.3546177",
+        "url": "https://doi.org/10.1109/access.2025.3546177"
+      },
+      "locator": "IEEE Access 13: 39152-39175 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E007",
+      "source_type": "conference_paper",
+      "title": "Decentralizing Privacy: Using Blockchain to Protect Personal Data",
+      "authors": [
+        "Zyskind G",
+        "Nathan O",
+        "Pentland A"
+      ],
+      "year": 2015,
+      "identifiers": {
+        "doi": "10.1109/SPW.2015.27",
+        "url": "https://doi.org/10.1109/SPW.2015.27"
+      },
+      "locator": "2015 IEEE Security and Privacy Workshops (SPW), pp. 180-184",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E008",
+      "source_type": "conference_paper",
+      "title": "The Influence Factors on Ethereum Transaction Fees",
+      "authors": [
+        "Pierro GA",
+        "Rocha H"
+      ],
+      "year": 2019,
+      "identifiers": {
+        "doi": "10.1109/wetseb.2019.00010",
+        "url": "https://doi.org/10.1109/wetseb.2019.00010"
+      },
+      "locator": "2019 IEEE/ACM WETSEB, pp. 24-31 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E009",
+      "source_type": "chapter",
+      "title": "A Digital Signature Based on a Conventional Encryption Function",
+      "authors": [
+        "Merkle RC"
+      ],
+      "year": 1988,
+      "identifiers": {
+        "doi": "10.1007/3-540-48184-2_32",
+        "url": "https://doi.org/10.1007/3-540-48184-2_32"
+      },
+      "locator": "Advances in Cryptology - CRYPTO 87, LNCS, pp. 369-378",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E010",
+      "source_type": "report",
+      "title": "JSON Canonicalization Scheme (JCS)",
+      "authors": [
+        "Rundgren A",
+        "Jordan B",
+        "Erdtman S"
+      ],
+      "year": 2020,
+      "identifiers": {
+        "doi": "10.17487/RFC8785",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785.html"
+      },
+      "locator": "RFC 8785, IETF (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E011",
+      "source_type": "report",
+      "title": "Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)",
+      "authors": [
+        "Adams C",
+        "Cain P",
+        "Pinkas D",
+        "Zuccherato R"
+      ],
+      "year": 2001,
+      "identifiers": {
+        "doi": "10.17487/RFC3161",
+        "url": "https://www.rfc-editor.org/rfc/rfc3161.html"
+      },
+      "locator": "RFC 3161, IETF (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E012",
+      "source_type": "report",
+      "title": "Certificate Transparency Version 2.0",
+      "authors": [
+        "Laurie B",
+        "Messeri E",
+        "Stradling R"
+      ],
+      "year": 2021,
+      "identifiers": {
+        "doi": "10.17487/RFC9162",
+        "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
+      },
+      "locator": "RFC 9162, IETF (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E013",
+      "source_type": "policy",
+      "title": "Nghị định số 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân",
+      "authors": [
+        "Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+      ],
+      "year": 2023,
+      "identifiers": {},
+      "locator": "Văn bản quy phạm pháp luật ngày 17/04/2023",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E014",
+      "source_type": "journal_article",
+      "title": "A survey on blockchain technology and its security",
+      "authors": [
+        "Guo H",
+        "Yu X"
+      ],
+      "year": 2022,
+      "identifiers": {
+        "doi": "10.1016/j.bcra.2022.100067",
+        "url": "https://doi.org/10.1016/j.bcra.2022.100067"
+      },
+      "locator": "Blockchain: Research and Applications 3(2): 100067 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E015",
+      "source_type": "dataset",
+      "title": "EXP-TRUST-001 & EXP-TRUST-002: Merkle Tree Batch Scaling and Trust Baselines Benchmark Results",
+      "authors": [
+        "Smart-Thesis Engineering Team"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "locator": "Local benchmark execution on 2026-11-14 via src/modules/Trust/Tests/benchmark_merkle_batch.php",
+      "confidentiality": "public",
+      "verification": {
+        "status": "verified",
+        "source_opened": true,
+        "verified_by": "Author / Local Benchmark Runner",
+        "verified_on": "2026-11-14"
+      }
+    },
+    {
+      "evidence_id": "E016",
+      "source_type": "chapter",
+      "title": "Verifi-Chain: A Credentials Verifier Using Blockchain and IPFS",
+      "authors": [
+        "Rahman T",
+        "Mouno SI",
+        "Raatul AM",
+        "Al Azad AK",
+        "Mansoor N"
+      ],
+      "year": 2023,
+      "identifiers": {
+        "doi": "10.1007/978-981-99-5166-6_24",
+        "url": "https://doi.org/10.1007/978-981-99-5166-6_24"
+      },
+      "locator": "Inventive Communication and Computational Technologies, LNNS, pp. 361-371 (Crossref verified metadata)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "unverified",
+        "source_opened": false,
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "evidence_id": "E017",
+      "source_type": "dataset",
+      "title": "TR04_REAL_EVIDENCE: Measured Ethereum Sepolia Deployment and Anchor Receipt",
+      "authors": [
+        "Smart-Thesis Engineering Team"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "locator": "docs/report/trust/TR04_REAL_EVIDENCE.json and TR04_REAL_TRANSACTION_EVIDENCE.md (Chain ID 11155111, block 11863859/11863866)",
+      "confidentiality": "public",
+      "verification": {
+        "status": "verified",
+        "source_opened": true,
+        "verified_by": "Author / Session Audit",
+        "verified_on": "2026-11-14"
+      }
+    },
+    {
+      "evidence_id": "E018",
+      "source_type": "software",
+      "title": "Smart-Thesis Trust Module Implementation (AcademicAnchor.sol, MerkleTree.php, EvmBlockchainAdapter.php, AcademicCredential.php)",
+      "authors": [
+        "Smart-Thesis Engineering Team"
+      ],
+      "year": 2026,
+      "identifiers": {},
+      "locator": "src/modules/Trust/Infrastructure/Blockchain/AcademicAnchor.sol, EvmBlockchainAdapter.php, Domain/Model/MerkleTree.php, AcademicCredential.php",
+      "confidentiality": "public",
+      "verification": {
+        "status": "verified",
+        "source_opened": true,
+        "verified_by": "Author / Session Audit",
+        "verified_on": "2026-11-14"
+      }
+    }
+  ]
+}

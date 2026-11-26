@@ -1,0 +1,62 @@
+@startuml
+title Sơ đồ Hoạt động: Chấm điểm, Khóa điểm, Phúc khảo & Hậu Bảo vệ (ACT-06: BP-07 / G11-G12)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#F8FAFC|Giảng viên / Hội đồng (lecturer)|
+start
+:Truy cập phiên chấm điểm (UnifiedGradingWorkflow::view\nhoặc lecturer/grading_form.php);
+:Hệ thống kiểm tra quyền sở hữu và tạo mã binding\n(Contract::fingerprint trên scope & assignment);
+:Nhập điểm thành phần, nhận xét (save_draft)\n-> Kiểm tra idempotency (request_key) & record_version;
+if (Chênh lệch điểm thành viên hội đồng > 2.0?) then (Có lệch > 2.0)
+  :Đánh dấu grading_status = flagged\nvà yêu cầu hội ý lại (INV-EVA-03);
+  stop
+else (Hợp lệ <= 2.0)
+  :Tính điểm tổng hợp qua GradeCalculator;
+endif
+
+|#FEF3C7|Trưởng khoa / Thư ký (dean / secretary)|
+:Chốt sổ và khóa bảng điểm (FinalizeGrade)\n-> grading_status = finalized, trạng thái LOCKED (INV-EVA-04);
+
+fork
+  |#F8FAFC|Giảng viên (lecturer)|
+  if (Phát hiện sai sót nhập liệu sau khóa?) then (Có)
+    :Gửi yêu cầu mở khóa điểm (RequestGradeUnlock);
+    |#FEF3C7|Trưởng khoa / Quản trị viên|
+    if (Phê duyệt mở khóa?) then (Duyệt)
+      :ApproveGradeUnlock -> Mở khóa tạm thời & ghi audit_logs;
+    else (Từ chối)
+    endif
+  else (Không)
+  endif
+fork again
+  |#F1F5F9|Sinh viên (student)|
+  :Xem điểm công bố tại student/results.php;
+  if (Yêu cầu phúc khảo điểm?) then (Có)
+    :Nộp đơn phúc khảo (SubmitGradeAppeal -> grade_appeals: pending);
+    |#FEF3C7|Trưởng khoa (dean)|
+    :Xem xét đơn phúc khảo (ResolveGradeAppeal);
+    note right
+      Cảnh báo mã nguồn: ResolveGradeAppeal hiện đang bị chặn
+      bởi cổng chính sách mặc định POLICY_PENDING ở tầng Application.
+    end note
+  else (Không)
+  endif
+end fork
+
+|#F1F5F9|Sinh viên (student)|
+:Nộp bản chỉnh sửa sau bảo vệ và minh chứng TP3\n(SubmitPostDefenseRevision -> post_defense_status = submitted);
+
+|#F8FAFC|Giảng viên (lecturer)|
+:Xác minh chỉnh sửa sau bảo vệ\n(VerifyPostDefenseRevision -> post_defense_status = verified);
+
+|#FEF3C7|Trưởng khoa / Quản trị viên|
+:Thực thi CompleteProjectEvaluation\n(kiểm tra finalized + không có appeal pending + post_defense verified);
+
+|#ECFDF5|Hệ thống Core & Trust (Post-Fact)|
+:Cập nhật registrations.status = completed;
+:Kích hoạt PostFinalizationTrustAdapter (VERIFICATION_ONLY)\nvà cho phép tải chứng nhận hoàn tất;
+stop
+@enduml

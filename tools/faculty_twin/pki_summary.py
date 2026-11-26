@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,hashlib,subprocess
+w=Path('/home/wann/Projects/Smart-Thesis-Faculty-Digital-Twin');p=w/'QA_EVIDENCE/isolated-contract-full-20261102.private/tsa';out=w/'PKI_TEST_CONFIGURATION';out.mkdir(exist_ok=True);certs=[]
+for name in ['ca.crt','tsa.crt','https.crt']:
+ f=p/name;result=subprocess.run(['openssl','x509','-in',str(f),'-noout','-subject','-issuer','-dates','-fingerprint','-sha256'],text=True,capture_output=True);assert result.returncode==0;certs.append({'name':name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'details':result.stdout});(out/name).write_bytes(f.read_bytes())
+r=json.loads((w/'QA_EVIDENCE/isolated-contract-full-20261102/results.json').read_text())['results'];ids=['W09-trust-lifecycle','MOD-trust-foundation','D01','D02','AUDIT-D01-D02'];selected=[x for x in r if x['id']in ids]
+(out/'TEST_PKI_SUMMARY.json').write_text(json.dumps({'classification':'LOCAL_TEST_ONLY','certificates':certs,'source_commit':'d5c7461a3b6ab012f4cc8f9c4432b6f1304f3890','run':'isolated-contract-full-20261102','clock':'Actual wall clock; no academic faketime used','signing_keys_exported':False,'academic_dataset_issuances':0,'blockchain_state':'NOT_ANCHORED','fixture_results':selected,'scope':'Contract fixtures only, not real university issuance or accepted-dataset academic completion'},indent=2,ensure_ascii=False));print({'public_certificates':len(certs),'fixture_scenarios':[(x['id'],x['status'])for x in selected]})

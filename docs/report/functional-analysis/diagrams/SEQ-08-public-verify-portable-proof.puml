@@ -1,0 +1,91 @@
+@startuml
+title Sơ đồ Tuần tự: Xác minh Công khai & Xuất Gói Portable Proof V1 (SEQ-08: G16)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Người tra cứu công khai\n(Public Verifier)" as Verifier
+boundary "Trình duyệt Web\n(WebCrypto SHA-256)" as Browser
+boundary "verify-academic-credential.php" as PublicEndpoint
+control "AcademicCredentialBridge" as CredBridge
+control "TrustBridge" as TrustBridge
+entity "SqlPublicCredentialFactReader &\nSqlIssuedAcademicCredentialFactReader" as FactReader
+control "VerifyFinalizedFactProof &\nVerifyAcademicProof" as VerifyUC
+entity "FileAnchorEvidenceRepository" as EvidenceRepo
+control "SepoliaBlockchainAdapter" as ChainAdapter
+collections "AcademicAnchor.sol\n(Ethereum Sepolia)" as Sepolia
+
+== Pha 1: Truy cập Cổng Xác minh Công khai ==
+Verifier -> Browser : Mở URL /verify-academic-credential.php?token=<public_token>
+activate Browser
+Browser -> PublicEndpoint : GET /verify-academic-credential.php?token=...
+activate PublicEndpoint
+
+PublicEndpoint -> CredBridge : repository()->publicVerify(token)
+activate CredBridge
+CredBridge --> PublicEndpoint : Credential record (status, track) / null
+deactivate CredBridge
+
+alt Không tìm thấy bản ghi công khai
+  PublicEndpoint --> Browser : HTTP 404 "Không tìm thấy chứng nhận công khai."
+  Browser --> Verifier : Thông báo lỗi 404
+else Tìm thấy bản ghi hợp lệ
+  PublicEndpoint -> TrustBridge : verifyPublicCredential(token)
+  activate TrustBridge
+  TrustBridge -> FactReader : resolve(token) -> credentialRef
+  activate FactReader
+  FactReader --> TrustBridge : credentialRef
+  deactivate FactReader
+
+  TrustBridge -> VerifyUC : execute(credentialRef)
+  activate VerifyUC
+  VerifyUC -> FactReader : findEligibleFact(ACADEMIC_CREDENTIAL, credentialRef)
+  activate FactReader
+  FactReader --> VerifyUC : FinalizedAcademicFact
+  deactivate FactReader
+
+  VerifyUC -> EvidenceRepo : loadFactProof(academicFactRef) & loadRoot(rootHash)
+  activate EvidenceRepo
+  EvidenceRepo --> VerifyUC : MerkleProof + canonical_payload
+  deactivate EvidenceRepo
+
+  VerifyUC -> VerifyUC : Kiểm tra MerkleProof::verify() & hash_equals(currentLeaf, leafHash)
+  VerifyUC -> ChainAdapter : evidence(rootHash)
+  activate ChainAdapter
+  ChainAdapter -> Sepolia : Call read-only verify(root, batchId, recordCount)
+  activate Sepolia
+  Sepolia --> ChainAdapter : On-chain evidence (VERIFIED_ON_CHAIN / CHAIN_UNAVAILABLE)
+  deactivate Sepolia
+  ChainAdapter --> VerifyUC : chain status & metadata (tx_hash, block_number)
+  deactivate ChainAdapter
+  VerifyUC --> TrustBridge : {local: 'VALID', chain: 'CHAIN_ANCHOR_VERIFIED', evidence}
+  deactivate VerifyUC
+  TrustBridge --> PublicEndpoint : trust summary
+  deactivate TrustBridge
+
+  opt Nếu chain == 'CHAIN_ANCHOR_VERIFIED' và người dùng yêu cầu ?download=proof
+    PublicEndpoint -> TrustBridge : exportPublicPortableProof(token)
+    activate TrustBridge
+    TrustBridge -> VerifyUC : exportBundle(credentialRef)
+    activate VerifyUC
+    VerifyUC --> TrustBridge : JSON SmartThesis-Portable-Proof-V1\n(Zero-PII: canonical_payload_json, merkle.path, solidity_verify_args, blockchain)
+    deactivate VerifyUC
+    TrustBridge --> PublicEndpoint : portableProof JSON
+    deactivate TrustBridge
+  end
+
+  alt ?download=proof hoặc ?format=json
+    PublicEndpoint --> Browser : HTTP 200 application/json\n(smart-thesis-proof-<prefix>.json)
+    Browser --> Verifier : Tải về gói bằng chứng độc lập
+  else Hiển thị trang HTML xác minh
+    PublicEndpoint --> Browser : HTTP 200 HTML (Chứng nhận hợp lệ + nút tải Portable Proof)
+    Browser -> Browser : WebCrypto API: crypto.subtle.digest('SHA-256', canonical_payload_json)\nĐối chiếu độc lập với leaf_hash & root_hash tại phía client
+    Browser --> Verifier : Hiển thị kết quả xác minh toàn vẹn Ed25519 + Merkle + Sepolia
+  end
+end
+deactivate PublicEndpoint
+deactivate Browser
+@enduml

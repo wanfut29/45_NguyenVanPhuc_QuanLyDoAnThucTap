@@ -1,0 +1,1 @@
+{"query_id":"contract-query","text":"apple","authorization_context":{"schema_version":"AUTHZ-1","snapshot_id":"runner-contract-authz-1","actor_pseudo_id":"S1","allowed_scopes":["L1"],"public_access":false,"grant_source":"AUTHORIZED_FIXTURE"}}

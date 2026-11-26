@@ -1,0 +1,115 @@
+\subsection{Các sơ đồ Use Case bổ sung theo tác nhân biên và phân hệ hành chính}
+Mục này bổ sung 14 sơ đồ Use Case chi tiết còn lại (6 góc nhìn tác nhân \texttt{UC-A01}--\texttt{UC-A06} cùng 8 sơ đồ phân hệ \texttt{UC-M01}, \texttt{UC-M02}, \texttt{UC-M03}, \texttt{UC-M06}, \texttt{UC-M07}, \texttt{UC-M09}, \texttt{UC-M10}, \texttt{UC-M14}), bổ sung cho 7 sơ đồ trọng tâm đã trình bày ở Chương~2 (\texttt{UC-00}, \texttt{UC-M04}, \texttt{UC-M05}, \texttt{UC-M08}, \texttt{UC-M11}, \texttt{UC-M12}, \texttt{UC-M13}) nhằm hoàn thiện 100\% bộ 21 sơ đồ chuẩn hóa trong tài liệu chính.
+
+\noindent\textbf{UC-A01 -- Góc nhìn tác nhân: Sinh viên} (Hình~\ref{fig:uc_a01_student}). Tổng hợp đầy đủ các mục tiêu nghiệp vụ của tác nhân Sinh viên trên 6 nhóm giai đoạn: Hồ sơ cá nhân \& tự khai báo, Đề tài \& Đăng ký (kèm mở rộng tìm kiếm ngữ nghĩa AI), Thực tập doanh nghiệp B2B, Tiến độ \& Sản phẩm (kèm mở rộng SHTT phi DRM), Hỗ trợ hướng dẫn \& Bảo vệ/\allowbreak{}Phúc khảo, và E-Profile/\allowbreak{}Chứng nhận số/\allowbreak{}NCKH TP2.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-A01_Student.pdf}
+    \caption[Sơ đồ Use Case góc nhìn tác nhân Sinh viên (UC-A01)]{Sơ đồ Use Case góc nhìn tác nhân Sinh viên (UC-A01)}
+    \label{fig:uc_a01_student}
+\end{figure}
+
+\noindent\textbf{UC-A02 -- Góc nhìn tác nhân: Giảng viên} (Hình~\ref{fig:uc_a02_lecturer}). Thể hiện đầy đủ nghiệp vụ chuyên môn của Giảng viên gồm quản lý đề tài, xét duyệt đăng ký trực tiếp, thẩm định đề cương/\allowbreak{}nhật ký tuần/\allowbreak{}sản phẩm cuối, phản hồi hỗ trợ SLA, tham gia hội đồng bảo vệ, chấm điểm đa nguồn, yêu cầu mở khóa điểm, xem E-Profile sinh viên hướng dẫn và sử dụng cảnh báo sức khỏe tiến độ AI.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-A02_Lecturer.pdf}
+    \caption[Sơ đồ Use Case góc nhìn tác nhân Giảng viên (UC-A02)]{Sơ đồ Use Case góc nhìn tác nhân Giảng viên (UC-A02)}
+    \label{fig:uc_a02_lecturer}
+\end{figure}
+
+\noindent\textbf{UC-A03 -- Góc nhìn tác nhân: Trưởng khoa} (Hình~\ref{fig:uc_a03_dean}). Thể hiện rõ thẩm quyền quyết định học vụ cao nhất cấp khoa (\texttt{SCHOOL\_\allowbreak{}AUTHORITATIVE}) của Trưởng khoa: định mức, ngoại lệ, phê duyệt đề tài, điều chuyển GVHD, xử lý ca hỗ trợ leo thang, phân công hội đồng, phê duyệt nghị quyết lịch bảo vệ (Approval Token), chốt điểm, giải quyết phúc khảo, cấp chứng nhận hoàn tất và sử dụng trọn bộ phân hệ hỗ trợ ra quyết định DDSS.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-A03_Dean.pdf}
+    \caption[Sơ đồ Use Case góc nhìn tác nhân Trưởng khoa (UC-A03)]{Sơ đồ Use Case góc nhìn tác nhân Trưởng khoa (UC-A03)}
+    \label{fig:uc_a03_dean}
+\end{figure}
+
+\noindent\textbf{UC-A04 -- Góc nhìn tác nhân: Giáo vụ khoa và Quản trị viên} (Hình~\ref{fig:uc_a04_admin_secretary}). Phân định minh bạch ranh giới quyền giữa Giáo vụ khoa (hỗ trợ hành chính cấp khoa: hồ sơ SV, điều kiện bảo vệ, lập hội đồng/\allowbreak{}lịch dự thảo, biên bản, giấy giới thiệu, xuất biểu mẫu) và Quản trị viên (điều hành toàn hệ thống: tài khoản RBAC, đợt học vụ, ERP, phân bổ Gale--Shapley, kiểm duyệt doanh nghiệp, gia hạn nộp muộn, mở khóa điểm, cấp phát chứng chỉ số và cấu hình), tách biệt hoàn toàn khỏi Quản trị kỹ thuật.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-A04_Secretary_Admin.pdf}
+    \caption[Sơ đồ Use Case Giáo vụ khoa và Quản trị viên (UC-A04)]{Sơ đồ Use Case góc nhìn tác nhân Giáo vụ khoa và Quản trị viên (UC-A04)}
+    \label{fig:uc_a04_admin_secretary}
+\end{figure}
+
+\noindent\textbf{UC-A05 -- Góc nhìn tác nhân: Doanh nghiệp (cổng B2B)} (Hình~\ref{fig:uc_a05_enterprise}). Bao quát toàn bộ chu kỳ hợp tác thực tập của Doanh nghiệp đối tác: tự đăng ký, quản lý hồ sơ đơn vị, đăng và quản lý vị trí thực tập, xét tuyển hồ sơ (mở rộng gợi ý ứng viên Opt-in AI Talent Hunter), tiếp nhận sinh viên qua mã QR, xác nhận nhật ký tuần và chấm điểm, ký xác nhận phiếu đánh giá thực tập.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-A05_Enterprise.pdf}
+    \caption[Sơ đồ Use Case góc nhìn tác nhân Doanh nghiệp (UC-A05)]{Sơ đồ Use Case góc nhìn tác nhân Doanh nghiệp trên cổng thực tập B2B (UC-A05)}
+    \label{fig:uc_a05_enterprise}
+\end{figure}
+
+\noindent\textbf{UC-A06 -- Góc nhìn tác nhân: Quản trị kỹ thuật và Người tra cứu công khai.} (Hình~\ref{fig:uc_a06_itadmin_public}). Tách riêng phạm vi vận hành hạ tầng CNTT của Quản trị kỹ thuật (tài khoản/\allowbreak{}RBAC, ERP, chỉ mục AI/\allowbreak{}Qdrant, gộp lô Merkle \& neo EVM Sepolia, TSA, cấu hình/\allowbreak{}audit, sao lưu/\allowbreak{}khôi phục CLI) và phạm vi truy cập không đăng nhập của Người tra cứu công khai (đăng nhập, khôi phục mật khẩu, xác minh giấy giới thiệu, E-Profile và Portable Proof V1 không PII).
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-A06_ITAdmin_Public.pdf}
+    \caption[Sơ đồ Use Case Quản trị kỹ thuật và Người tra cứu công khai (UC-A06)]{Sơ đồ Use Case góc nhìn tác nhân Quản trị kỹ thuật và Người tra cứu công khai (UC-A06)}
+    \label{fig:uc_a06_itadmin_public}
+\end{figure}
+
+\noindent\textbf{UC-M01 -- Phân hệ M01: Định danh, xác thực và quản lý tài khoản.} (Hình~\ref{fig:uc_m01_identity}). Đặc tả toàn bộ luồng định danh đa phương thức, khôi phục mật khẩu ($\ll$extend$\gg$ Đăng nhập), hồ sơ cá nhân với chuyên biệt hóa kỹ năng tự khai báo \& Opt-in của Sinh viên (tách biệt với E-Profile), đăng ký đối tác doanh nghiệp và quản trị RBAC.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M01_Identity_Accounts.pdf}
+    \caption{Sơ đồ Use Case phân hệ M01: Định danh, xác thực và quản lý tài khoản (UC-M01)}
+    \label{fig:uc_m01_identity}
+\end{figure}
+
+\noindent\textbf{UC-M02 -- Phân hệ M02: Quản lý học vụ, định mức và đồng bộ ERP.} (Hình~\ref{fig:uc_m02_academic}). Mô hình hóa thiết lập đợt đăng ký và mốc thời gian, định mức hướng dẫn của giảng viên, hồ sơ điều kiện sinh viên, quy trình đơn ngoại lệ học vụ giữa Sinh viên và Trưởng khoa, quản lý biểu mẫu hành chính và đồng bộ đào tạo từ ERP (thủ công lẫn M2M).
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M02_Academic_Management.pdf}
+    \caption{Sơ đồ Use Case phân hệ M02: Quản lý học vụ, định mức, ngoại lệ và đồng bộ ERP (UC-M02)}
+    \label{fig:uc_m02_academic}
+\end{figure}
+
+\noindent\textbf{UC-M03 -- Phân hệ M03: Quản lý, đề xuất và thẩm định đề tài.} (Hình~\ref{fig:uc_m03_topics}). Thể hiện vòng đời đề tài từ khởi tạo của Giảng viên/\allowbreak{}Sinh viên, tra cứu danh mục (có nhánh mở rộng tìm kiếm ngữ nghĩa AI \texttt{UC-AI-01}), thẩm định phê duyệt cấp khoa của Trưởng khoa (mở rộng kiểm tra trùng lặp \texttt{UC-TOP-05}) đến quy trình xin chỉnh sửa và chuyển đổi đề tài/\allowbreak{}GVHD.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M03_Topic_Management.pdf}
+    \caption[Sơ đồ Use Case phân hệ M03: Quản lý, đề xuất và thẩm định đề tài]{Sơ đồ Use Case phân hệ M03: Quản lý, đề xuất, thẩm định và điều chỉnh đề tài (UC-M03)}
+    \label{fig:uc_m03_topics}
+\end{figure}
+
+\noindent\textbf{UC-M06 -- Phân hệ M06: Đề cương, tiến độ tuần và nộp sản phẩm.} (Hình~\ref{fig:uc_m06_submission}). Thể hiện quá trình thực hiện học thuật từ nộp và thẩm định đề cương, nhật ký tiến độ hàng tuần (đồ án nội bộ và thực tập B2B), nộp khóa luận/\allowbreak{}hồ sơ thực tập cuối kỳ (có nhánh mở rộng ghi nhận \emph{code/document fingerprinting} SHTT \texttt{UC-TRU-06}), thẩm định sản phẩm cuối và gia hạn nộp muộn.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M06_Outline_Progress_Submission.pdf}
+    \caption[Sơ đồ Use Case phân hệ M06: Đề cương, tiến độ tuần và nộp sản phẩm]{Sơ đồ Use Case phân hệ M06: Quản lý đề cương, nhật ký tiến độ tuần và nộp sản phẩm cuối kỳ (UC-M06)}
+    \label{fig:uc_m06_submission}
+\end{figure}
+
+\noindent\textbf{UC-M07 -- Phân hệ M07: Hỗ trợ hướng dẫn sinh viên và cam kết SLA.} (Hình~\ref{fig:uc_m07_support}). Mô hình hóa luồng tương tác 3 tầng bảo đảm chất lượng hướng dẫn: Sinh viên gửi yêu cầu hỗ trợ, đánh giá chất lượng và leo thang khi quá SLA; Giảng viên tiếp nhận, phản hồi và giải trình; Trưởng khoa điều phối giải quyết các ca leo thang cấp khoa.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M07_Supervision_Support.pdf}
+    \caption[Sơ đồ Use Case phân hệ M07: Hỗ trợ hướng dẫn sinh viên và SLA]{Sơ đồ Use Case phân hệ M07: Hỗ trợ hướng dẫn sinh viên, cam kết SLA và điều phối leo thang (UC-M07)}
+    \label{fig:uc_m07_support}
+\end{figure}
+
+\noindent\textbf{UC-M09 -- Phân hệ M09: Đánh giá, phúc khảo và hậu bảo vệ.} (Hình~\ref{fig:uc_m09_evaluation}). Biểu diễn toàn bộ quy trình đánh giá học thuật từ chấm điểm đa nguồn của Giảng viên, tổng hợp/\allowbreak{}chốt khóa bảng điểm, tra cứu điểm, tách riêng gửi phúc khảo (Sinh viên) với giải quyết phúc khảo (Trưởng khoa), yêu cầu/\allowbreak{}phê duyệt mở khóa điểm, chỉnh sửa sau bảo vệ/\allowbreak{}TP3 và xác nhận hoàn tất học vụ (mở rộng kích hoạt hậu kiểm phát hành chứng chỉ số \texttt{UC-TRU-02}).
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M09_Evaluation_PostDefense.pdf}
+    \caption[Sơ đồ Use Case phân hệ M09: Đánh giá, phúc khảo và hậu bảo vệ]{Sơ đồ Use Case phân hệ M09: Chấm điểm, chốt điểm, phúc khảo, mở khóa và hậu bảo vệ (UC-M09)}
+    \label{fig:uc_m09_evaluation}
+\end{figure}
+
+\noindent\textbf{UC-M10 -- Phân hệ M10: Hồ sơ học thuật điện tử (E-Profile).} (Hình~\ref{fig:uc_m10_eprofile}). Khẳng định bất biến kiến trúc phân tách tuyệt đối \emph{E-Profile} (\texttt{SCHOOL\_\allowbreak{}AUTHORITATIVE}, chỉ đọc sự kiện đã chốt, phục vụ 5 vai trò học vụ và chặn \texttt{it\_\allowbreak{}admin}/\allowbreak{}\texttt{enterprise}) khỏi Hồ sơ cá nhân tự khai báo (\texttt{UC-ID-04}/\allowbreak{}\texttt{UC-ID-05}), đồng thời hỗ trợ chứng nhận hoàn tất và xác thực công khai không PII.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M10_Electronic_Profile.pdf}
+    \caption[Sơ đồ Use Case phân hệ M10: Hồ sơ học thuật điện tử (E-Profile)]{Sơ đồ Use Case phân hệ M10: Hồ sơ học thuật điện tử chỉ đọc và xác thực công khai (UC-M10)}
+    \label{fig:uc_m10_eprofile}
+\end{figure}
+
+\noindent\textbf{UC-M14 -- Phân hệ M14: Bảng điều khiển, báo cáo, vận hành và NCKH.} (Hình~\ref{fig:uc_m14_operations}). Tổng hợp các dịch vụ điều hành xuyên suốt: bảng điều khiển theo vai trò tách khỏi xuất báo cáo tổng hợp/\allowbreak{}BM22, tách rạch ròi hộp thông báo cá nhân (A00) khỏi phát hành thông báo toàn khoa (chỉ Quản trị viên/\allowbreak{}Giáo vụ khoa/\allowbreak{}Trưởng khoa), xử lý hàng đợi email \& nhắc hạn định kỳ do Cron kích hoạt, quản trị cấu hình/\allowbreak{}audit/\allowbreak{}chẩn đoán CSDL, sao lưu/\allowbreak{}khôi phục CLI và quản lý thành tích NCKH sinh viên TP2.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M14_Reporting_Operations.pdf}
+    \caption[Sơ đồ Use Case phân hệ M14: Báo cáo, vận hành và thành tích NCKH]{Sơ đồ Use Case phân hệ M14: Bảng điều khiển, báo cáo BM22, thông báo, vận hành và thành tích NCKH (UC-M14)}
+    \label{fig:uc_m14_operations}
+\end{figure}
+

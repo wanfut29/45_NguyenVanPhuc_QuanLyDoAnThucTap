@@ -1,0 +1,33 @@
+# Git ignore rules — CTUT ThesisWeb
+
+# ── Secrets & Credentials ──────────────────────────────────────
+.env
+*.env.local
+
+# ── Vendor ────────────────────────────────────────────────────
+/vendor/
+
+# ── Uploads (lưu trên Drive, không cần track) ─────────────────
+/uploads/
+
+# ── Configuration & Secrets ──────────────────────────────────
+
+# ── Root scratch scripts ──────────────────────────────────────────
+/test_*.php
+!tests/
+/debug_*.php
+/migrate_*.php
+/run_seed.php
+
+# ── IDE & OS ─────────────────────────────────────────────────
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+/logs/
+
+# ── Credentials & Secrets (Added for security) ──────────────
+config/google_credentials.json

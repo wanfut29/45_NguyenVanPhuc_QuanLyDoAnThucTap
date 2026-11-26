@@ -1,0 +1,2 @@
+{"query_id":"unit-query","text":"apple orange","authorization_context":{"schema_version":"AUTHZ-1","snapshot_id":"runner-unit-authz-1","actor_pseudo_id":"S1","allowed_scopes":["L1"],"public_access":false,"grant_source":"AUTHORIZED_FIXTURE"}}
+{"query_id":"unit-empty","text":"","authorization_context":{"schema_version":"AUTHZ-1","snapshot_id":"runner-unit-authz-1","actor_pseudo_id":"S1","allowed_scopes":["L1"],"public_access":false,"grant_source":"AUTHORIZED_FIXTURE"}}

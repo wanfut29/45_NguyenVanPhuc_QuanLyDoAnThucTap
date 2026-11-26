@@ -1,0 +1,210 @@
+{
+  "schema_version": "2.0",
+  "checklist_id": "STAT-REPRO-CTUT-SMART-THESIS-001",
+  "study_design": "systems_architecture_benchmark",
+  "specialist_review": {
+    "needed": "no",
+    "areas": [],
+    "requested": false
+  },
+  "items": [
+    {
+      "id": "question.estimand_alignment",
+      "category": "question",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L19", "EXP_TRUST_BATCH_SCALING.json", "TR04_REAL_EVIDENCE.json"],
+      "note": "Primary engineering quantities (amortized gas per record, inclusion proof size, verification latency, real Sepolia anchor gas) align directly with Section 1 objectives and Section 3 tables.",
+      "requested_action": ""
+    },
+    {
+      "id": "design.unit_and_independence",
+      "category": "design",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L39-L40", "benchmark_merkle_batch.php"],
+      "note": "Experimental units are clearly defined: single batch of N synthetic academic certificates (Scenario 1) and one real Solidity deployment + batch 2026100704 transaction on Sepolia (Scenario 2).",
+      "requested_action": ""
+    },
+    {
+      "id": "design.sample_size_precision",
+      "category": "design",
+      "applicability": "applicable",
+      "status": "partly_documented",
+      "evidence_locations": ["EXP_TRUST_BATCH_SCALING.json", "TR04_REAL_EVIDENCE.json", "manuscript.md:L78"],
+      "note": "Batch scaling sweeps 6 levels (N=1..250); Scenario 2 executes a single live Sepolia batch (N=3) which is explicitly disclosed as a limitation. Variance across repeated wall-clock timing runs is not tabulated.",
+      "requested_action": "Optionally add mean +/- SD over repeated PHP timing iterations in supplemental artifacts if requested by reviewers."
+    },
+    {
+      "id": "design.allocation_randomization",
+      "category": "design",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "evidence_locations": [],
+      "note": "Deterministic systems benchmark and blockchain contract execution; no randomized human/biological allocation.",
+      "requested_action": ""
+    },
+    {
+      "id": "design.blinding",
+      "category": "design",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "evidence_locations": [],
+      "note": "Automated cryptographic benchmark without human raters or intervention arms.",
+      "requested_action": ""
+    },
+    {
+      "id": "data.inclusion_exclusion",
+      "category": "data",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L39-L40"],
+      "note": "Synthetic canonicalized certificates (0 PII) included; live student PII excluded per compliance rules.",
+      "requested_action": ""
+    },
+    {
+      "id": "data.missing_data",
+      "category": "data",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "evidence_locations": [],
+      "note": "Deterministic benchmark datasets generated without missing observations.",
+      "requested_action": ""
+    },
+    {
+      "id": "data.outliers_transformations",
+      "category": "data",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L48-L55"],
+      "note": "No data points dropped; N=1 higher build time (0.360 ms vs 0.230 ms at N=10 due to PHP cold-start jitter) is reported faithfully without suppression.",
+      "requested_action": ""
+    },
+    {
+      "id": "analysis.prespecification",
+      "category": "analysis",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["GAS_OPTIMIZATION_EXPERIMENT_PLAN.md", "benchmark_merkle_batch.php"],
+      "note": "Batch scaling grid N in {1, 10, 25, 50, 100, 250} and baselines TRUST-A..D match the benchmark script.",
+      "requested_action": ""
+    },
+    {
+      "id": "analysis.method_design_alignment",
+      "category": "analysis",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L39-L40", "EvmBlockchainAdapter.php", "AcademicAnchor.sol"],
+      "note": "Deterministic modeled gas (EvmBlockchainAdapter.php) and real RPC gas (TR04) are strictly separated into Table 1/2 vs Table 3.",
+      "requested_action": ""
+    },
+    {
+      "id": "analysis.assumptions_diagnostics",
+      "category": "analysis",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L66", "manuscript.md:L77"],
+      "note": "TRUST-A network RTT assumption and causes of modeled vs Ganache vs Sepolia gas differences (solc optimizer disabled, multi-slot writes, cold SSTORE) are explicitly explained.",
+      "requested_action": ""
+    },
+    {
+      "id": "analysis.multiplicity",
+      "category": "analysis",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "evidence_locations": [],
+      "note": "No null-hypothesis significance testing or multiple p-value comparisons performed.",
+      "requested_action": ""
+    },
+    {
+      "id": "analysis.clustering_repeated_measures",
+      "category": "analysis",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "evidence_locations": [],
+      "note": "Independent stateless batch runs per level of N.",
+      "requested_action": ""
+    },
+    {
+      "id": "results.effect_sizes_uncertainty",
+      "category": "results",
+      "applicability": "applicable",
+      "status": "partly_documented",
+      "evidence_locations": ["manuscript.md:L48-L65", "EXP_TRUST_BATCH_SCALING.json"],
+      "note": "Exact deterministic metrics and percentage reductions (99.0% at N=100, 99.6% at N=250) reported; wall-clock ms timings are single-sweep point measurements.",
+      "requested_action": "Note single-run wall-clock timing limitation if asked by peer reviewers."
+    },
+    {
+      "id": "results.denominators_flow",
+      "category": "results",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L48-L55", "manuscript.md:L73"],
+      "note": "Batch sizes (N=1..250, 100% proof verification pass), TRUST-D denominator (N=100), and Sepolia batch 2026100704 denominator (3 records) are consistently stated.",
+      "requested_action": ""
+    },
+    {
+      "id": "results.complete_outcomes_harms",
+      "category": "results",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L71-L78"],
+      "note": "Higher real Sepolia gas (572,127 gas) compared to modeled gas (45,437 gas) and deployment gas (4,699,280 gas) are disclosed prominently rather than omitted.",
+      "requested_action": ""
+    },
+    {
+      "id": "reproducibility.data_materials_access",
+      "category": "reproducibility",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["EXP_TRUST_BATCH_SCALING.json", "TR04_REAL_EVIDENCE.json"],
+      "note": "Benchmark JSON results, Solidity source, and Sepolia contract address + tx hashes are preserved in repository.",
+      "requested_action": ""
+    },
+    {
+      "id": "reproducibility.code_environment_parameters",
+      "category": "reproducibility",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L39-L40", "AcademicAnchor.sol", "benchmark_merkle_batch.php"],
+      "note": "PHP 8.5, solc-js 0.8.30 (optimizer disabled, Shanghai EVM target), Ganache 7.9.2, and Sepolia Chain ID 11155111 are documented.",
+      "requested_action": ""
+    },
+    {
+      "id": "reproducibility.provenance_versions",
+      "category": "reproducibility",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["TR04_REAL_EVIDENCE.json", "consistency_manifest.json"],
+      "note": "Contract address 0xCE95aF32C0fc091aC637eB55b82839aA17733981, blocks 11863859/11863866, and Merkle root 0xfd3446...d1 recorded accurately.",
+      "requested_action": ""
+    },
+    {
+      "id": "ethics.approval_consent_governance",
+      "category": "ethics",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L73", "manuscript.md:L85", "AcademicCredential.php"],
+      "note": "Zero live student PII processed; synthetic batch data used; conflict-of-interest disclosure present in Acknowledgments.",
+      "requested_action": "Obtain institutional sign-off and populate real author names/emails before submission."
+    },
+    {
+      "id": "interpretation.claim_evidence_causality",
+      "category": "interpretation",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L76-L82"],
+      "note": "Conclusions stay within observed algorithmic scaling and testnet feasibility without extrapolating unmeasured Mainnet economics or human adoption rates.",
+      "requested_action": ""
+    },
+    {
+      "id": "integrity.deviations_selective_reporting",
+      "category": "integrity",
+      "applicability": "applicable",
+      "status": "verified_present",
+      "evidence_locations": ["manuscript.md:L77-L78", "check_consistency"],
+      "note": "Full numerical consistency verified across text, tables, consistency_manifest.json, and source benchmark JSONs; limitations explicitly disclosed.",
+      "requested_action": ""
+    }
+  ]
+}

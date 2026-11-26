@@ -1,0 +1,15 @@
+{
+  "head": "10a92ee58d1cd55d5318456cb91d4fa12d54383b",
+  "tables": 57,
+  "columns": 545,
+  "endpoints": 205,
+  "mapped_endpoints": 191,
+  "capabilities": 20,
+  "fully_traced_capabilities": 20,
+  "ucs": 67,
+  "major_specs": 43,
+  "class_declarations": 408,
+  "class_diagram_verified_elements": 53,
+  "findings_closed": 25,
+  "findings_blocked": 0
+}

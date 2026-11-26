@@ -1,0 +1,47 @@
+@startuml
+title Sơ đồ Trạng thái: Chấm điểm Hợp nhất, Khóa điểm, Phúc khảo & Hậu Bảo vệ (STM-04)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+state "Thực thể 1: Trạng thái Chấm điểm (UnifiedGradingWorkflow & grading_status)" as GradeState {
+  [*] --> DraftPending : Khởi tạo phiên chấm\n[workflow_state = 'DRAFT', grading_status = 'pending']
+
+  state "Bản nháp có kiểm soát\n(workflow_state = 'DRAFT',\ngrading_status = 'pending')" as DraftPending {
+    state "Hợp đồng Binding khớp\n(Contract::fingerprint match)" as BindingMatch
+    state "Phạm vi thay đổi\n(REBIND_REQUIRED)" as RebindRequired
+
+    BindingMatch --> RebindRequired : Đổi scope / assignment / policy
+    RebindRequired --> BindingMatch : execute('rebind_draft', empty_draft)\n/ Ghi audit GRADING_SCOPE_REBOUND
+  }
+
+  state "Gắn cờ lệch điểm hội đồng\n(grading_status = 'flagged')" as Flagged
+  state "Đã chốt sổ & Khóa điểm\n(workflow_state = 'LOCKED',\ngrading_status = 'finalized')" as Locked
+
+  DraftPending --> Flagged : Độ lệch thành viên hội đồng > 2.0\n/ Chặn chốt điểm (INV-EVA-03)
+  Flagged --> DraftPending : Hội đồng hội ý và nhập lại điểm <= 2.0
+  DraftPending --> Locked : FinalizeGrade\n[Actor = Dean/Admin/Secretary & hợp lệ]\n/ Bất biến INV-EVA-04
+  Locked --> DraftPending : ApproveGradeUnlock\n[Có đơn mở khóa hợp lệ từ GVHD & Dean duyệt]
+  Locked --> [*] : Hoàn tất hậu bảo vệ & CompleteProjectEvaluation
+}
+
+state "Thực thể 2: Phúc khảo (grade_appeals) & Hậu Bảo vệ (post_defense_status)" as AppealAndPost {
+  state "Đơn phúc khảo (grade_appeals.status)" as AppealSub {
+    [*] --> AppealPending : SubmitGradeAppeal\n[status = 'pending']
+    AppealPending --> AppealApproved : ResolveGradeAppeal('approved')\n[Ghi chú: hiện bị chặn mặc định bởi POLICY_PENDING]
+    AppealPending --> AppealRejected : ResolveGradeAppeal('rejected')
+    AppealApproved --> [*]
+    AppealRejected --> [*]
+  }
+
+  state "Chỉnh sửa sau bảo vệ (post_defense_status)" as PostDefSub {
+    [*] --> NotRequired : Không yêu cầu chỉnh sửa\n(not_required)
+    [*] --> PostPending : Hội đồng yêu cầu sửa (pending)
+    PostPending --> PostSubmitted : SubmitPostDefenseRevision (submitted)
+    PostSubmitted --> PostVerified : VerifyPostDefenseRevision (verified)
+    NotRequired --> [*]
+    PostVerified --> [*]
+  }
+}
+@enduml

@@ -1,0 +1,110 @@
+@startuml
+title Sơ đồ Phân rã Chức năng Hệ thống Smart-Thesis (BFD-00: G01 - G20)
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam roundcorner 8
+
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+skinparam rectangle<<Root>> {
+  BackgroundColor #0F172A
+  BorderColor #0F172A
+  FontColor #FFFFFF
+  FontStyle bold
+}
+skinparam rectangle<<Core>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam rectangle<<AI>> {
+  BackgroundColor #FEF3C7
+  BorderColor #B45309
+}
+skinparam rectangle<<Trust>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+skinparam rectangle<<Ops>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+}
+
+rectangle "HỆ THỐNG SMART-THESIS\n(Quản lý Đồ án, Khóa luận &\nThực tập Tốt nghiệp)" <<Root>> as ROOT
+
+' Cụm 1: Nền tảng Định danh và Quản lý Học vụ
+rectangle "Cụm 1: Nền tảng & Học vụ\n<<SCHOOL_AUTHORITATIVE>>" <<Core>> as C1
+rectangle "G01: Xác thực & Quản lý tài khoản\n- FN-G01-01: Đăng nhập nội bộ & phiên\n- FN-G01-02: Đăng nhập & đăng ký DN\n- FN-G01-03: Google SSO & reCAPTCHA\n- FN-G01-04: Khôi phục & đặt lại mật khẩu\n- FN-G01-05: Quản trị tài khoản & RBAC\n- FN-G01-06: Hồ sơ cá nhân & đổi mật khẩu" <<Core>> as G01
+rectangle "G02: Quản lý học vụ\n- FN-G02-01: Thiết lập đợt & mốc thời gian\n- FN-G02-02: Hồ sơ SV & điều kiện học lực\n- FN-G02-03: Quản lý GV & hạn ngạch\n- FN-G02-04: Xử lý yêu cầu ngoại lệ\n- FN-G02-05: Tài liệu & biểu mẫu học vụ\n- FN-G02-06: Đồng bộ dữ liệu ERP (M2M)" <<Core>> as G02
+
+' Cụm 2: Kho Đề tài và Đăng ký / Phân bổ
+rectangle "Cụm 2: Đề tài & Phân bổ\n<<SCHOOL_AUTHORITATIVE>>" <<Core>> as C2
+rectangle "G03: Quản lý đề tài\n- FN-G03-01: Tạo, sửa, xóa & mở đề tài\n- FN-G03-02: Sinh viên đề xuất đề tài\n- FN-G03-03: Tìm kiếm, lọc & xem đề tài\n- FN-G03-04: Thẩm định & duyệt hàng loạt\n- FN-G03-05: Kiểm tra trùng lặp & chất lượng\n- FN-G03-06: Đổi đề tài & chuyển GVHD" <<Core>> as G03
+rectangle "G04: Đăng ký & Phân bổ đề tài\n- FN-G04-01: Đăng ký nguyện vọng & theo dõi\n- FN-G04-02: GV xét duyệt đăng ký trực tiếp\n- FN-G04-03: Giám sát, khởi tạo & điều chuyển\n- FN-G04-04: Phân bổ tự động Gale-Shapley\n- FN-G04-05: Yêu cầu & duyệt hủy đăng ký" <<Core>> as G04
+
+' Cụm 3: Thực tập Doanh nghiệp B2B
+rectangle "Cụm 3: Thực tập Doanh nghiệp B2B\n<<SCHOOL_AUTHORITATIVE>>" <<Core>> as C3
+rectangle "G05: Quản lý thực tập doanh nghiệp\n- FN-G05-01: Xác thực DN & đại diện\n- FN-G05-02: Tin tuyển & đề tài thực tập B2B\n- FN-G05-03: Ứng tuyển & xét duyệt B2B\n- FN-G05-04: Giấy giới thiệu & tra cứu công khai\n- FN-G05-05: Check-in QR/GPS tiếp nhận SV\n- FN-G05-06: Chuyển đơn vị, đình chỉ & rời vị trí\n- FN-G05-07: Đánh giá thực tập & chiều ngược\n- FN-G05-08: Săn nhân tài (AI_SUGGESTED)" <<Core>> as G05
+
+' Cụm 4: Thực thi, Giám sát và Sản phẩm
+rectangle "Cụm 4: Thực thi & Sản phẩm\n<<SCHOOL_AUTHORITATIVE>>" <<Core>> as C4
+rectangle "G06: Quản lý đề cương\n- FN-G06-01: Nộp đề cương & biên nhận phiên bản\n- FN-G06-02: Quét trùng lặp & tái quét đề cương\n- FN-G06-03: Thẩm định & phê duyệt đề cương" <<Core>> as G06
+rectangle "G07: Quản lý tiến độ thực hiện\n- FN-G07-01: Khung tuần & nộp nhật ký tuần\n- FN-G07-02: GV & mentor xác nhận nhật ký\n- FN-G07-03: Nhắc nhở định kỳ qua Cron/Email\n- FN-G07-04: Cảnh báo sức khỏe tiến độ (AI)" <<Core>> as G07
+rectangle "G08: Quản lý báo cáo & sản phẩm\n- FN-G08-01: Nộp báo cáo cuối khóa luận/TT\n- FN-G08-02: Thẩm định & ngoại lệ nộp muộn\n- FN-G08-03: Lưu trữ Local/Drive & tải phân quyền\n- FN-G08-04: Quét đạo văn & dấu vân tay mã" <<Core>> as G08
+rectangle "G09: Hỗ trợ hướng dẫn sinh viên\n- FN-G09-01: SV gửi yêu cầu hỗ trợ học thuật\n- FN-G09-02: GV tiếp nhận, phản hồi & giải trình\n- FN-G09-03: Trưởng khoa xử lý ca leo thang" <<Core>> as G09
+
+' Cụm 5: Hội đồng, Đánh giá và Sau bảo vệ
+rectangle "Cụm 5: Bảo vệ & Đánh giá\n<<SCHOOL_AUTHORITATIVE>>" <<Core>> as C5
+rectangle "G10: Hội đồng & Lịch bảo vệ\n- FN-G10-01: Xét điều kiện & duyệt bản mềm\n- FN-G10-02: Thành lập & phân công hội đồng\n- FN-G10-03: Lập lịch CSP tự động & thủ công\n- FN-G10-04: Trưởng khoa duyệt lịch (Token)\n- FN-G10-05: Công bố lịch & quản lý biên bản" <<Core>> as G10
+rectangle "G11: Đánh giá & Kết quả\n- FN-G11-01: Nhập điểm đa nguồn & Unified Form\n- FN-G11-02: Ký & xác minh đánh giá DN\n- FN-G11-03: Tổng hợp, khóa điểm & kỷ luật\n- FN-G11-04: Xin & duyệt mở khóa bảng điểm\n- FN-G11-05: Xem điểm & giải quyết phúc khảo" <<Core>> as G11
+rectangle "G12: Quản lý sau bảo vệ\n- FN-G12-01: Nộp & xác minh chỉnh sửa sau BV\n- FN-G12-02: Nộp minh chứng hoàn thành TP3\n- FN-G12-03: Hoàn tất đánh giá & giấy chứng nhận" <<Core>> as G12
+
+' Cụm 6: E-Profile, Trí tuệ nhân tạo, DDSS và Trust
+rectangle "Cụm 6: Hồ sơ, Trí tuệ & Tin cậy\n(Tách bạch Core / AI / Trust)" <<Ops>> as C6
+rectangle "G13: Hồ sơ học thuật điện tử (E-Profile)\n<<SCHOOL_AUTHORITATIVE / READ-ONLY>>\n- FN-G13-01: Mô hình đọc phân quyền\n- FN-G13-02: Tra cứu & in E-Profile đa vai trò\n- FN-G13-03: Xác thực công khai E-Profile\n- FN-G13-04: Ranh giới Profile cá nhân & Opt-in" <<Core>> as G13
+rectangle "G14: Trí tuệ nhân tạo (Intelligence)\n<<AI_SUGGESTED / NON-AUTHORITATIVE>>\n- FN-G14-01: Khử PII, Embedding & Qdrant\n- FN-G14-02: Tìm kiếm lai BM25 & Ngữ nghĩa\n- FN-G14-03: Gợi ý đề tài & phân tích phù hợp\n- FN-G14-04: Phân tích sức khỏe tiến độ\n- FN-G14-05: Phản hồi & telemetry hiệu năng" <<AI>> as G14
+rectangle "G15: Hệ hỗ trợ ra quyết định (DDSS)\n<<AI_SUGGESTED / SNAPSHOT READ-ONLY>>\n- FN-G15-01: Ngữ cảnh & ảnh chụp nhất quán\n- FN-G15-02: Phân tích phễu tiến độ\n- FN-G15-03: Phân tích tải & định mức\n- FN-G15-04: Tối ưu phân công hội đồng\n- FN-G15-05: Khoảng trống kỹ năng tự khai báo\n- FN-G15-06: Mô phỏng What-If & xuất dữ liệu" <<AI>> as G15
+rectangle "G16: Xác thực học thuật & Blockchain\n<<VERIFICATION_ONLY / POST-FACT>>\n- FN-G16-01: Chuẩn hóa RFC 8785 & ký Ed25519\n- FN-G16-02: Cấp & xác minh dấu thời gian TSA\n- FN-G16-03: Quản trị vòng đời chứng chỉ số\n- FN-G16-04: Cây Merkle & neo Ethereum Sepolia\n- FN-G16-05: Gói Portable Proof V1 & QR\n- FN-G16-06: Sổ cái bản quyền sở hữu trí tuệ" <<Trust>> as G16
+
+' Cụm 7: Truyền thông, Báo cáo, Vận hành & Bổ sung
+rectangle "Cụm 7: Truyền thông, Vận hành & Bổ sung" <<Ops>> as C7
+rectangle "G17: Thông báo & Nhắc nhở\n- FN-G17-01: Thông báo trong ứng dụng\n- FN-G17-02: Phát hành thông báo chung\n- FN-G17-03: Hàng đợi email & SMTP\n- FN-G17-04: Cron nhắc nhở mốc học vụ" <<Ops>> as G17
+rectangle "G18: Thống kê & Báo cáo\n- FN-G18-01: Dashboard tổng quan theo vai trò\n- FN-G18-02: Phân tích chỉ số KPI học vụ\n- FN-G18-03: Xuất Excel/CSV/Hồ sơ\n- FN-G18-04: Xuất biểu mẫu BM22 & nén ZIP" <<Ops>> as G18
+rectangle "G19: Quản trị & Vận hành\n- FN-G19-01: Cấu hình hệ thống & biến môi trường\n- FN-G19-02: Nhật ký kiểm toán & két bảo mật\n- FN-G19-03: Chẩn đoán toàn vẹn CSDL\n- FN-G19-04: Giám sát sức khỏe Health Check\n- FN-G19-05: Sao lưu, khôi phục & bảo vệ CLI" <<Ops>> as G19
+rectangle "G20: Chức năng bổ sung phát hiện\n- FN-G20-01: Thành tích nghiên cứu khoa học\n- FN-G20-02: Khảo sát rời đơn vị thực tập\n- FN-G20-03: Cổng thông tin công khai\n- FN-G20-04: Tìm kiếm toàn cục & SPA nav\n- FN-G20-05: Công cụ mô phỏng ERP & benchmark" <<Ops>> as G20
+
+ROOT -- C1
+ROOT -- C2
+ROOT -- C3
+ROOT -- C4
+ROOT -- C5
+ROOT -- C6
+ROOT -- C7
+
+C1 -- G01
+C1 -- G02
+C2 -- G03
+C2 -- G04
+C3 -- G05
+C4 -- G06
+C4 -- G07
+C4 -- G08
+C4 -- G09
+C5 -- G10
+C5 -- G11
+C5 -- G12
+C6 -- G13
+C6 -- G14
+C6 -- G15
+C6 -- G16
+C7 -- G17
+C7 -- G18
+C7 -- G19
+C7 -- G20
+@enduml

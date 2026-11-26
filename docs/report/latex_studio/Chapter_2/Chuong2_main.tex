@@ -1,0 +1,1202 @@
+\chapter{Phương pháp nghiên cứu}\label{chap2_intro}
+
+Từ mô hình kết hợp học vụ, trí tuệ nhân tạo (\emph{AI}), hỗ trợ ra quyết định và Blockchain đã xác lập ở Chương~\ref{chap1_intro}, Chương~\ref{chap2_intro} trình bày hệ thống phương pháp nghiên cứu, toàn bộ nội dung phân tích và thiết kế khai thác trực tiếp bộ sơ đồ Use Case, sơ đồ kiến trúc, sơ đồ Class và sơ đồ ERD của dự án, cùng quy trình khảo sát, xử lý số liệu mô hình và nhóm công cụ tạo lập dữ liệu của hệ thống Smart-Thesis.
+Mục~\ref{sec:chap2_method} làm rõ cơ sở tiếp cận, bốn phương pháp nghiên cứu bám sát bài toán ứng dụng AI, Hệ hỗ trợ ra quyết định cấp khoa (\emph{DDSS}) và công nghệ Blockchain vào quy trình đồ án và thực tập tốt nghiệp, cùng trình tự triển khai năm bước theo đầu vào và đầu ra.
+Mục~\ref{sec:chap2_analysis_design} trình bày phân tích yêu cầu theo 14 phân hệ chức năng, kiến trúc \emph{Modular Monolith} 4 tầng, cấu trúc \emph{Domain Model} (\texttt{CL00}--\texttt{CL13}), thiết kế cơ sở dữ liệu lõi 57 bảng mở rộng cộng thêm 5~bảng lên 62~bảng (\texttt{ERD-00}, \texttt{DB01}--\texttt{DB08}), tích hợp Google Gemini / \texttt{E5} / Qdrant / \texttt{BM25}, phân hệ Hỗ trợ ra quyết định cấp khoa (\texttt{M12~DDSS}) và cơ chế xác minh hậu kiểm (\texttt{RFC~3161~TSA} và Ethereum Sepolia); toàn bộ số liệu thực nghiệm và kiểm thử định lượng chi tiết được trình bày tại Chương~\ref{chap3_intro} và Phụ lục~\ref{app:a6_empirical}.
+Mục~\ref{sec:chap2_survey_process_tools} mô tả quy trình thu thập, bóc tách, làm sạch số liệu mô hình, các điểm chuyển giao trạng thái trên ba quy trình nghiệp vụ, chính sách khả dụng dữ liệu -- mã nguồn và môi trường cùng danh mục công cụ kỹ thuật tạo dữ liệu đầu vào cho thử nghiệm.
+
+\section{Phương pháp nghiên cứu}\label{sec:chap2_method}
+
+\subsection{Cơ sở tiếp cận và định vị vai trò của AI, DDSS và Blockchain trong ba quy trình học vụ liên thông}\label{subsec:chap2_approach}
+
+Trong khuôn khổ học phần Đồ án~3, đề tài giải quyết bài toán \emph{ứng dụng Trí tuệ nhân tạo và công nghệ Blockchain vào quy trình thực hiện đồ án tín chỉ, khóa luận tốt nghiệp và thực tập doanh nghiệp}.
+Song song đó, nghiên cứu mở rộng lớp điều hành học vụ qua Hệ hỗ trợ ra quyết định cấp khoa (\emph{DDSS}), đặt từng công nghệ vào đúng khâu có nhu cầu nghiệp vụ thực tế thay vì tách rời thành chức năng trình diễn độc lập.
+Về quản trị đào tạo, khóa luận tốt nghiệp và thực tập doanh nghiệp dùng chung khung mở đợt theo niên khóa (\texttt{registration\_\allowbreak{}rounds}), điều kiện tín chỉ -- GPA, phân quyền theo vai trò và đầu ra chứng nhận.
+Hệ thống cũng quản lý phiên bản chính sách chấm điểm giữa Quyết định số \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN} ngày \texttt{03/04/2025} (\texttt{BM~2.5}) và quy định biên bản 3 thành phần kế thừa (\texttt{Điều~9 / QĐ~339}).
+
+Cụ thể, đối với hai học phần tốt nghiệp cuối khóa, bộ quy tắc \texttt{Official\allowbreak{}Grading\allowbreak{}Policy\allowbreak{}Qd369} áp dụng hai công thức riêng biệt.
+Đồ án/khóa luận tốt nghiệp tại trường tính theo công thức \texttt{CT1} ($0{,}10 \cdot \mathrm{TP2} + 0{,}10 \cdot \mathrm{TP3} + 0{,}80 \cdot \mathrm{TP4}$).
+Đề tài và thực tập doanh nghiệp sử dụng phiếu 13 tiêu chí \texttt{BM~2.6.a/b} kết hợp chấm báo cáo theo công thức \texttt{CT2} ($0{,}20 \cdot \mathrm{TP1} + 0{,}10 \cdot \mathrm{TP2} + 0{,}10 \cdot \mathrm{TP3} + 0{,}60 \cdot \mathrm{TP4}$).
+Cơ chế bảo lưu biên bản phiên bản \texttt{Điều~9 / QĐ~339} ($0{,}30 \cdot \mathrm{TP1} + 0{,}10 \cdot \mathrm{TP2} + 0{,}60 \cdot \text{Chuyên môn}$) được duy trì song hành trên sổ \texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records}.
+Bên cạnh đó, hệ thống mở rộng thêm luồng đồ án môn học tín chỉ đa học kỳ (Đồ án~1, 2, 3, Chuyên ngành) thông qua bộ quy tắc \texttt{Course\allowbreak{}Project\allowbreak{}Grading\allowbreak{}Policy}.
+Mỗi lớp học phần (\texttt{course\_\allowbreak{}sections}) cấu hình chế độ một giảng viên hướng dẫn (\texttt{SUPERVISOR\_\allowbreak{}ONLY}: $w_{\text{sup}} = 1{,}00,\; w_{\text{exam}} = 0{,}00$) hoặc hai giảng viên chấm độc lập (\texttt{DUAL\_\allowbreak{}EXAMINER}: mặc định $w_{\text{sup}} = 0{,}60,\; w_{\text{exam}} = 0{,}40$, tổng $w_{\text{sup}} + w_{\text{exam}} = 1{,}00$; yêu cầu giải trình khi $|S_{\text{sup}} - S_{\text{exam}}| > 2{,}0$).
+Điểm cá nhân của từng thành viên $i$ trong nhóm 1--4 sinh viên được tính từ điểm nền nhóm cộng mức điều chỉnh trong biên $[-3{,}00;\; +3{,}00]$:
+\begin{equation}
+S_{\text{group}} = w_{\text{sup}} \cdot S_{\text{sup}} + w_{\text{exam}} \cdot S_{\text{exam}}, \qquad S_i = \min\Bigl(10{,}00,\; \max\bigl(0{,}00,\; S_{\text{group}} + \Delta_i\bigr)\Bigr).
+\end{equation}
+Mọi thao tác chuyển bước trên MySQL/InnoDB đều thực thi trong \emph{ACID transaction} với \emph{row-level locking} bi quan \texttt{SELECT ... FOR UPDATE} \cite{mysql84transactions}, bảo đảm thẩm quyền xét duyệt cuối cùng luôn thuộc về nhà trường và doanh nghiệp tiếp nhận.
+
+Ở khâu tìm kiếm và ghép nối đầu đợt, sinh viên cần định vị đề tài và giảng viên hướng dẫn phù hợp giữa kho đề tài trải qua nhiều khóa, còn doanh nghiệp cần sàng lọc nhanh nhóm ứng viên có kỹ năng sát vị trí thực tập.
+Vì vậy, hệ thống tích hợp AI tại đúng bước gợi ý lựa chọn (\texttt{AI\_\allowbreak{}SUGGESTED}), phối hợp nhiều tầng xử lý gồm \emph{Lexical Search} Okapi~BM25 \cite{manning2008ir}, \emph{Semantic Embedding} đám mây Google Gemini (\texttt{models/\allowbreak{}gemini-\allowbreak{}embedding-2}, 768 chiều) \cite{google2026gemini_emb} và mô hình nhúng cục bộ đa ngôn ngữ \texttt{intfloat/\allowbreak{}multilingual-e5-small} (384 chiều) \cite{wang2024multilinguale5}.
+Dịch vụ \texttt{AiService} kết nối Google Gemini (\texttt{gemini-\allowbreak{}2.5-flash}/\allowbreak{}\texttt{3.1-flash-lite} kèm chế độ kiểm thử và bộ làm sạch đầu ra \texttt{cleanOutputText}), kết hợp \emph{Vector Database} Qdrant (\emph{single-vector cosine}) làm đối sánh cấu hình với kiến trúc \emph{Hybrid Search} \cite{qdrant2026hybrid}.
+Các phép truy hồi đề tài luôn lọc phạm vi quyền trước khi tính điểm, khử PII qua \texttt{Data\allowbreak{}Redaction\allowbreak{}Service} và đi qua cổng chính sách \texttt{AiExternal\allowbreak{}Processing\allowbreak{}Policy}.
+Riêng \texttt{AI Talent Hunter} chỉ đọc kỹ năng tự khai báo phi định danh của sinh viên chủ động bật chia sẻ (\emph{opt-in}) để đưa vào bộ nhúng \texttt{E5} nội bộ.
+Mọi kết quả gợi ý đều gắn nhãn nguồn phương pháp rõ ràng nhằm ngăn việc nâng suy diễn tự động thành quyết định học vụ.
+
+Ở khâu giám sát tiến độ, cân đối nguồn lực hướng dẫn và chuẩn bị hội đồng cấp khoa, số liệu rời rạc trên từng bảng biểu khó cho thấy điểm nghẽn chuyển bước hay chênh lệch tải giảng viên trên cả đợt.
+Phân hệ Hỗ trợ ra quyết định cấp khoa (DDSS -- \texttt{M12}) được thiết kế theo mô hình hệ hỗ trợ quyết định của Turban \cite{turban2011dss}, đọc dữ liệu qua \emph{read-only snapshot} nhất quán (\texttt{Snapshot}) dưới sự kiểm soát của tệp cấu hình phạm vi ký số (\emph{Scope Registry}) thay vì sửa trực tiếp bảng nghiệp vụ gốc.
+Năm nhóm tác vụ gồm phân tích phễu chuyển đổi 6 cổng và cảnh báo mốc hạn, đo lường tải giảng viên trên 3 luồng (đồ án, thực tập, hội đồng), tối ưu hóa có ràng buộc cho phân công hội đồng và điều chuyển hướng dẫn, phân tích khoảng trống kỹ năng tự khai báo kết hợp nhúng cục bộ \texttt{E5-384}, cùng mô phỏng kịch bản giả định \emph{What-If}.
+Toàn bộ kết quả đều giữ trạng thái tham mưu chỉ đọc, không thay đổi dữ liệu chính thức và bảo toàn quyền điều hành cho Trưởng khoa (\texttt{dean}) cùng Quản trị viên học vụ (\texttt{admin}).
+
+Ở khâu sau khi học phần kết thúc, sinh viên cần chứng nhận hoàn thành đồ án hoặc thực tập để đơn vị tiếp nhận tự đối chiếu tính nguyên vẹn mà không làm lộ bảng điểm chi tiết hay PII lên \emph{public ledger} \cite{zyskind2015decentralizing,nd13_2023}.
+Theo định hướng hậu kiểm \emph{Zero-PII} phân tầng, các \emph{đồ án tín chỉ} sau khi chốt điểm được đóng dấu thời gian mật mã \texttt{RFC~3161~TSA} (\texttt{Timestamp\allowbreak{}Course\allowbreak{}Project\allowbreak{}Artifact}) và đồng bộ lên \emph{E-Profile} đa học kỳ, nhưng hệ thống chặn tuyệt đối việc phát hành chứng nhận ký số tốt nghiệp hoặc ghi giao dịch tốn phí lên Ethereum Sepolia.
+Chỉ các hồ sơ \emph{khóa luận tốt nghiệp} và \emph{thực tập doanh nghiệp} đã chốt hoàn tất (\texttt{completed} và \texttt{finalized}) mới được ẩn danh hóa một chiều bằng mã băm có khóa \texttt{HMAC-\allowbreak{}SHA-256}, chuẩn hóa \texttt{RFC~8785} \cite{rundgren2020jcs}, ký số \texttt{Ed25519} \cite{josefsson2017eddsa}, gom lô \emph{Merkle Tree} \cite{merkle1988digital} và ghi neo \emph{Merkle Root} 32~byte lên \emph{Smart Contract} \texttt{AcademicAnchor.sol} trên Ethereum Sepolia \cite{wood2014ethereum}.
+Bên tra cứu tự băm \texttt{SHA-256} đối chiếu trên trình duyệt qua WebCrypto \cite{nist2015sha}, trong khi quyền công nhận hay thu hồi hiệu lực (\texttt{ACTIVE}/\allowbreak{}\texttt{REVOKED}) vẫn do nhà trường quản trị tập trung.
+
+Song song với bốn lớp công nghệ nêu trên, quy trình đào tạo lõi được thiết kế cô lập sự cố trước các dịch vụ bổ trợ bên ngoài để hoạt động đăng ký, nộp bài và chốt điểm không bị đình trệ.
+Khi Google Gemini API chạm hạn mức (\texttt{HTTP~429}), thiếu khóa hoặc dịch vụ vector ngoại tuyến, chế độ kết hợp \texttt{HYBRID\_\allowbreak{}REAL} tự hạ cấp về tầng \emph{Lexical Search} \texttt{BM25} nội bộ.
+Trong khi đó, chế độ thuần ngữ nghĩa \texttt{SEMANTIC\_\allowbreak{}REAL} trả về trạng thái bất khả dụng (\texttt{UNAVAILABLE}) thay vì trộn thầm lặng nguồn điểm khác loại, trừ trường hợp vượt ngân sách truy vấn (\texttt{BUDGET\_\allowbreak{}EXHAUSTED}) hoặc vượt tần suất (\texttt{RATE\_\allowbreak{}LIMITED}) sẽ hạ cấp minh bạch về \texttt{LEXICAL\_\allowbreak{}BM25}.
+Tương tự, mô-đun so khớp ngữ nghĩa kỹ năng trong DDSS hạ cấp rõ ràng sang chế độ ngoại tuyến (\texttt{DEGRADED\_\allowbreak{}UNAVAILABLE}) mà không làm sai lệch tỷ lệ phủ từ điển chuẩn; còn khi nút RPC Sepolia gián đoạn, tiến trình đóng lô chạy qua dòng lệnh (\texttt{CLI}) độc lập sẽ xếp hàng neo bù sau mà không hoàn tác bảng điểm của sinh viên.
+
+\subsection{Hệ thống các phương pháp nghiên cứu triển khai đề tài}\label{subsec:chap2_methods}
+
+Để triển khai đồng bộ các bài toán nghiệp vụ, kiến trúc, ra quyết định điều hành và tích hợp công nghệ, đề tài kết hợp bốn phương pháp nghiên cứu sau:
+\begin{itemize}
+    \item \textbf{Phương pháp nghiên cứu lý thuyết và chuẩn hóa quy chế nghiệp vụ:} Khảo sát văn bản quy chế đào tạo tại đơn vị (Quyết định \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN} ngày \texttt{03/04/2025}, đối chiếu các bản thảo \texttt{339}, \texttt{336}, \texttt{345}) cùng hệ thống biểu mẫu thực hành (\texttt{BM~2.2}--\texttt{BM~2.6.b}, \texttt{BM21}, \texttt{BM22}, giấy giới thiệu \texttt{472/\allowbreak{}GGT-\allowbreak{}ĐHKTCN}). Đồng thời, tổng hợp cơ sở lý luận về kiến trúc \emph{Modular Monolith} phân tầng \cite{evans2015ddd,fowler2015monolith}, kiểm soát giao dịch InnoDB \cite{mysql84transactions}, \emph{Hybrid Search} \texttt{BM25}/ngữ nghĩa và \emph{Vector Database} Qdrant \cite{manning2008ir,wang2024multilinguale5,qdrant2026hybrid}, ghép cặp ổn định Gale--Shapley \cite{gale1962college}, hệ hỗ trợ ra quyết định (DSS) \cite{turban2011dss}, tối ưu hóa có ràng buộc bằng bộ giải thuần PHP (\texttt{CspSchedulePlanner}, \texttt{CouncilOptimizer}) đối chiếu nguyên lý với Google OR-Tools \cite{google2026ortools}, \emph{code fingerprinting} Winnowing \cite{schleimer2003winnowing}, chuẩn mật mã \texttt{RFC~8785}, \texttt{Ed25519}/\texttt{ECDSA~P-256}, \texttt{RFC~3161~TSA}, \emph{Merkle Tree} và chuẩn \texttt{W3C~VC~2.0} \cite{w3c2025vc}.
+
+    \item \textbf{Phương pháp phân tích -- thiết kế theo \emph{Domain-Driven Design} (DDD) và mô hình hóa chuẩn hóa:} Khai thác và thống nhất bộ mô hình thiết kế chuẩn theo ngôn ngữ \texttt{OMG~UML~2.5.1} \cite{omg2017uml} gồm 21 sơ đồ Use Case (\texttt{UC-00}, \texttt{UC-A01}--\texttt{A06}, \texttt{UC-M01}--\texttt{M14}), 14 sơ đồ Class (\texttt{CL00}--\texttt{CL13}), sơ đồ kiến trúc (\texttt{ARCH\_\allowbreak{}CURRENT}) và bộ sơ đồ ERD ký pháp \emph{Crow's Foot} (\texttt{ERD-00}--\texttt{ERD-02}, \texttt{DB01}--\texttt{DB07} trên lõi 57 bảng và \texttt{DB08} mở rộng lên 62 bảng). Các sơ đồ giữ khóa đợt (\texttt{round\_id}) và học kỳ tín chỉ xuyên suốt, kết hợp ba sơ đồ Activity theo \emph{swimlane} vai trò, luồng AI gợi ý thực tập và sơ đồ Sequence phát hành -- xác minh hậu kiểm.
+
+    \item \textbf{Phương pháp thực nghiệm xây dựng hệ thống và chuyển đổi dữ liệu đa nguồn:} Cài đặt ứng dụng web Smart-Thesis trên cụm dịch vụ Docker (PHP~8.3, MySQL~8.4, mô hình nhúng cục bộ \texttt{e5-small}, \emph{Vector Database} Qdrant, dịch vụ DDSS kèm tệp cấu hình phạm vi ký số \texttt{ECDSA~P-256}, máy chủ dấu thời gian \texttt{TSA} và tiến trình ghi neo EVM), tích hợp Google Gemini API và \emph{Smart Contract} \texttt{AcademicAnchor.sol} trên Ethereum Sepolia. Hệ thống vận hành trên các cơ sở dữ liệu cô lập gồm bộ hồ sơ lịch sử khử định danh, cơ sở dữ liệu đối chứng độc lập và bộ kịch bản mô phỏng trong bộ nhớ phục vụ thử nghiệm Chương~\ref{chap3_intro}.
+
+    \item \textbf{Phương pháp thiết kế kịch bản kiểm thử và đánh giá đối chứng:} Thiết lập khung đánh giá cho Chương~\ref{chap3_intro} theo ba nhóm tiêu chí. Thứ nhất là tính đúng đắn nghiệp vụ, RBAC, toàn vẹn \emph{read-only snapshot} DDSS, chống giả mạo và bất biến dữ liệu qua kiểm thử theo vai trò, kiểm thử đầu-cuối trên trình duyệt và đối chiếu mã băm hiện vật. Thứ hai là hiệu năng thời gian và chi phí kỹ thuật qua độ trễ truy vấn vector, tốc độ tính phễu/tải/tối ưu hội đồng DDSS trên tập mô phỏng, thời gian dựng -- kiểm chứng \emph{Merkle Proof} và mức tiết kiệm \texttt{gas} khi gom lô trên EVM. Thứ ba là giữ ranh giới đánh giá minh bạch khi chưa có bộ dữ liệu gán nhãn đồng thuận từ chuyên gia, phân tách rõ số liệu mô phỏng tổng hợp với hiệu quả thực địa chưa đo lường.
+\end{itemize}
+
+\subsection{Trình tự triển khai năm bước theo đầu vào và đầu ra}\label{subsec:chap2_steps}
+Năm bước triển khai liên kết từ tài liệu quy chế và bộ thiết kế \texttt{UC}/\texttt{Class}/\texttt{ERD} đến dữ liệu và kịch bản kiểm chứng phục vụ Chương~\ref{chap3_intro} được tổng hợp tại Bảng~\ref{tab:ch2-method-steps}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.26\textwidth}@{}}
+\caption[Trình tự năm bước triển khai phương pháp nghiên cứu]{Trình tự năm bước triển khai phương pháp nghiên cứu theo đầu vào và đầu ra}\label{tab:ch2-method-steps}\\
+\toprule
+\textbf{Bước} & \textbf{Đầu vào tiếp nhận} & \textbf{Hoạt động thực hiện} & \textbf{Sản phẩm đầu ra tạo lập} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Bước} & \textbf{Đầu vào tiếp nhận} & \textbf{Hoạt động thực hiện} & \textbf{Sản phẩm đầu ra tạo lập} \\
+\midrule\endhead
+Chuẩn hóa quy chế \& biểu mẫu & Quyết định \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN}, bản thảo \texttt{339/\allowbreak{}336/\allowbreak{}345}, biểu mẫu \texttt{BM~2.2}--\texttt{2.6.b}, \texttt{472/\allowbreak{}GGT-\allowbreak{}ĐHKTCN}. & Rà soát tác nhân thao tác, công thức chấm \texttt{CT1}/\texttt{CT2}, điều kiện chuyển trạng thái và ranh giới tham mưu không ghi đè. & Danh mục vai trò, bộ quy tắc chấm theo QĐ~369 (\texttt{BM~2.5}) và cơ chế lưu nháp trung lập khi xung đột quy chế. \\
+Đặc tả Use Case \& phân quyền & Bản đồ chuyển giao ba luồng, danh mục \emph{HTTP entrypoint} và ranh giới khoa/đợt. & Chuẩn hóa 87 Use Case trên 14 phân hệ \texttt{M01}--\texttt{M14} (gồm \texttt{M12~DDSS}); gán quyền xem, sửa, duyệt chống \emph{IDOR}. & 21 sơ đồ Use Case (\texttt{UC-00}--\texttt{M14}), ba sơ đồ Activity ba luồng và ma trận \emph{test case} theo vai trò (đo ở Chương~\ref{chap3_intro}). \\
+Thiết kế kiến trúc, Class \& CSDL 57--62 bảng & Bộ đặc tả Use Case, 12 \emph{Bounded Context} và lược đồ cơ sở dữ liệu chuẩn hóa 57--62 bảng. & Áp dụng \emph{Modular Monolith} 4 tầng, khóa \texttt{FOR UPDATE} \cite{mysql84transactions}, dựng 14 sơ đồ Class (\texttt{CL00}--\texttt{CL13}) và các cụm \emph{ERD} (\texttt{ERD-00}, \texttt{DB01}--\texttt{DB08}). & Kiến trúc 12 ngữ cảnh + B2B + đồ án tín chỉ, \emph{ERD} lõi 57 bảng (100 FK) mở rộng cộng thêm lên 62 bảng (121 FK) và bộ kiểm định phân tầng. \\
+Tích hợp AI đa tầng, DDSS \& Blockchain & Khâu gợi ý đề tài/thực tập, bài toán giám sát/hội đồng khoa và hồ sơ đã chốt. & Gắn Google Gemini, \texttt{E5} 384d, Qdrant, \texttt{BM25} ở bước chọn; gắn \texttt{DDSS~M12} ký \texttt{ECDSA~P-256} trên \emph{read-only snapshot}; gắn \texttt{RFC~8785}, \texttt{Ed25519}, Merkle, Sepolia hậu kiểm. & Hai \emph{collection} vector Qdrant, bộ tính toán phễu/tải/hội đồng/\emph{What-If} và \emph{Smart Contract} \texttt{Academic\allowbreak{}Anchor.sol} sẵn sàng thực nghiệm. \\
+Xử lý dữ liệu đa nguồn \& đối chứng & Hồ sơ học vụ lịch sử đa khóa (đã khử định danh), bản quét minh chứng, danh mục đề tài và cơ sở dữ liệu đối chứng độc lập. & Bóc tách đa định dạng, đối soát khóa tự nhiên, khởi tạo tệp cấu hình phạm vi ký số DDSS và đóng gói tập đối chứng. & Kho dữ liệu lịch sử đã chuẩn hóa và bộ dữ liệu đối chứng độc lập phục vụ đánh giá ở Chương~\ref{chap3_intro}. \\
+\bottomrule
+\end{longtable}
+
+Trình tự năm bước trên Bảng~\ref{tab:ch2-method-steps} bảo đảm đầu ra của mỗi chặng trở thành đầu vào kiểm chứng cho chặng kế tiếp trước khi thực hiện phân tích -- thiết kế chi tiết ở Mục~\ref{sec:chap2_analysis_design}.
+
+\section{Phân tích - thiết kế}\label{sec:chap2_analysis_design}
+
+Để bảo đảm thiết kế phản ánh đúng kiến trúc và luồng xử lý thực tế của phần mềm, mỗi nội dung phân tích và thiết kế dưới đây khai thác trực tiếp bộ sơ đồ \emph{Use Case}, \emph{Class} và \emph{ERD} chuẩn hóa của dự án kết hợp đối chiếu với mã nguồn và lược đồ cơ sở dữ liệu; kết quả chạy thử, đo đạc định lượng và minh chứng màn hình tương ứng được trình bày tập trung tại Chương~\ref{chap3_intro} và Phụ lục~\ref{app:a6_empirical}.
+
+\subsection{Phân tích yêu cầu và quy trình học vụ}\label{subsec:chap2_req}
+
+\subsubsection{Bài toán và phạm vi chức năng}
+Khi phục vụ đồng thời ba loại hình đào tạo gồm đồ án môn học tín chỉ đa học kỳ (Đồ án~1, 2, 3, Chuyên ngành), khóa luận tốt nghiệp và thực tập doanh nghiệp, nhiều khâu quản trị dùng chung nền tảng định danh, đợt học vụ, điều hành cấp khoa và hồ sơ năng lực điện tử.
+Tuy nhiên, quy trình chuyên môn và chính sách xác thực của từng loại hình vẫn được tách thành các nhánh xử lý rõ ràng.
+Theo thiết kế tổng thể sau khi mở rộng phân hệ đồ án tín chỉ đa học kỳ, hệ thống tổ chức 205 \emph{HTTP entrypoint} lõi (ánh xạ vào 87 Use Case chuẩn \texttt{M01}--\texttt{M14}) cùng 9 giao diện và \texttt{API} chuyên trách cho lớp học phần tín chỉ, chuyển đổi không gian học tập song song (\texttt{api/\allowbreak{}student/\allowbreak{}workspace\_\allowbreak{}switch.php}), quản trị lớp/nhóm sinh viên, chấm điểm phân hóa và giám sát rủi ro \texttt{DDSS}.
+Bảng~\ref{tab:ch2-shared-specific} đối chiếu phần chức năng dùng chung và phần xử lý riêng giữa các luồng trên toàn bộ 14 phân hệ.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}@{}}
+\caption[Phạm vi dùng chung và xử lý riêng trên 14 phân hệ]{Phạm vi chức năng dùng chung và phần xử lý riêng trên 14 phân hệ của Smart-Thesis}\label{tab:ch2-shared-specific}\\
+\toprule
+\textbf{Nhóm nghiệp vụ} & \textbf{Phần dùng chung các luồng} & \textbf{Phần riêng của từng luồng} & \textbf{Phân hệ} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Nhóm nghiệp vụ} & \textbf{Phần dùng chung các luồng} & \textbf{Phần riêng của từng luồng} & \textbf{Phân hệ} \\
+\midrule\endhead
+Định danh, học phần \& đợt học vụ & Đăng nhập hợp nhất qua \texttt{Login\allowbreak{}Portal\allowbreak{}Policy} (\texttt{login.php} + \texttt{enterprise\_\allowbreak{}login.php}), Google OAuth, hồ sơ cá nhân tự khai báo, \texttt{registration\_\allowbreak{}rounds} và đồng bộ ERP. & \emph{Đồ án HP:} danh mục tiên quyết \texttt{courses}, lớp HP \texttt{course\_\allowbreak{}sections}, ghi danh song song miễn \texttt{thesis\_\allowbreak{}eligible}. \emph{KLTN/TT:} kiểm tra ngưỡng tín chỉ và GPA tốt nghiệp. & \texttt{M01}, \texttt{M02}, \texttt{M14} \\
+Đề tài, nhóm 1--4 SV \& lựa chọn & Tìm kiếm theo phạm vi khoa/đợt, xét duyệt đăng ký và khóa \emph{row-level}. & \emph{Đồ án HP:} tạo nhóm mã mời 8 ký tự, nhóm trưởng chốt 1~slot và kế thừa \texttt{parent\_\allowbreak{}registration\_\allowbreak{}id}. \emph{KLTN:} \emph{Hybrid Search}, Gale--Shapley. \emph{TT:} pháp nhân B2B, \texttt{AI Talent Hunter}. & \texttt{M03}, \texttt{M04}, \texttt{M05}, \texttt{M11} \\
+Theo dõi quá trình thực hiện & Ghi nhật ký tuần, nộp sản phẩm cuối \texttt{.ZIP}, băm \texttt{SHA-256}. & \emph{Đồ án HP:} chuyển không gian làm việc trên thanh điều hướng, tùy chọn \texttt{require\_\allowbreak{}outline}, Winnowing loại trừ cùng nhóm \& kế thừa. \emph{KLTN:} nộp đề cương theo giao dịch nguyên tử. \emph{TT:} GGT QR \texttt{472/GGT}, đối chiếu hai chiều. & \texttt{M05}, \texttt{M06}, \texttt{M07} \\
+Đánh giá và tổng hợp điểm & Khóa chỉnh sửa điểm đã chốt (\texttt{finalized}) và lưu vết \texttt{audit\_\allowbreak{}logs}. & \emph{Đồ án HP:} \texttt{SUPERVISOR\_\allowbreak{}ONLY} / \texttt{DUAL\_\allowbreak{}EXAMINER}, điểm nền nhóm + $\Delta_i \in [-3;+3]$. \emph{KLTN:} hội đồng 4 vai trò \texttt{CT1}. \emph{TT:} phiếu \texttt{BM~2.6.a/b} khóa PKI + \texttt{CT2}. & \texttt{M08}, \texttt{M09} \\
+Hỗ trợ ra quyết định cấp khoa (DDSS) & Đọc \emph{read-only snapshot} theo khoa/đợt (\texttt{UC-DDS-01}), cảnh báo tham mưu không ghi đè CSDL gốc. & \emph{Đồ án HP:} \texttt{CourseSectionRiskPolicy} đo tỷ lệ chờ duyệt, báo cáo quá hạn $>14$ ngày và tiến độ chấm cuối kỳ. \emph{KLTN/TT:} phễu 6 cổng, tải 3 luồng, xếp hội đồng \texttt{UC-DDS-03}, \emph{What-If}. & \texttt{M12~DDSS} \\
+Hồ sơ điện tử và hậu kiểm & Đẩy kết quả chốt sang \emph{E-Profile} đa học kỳ chỉ đọc; khử PII khỏi chứng thực công khai. & \emph{Đồ án HP:} đóng dấu \texttt{RFC~3161~TSA} không PII và chặn cấp W3C VC / Sepolia (\texttt{COURSE\_\allowbreak{}PROJECT\_\allowbreak{}VC\_\allowbreak{}FORBIDDEN}). \emph{KLTN/TT:} ký \texttt{Ed25519}, neo \emph{Merkle Tree} lên Sepolia. & \texttt{M10}, \texttt{M13} \\
+\bottomrule
+\end{longtable}
+
+Phạm vi \emph{bên trong} hệ thống gồm ứng dụng web PHP~8.3, cơ sở dữ liệu MySQL~8.4, phân hệ hỗ trợ quyết định \texttt{DDSS} đọc qua tệp cấu hình phạm vi ký số (\emph{Scope Registry}), \emph{Vector Database} Qdrant cục bộ, mô hình nhúng cục bộ \texttt{E5}, dịch vụ đám mây Google Gemini có kiểm soát chính sách và làm sạch đầu ra, bộ quét băm tài liệu/Winnowing nội bộ và tiến trình ghi neo lên Ethereum Sepolia.
+Phạm vi \emph{ngoài hệ thống} gồm thu học phí trực tuyến, hệ thống quản lý bài giảng (LMS), thay đổi quy chế đào tạo tự động hoặc điều chỉnh bảng điểm/định mức chính thức trực tiếp từ kết quả DDSS không qua phê duyệt nhân sự có thẩm quyền, và phần cứng lưu trữ khóa chuyên dụng (HSM).
+Kịch bản vận hành khép kín trên hai đợt mở song song cho đồ án (\texttt{CT1}), thực tập B2B (\texttt{CT2}) và 6 thẻ điều hành DDSS của Trưởng khoa được minh họa chi tiết cùng ảnh chụp thực tế tại Chương~\ref{chap3_intro}.
+
+\subsubsection{Tác nhân và ranh giới hệ thống}
+Hệ thống phân định rõ 7 vai trò nội bộ có tài khoản, 1 vai trò tra cứu công khai không đăng nhập (\texttt{A08}) và nhóm hệ thống ngoài (\texttt{S01}--\texttt{S07}).
+Mọi điểm vào trang web đều áp dụng \texttt{RBAC} và kiểm tra quyền sở hữu đối tượng để ngăn truy cập chéo hồ sơ (\emph{IDOR}), đồng thời tách ranh giới dữ liệu giữa cổng người dùng cuối với API phân hệ DDSS.
+Bảng~\ref{tab:ch2-actors-scope} xác định quyền xem, sửa, phê duyệt và phạm vi cô lập dữ liệu của từng tác nhân.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}
+\caption[Quyền xem, sửa, phê duyệt và phạm vi dữ liệu theo tác nhân]{Quyền xem, sửa, phê duyệt và phạm vi dữ liệu theo từng tác nhân}\label{tab:ch2-actors-scope}\\
+\toprule
+\textbf{Tác nhân (Mã vai trò)} & \textbf{Quyền xem và thao tác dữ liệu} & \textbf{Thẩm quyền phê duyệt} & \textbf{Phạm vi cô lập và ví dụ cụ thể} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Tác nhân (Mã vai trò)} & \textbf{Quyền xem và thao tác dữ liệu} & \textbf{Thẩm quyền phê duyệt} & \textbf{Phạm vi cô lập và ví dụ cụ thể} \\
+\midrule\endhead
+Sinh viên (\texttt{student}) & Xem đề tài thuộc đợt mở; sửa hồ sơ cá nhân (\texttt{SELF\_\allowbreak{}DECLARED}), bật/tắt \emph{opt-in} thực tập, đăng ký, nộp đề cương, nhật ký, sản phẩm. & Tự bật/tắt chia sẻ kỹ năng cho doanh nghiệp; không giữ quyền duyệt học vụ. & Chỉ thao tác trên bản ghi có \texttt{student\_id} của chính tài khoản; \texttt{E-Profile} ở chế độ chỉ đọc. \\
+Giảng viên (\texttt{lecturer}) & Xem hồ sơ sinh viên được phân công; tạo/sửa đề tài bản thân, nhận xét đề cương, nhật ký tuần, nhập điểm thành phần. & Duyệt hoặc từ chối đơn đăng ký thuộc đề tài mình phụ trách; tham gia chấm điểm hội đồng theo phân công. & Giảng viên $A$ chỉ truy cập được đề cương và bài nộp có \texttt{registrations.\allowbreak{}lecturer\_id = A}. \\
+Giáo vụ khoa (\texttt{secretary}) & Quản lý đợt học vụ, kiểm tra điều kiện bảo vệ, lập lịch hội đồng dự thảo, gọi một số API đọc DDSS (\texttt{funnel}, \texttt{workload}, \texttt{council}, \texttt{skill\_gap}) và xuất \texttt{BM22}. & Xác nhận điều kiện hành chính hồ sơ; không được chạy mô phỏng \texttt{simulate}, \texttt{export} của DDSS hay mở lại bảng điểm đã khóa. & Quản trị lịch và tổng hợp kết quả đúng \texttt{registration\_\allowbreak{}rounds} thuộc phạm vi khoa phụ trách. \\
+Quản trị viên học vụ (\texttt{admin}) & Mở/đóng \texttt{registration\_\allowbreak{}rounds}, gán định mức giảng viên theo từng đợt, chạy Gale--Shapley, xử lý chuyển đơn vị, sử dụng các API DDSS (\texttt{UC-DDS-02}, \texttt{04}, \texttt{05}) và cấp GGT. & Kích hoạt phát hành và thu hồi chứng nhận từ danh sách hồ sơ đã chốt (chặn \texttt{secretary} thu hồi chứng nhận). & Không có quyền tự sửa điểm chuyên môn của hội đồng hoặc giảng viên sau khi khóa bảng điểm. \\
+Trưởng khoa (\texttt{dean}) & Truy cập trung tâm điều hành \texttt{dean/\allowbreak{}dashboard.php} (6 thẻ \emph{DDSS}: phễu, tải, kỹ năng, \emph{What-If}, tin cậy, nghiên cứu) và báo cáo in A4 \texttt{ddss-report.php}; xem giải trình SLA, phúc khảo và nghị quyết hội đồng. & Thẩm quyền học vụ cao nhất cấp khoa (\texttt{SCHOOL\_\allowbreak{}AUTHORITATIVE}): duyệt đề tài, ngoại lệ, nghị quyết hội đồng, mở khóa/chốt điểm; các đề xuất DDSS chỉ là tham mưu. & Mọi thao tác phê duyệt nghị quyết hội đồng và mở khóa điểm đã chốt đều buộc xác nhận quyền trưởng khoa; bị chặn nút hủy lịch dự thảo để tách vai trò; mô phỏng DDSS không đổi CSDL gốc. \\
+Doanh nghiệp (\texttt{enterprise}) & Quản lý hồ sơ đơn vị, đăng vị trí thực tập, xem hồ sơ ứng tuyển và sinh viên bật \emph{opt-in}, nhận xét nhật ký tuần. & Xác nhận tiếp nhận sinh viên và chấm + ký khóa phiếu đánh giá thực tập \texttt{BM~2.6.a/b}. & Doanh nghiệp $E$ chỉ đọc và chấm điểm các hồ sơ có \texttt{enterprise\_id = E} đã được nhà trường duyệt liên kết. \\
+Quản trị kỹ thuật (\texttt{it\_admin}) & Quản trị tài khoản, cấu hình ERP, đồng bộ vector \texttt{E5}/Gemini/Qdrant, khởi tạo tệp cấu hình phạm vi ký số (\emph{Scope Registry}) cho DDSS và chạy CLI đóng lô Sepolia. & Không có thẩm quyền duyệt đề tài, phân công hay chỉnh sửa điểm học vụ. & Tách quyền kỹ thuật khỏi dữ liệu học vụ; bị chặn khi gọi gợi ý đề tài cá nhân hoặc phân tích sức khỏe tiến độ. \\
+Người tra cứu công khai (\texttt{A08}) & Tra cứu 3 cổng công khai không cần đăng nhập: chứng nhận (\texttt{verify-\allowbreak{}academic-\allowbreak{}credential.php}), nhánh \emph{Merkle} (\texttt{verify-\allowbreak{}e-\allowbreak{}profile.php}), giấy giới thiệu SHA-256 64-hex (\texttt{verify-\allowbreak{}letter.php}) và tự kiểm tra gói \texttt{Portable Proof V1}. & Chỉ đọc trạng thái xác thực. & Chỉ thấy thông tin đã khử PII (ẩn họ tên thật, MSSV thô, tên doanh nghiệp và bảng điểm chi tiết). \\
+Hệ thống ngoài (\texttt{S01}--\texttt{S07}) & Bộ lập lịch định kỳ, Google Gemini API, \texttt{E5}/Qdrant, Google OAuth, \texttt{RFC~3161}, RPC Sepolia và SMTP. & Không giữ quyền quyết định học vụ; kết nối theo mẫu cô lập lỗi. & Lỗi kết nối hoặc chạm hạn mức dịch vụ ngoài không làm hỏng giao dịch MySQL cốt lõi. \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Yêu cầu phi chức năng, mô hình Use Case chuẩn hóa và luồng hoạt động ba quy trình học vụ}
+Từ yêu cầu vận hành nhiều vai trò đồng thời và kết nối dịch vụ AI, DDSS và Blockchain ngoài, bốn nhóm yêu cầu phi chức năng trọng tâm của Smart-Thesis được xác định tại Bảng~\ref{tab:ch2-nfr}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.44\textwidth}@{}}
+\caption[Đặc tả yêu cầu phi chức năng và cơ chế kiểm soát]{Đặc tả yêu cầu phi chức năng và cơ chế kiểm soát tương ứng}\label{tab:ch2-nfr}\\
+\toprule
+\textbf{Nhóm yêu cầu} & \textbf{Mục tiêu kiểm soát} & \textbf{Cơ chế hiện thực trong Smart-Thesis} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Nhóm yêu cầu} & \textbf{Mục tiêu kiểm soát} & \textbf{Cơ chế hiện thực trong Smart-Thesis} \\
+\midrule\endhead
+An toàn giao dịch đồng thời & Tránh vượt chỉ tiêu đăng ký, trùng lặp nộp bài, sai lệch định mức theo đợt hoặc ghi đè điểm. & \emph{ACID transaction} InnoDB + \emph{row-level locking} \texttt{SELECT ... FOR UPDATE} \cite{mysql84transactions}, cô lập định mức giảng viên theo \texttt{round\_id}, kiểm tra \texttt{expectedVersion} trong \texttt{SubmitOutline}, hàng đợi \texttt{SKIP LOCKED} và bất biến \texttt{GradeRecord::\allowbreak{}assertMutable()}. \\
+Bảo mật, cô lập phạm vi và riêng tư dữ liệu & Ngăn \emph{CSRF}, \emph{XSS}, \emph{SQLi}, \emph{IDOR}, dò mật khẩu, tải tệp giả mạo, vượt phạm vi DDSS, lộ khóa API và lộ PII ra AI ngoài hoặc \emph{public ledger}. & \emph{CSRF token} đối chiếu hằng thời gian \cite{owaspcsrf}, PDO tham số hóa, phân quyền tường minh không \emph{wildcard} \texttt{Role::ADMIN}, giới hạn tần suất \texttt{LoginRateLimiter} kèm reCAPTCHA, kiểm định chữ ký nhị phân tệp tải lên (\texttt{Upload\allowbreak{}Security\allowbreak{}Validator}, \texttt{Zip\allowbreak{}Submission\allowbreak{}Validator}), cơ chế từ chối truy cập an toàn khi thiếu cấu hình (\emph{fail-closed}) cho khóa dấu thời gian TSA, tệp cấu hình phạm vi ký số (\emph{Scope Registry}) đặt ngoài thư mục gốc web với phân quyền hạn chế và ký \texttt{ECDSA~P-256} theo chuẩn \texttt{RFC~8785}, lọc \texttt{Data\allowbreak{}Redaction\allowbreak{}Service} và cam kết Zero-PII. \\
+Truy vết thao tác và bất biến tham mưu & Ghi nhận đầy đủ tác nhân, thời điểm, nguồn chính sách, mã băm \emph{fingerprint} hiện vật và chống sửa dữ liệu gốc từ DDSS. & Bảng \texttt{audit\_logs}, phiên bản hóa \texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records}, \emph{read-only snapshot} DDSS giới hạn dưới 5.000 dòng, gắn mã băm SHA-256 kịch bản \emph{What-If} và giữ trạng thái chỉ đọc không đổi CSDL gốc. \\
+Độc lập sự cố dịch vụ ngoài & Quy trình học vụ lõi và phân tích DDSS không đổ vỡ khi AI đám mây, dịch vụ \emph{Embedding} hoặc mạng Blockchain gián đoạn. & Gemini quá hạn mức (\texttt{HTTP~429}) hạ cấp sang \texttt{LEXICAL\_\allowbreak{}BM25}; lỗi \emph{local embedding} \texttt{E5} trong DDSS hạ cấp rõ thành trạng thái ngoại tuyến, tránh ước lượng sai lệch độ phủ; lỗi Sepolia giữ bản ghi chờ CLI neo bù mà không hoàn tác bảng điểm. \\
+\bottomrule
+\end{longtable}
+
+Bốn nhóm kiểm soát trên Bảng~\ref{tab:ch2-nfr} là cơ sở kỹ thuật xuyên suốt cho toàn bộ tầng \emph{Application} điều phối Use Case và giao dịch dữ liệu của hệ thống. Thay vì vẽ lại giản lược, mục này tận dụng trực tiếp bộ sơ đồ Use Case chuẩn hóa đã xây dựng trong dự án để phản ánh chính xác ranh giới phân hệ, mã Use Case (\texttt{UC-*}) và phân quyền tác nhân, đồng thời kết hợp các sơ đồ Activity theo \emph{swimlane} vai trò cho các luồng nghiệp vụ trọng tâm (danh mục đầy đủ 21 sơ đồ Use Case \texttt{UC-00}, \texttt{UC-A01}--\texttt{A06}, \texttt{UC-M01}--\texttt{M14} và 7 sơ đồ Activity con \texttt{WF01}--\texttt{WF07} đặt tại Phụ lục~\ref{app:a1_usecase} và Phụ lục~\ref{app:a2_workflow}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{images/r21/usecase/UC-00_System_Overview.pdf}
+\caption[Sơ đồ Use Case tổng quan hệ thống (UC-00)]{Sơ đồ Use Case tổng quan hệ thống Smart-Thesis theo 14 phân hệ và 4 tầng thẩm quyền (\texttt{UC-00})}\label{fig:ch2-uc-overview}
+\end{figure}
+
+Trên Hình~\ref{fig:ch2-uc-overview}, toàn bộ 87 Use Case của Smart-Thesis được quy hoạch vào 14 phân hệ (\texttt{M01}--\texttt{M14}) phân tách theo bốn tầng rõ rệt: tầng \emph{Học vụ Lõi} (\texttt{M01}--\texttt{M10}, mang nhãn thẩm quyền \texttt{SCHOOL\_\allowbreak{}AUTHORITATIVE}), tầng \emph{Trí tuệ Nhân tạo và Hỗ trợ Ra quyết định} (\texttt{M11} và \texttt{M12~DDSS}, mang nhãn \texttt{AI\_\allowbreak{}SUGGESTED}), tầng \emph{Tin cậy -- SHTT -- Blockchain} (\texttt{M13}, mang nhãn hậu kiểm \texttt{VERIFICATION\_\allowbreak{}ONLY}) và tầng \emph{Điều hành -- Vận hành} (\texttt{M14}), giao tiếp với 8 nhóm tác nhân người dùng bên trái và 7 hệ thống ngoài bên phải.
+
+Đối với phân hệ quản lý đồ án tốt nghiệp, vòng đời nghiệp vụ liên kết trực tiếp từ quản lý đề tài (\texttt{M03}), đăng ký -- phân bổ (\texttt{M04}, Hình~\ref{fig:ch2-uc-reg}), theo dõi tiến độ -- nộp bài (\texttt{M06}), đến tổ chức hội đồng -- lập lịch bảo vệ (\texttt{M08}, Hình~\ref{fig:ch2-uc-def}) và đánh giá chốt điểm (\texttt{M09}).
+Hai sơ đồ Use Case đại diện tại Hình~\ref{fig:ch2-uc-reg} và Hình~\ref{fig:ch2-uc-def} cùng sơ đồ Activity theo bốn \emph{swimlane} vai trò tại Hình~\ref{fig:ch2-act-thesis} thể hiện đầy đủ quy trình này.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{images/r21/usecase/UC-M04_Registration_Allocation.pdf}
+\caption{Sơ đồ Use Case phân hệ Đăng ký và Phân bổ đề tài đồ án (\texttt{UC-M04})}\label{fig:ch2-uc-reg}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/r21/usecase/UC-M08_Defense_Council_Scheduling.pdf}
+\caption[Sơ đồ Use Case phân hệ Hội đồng và Lập lịch bảo vệ (\texttt{UC-M08})]{Sơ đồ Use Case phân hệ Hội đồng và Lập lịch bảo vệ đồ án (\texttt{UC-M08}, tích hợp mở rộng \texttt{UC-DDS-03})}\label{fig:ch2-uc-def}
+\end{figure}
+
+Trong Hình~\ref{fig:ch2-uc-reg}, sinh viên xem và đăng ký nguyện vọng có giới hạn định mức (\texttt{UC-REG-01}, \texttt{UC-REG-02}), gửi yêu cầu hủy khi cần thiết (\texttt{UC-REG-03}), còn giảng viên xét duyệt nhận sinh viên (\texttt{UC-REG-05}) và quản trị viên vận hành thuật toán ghép cặp ổn định Gale--Shapley (\texttt{UC-REG-04}).
+Đến giai đoạn cuối của quy trình đồ án trên Hình~\ref{fig:ch2-uc-def}, giáo vụ khoa, quản trị viên và trưởng khoa phối hợp thẩm định điều kiện bảo vệ (\texttt{UC-DEF-01}), thành lập hội đồng (\texttt{UC-DEF-02}), phân công thành viên (\texttt{UC-DEF-03}) -- nơi Use Case \texttt{UC-DDS-03} của phân hệ DDSS kết nối bằng quan hệ \guillemotleft\emph{extend}\guillemotright để gợi ý danh sách thành viên tối ưu không phạm xung đột lợi ích hay trùng ca -- trước khi lập lịch \emph{CSP} (\texttt{UC-DEF-04}) và Trưởng khoa phê duyệt nghị quyết (\texttt{UC-DEF-05}).
+Đường đi chi tiết qua các điểm rẽ nhánh kiểm soát điều kiện của hồ sơ đồ án được theo dõi trên trang ngang tại Hình~\ref{fig:ch2-act-thesis}.
+
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[>=Latex, line width=0.72pt,
+    lane/.style={draw=black!65, fill=gray!2},
+    lanehdr/.style={draw=black!65, fill=gray!11},
+    lanetxt/.style={align=center, font=\small\bfseries, text width=2.45cm},
+    act/.style={draw=black!80, fill=white, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3.5pt, text width=2.15cm, minimum height=0.92cm},
+    aiact/.style={draw=blue!65!black, fill=blue!6, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3.5pt, text width=2.15cm, minimum height=0.92cm},
+    dtxt/.style={align=center, font=\scriptsize\bfseries, text width=1.80cm},
+    grd/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center}
+]
+    \foreach \y/\lbl in {
+        8.4/{Giáo vụ \&\\Quản trị học vụ\\(\texttt{secretary/}\\\texttt{admin})},
+        5.6/{Giảng viên\\hướng dẫn\\(\texttt{lecturer})},
+        2.8/{Sinh viên\\(\texttt{student})},
+        0.0/{Hội đồng \&\\Trưởng khoa\\(\texttt{dean})}
+    } {
+        \draw[lane] (0,\y) rectangle (28.8,\y+2.8);
+        \draw[lanehdr] (0,\y) rectangle (2.75,\y+2.8);
+        \node[lanetxt] at (1.375,\y+1.40) {\lbl};
+    }
+
+    \fill[black] (3.15,9.80) circle (3.2pt);
+    \node[act] (t1) at (4.80,9.80) {1. Mở đợt \& gán định mức GV theo đợt};
+    \draw[->] (3.26,9.80) -- (t1.west);
+
+    \node[act] (t2) at (4.80,7.00) {2. Đề xuất đề tài nghiên cứu};
+
+    \coordinate (d1W) at (6.35,1.40);
+    \coordinate (d1N) at (7.45,2.02);
+    \coordinate (d1E) at (8.55,1.40);
+    \coordinate (d1S) at (7.45,0.78);
+    \draw[draw=orange!70!black, fill=orange!6] (d1W) -- (d1N) -- (d1E) -- (d1S) -- cycle;
+    \node[dtxt] at (7.45,1.40) {Đề tài đạt duyệt?};
+    \node[font=\scriptsize\itshape] at (7.45,0.42) {(Trưởng khoa thẩm định)};
+
+    \node[aiact] (t3) at (9.95,4.20) {3. Tìm (gợi ý AI) \& ĐK nguyện vọng};
+
+    \coordinate (d2W) at (11.50,9.80);
+    \coordinate (d2N) at (12.60,10.42);
+    \coordinate (d2E) at (13.70,9.80);
+    \coordinate (d2S) at (12.60,9.18);
+    \draw[draw=orange!70!black, fill=orange!6] (d2W) -- (d2N) -- (d2E) -- (d2S) -- cycle;
+    \node[dtxt] at (12.60,9.80) {Đủ ĐK \& còn suất?};
+
+    \node[act] (t4) at (14.95,4.20) {4. Nộp đề cương \& nhật ký tuần};
+    \node[act] (t5) at (17.80,7.00) {5. Duyệt đề cương \& theo dõi tuần};
+
+    \coordinate (d3W) at (19.50,7.00);
+    \coordinate (d3N) at (20.60,7.62);
+    \coordinate (d3E) at (21.70,7.00);
+    \coordinate (d3S) at (20.60,6.38);
+    \draw[draw=orange!70!black, fill=orange!6] (d3W) -- (d3N) -- (d3E) -- (d3S) -- cycle;
+    \node[dtxt] at (20.60,7.00) {Đề cương \& tiến độ đạt?};
+
+    \node[act] (t6) at (22.70,4.20) {6. Nộp sản phẩm cuối \& mã nguồn};
+
+    \coordinate (d4W) at (24.35,9.80);
+    \coordinate (d4N) at (25.45,10.42);
+    \coordinate (d4E) at (26.55,9.80);
+    \coordinate (d4S) at (25.45,9.18);
+    \draw[draw=orange!70!black, fill=orange!6] (d4W) -- (d4N) -- (d4E) -- (d4S) -- cycle;
+    \node[dtxt] at (25.45,9.80) {Đủ ĐK bảo vệ \& tệp?};
+
+    \node[act] (t7) at (23.90,1.40) {7. Xếp lịch CSP (gợi ý DDSS), chấm \texttt{CT1}};
+    \node[act] (t8) at (26.75,1.40) {8. Duyệt nghị quyết \& chốt \texttt{finalized}};
+    \draw[black, line width=0.8pt] (28.35,1.40) circle (3.6pt);
+    \fill[black] (28.35,1.40) circle (2.2pt);
+
+    \draw[->] (t1.south) -- (t2.north);
+    \draw[->] (t2.south) |- (d1W);
+    \draw[->] (d1N) -- (7.45,7.00) -- (t2.east);
+    \node[grd] at (7.45,4.20) {[Chưa duyệt /\\Cần sửa]};
+    \draw[->] (d1E) -| (t3.south);
+    \node[grd] at (9.95,2.25) {[Đã duyệt --\\Công bố]};
+
+    \draw[->] (t3.north) |- (d2W);
+    \draw[->] (d2S) -- (12.60,4.20) -- (t3.east);
+    \node[grd] at (12.60,6.80) {[Thiếu ĐK /\\Hết suất]};
+    \draw[->] (d2E) -| (t4.north);
+    \node[grd] at (14.95,7.00) {[Hợp lệ --\\Gán GVHD]};
+
+    \draw[->] (t4.east) -- (16.38,4.20) |- (t5.west);
+    \draw[->] (t5.east) -- (d3W);
+    \draw[->] (d3S) -- (20.60,3.15) -- (14.95,3.15) -- (t4.south);
+    \node[grd] at (17.78,3.15) {[Cần bổ sung đề cương / nhật ký]};
+    \draw[->] (d3E) -| (t6.north);
+    \node[grd] at (22.70,5.95) {[Đạt tiến độ]};
+
+    \draw[->] (t6.east) -- (24.12,4.20) |- (d4W);
+    \draw[->] (d4S) -- (25.45,3.25) -| (t6.south);
+    \node[grd] at (25.45,7.00) {[Chưa đủ ĐK $\to$\\Bổ sung / Hoãn]};
+    \draw[->] (d4E) -- (27.15,9.80) -- (27.15,2.38) -| (t7.north);
+    \node[grd] at (27.15,6.20) {[Đủ ĐK --\\Lập hội đồng]};
+
+    \draw[->] (t7.east) -- (t8.west);
+    \draw[->] (t8.east) -- (28.21,1.40);
+\end{tikzpicture}%
+}
+\caption{Sơ đồ Activity của quy trình quản lý đồ án}\label{fig:ch2-act-thesis}
+\end{figure}
+\end{landscape}
+
+Trên Hình~\ref{fig:ch2-act-thesis}, luồng đi của một hồ sơ đồ án qua bốn làn vai trò chỉ tiến sang bước kế tiếp khi vượt qua bốn nút rẽ nhánh kiểm soát điều kiện: (i) thẩm định cấp khoa đối với đề tài; (ii) đối chiếu tín chỉ, GPA và chỉ tiêu còn trống khi đăng ký; (iii) xác nhận đạt của giảng viên hướng dẫn trước khi nộp sản phẩm cuối; và (iv) kiểm tra điều kiện hành chính lẫn tính đầy đủ của tệp minh chứng trước khi giáo vụ xếp lịch bảo vệ \emph{CSP} (có thể tham chiếu gợi ý hội đồng từ DDSS) và trưởng khoa chốt nghị quyết.
+
+Tương ứng cho phân hệ quản lý thực tập doanh nghiệp, Hình~\ref{fig:ch2-uc-intern} (sơ đồ Use Case \texttt{UC-M05}) và Hình~\ref{fig:ch2-act-intern} (sơ đồ Activity bốn \emph{swimlane} vai trò) mô tả đầy đủ vòng đời phối hợp bốn bên giữa doanh nghiệp, sinh viên, giảng viên phụ trách và đơn vị quản lý nhà trường.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{images/r21/usecase/UC-M05_Enterprise_Internship.pdf}
+\caption[Sơ đồ Use Case Hợp tác Doanh nghiệp và Thực tập B2B (\texttt{UC-M05})]{Sơ đồ Use Case của phân hệ Hợp tác Doanh nghiệp và Thực tập B2B (\texttt{UC-M05})}\label{fig:ch2-uc-intern}
+\end{figure}
+
+Trên Hình~\ref{fig:ch2-uc-intern}, khối trên tách bạch quá trình thẩm định pháp nhân doanh nghiệp (\texttt{UC-ENT-01}, \texttt{UC-ENT-02}), đăng vị trí thực tập (\texttt{UC-ENT-03}) và ứng tuyển -- xét duyệt (\texttt{UC-ENT-04}) được bổ trợ bởi gợi ý ứng viên bật \emph{opt-in} (\texttt{UC-ENT-11 AI Talent Hunter}); còn khối dưới bao quát từ cấp giấy giới thiệu QR (\texttt{UC-ENT-05}) và tra cứu công khai (\texttt{UC-ENT-06}), xác nhận tiếp nhận qua mã QR (\texttt{UC-ENT-07}), chuyển đơn vị hoặc đình chỉ (\texttt{UC-ENT-08}), đến đánh giá ký khóa kết quả thực tập (\texttt{UC-ENT-09}) và phản hồi chất lượng doanh nghiệp (\texttt{UC-ENT-10}). Đường đi đầy đủ qua bốn làn vai trò được trình bày trên trang ngang tại Hình~\ref{fig:ch2-act-intern}.
+
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[>=Latex, line width=0.72pt,
+    lane/.style={draw=black!65, fill=gray!2},
+    lanehdr/.style={draw=black!65, fill=gray!11},
+    lanetxt/.style={align=center, font=\small\bfseries, text width=2.45cm},
+    act/.style={draw=black!80, fill=white, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3.5pt, text width=2.15cm, minimum height=0.92cm},
+    aiact/.style={draw=blue!65!black, fill=blue!6, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3.5pt, text width=2.15cm, minimum height=0.92cm},
+    hand/.style={draw=green!50!black, fill=green!5, rounded corners=3pt, align=center, font=\footnotesize\bfseries, inner sep=3.5pt, text width=2.20cm, minimum height=0.96cm},
+    dtxt/.style={align=center, font=\scriptsize\bfseries, text width=1.80cm},
+    grd/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center}
+]
+    \foreach \y/\lbl in {
+        8.4/{Doanh nghiệp đối tác\\(\texttt{enterprise})},
+        5.6/{Sinh viên\\(\texttt{student})},
+        2.8/{Giảng viên phụ trách\\(\texttt{lecturer})},
+        0.0/{Đơn vị quản lý\\(\texttt{secretary},\\\texttt{admin}, \texttt{dean})}
+    } {
+        \draw[lane] (0,\y) rectangle (28.6,\y+2.8);
+        \draw[lanehdr] (0,\y) rectangle (2.75,\y+2.8);
+        \node[lanetxt] at (1.375,\y+1.40) {\lbl};
+    }
+
+    \fill[black] (3.15,9.80) circle (3.2pt);
+    \node[act] (e1) at (4.80,9.80) {1. Công bố vị trí thực tập đã xác minh};
+    \draw[->] (3.26,9.80) -- (e1.west);
+
+    \node[aiact] (e2) at (4.80,7.00) {2. Tìm vị trí (AI \emph{opt-in}) \& gửi đơn ứng tuyển};
+
+    \coordinate (d1W) at (6.50,1.40);
+    \coordinate (d1N) at (7.60,2.02);
+    \coordinate (d1E) at (8.70,1.40);
+    \coordinate (d1S) at (7.60,0.78);
+    \draw[draw=orange!70!black, fill=orange!6] (d1W) -- (d1N) -- (d1E) -- (d1S) -- cycle;
+    \node[dtxt] at (7.60,1.40) {Hồ sơ \& suất hợp lệ?};
+
+    \node[act] (e3) at (10.65,1.40) {3. Duyệt kép, cấp GGT QR \& gán GV};
+    \node[act] (e4) at (10.65,9.80) {4. Đối chiếu QR \& xác nhận tiếp nhận (\texttt{onboarded})};
+    \node[act] (e5) at (13.60,7.00) {5. Thực tập tại DN \& ghi nhật ký tuần};
+
+    \draw[line width=2.4pt, black] (15.35,6.50) -- (15.35,7.50);
+    \node[act] (e6a) at (17.25,9.80) {6a. DN xác nhận nhật ký tuần};
+    \node[act] (e6b) at (17.25,4.20) {6b. GV theo dõi quá trình \& báo cáo};
+    \draw[line width=2.4pt, black] (19.15,6.50) -- (19.15,7.50);
+
+    \coordinate (d2W) at (19.75,7.00);
+    \coordinate (d2N) at (20.85,7.62);
+    \coordinate (d2E) at (21.95,7.00);
+    \coordinate (d2S) at (20.85,6.38);
+    \draw[draw=orange!70!black, fill=orange!6] (d2W) -- (d2N) -- (d2E) -- (d2S) -- cycle;
+    \node[dtxt] at (20.85,7.00) {Đủ tuần \& báo cáo đạt?};
+
+    \node[hand] (e7) at (23.65,9.80) {7. DN chấm 13 tiêu chí \& ký khóa \texttt{BM~2.6.a/b} (\texttt{TP1})};
+    \node[act]  (e8) at (26.25,4.20) {8. GV chấm báo cáo \& đối chiếu phiếu DN};
+    \node[hand] (e9) at (26.25,1.40) {9. Tổng hợp \texttt{CT2} \& chốt kết quả (\texttt{finalized})};
+    \draw[black, line width=0.8pt] (28.05,1.40) circle (3.6pt);
+    \fill[black] (28.05,1.40) circle (2.2pt);
+
+    \draw[->] (e1.south) -- (e2.north);
+    \draw[->] (e2.south) |- (d1W);
+    \draw[->] (d1N) -- (7.60,7.00) -- (e2.east);
+    \node[grd] at (7.60,4.20) {[Chưa đạt /\\Hết suất]};
+    \draw[->] (d1E) -- (e3.west) node[midway, grd] {[Đạt]};
+
+    \draw[->] (e3.north) -- (e4.south);
+    \draw[->] (e4.east) -| (e5.north);
+    \draw[->] (e5.east) -- (15.35,7.00);
+    \draw[->] (15.35,7.25) |- (e6a.west);
+    \draw[->] (15.35,6.75) |- (e6b.west);
+
+    \draw[->] (e6a.east) -- (18.80,9.80) |- (19.15,7.25);
+    \draw[->] (e6b.east) -- (18.80,4.20) |- (19.15,6.75);
+    \draw[->] (19.15,7.00) -- (d2W);
+
+    \draw[->] (d2S) -- (20.85,5.95) -- (13.60,5.95) -- (e5.south);
+    \node[grd] at (17.25,5.95) {[Cần bổ sung nhật ký / báo cáo]};
+    \draw[->] (d2N) |- (e7.west);
+    \node[grd] at (20.85,9.15) {[Hoàn thành đợt]};
+
+    \draw[->, line width=1.0pt, green!45!black] (e7.east) -| (e8.north);
+    \node[grd, text=green!45!black] at (26.25,7.00) {\textbf{[Bàn giao phiếu BM 2.6.a/b}\\\textbf{đã khóa chữ ký]}};
+    \draw[->] (e8.south) -- (e9.north);
+    \draw[->] (e9.east) -- (27.91,1.40);
+\end{tikzpicture}%
+}
+\caption{Sơ đồ Activity của quy trình quản lý thực tập}\label{fig:ch2-act-intern}
+\end{figure}
+\end{landscape}
+
+Hình~\ref{fig:ch2-act-intern} chỉ rõ ba điểm kiểm soát đặc thù của quy trình thực tập: doanh nghiệp đối tác trực tiếp đối chiếu mã QR giấy giới thiệu và bấm xác nhận tiếp nhận (\texttt{onboarded}) trước khi sinh viên ghi nhật ký; quá trình thực tập được theo dõi song song bởi doanh nghiệp và giảng viên phụ trách qua hai nhánh \texttt{6a}--\texttt{6b} giữa cặp thanh phân nhánh -- hợp dòng UML; và điểm bàn giao quyết định nằm ở bước \texttt{7} khi phiếu đánh giá 13 tiêu chí \texttt{BM~2.6.a/b} (\texttt{TP1}) đã khóa chữ ký điện tử của doanh nghiệp được chuyển sang giảng viên và đơn vị quản lý nhà trường để tổng hợp \texttt{CT2} và chốt kết quả chính thức.
+
+Đối với phân hệ đồ án tín chỉ đa học kỳ, luồng phối hợp bốn làn vai trò -- từ mở danh mục môn tiên quyết và lớp học phần, lập nhóm 1--4 sinh viên có kế thừa đề tài liên học kỳ, nộp sản phẩm cuối kèm quét \emph{Winnowing} loại trừ cùng nhóm, đến chấm phân hóa hai giảng viên và đóng dấu \texttt{RFC~3161~TSA} -- được trình bày trên Hình~\ref{fig:ch2-act-course-project}.
+
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[>=Latex, line width=0.72pt,
+    lane/.style={draw=black!65, fill=gray!2},
+    lanehdr/.style={draw=black!65, fill=gray!11},
+    lanetxt/.style={align=center, font=\small\bfseries, text width=2.45cm},
+    act/.style={draw=black!80, fill=white, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3.5pt, text width=2.25cm, minimum height=0.92cm},
+    tact/.style={draw=teal!60!black, fill=teal!5, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3.5pt, text width=2.25cm, minimum height=0.92cm},
+    dtxt/.style={align=center, font=\scriptsize\bfseries, text width=1.95cm},
+    grd/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center}
+]
+    \foreach \y/\lbl in {
+        8.4/{Quản trị \&\\Giáo vụ\\(\texttt{admin/}\\\texttt{secretary})},
+        5.6/{Sinh viên \&\\Nhóm trưởng\\(\texttt{student})},
+        2.8/{GV Hướng dẫn \&\\GV Vấn đáp\\(\texttt{lecturer})},
+        0.0/{Hệ thống Kiểm\\liêm chính \& TSA\\(\texttt{Submission/}\\\texttt{Trust})}
+    } {
+        \draw[lane] (0,\y) rectangle (29.2,\y+2.8);
+        \draw[lanehdr] (0,\y) rectangle (2.75,\y+2.8);
+        \node[lanetxt] at (1.375,\y+1.40) {\lbl};
+    }
+
+    \fill[black] (3.15,9.65) circle (3.2pt);
+    \node[act] (c1) at (4.85,9.65) {1. Mở học phần \& lớp tín chỉ (\texttt{section\_id})};
+    \draw[->] (3.26,9.65) -- (c1.west);
+
+    \coordinate (k1W) at (6.50,9.65);
+    \coordinate (k1N) at (7.65,10.30);
+    \coordinate (k1E) at (8.80,9.65);
+    \coordinate (k1S) at (7.65,9.00);
+    \draw[draw=orange!70!black, fill=orange!6] (k1W) -- (k1N) -- (k1E) -- (k1S) -- cycle;
+    \node[dtxt] at (7.65,9.65) {Đạt môn\\tiên quyết?};
+
+    \node[act, text width=2.40cm] (c2) at (10.55,7.00) {2. Lập nhóm 1--4 SV (\texttt{join\_code})};
+    \node[act] (c3) at (13.65,7.00) {3. Nhóm trưởng ĐK đề tài + \emph{lineage}};
+    \node[act] (c4) at (13.65,4.20) {4. Duyệt ĐK (1~slot/nhóm)};
+    \node[act, text width=2.30cm] (c5) at (16.55,7.00) {5. Nộp \texttt{.ZIP} cuối kỳ};
+
+    \coordinate (k2W) at (17.85,1.40);
+    \coordinate (k2N) at (19.25,2.15);
+    \coordinate (k2E) at (20.65,1.40);
+    \coordinate (k2S) at (19.25,0.65);
+    \draw[draw=orange!70!black, fill=orange!6] (k2W) -- (k2N) -- (k2E) -- (k2S) -- cycle;
+    \node[dtxt] at (19.25,1.40) {\texttt{Winnowing}\\Nhóm / Kế thừa};
+
+    \node[act] (c6) at (22.15,4.20) {6. GVHD + GVVĐ chấm điểm nền $S_{\text{group}}$};
+    \node[act] (c7) at (24.95,4.20) {7. Phân hóa $\Delta_i$ \& chốt \texttt{finalized}};
+    \node[tact] (c8) at (24.95,1.40) {8. Cấp \texttt{RFC 3161 TSA} (0~VC / 0~Sepolia)};
+    \node[tact] (c9) at (27.60,7.00) {9. E-Profile đa kỳ};
+
+    \draw[black, line width=0.8pt] (28.75,7.00) circle (3.6pt);
+    \fill[black] (28.75,7.00) circle (2.2pt);
+
+    \draw[->] (c1.east) -- (k1W);
+    \draw[->] (k1S) -- (7.65,7.00) -- (c2.west);
+    \node[grd] at (7.65,8.05) {[Đạt / Ngoại lệ]};
+    \draw[->] (k1E) -- (9.65,9.65) -- (9.65,10.80) -| (c1.north);
+    \node[grd] at (7.25,10.80) {[Chưa đạt -- Chặn ghi danh]};
+
+    \draw[->] (c2.east) -- (c3.west);
+    \draw[->] (c3.south) -- (c4.north);
+    \draw[->] (c4.east) -| (c5.south);
+    \draw[->] (c5.south) -- (16.55,1.40) -- (k2W);
+    \draw[->] (k2E) -| (c6.south);
+    \node[grd] at (21.15,2.55) {[Tách \texttt{self\_lineage} vs \texttt{peer}]};
+
+    \draw[->] (c6.east) -- (c7.west);
+    \draw[->] (c7.south) -- (c8.north);
+    \draw[->] (c8.east) -| (c9.south);
+    \draw[->] (c9.east) -- (28.61,7.00);
+\end{tikzpicture}%
+}
+\caption[Sơ đồ Activity quy trình đồ án học phần tín chỉ đa học kỳ]{Sơ đồ Activity theo bốn \emph{swimlane} vai trò của quy trình quản lý Đồ án học phần tín chỉ đa học kỳ}\label{fig:ch2-act-course-project}
+\end{figure}
+\end{landscape}
+
+Hình~\ref{fig:ch2-act-course-project} thể hiện rõ sự tách biệt giữa tiến trình đồ án tín chỉ theo từng lớp và quy trình tốt nghiệp cuối khóa: điều kiện đầu vào dựa trên môn tiên quyết thay vì chỉ tiêu tốt nghiệp; nhiều lớp học phần có thể chạy song song trên thanh chuyển không gian làm việc của sinh viên; bộ lọc \emph{Winnowing} tự động loại trừ bạn cùng nhóm và tách phần tái sử dụng từ kỳ trước thành \texttt{self\_\allowbreak{}lineage\_\allowbreak{}overlap\_\allowbreak{}score}; còn hậu kiểm chỉ dừng ở dấu thời gian \texttt{RFC~3161~TSA} và lưu trữ chỉ mục lên \emph{E-Profile} đa học kỳ.
+
+Tiếp theo ba phân hệ nghiệp vụ lõi nêu trên, ba phân hệ công nghệ bổ trợ -- Trí tuệ nhân tạo (\texttt{M11}), Hệ hỗ trợ ra quyết định cấp khoa (\texttt{M12~DDSS}) và Tin cậy -- Blockchain (\texttt{M13}) -- được đặc tả bằng ba sơ đồ Use Case chuẩn tại Hình~\ref{fig:ch2-uc-ai}, Hình~\ref{fig:ch2-uc-ddss} và Hình~\ref{fig:ch2-uc-trust}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/r21/usecase/UC-M11_Academic_Intelligence.pdf}
+\caption{Sơ đồ Use Case của phân hệ Trí tuệ nhân tạo học vụ (\texttt{UC-M11})}\label{fig:ch2-uc-ai}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{images/r21/usecase/UC-M12_DDSS.pdf}
+\caption{Sơ đồ Use Case của phân hệ Hệ hỗ trợ ra quyết định cấp khoa DDSS (\texttt{UC-M12})}\label{fig:ch2-uc-ddss}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/r21/usecase/UC-M13_Trust_Blockchain_IP.pdf}
+\caption[Sơ đồ Use Case Chứng nhận, Sở hữu trí tuệ và Blockchain (\texttt{UC-M13})]{Sơ đồ Use Case của phân hệ Chứng nhận, Sở hữu trí tuệ và Blockchain (\texttt{UC-M13})}\label{fig:ch2-uc-trust}
+\end{figure}
+
+Trên Hình~\ref{fig:ch2-uc-ai}, bốn Use Case của \texttt{M11} đều gắn nhãn gợi ý tham khảo, trải từ \emph{Hybrid Search} đề tài/lập \emph{vector index} (\texttt{UC-AI-01}), gợi ý giảng viên hướng dẫn và đề tài (\texttt{UC-AI-02}), phân tích sơ bộ đề tài (\texttt{UC-AI-03} có điều khiển bật/tắt chính sách) đến theo dõi chỉ báo tiến độ \texttt{Analyze\allowbreak{}Project\allowbreak{}Health} (\texttt{UC-AI-04}).
+Trên Hình~\ref{fig:ch2-uc-ddss}, mọi chức năng điều hành của phân hệ M12~DDSS dành cho Trưởng khoa (\texttt{A03}) và Quản trị viên (\texttt{A05}) -- gồm phân tích phễu 6 cổng và tải giảng viên (\texttt{UC-DDS-02}), gợi ý tối ưu phân công hội đồng (\texttt{UC-DDS-03}), phân tích khoảng trống kỹ năng tự khai báo (\texttt{UC-DDS-04}) và mô phỏng kịch bản \emph{What-If} kèm xuất báo cáo (\texttt{UC-DDS-05}) -- đều bắt buộc \guillemotleft\emph{include}\guillemotright{} Use Case \texttt{UC-DDS-01} khởi tạo ngữ cảnh và \emph{read-only snapshot} nhất quán, bảo đảm không tác vụ nào đọc trực tiếp bảng thô ngoài phạm vi đã cấp.
+Còn trên Hình~\ref{fig:ch2-uc-trust}, \texttt{M13} phân tách rõ khối quản trị chứng nhận và bằng chứng hậu kiểm (\texttt{UC-TRU-01}--\texttt{04}) bên trong phạm vi nhà trường với cổng tra cứu -- xác minh Zero-PII cho người nhận bên ngoài (\texttt{UC-TRU-05}--\texttt{06}).
+
+\subsection{Thiết kế kiến trúc, cấu trúc lớp và dữ liệu}\label{subsec:chap2_arch_data}
+
+\subsubsection{Kiến trúc tổng thể hệ thống}\label{subsubsec:chap2_arch}
+Thay vì tách hệ thống thành nhiều \emph{Microservices} phân tán gây phức tạp khi phải duy trì \emph{ACID transaction} xuyên suốt các bước học vụ, Smart-Thesis áp dụng kiến trúc Modular Monolith \cite{fowler2015monolith} tổ chức theo bốn tầng của \emph{Clean Architecture} \cite{evans2015ddd} (\emph{Presentation} -- \emph{Application} -- \emph{Domain} -- \emph{Infrastructure}) với 12 \emph{Bounded Context} trong \texttt{src/\allowbreak{}modules/} (\texttt{Identity}, \texttt{Academic}, \texttt{Topics}, \texttt{Registration}, \texttt{Submission}, \texttt{SupervisionSupport}, \texttt{Defense}, \texttt{Evaluation}, \texttt{Profile}, \texttt{Intelligence}, \texttt{Ddss}, \texttt{Trust}) cùng nhóm dịch vụ Thực tập B2B kế thừa tại \texttt{src/\allowbreak{}controllers/} và \texttt{src/\allowbreak{}services/}.
+Hình~\ref{fig:ch2-arch-layered} trình bày sơ đồ phân tầng kiến trúc chuẩn của dự án (\texttt{ARCH-01}), còn Hình~\ref{fig:ch2-arch-overall} (trình bày ở trang ngang kế tiếp để bảo đảm cỡ chữ đọc rõ khi in A4) làm rõ luồng kết nối và ý nghĩa trao đổi dữ liệu giữa các phân hệ học vụ, kho CSDL, kho tệp, thành phần AI, \emph{Vector Database} Qdrant, phân hệ DDSS, dịch vụ chứng nhận và mạng Ethereum Sepolia.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/r21/architecture/ARCH_CURRENT.pdf}
+\caption[Sơ đồ kiến trúc phân tầng Modular Monolith 4 lớp (\texttt{ARCH-01})]{Sơ đồ kiến trúc phân tầng Modular Monolith 4 lớp và cô lập dịch vụ ngoài (\texttt{ARCH-01})}\label{fig:ch2-arch-layered}
+\end{figure}
+
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[>=Latex, line width=0.75pt,
+    zone/.style={draw=black!65, rounded corners=6pt, fill=gray!2},
+    zhdr/.style={font={\fontsize{9.5pt}{11.4pt}\selectfont\bfseries}, anchor=north west},
+    box/.style={draw=black!80, fill=white, rounded corners=4pt, align=center, font={\fontsize{8.4pt}{10.2pt}\selectfont}, inner sep=4.5pt, anchor=north},
+    corebox/.style={draw=blue!65!black, fill=blue!4, rounded corners=4pt, align=center, font={\fontsize{8.4pt}{10.2pt}\selectfont}, inner sep=4.5pt, anchor=north},
+    aibox/.style={draw=teal!60!black, fill=teal!5, rounded corners=4pt, align=center, font={\fontsize{8.4pt}{10.2pt}\selectfont}, inner sep=4.5pt, anchor=north},
+    ddssbox/.style={draw=violet!65!black, fill=violet!5, rounded corners=4pt, align=center, font={\fontsize{8.4pt}{10.2pt}\selectfont}, inner sep=4.5pt, anchor=north},
+    bcbox/.style={draw=green!50!black, fill=green!5, rounded corners=4pt, align=center, font={\fontsize{8.4pt}{10.2pt}\selectfont}, inner sep=4.5pt, anchor=north},
+    elbl/.style={font={\fontsize{7.6pt}{9.0pt}\selectfont\bfseries}, fill=white, inner sep=1.5pt, align=center}
+]
+    % Left Top: Presentation & Bridges
+    \draw[zone] (0,13.45) rectangle (10.80,16.25);
+    \node[zhdr] at (0.25,16.05) {Tầng \emph{Presentation \& Bridges} theo Vai trò};
+    \node[box, text width=10.00cm] (ui) at (5.40,15.32) {Đăng nhập \texttt{login.php} / \texttt{enterprise\_login.php} (\texttt{LoginPortalPolicy}); cổng \texttt{student/}, \texttt{lecturer/}, \texttt{enterprise/}, \texttt{admin/}, \texttt{dean/} \& 3 cổng Zero-PII (\texttt{verify-academic-credential.php}, \texttt{verify-e-profile.php}, \texttt{verify-letter.php})\\Kiểm tra phiên, \emph{RBAC}, \emph{IDOR}, \emph{CSRF} $\to$ \texttt{AcademicBridge}, \texttt{SubmissionBridge}, \texttt{Ddss\allowbreak{}Presentation\allowbreak{}Bridge}, \texttt{TrustBridge}};
+
+    % Left Middle: Academic Core
+    \draw[zone, fill=blue!2] (0,6.90) rectangle (10.80,12.15);
+    \node[zhdr, text=blue!55!black] at (0.25,11.95) {Các Phân hệ Học vụ Cốt lõi (\texttt{M01--M10, M14} \& Thực tập B2B)};
+    \node[corebox, text width=4.85cm, minimum height=1.95cm] (ac1) at (2.72,11.20) {\textbf{Luồng Đồ án (\texttt{Topics}, \texttt{Registration}, \texttt{Submission}, \texttt{Defense})}\\Mở đợt, Gale--Shapley, Đề cương, Winnowing, Hội đồng \emph{CSP}, \texttt{CT1}};
+    \node[corebox, text width=4.85cm, minimum height=1.95cm] (ac2) at (8.08,11.20) {\textbf{Luồng Thực tập \& Đầu ra (\texttt{B2B}, \texttt{Evaluation}, \texttt{Profile})}\\Tin B2B, GGT QR, Nhật ký DN, Phiếu \texttt{BM~2.6.a/b}, \texttt{CT2}, E-Profile};
+    \node[corebox, text width=10.10cm] (ac3) at (5.40,8.45) {\textbf{Domain Rules \& Policies: } \texttt{Official\allowbreak{}GradingPolicy\allowbreak{}Qd369}, \texttt{GradeRecord}, \texttt{DataRedactionService}, \texttt{AiExternalProcessingPolicy}};
+
+    % Left Bottom: MySQL & File Storage
+    \node[box, text width=4.85cm, minimum height=1.75cm] (mysql) at (2.72,5.45) {\textbf{CSDL Quan hệ MySQL 8.4 / InnoDB}\\Lõi 57 bảng + V4: 62 bảng, 619 cột, 121 FK\\\emph{Row-level lock} \texttt{FOR UPDATE}, \texttt{audit\_logs}};
+    \node[box, text width=4.85cm, minimum height=1.75cm] (files) at (8.08,5.45) {\textbf{Kho Tệp Minh chứng \& Tệp phạm vi ký số}\\Tệp \texttt{uploads/} (.pdf/.zip, SHA-256)\\\emph{Scope Registry} DDSS (\texttt{ECDSA P-256})};
+
+    % Right Top: M11 AI & Qdrant
+    \draw[zone, fill=teal!2] (16.00,11.25) rectangle (28.20,16.25);
+    \node[zhdr, text=teal!55!black] at (16.25,16.05) {Thành phần AI (\texttt{M11}) \& \emph{Vector Database}};
+    \node[aibox, text width=5.45cm, minimum height=1.95cm] (aicore) at (19.05,15.30) {\textbf{Thành phần AI (\texttt{Intelligence})}\\Google Gemini (\texttt{gemini-embedding-2} 768d, \texttt{2.5/3.1-flash})\\Local \texttt{E5-small} (384d) + dự phòng \texttt{BM25}};
+    \node[aibox, text width=4.35cm, minimum height=1.95cm] (qdrant) at (25.65,15.30) {\textbf{\emph{Vector DB} Qdrant}\\(\texttt{v1.19.1} REST)\\Tập \texttt{topics\_gemini\_768}\\Tập \texttt{topics\_e5\_384}};
+    \node[aibox, text width=11.45cm] (aiguard) at (22.10,12.65) {Đề tài: lọc quyền + \texttt{DataRedactionService} $\to$ Qdrant (\texttt{topics\_*}) \textbar{} \emph{Talent Hunter}: \emph{opt-in} $\to$ \texttt{E5}/MySQL JSON};
+
+    % Right Middle: M12 DDSS
+    \draw[zone, fill=violet!2] (16.00,7.05) rectangle (28.20,10.55);
+    \node[zhdr, text=violet!55!black] at (16.25,10.35) {Hệ hỗ trợ ra quyết định cấp khoa (\texttt{M12 DDSS} -- \texttt{AI\_SUGGESTED})};
+    \node[ddssbox, text width=5.45cm, minimum height=1.75cm] (ddss1) at (19.05,9.60) {\textbf{\emph{Read-only Snapshot} \& Chính sách}\\ \texttt{SqlSnapshot\allowbreak{}Repository} ($<$ 5.000 dòng)\\ \texttt{JsonScopeProvider} (\texttt{ECDSA P-256})};
+    \node[ddssbox, text width=4.35cm, minimum height=1.75cm] (ddss2) at (25.65,9.60) {\textbf{5 bộ tính toán Domain DDSS}\\ \texttt{Funnel}, \texttt{Workload}, \texttt{CouncilOptimizer}\\ \texttt{SkillGap} (\texttt{E5}), \texttt{WhatIfSimulator}};
+
+    % Right Bottom: M13 Trust & Sepolia
+    \draw[zone, fill=green!2] (16.00,1.25) rectangle (28.20,5.95);
+    \node[zhdr, text=green!45!black] at (16.25,5.75) {Dịch vụ Chứng nhận Hậu kiểm \& Blockchain (\texttt{M13 Trust})};
+    \node[bcbox, text width=5.45cm, minimum height=1.75cm] (trust) at (19.05,5.00) {\textbf{Dịch vụ Chứng nhận (\texttt{M13})}\\ \texttt{HMAC-SHA-256}, \texttt{RFC~8785}, \texttt{Ed25519}\\ \texttt{TSA RFC~3161}, \emph{Merkle Tree} \& \texttt{CLI}};
+    \node[bcbox, text width=4.35cm, minimum height=1.75cm] (sepolia) at (25.65,5.00) {\textbf{Mạng Ethereum Sepolia}\\(\texttt{Chain ID 11155111})\\ \texttt{AcademicAnchor.sol}\\Lưu \texttt{merkleRoot} 32~byte (Zero-PII)};
+    \node[bcbox, text width=11.45cm] (bcnote) at (22.10,2.55) {Ghi neo \emph{on-chain} bất đồng bộ qua \texttt{CLI}; cổng xác minh tự băm \texttt{WebCrypto} đối chiếu};
+
+    % Connections
+    \draw[->, line width=0.85pt] (5.40,13.45) -- (5.40,12.15) node[midway, elbl] {(1) Điều phối thao tác theo vai trò};
+    \draw[->, line width=0.85pt] (2.72,6.90) -- (mysql.north) node[midway, elbl] {(2) Đọc/ghi \& khóa \texttt{FOR UPDATE}};
+    \draw[->, line width=0.85pt] (8.08,6.90) -- (files.north) node[midway, elbl] {(3) Tệp SHA-256 \& \emph{Scope Registry}};
+
+    \draw[->, teal!60!black, line width=0.85pt] (10.80,10.80) -- (14.55,10.80) -- (14.55,13.20) -- (16.00,13.20);
+    \node[elbl, text=teal!55!black] at (14.55,12.00) {(4) Đọc đề tài\\\& \emph{opt-in}};
+    \draw[<->, teal!60!black, line width=0.85pt] (aicore.east) -- (qdrant.west) node[midway, elbl] {(5)};
+    \draw[->, dashed, teal!60!black, line width=0.85pt] (16.00,15.00) -- (10.80,15.00) node[midway, elbl] {(6) Trả gợi ý tham khảo};
+
+    \draw[->, violet!65!black, line width=0.85pt] (10.80,8.25) -- (16.00,8.25) node[midway, elbl] {(7) \emph{Read-only snapshot}};
+    \draw[->, violet!65!black, line width=0.85pt] (ddss1.east) -- (ddss2.west) node[midway, elbl] {\texttt{v1.1}};
+    \draw[->, dashed, violet!65!black, line width=0.85pt] (16.00,9.40) -- (12.55,9.40) -- (12.55,14.15) -- (10.80,14.15);
+    \node[elbl, text=violet!65!black] at (14.25,9.40) {(8) Tham mưu\\\texttt{dean/admin}};
+
+    \draw[->, green!50!black, line width=0.85pt] (10.80,7.30) -- (13.45,7.30) |- (16.00,4.00);
+    \node[elbl, text=green!45!black] at (13.45,4.90) {(9) Hồ sơ đã\\chốt \texttt{finalized}};
+    \draw[->, green!50!black, line width=0.85pt] (trust.east) -- (sepolia.west) node[midway, elbl] {(10)\\Neo 32~B};
+    \draw[<->, dashed, green!50!black, line width=0.85pt] (10.80,13.65) -- (11.45,13.65) -- (11.45,6.50) -| ([xshift=1.40cm]sepolia.north);
+    \node[elbl, text=green!45!black] at (19.20,6.50) {(11) Đối chiếu hiệu lực \& bằng chứng neo trên Sepolia};
+\end{tikzpicture}%
+}
+\caption[Kiến trúc tổng thể kết nối học vụ, AI, DDSS, Qdrant và Sepolia]{Sơ đồ kiến trúc tổng thể kết nối học vụ, AI, DDSS, Qdrant và mạng Ethereum Sepolia}\label{fig:ch2-arch-overall}
+\end{figure}
+\end{landscape}
+
+Nhờ luồng kết nối được đánh số trên Hình~\ref{fig:ch2-arch-layered} và Hình~\ref{fig:ch2-arch-overall}, người đọc có thể phân biệt rành mạch ranh giới từng thành phần.
+Các phân hệ học vụ đọc ghi trực tiếp hồ sơ trên MySQL~8.4~\texttt{(2)} và lưu tệp minh chứng cùng tệp cấu hình phạm vi ký số (\emph{Scope Registry}) trên kho nội bộ~\texttt{(3)}.
+Thành phần AI đọc dữ liệu đề tài đã khử PII qua \texttt{Data\allowbreak{}Redaction\allowbreak{}Service} để tương tác hai chiều với \emph{Vector Database} Qdrant~\texttt{(4)--(5)} trên hai tập \texttt{topics\_\allowbreak{}e5\_\allowbreak{}384} và \texttt{topics\_\allowbreak{}gemini\_\allowbreak{}768}.
+Riêng luồng \texttt{AI~Talent\allowbreak{}Hunter} chỉ đọc kỹ năng tự khai báo phi định danh của sinh viên bật \emph{opt-in} (\texttt{optin\_\allowbreak{}b2b\_\allowbreak{}candidate\_\allowbreak{}<id>}) để nhúng \texttt{E5} 384 chiều lưu trong các cột JSON của MySQL (\texttt{skills\_\allowbreak{}vector}, \texttt{expertise\_\allowbreak{}vector}), rồi trả gợi ý xếp hạng về cổng hiển thị~\texttt{(6)}.
+Phân hệ \texttt{M12~DDSS} chỉ tiếp nhận \emph{read-only snapshot} nhất quán (dưới 5.000 dòng) qua \texttt{Sql\allowbreak{}Snapshot\allowbreak{}Repository}~\texttt{(7)} để tính toán phễu, tải, tối ưu hội đồng và mô phỏng \emph{What-If}, trả kết quả tham mưu về cổng Trưởng khoa~\texttt{(8)} mà không có bất kỳ đường ghi ngược nào xuống CSDL.
+Cuối cùng, dịch vụ chứng nhận \texttt{M13~Trust} chỉ đọc kết quả đã chốt \texttt{finalized}~\texttt{(9)}, gửi duy nhất \emph{Merkle Root} 32~byte và mã lô lên mạng Sepolia~\texttt{(10)}, đồng thời hỗ trợ cổng tra cứu công khai đối chiếu bằng chứng~\texttt{(11)}.
+Kiểm định thực tế kiến trúc 4 tầng và hiệu lực các bộ kiểm thử hồi quy dùng chung được tổng hợp ở Chương~\ref{chap3_intro}.
+
+\subsubsection{Thiết kế sơ đồ Class theo \emph{Bounded Context} (\texttt{CL00}--\texttt{CL13})}\label{subsubsec:chap2_class}
+Trong kiến trúc DDD của Smart-Thesis, mỗi phân hệ trong \texttt{src/\allowbreak{}modules/} áp dụng thống nhất quy tắc \emph{Dependency Inversion} giữa bốn lớp: thực thể và \emph{Domain Service} thuần túy (\emph{Domain}), \emph{Port Interfaces}, tầng điều phối Use Case (\emph{Application}), các \emph{Infrastructure Adapters} kết nối CSDL/mạng ngoài và lớp \emph{Presentation Bridge} mỏng tiếp nhận giao diện.
+Hình~\ref{fig:ch2-cl-domain} tổng hợp bức tranh phân bổ 12 \emph{Bounded Context} cùng tầng B2B kế thừa (\texttt{CL00}), còn Bảng~\ref{tab:ch2-class-inventory} ánh xạ toàn bộ 14 sơ đồ Class (\texttt{CL00}--\texttt{CL13}) vào cấu trúc mã nguồn thực tế (bộ sơ đồ Class đầy đủ đặt tại Phụ lục~\ref{app:a3_class}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/r21/class/CL00_Domain.pdf}
+\caption[Sơ đồ tổng quan cấu trúc gói và 12 \emph{Bounded Context} (\texttt{CL00})]{Sơ đồ tổng quan cấu trúc gói và 12 \emph{Bounded Context} của Smart-Thesis (\texttt{CL00})}\label{fig:ch2-cl-domain}
+\end{figure}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.17\textwidth}@{}}
+\caption[Hệ thống 14 sơ đồ Class theo Bounded Context và thực tập B2B]{Hệ thống 14 sơ đồ Class theo \emph{Bounded Context} và phân hệ thực tập B2B của Smart-Thesis}\label{tab:ch2-class-inventory}\\
+\toprule
+\textbf{Mã sơ đồ Class} & \textbf{Bounded Context / Phân hệ} & \textbf{Class, Port và Use Case hạt nhân} & \textbf{Vị trí trình bày} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Mã sơ đồ Class} & \textbf{Bounded Context / Phân hệ} & \textbf{Class, Port và Use Case hạt nhân} & \textbf{Vị trí trình bày} \\
+\midrule\endhead
+\texttt{CL00} & Toàn hệ thống (các \emph{Bounded Context} + B2B) & Liên kết 17 lớp \texttt{*Bridge} trong \texttt{src/\allowbreak{}modules/} và lớp điều phối B2B kế thừa ủy quyền về \texttt{Identity}/\allowbreak{}\texttt{Registration}/\allowbreak{}\texttt{Evaluation}. & Hình~\ref{fig:ch2-cl-domain} \\
+\texttt{CL01}--\texttt{CL03}, \texttt{CL05}, \texttt{CL09}, \texttt{CL13} & \texttt{Identity}, \texttt{Academic}, \texttt{Topics}, \texttt{Submission}, \texttt{Profile}, \texttt{SupervisionSupport} & \texttt{LoginPortalPolicy}, \texttt{GoogleOAuthPolicy}, \texttt{AcademicRound}, \texttt{SubmitOutline}, \texttt{OutlineIntegrityScan}, \texttt{CodeIntegrityScan}, \texttt{Electronic\allowbreak{}Academic\allowbreak{}Profile}, \texttt{SupervisionSupportBridge}. & Phân tích trong Mục~\ref{subsec:chap2_arch_data} \& Phụ lục~\ref{app:a3_class} \\
+\texttt{CL04} & \texttt{Registration} (\texttt{M04}) & \texttt{GaleShapleyMatcher}, \texttt{RegisterTopic}, \texttt{ApproveRegistration}, \texttt{RequestCancellation}, \texttt{ApproveCancellation}, \texttt{RejectCancellation}, \texttt{RegistrationBridge}. & Hình~\ref{fig:ch2-cl-reg} \\
+\texttt{CL06}, \texttt{CL07} & \texttt{Defense} (\texttt{M08}), \texttt{Evaluation} (\texttt{M09}) & \texttt{CspSchedulePlanner}, \texttt{CspSchedulerAdapter}, \texttt{ScheduleDefense}, \texttt{ApproveDefense\allowbreak{}Resolution}, \texttt{Official\allowbreak{}GradingPolicy\allowbreak{}Qd369}, \texttt{GradeRecord}, \texttt{SignEnterprise\allowbreak{}Evaluation}. & Hình~\ref{fig:ch2-cl-def}, Hình~\ref{fig:ch2-cl-eva} \\
+\texttt{CL08} & Thực tập B2B (\texttt{M05}) & \texttt{Enterprise\allowbreak{}Controller}, \texttt{Enterprise\allowbreak{}Topic\allowbreak{}Controller}, \texttt{B2BPortal\allowbreak{}Service}, \texttt{LetterService}, \texttt{Internship\allowbreak{}Transition\allowbreak{}Service}, \texttt{AITalent\allowbreak{}Hunter\allowbreak{}Service}. & Hình~\ref{fig:ch2-cl-b2b} \\
+\texttt{CL10} & \texttt{Intelligence} (\texttt{M11}) & \texttt{Gemini\allowbreak{}Embedding\allowbreak{}Adapter}, \texttt{Local\allowbreak{}Embedding\allowbreak{}Adapter}, \texttt{Bm25Topic\allowbreak{}SearchIndex}, \texttt{Topic\allowbreak{}Retrieval\allowbreak{}Bridge}, \texttt{DataRedactionService}, \texttt{AnalyzeProjectHealth}. & Mục~\ref{subsubsec:chap2_ai} (Hình~\ref{fig:ch2-cl-ai}) \\
+\texttt{CL11} & \texttt{Ddss} (\texttt{M12 DDSS}) & \texttt{DdssEndpoint}, \texttt{Ddss\allowbreak{}Presentation\allowbreak{}Bridge}, \texttt{DdssService}, \texttt{FunnelCalculator}, \texttt{WorkloadCalculator}, \texttt{CouncilOptimizer}, \texttt{WhatIfSimulator}, \texttt{SqlSnapshot\allowbreak{}Repository}, \texttt{JsonScopeProvider}. & Mục~\ref{subsubsec:chap2_ddss} (Hình~\ref{fig:ch2-cl-ddss}) \\
+\texttt{CL12} & \texttt{Trust} (\texttt{M13}) & \texttt{Rfc8785\allowbreak{}Canonicalizer}, \texttt{ConfiguredEd25519\allowbreak{}CredentialSigner}, \texttt{OpenSslRfc3161\allowbreak{}Provider}, \texttt{MerkleTree}, \texttt{AnchorFinalized\allowbreak{}Facts}, \texttt{VerifyFinalized\allowbreak{}FactProof}. & Mục~\ref{subsubsec:chap2_blockchain} (Hình~\ref{fig:ch2-cl-trust}) \\
+\bottomrule
+\end{longtable}
+
+Nhóm các sơ đồ Class đại diện cho quy trình đồ án và thực tập B2B (\texttt{CL04}, \texttt{CL06}, \texttt{CL07}, \texttt{CL08}) được đưa trực tiếp tại Hình~\ref{fig:ch2-cl-reg} đến Hình~\ref{fig:ch2-cl-b2b}, còn ba sơ đồ Class của ba khối công nghệ AI (\texttt{CL10}), DDSS (\texttt{CL11}) và Blockchain (\texttt{CL12}) được trình bày gắn liền với phần thiết kế thuật toán ở Mục~\ref{subsec:chap2_ai_ddss_blockchain}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/r21/class/CL04_Registration.pdf}
+\caption{Sơ đồ Class phân hệ Đăng ký và Phân bổ đề tài Gale--Shapley (\texttt{CL04})}\label{fig:ch2-cl-reg}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/r21/class/CL06_Defense.pdf}
+\caption{Sơ đồ Class phân hệ Hội đồng và Lập lịch bảo vệ \emph{CSP} (\texttt{CL06})}\label{fig:ch2-cl-def}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/r21/class/CL07_Evaluation.pdf}
+\caption{Sơ đồ Class phân hệ Đánh giá và Chốt điểm theo Quyết định 369 (\texttt{CL07})}\label{fig:ch2-cl-eva}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/r21/class/CL08_Enterprise_B2B.pdf}
+\caption{Sơ đồ Class phân hệ Hợp tác Doanh nghiệp và Thực tập B2B (\texttt{CL08})}\label{fig:ch2-cl-b2b}
+\end{figure}
+
+Trên Hình~\ref{fig:ch2-cl-reg} và Hình~\ref{fig:ch2-cl-def}, các lớp ứng dụng như \texttt{Register\allowbreak{}Topic}, \texttt{Approve\allowbreak{}Registration}, \texttt{Schedule\allowbreak{}Defense} hay \texttt{Approve\allowbreak{}Defense\allowbreak{}Resolution} làm việc qua \emph{Repository Interface} trừu tượng thay vì phụ thuộc trực tiếp vào câu lệnh SQL cụ thể.
+Hình~\ref{fig:ch2-cl-eva} thể hiện quy tắc bất biến chấm điểm: \emph{Domain Entity} \texttt{GradeRecord} gắn với bộ quy tắc \texttt{Official\allowbreak{}Grading\allowbreak{}PolicyQd369}, còn nhánh thực tập B2B đi qua \texttt{Sign\allowbreak{}Enterprise\allowbreak{}Evaluation} để khóa chữ ký doanh nghiệp trước khi tổng hợp \texttt{CT2}.
+Hình~\ref{fig:ch2-cl-b2b} giải thích rõ ranh giới kiến trúc của khối B2B kế thừa: các lớp \texttt{Enterprise\allowbreak{}Controller}, \texttt{Enterprise\allowbreak{}Topic\allowbreak{}Controller}, \texttt{B2BPortal\allowbreak{}Service}, \texttt{Internship\allowbreak{}Transition\allowbreak{}Service} và \texttt{Letter\allowbreak{}Service} dùng chung dịch vụ ủy quyền \texttt{Enterprise\allowbreak{}Resource\allowbreak{}Authorization} và giao tiếp ngược về các \emph{Bridge} \texttt{Identity\allowbreak{}Bridge}, \texttt{Registration\allowbreak{}Bridge} và \texttt{Evaluation\allowbreak{}Bridge} mà không tạo bảng điểm hay chứng nhận riêng ngoài luồng lõi.
+
+\subsubsection{Thiết kế dữ liệu và sơ đồ \texttt{ERD} theo đợt học vụ}\label{subsubsec:chap2_erd}
+Cơ sở dữ liệu Smart-Thesis vận hành trên MySQL~8.0/8.4 (InnoDB, bảng mã \texttt{utf8mb4\_\allowbreak{}unicode\_\allowbreak{}ci}).
+Trên nền tảng lược đồ lõi gồm 57 bảng cơ sở, 545 cột thuộc tính và 100 khóa ngoại (phục vụ trọn vẹn hai luồng khóa luận tốt nghiệp và thực tập B2B), phiên bản mở rộng cộng thêm không phá vỡ nâng tổng quy mô lên 62 bảng cơ sở, 619 cột thuộc tính và 121 ràng buộc khóa ngoại vật lý thông qua kịch bản nâng cấp thuận nghịch cho phân hệ đồ án tín chỉ đa học kỳ.
+Danh mục đầy đủ 10 sơ đồ \emph{ERD} nền (\texttt{ERD-00}--\texttt{DB07}) nằm ở Phụ lục~\ref{app:a4_erd}, sơ đồ cụm mở rộng \texttt{DB08} trình bày tại Hình~\ref{fig:ch2-erd-ccp}, và Từ điển dữ liệu chuẩn hóa đủ 62 bảng được trích xuất tự động ở Phụ lục~\ref{app:a5_dictionary}.
+
+Để giữ nguyên chi tiết ký pháp \emph{Crow's Foot}, khóa chính/khóa ngoại (\texttt{PK}/\texttt{FK}/\texttt{UQ}) và kiểu dữ liệu thực tế mà vẫn đọc rõ các bảng rộng nhiều thuộc tính, bốn sơ đồ ERD đại diện -- gồm sơ đồ khái niệm tổng quan 57 bảng toàn trường (\texttt{ERD-00}, Hình~\ref{fig:ch2-erd-overview}), cụm Đề tài -- Đăng ký đồ án (\texttt{DB02}, Hình~\ref{fig:ch2-erd-thesis}), cụm Hội đồng -- Đánh giá (\texttt{DB04}, Hình~\ref{fig:ch2-erd-defense}) và cụm Thực tập Doanh nghiệp (\texttt{DB05}, Hình~\ref{fig:ch2-erd-intern}) -- được bố trí liên tục trên chuỗi trang khổ ngang tiếp theo.
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/ERD-00_Conceptual_Overview.pdf}
+\caption[Sơ đồ ERD khái niệm tổng quan 57 bảng toàn trường (\texttt{ERD-00})]{Sơ đồ ERD khái niệm tổng quan 57 bảng toàn trường của Smart-Thesis (\texttt{ERD-00})}\label{fig:ch2-erd-overview}
+\end{figure}
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB02_Topics_Registration.pdf}
+\caption{Sơ đồ ERD vật lý cụm Đề tài và Đăng ký đồ án (\texttt{DB02})}\label{fig:ch2-erd-thesis}
+\end{figure}
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB04_Defense_Evaluation.pdf}
+\caption[Sơ đồ ERD vật lý cụm Hội đồng bảo vệ và Đánh giá (\texttt{DB04})]{Sơ đồ ERD vật lý cụm Hội đồng bảo vệ và Đánh giá kết quả (\texttt{DB04})}\label{fig:ch2-erd-defense}
+\end{figure}
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB05_Enterprise.pdf}
+\caption{Sơ đồ ERD vật lý của nghiệp vụ Thực tập Doanh nghiệp B2B (\texttt{DB05})}\label{fig:ch2-erd-intern}
+\end{figure}
+\end{landscape}
+
+Trên Hình~\ref{fig:ch2-erd-overview} (\texttt{ERD-00}), dù toàn trường sử dụng chung một cơ sở dữ liệu quan hệ 57 thực thể được tô màu theo 7 phân hệ dữ liệu (không có bảng rời rạc), hệ thống phân tách rõ hồ sơ giữa các đơn vị đào tạo qua cặp thuộc tính \texttt{users.department} (Khoa/Bộ môn) và \texttt{users.class\_name} (Lớp/Ngành).
+Mỗi lượt tham gia được neo chặt vào \texttt{registration\_\allowbreak{}rounds.id} thông qua khóa phức hợp \texttt{(topic\_id, round\_id)} trên \texttt{topic\_\allowbreak{}offerings} và chỉ mục duy nhất \texttt{uq\_\allowbreak{}registration\_\allowbreak{}period} trên bảng trung tâm \texttt{registrations}.
+Nhờ vậy, cùng một giảng viên hay cùng một đề tài nguồn có thể tham gia nhiều đợt hoặc nhiều khóa mà không trộn chéo hồ sơ giữa các khoa hay các kỳ.
+
+Hình~\ref{fig:ch2-erd-thesis} (\texttt{DB02}) và Hình~\ref{fig:ch2-erd-defense} (\texttt{DB04}) làm rõ chuỗi liên kết dọc của nghiệp vụ đồ án: một đề tài gốc trên \texttt{topics} (có chỉ tiêu \texttt{max\_slots}) đi qua bảng trung gian mở theo đợt \texttt{topic\_\allowbreak{}offerings(\allowbreak{}topic\_id, round\_id)} để phát sinh nhiều hồ sơ đăng ký cá nhân \texttt{registrations.id} gắn với từng \texttt{student\_id} và \texttt{lecturer\_id}.
+Ngay cả khi một đề tài có $\texttt{max\_slots} > 1$ cho nhiều sinh viên cùng tham gia, hệ thống vẫn lần ngược từ mỗi \texttt{registrations.id} đến đề cương, chuỗi \texttt{weekly\_\allowbreak{}reports}, bản nộp \texttt{submissions}, phân công hội đồng (\texttt{defenses}, \texttt{defense\_\allowbreak{}council\_\allowbreak{}members}, \texttt{defense\_\allowbreak{}schedules}), phiếu chấm phiên bản hóa (\texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records}) và điểm chốt \texttt{CT1} tại \texttt{grades}.
+
+Tương tự đối với nghiệp vụ thực tập doanh nghiệp trên Hình~\ref{fig:ch2-erd-intern} (\texttt{DB05}), chuỗi quan hệ đi từ pháp nhân \texttt{enterprises} $\to$ vị trí thực tập \texttt{enterprise\_\allowbreak{}topics} $\to$ đơn ứng tuyển \texttt{topic\_\allowbreak{}applications} và giấy giới thiệu QR \texttt{introduction\_\allowbreak{}letters} $\to$ bản ghi lần thực tập cụ thể \texttt{enterprise\_\allowbreak{}internships.id} (liên kết duy nhất 1:1 với \texttt{registrations.id}).
+Toàn bộ nhật ký tuần \texttt{enterprise\_\allowbreak{}weekly\_\allowbreak{}reports} và phiếu đánh giá 13 tiêu chí của doanh nghiệp \texttt{enterprise\_\allowbreak{}evaluations} đều mang khóa ngoại \texttt{internship\_id} trỏ thẳng về \texttt{enterprise\_\allowbreak{}internships.id}.
+Nhờ đó, ngay cả khi sinh viên chuyển đơn vị hoặc thực tập lại ở đợt khác, hệ thống vẫn xác định chính xác mỗi bản đánh giá thuộc về lần thực tập cụ thể nào để quy đổi \texttt{TP1} vào bảng điểm \texttt{CT2}.
+
+Trên nền lược đồ lõi 57 bảng được tổ chức vào 7 cụm phân hệ dữ liệu (\texttt{DB01}--\texttt{DB07}), cụm mở rộng \texttt{DB08} bổ sung 5 bảng đồ án học phần tín chỉ, nâng tổng thể lên 62 bảng, 619 cột và 121 khóa ngoại vật lý như thống kê ở Bảng~\ref{tab:ch2-erd-groups} và mô hình hóa \emph{Crow's Foot} ở Hình~\ref{fig:ch2-erd-ccp}.
+Ngoài các khóa ngoại vật lý, hệ thống duy trì 5 nhóm liên kết logic phi khóa ngoại dùng cho kiểm toán đa hình (\texttt{audit\_logs.entity\_id}), nguyện vọng linh hoạt (\texttt{preferences.target\_id}), tra cứu công khai (\texttt{academic\_\allowbreak{}credentials.\allowbreak{}verification\_id}), đồng bộ Qdrant (\texttt{topic\_id}) và kho biên nhận Merkle dạng tệp JSON.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.41\textwidth}@{}}
+\caption[Phân hoạch 62 bảng dữ liệu theo 8 cụm ERD (\texttt{DB01}--\texttt{DB08})]{Phân hoạch 62 bảng dữ liệu Smart-Thesis theo 8 cụm ERD (\texttt{DB01}--\texttt{DB08})}\label{tab:ch2-erd-groups}\\
+\toprule
+\textbf{Cụm ERD} & \textbf{Bảng tiêu biểu} & \textbf{Trách nhiệm dữ liệu và ràng buộc nổi bật} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Cụm ERD} & \textbf{Bảng tiêu biểu} & \textbf{Trách nhiệm dữ liệu và ràng buộc nổi bật} \\
+\midrule\endhead
+\texttt{DB01} Định danh \& Học vụ & \texttt{users}, \texttt{registration\_rounds}, \texttt{thesis\_milestones}, \texttt{exception\_requests}, \texttt{skills}, \texttt{user\_skills} & Lưu tài khoản, vai trò, đơn vị (\texttt{department}), đợt học vụ, mốc hạn đồ án (nguồn cảnh báo \texttt{DDSS}), đơn ngoại lệ và kỹ năng \texttt{SELF\_\allowbreak{}DECLARED}. \\
+\texttt{DB02} Đề tài \& Đăng ký & \texttt{topics}, \texttt{topic\_offerings}, \texttt{registrations}, \texttt{preferences} & Giữ kho đề tài mở theo đợt, thông tin đề cương trên \texttt{registrations} và hàng đợi nguyện vọng. \\
+\texttt{DB03} Tiến độ \& Nộp bài & \texttt{weekly\_reports}, \texttt{submissions}, \texttt{code\_fingerprints} & Lưu báo cáo tiến độ tuần, tệp nộp cuối, \emph{code fingerprint} Winnowing và băm bản quyền. \\
+\texttt{DB04} Bảo vệ \& Đánh giá & \texttt{defense\_councils}, \texttt{defense\_schedules}, \texttt{grades}, \texttt{academic\_\allowbreak{}assessment\_records}, \texttt{grade\_appeals} & Quản lý hội đồng (đồng thời cấp \emph{read-only snapshot} cho \texttt{DDSS}), lịch bảo vệ, điểm chi tiết và phiếu đánh giá phiên bản hóa (\texttt{SUBMITTED}/\allowbreak{}\texttt{APPROVED}). \\
+\texttt{DB05} Thực tập B2B & \texttt{enterprises}, \texttt{enterprise\_\allowbreak{}topics}, \texttt{enterprise\_\allowbreak{}internships}, \texttt{enterprise\_\allowbreak{}evaluations}, \texttt{introduction\_\allowbreak{}letters} & Tách riêng hồ sơ doanh nghiệp, giấy giới thiệu QR, nhật ký tuần DN và phiếu \texttt{BM~2.6.a/b}. \\
+\texttt{DB06} Tin cậy \& SHTT & \texttt{academic\_credentials}, \texttt{document\_signatures}, \texttt{tsa\_records}, \texttt{copyright\_ledger}, \texttt{audit\_logs} & Lưu trạng thái chứng nhận (\texttt{NOT\_ELIGIBLE} đến \texttt{ACTIVE}), bằng chứng thời gian và kiểm toán thao tác. \\
+\texttt{DB07} Vận hành \& AI & \texttt{ai\_suggestions}, \texttt{ai\_feedbacks}, \texttt{notifications}, \texttt{system\_settings}, \texttt{mail\_queue} & Lưu gợi ý AI tham khảo, phản hồi người dùng, cấu hình hệ thống (\emph{opt-in}) và hàng đợi gửi thư. \\
+\texttt{DB08} Đồ án tín chỉ (\texttt{V4}) & \texttt{courses}, \texttt{course\_\allowbreak{}sections}, \texttt{course\_\allowbreak{}section\_\allowbreak{}enrollments}, \texttt{project\_\allowbreak{}groups}, \texttt{project\_\allowbreak{}group\_\allowbreak{}members} & Quản lý danh mục học phần tiên quyết, lớp tín chỉ đa học kỳ, ghi danh không đòi hỏi điều kiện KLTN, nhóm 1--4 SV và mở rộng khóa \texttt{section\_\allowbreak{}id}, \texttt{group\_\allowbreak{}id}, \texttt{parent\_\allowbreak{}registration\_\allowbreak{}id} trên \texttt{registrations}. \\
+\bottomrule
+\end{longtable}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\sffamily\footnotesize,
+    tbl/.style={draw=blue!60!black, rounded corners=4pt, fill=white, align=left, inner sep=5.5pt, line width=0.8pt},
+    v3tbl/.style={draw=gray!70, dashed, rounded corners=4pt, fill=gray!6, align=left, inner sep=5.5pt, line width=0.8pt},
+    fk/.style={->, thick, draw=blue!70!black},
+    selfk/.style={->, thick, dashed, draw=teal!70!black},
+    fklbl/.style={font=\scriptsize, fill=white, inner sep=1.6pt, align=center}
+]
+% Top Row (y = 7.8)
+\node[tbl, text width=5.1cm] (courses) at (0,7.8) {\textbf{\texttt{courses} (V4)}\\[-2pt]\rule{\linewidth}{0.5pt}\\[2pt]
+\textbf{PK} \texttt{id}, \texttt{UQ course\_code}\\
+\texttt{course\_name}, \texttt{credits}\\
+\texttt{prerequisite\_course\_id} (\textbf{FK} self)\\
+\texttt{default\_grading\_mode}\\
+\texttt{is\_active}, \texttt{created\_at}};
+
+\node[tbl, text width=5.7cm] (sections) at (7.6,7.8) {\textbf{\texttt{course\_sections} (V4)}\\[-2pt]\rule{\linewidth}{0.5pt}\\[2pt]
+\textbf{PK} \texttt{id}, \texttt{UQ (section\_code, round\_id)}\\
+\textbf{FK} \texttt{course\_id $\to$ courses.id}\\
+\textbf{FK} \texttt{round\_id $\to$ registration\_rounds.id}\\
+\textbf{FK} \texttt{lecturer\_id $\to$ users.id}\\
+\textbf{FK} \texttt{examiner\_id $\to$ users.id}\\
+\texttt{grading\_mode}, \texttt{require\_outline},\\
+\texttt{min\_team\_size}, \texttt{max\_team\_size}};
+
+\node[v3tbl, text width=5.4cm] (v3anchors) at (15.4,7.8) {\textbf{Các thực thể lõi neo V4 (V3+)}\\[-2pt]\rule{\linewidth}{0.5pt}\\[2pt]
+\texttt{registration\_rounds} (\texttt{round\_id})\\
+\texttt{users} (\texttt{student\_id}, \texttt{lecturer\_id},\\
+\hspace*{0.3cm}\texttt{examiner\_id})\\
+\texttt{topics} (\texttt{course\_id}, \texttt{section\_id})\\
+\texttt{registrations} (\texttt{section\_id}, \texttt{group\_id},\\
+\hspace*{0.3cm}\texttt{parent\_registration\_id})\\
+\texttt{grades} (\texttt{group\_base\_score},\\
+\hspace*{0.3cm}\texttt{individual\_adjustment})};
+
+% Bottom Row (y = 0.6)
+\node[tbl, text width=5.1cm] (enroll) at (0,0.6) {\textbf{\texttt{course\_section\_enrollments} (V4)}\\[-2pt]\rule{\linewidth}{0.5pt}\\[2pt]
+\textbf{PK} \texttt{id}, \texttt{UQ (section\_id, student\_id)}\\
+\textbf{FK} \texttt{section\_id $\to$ course\_sections.id}\\
+\textbf{FK} \texttt{student\_id $\to$ users.id}\\
+\textbf{FK} \texttt{enrolled\_by $\to$ users.id}\\
+\texttt{status} (\texttt{enrolled}/\texttt{dropped}/\texttt{completed})};
+
+\node[tbl, text width=5.7cm] (pgroups) at (7.6,0.6) {\textbf{\texttt{project\_groups} (V4)}\\[-2pt]\rule{\linewidth}{0.5pt}\\[2pt]
+\textbf{PK} \texttt{id}, \texttt{UQ (section\_id, group\_code)}\\
+\textbf{UQ} \texttt{(section\_id, join\_code)}\\
+\textbf{FK} \texttt{section\_id $\to$ course\_sections.id}\\
+\textbf{FK} \texttt{topic\_id $\to$ topics.id}\\
+\textbf{FK} \texttt{leader\_student\_id $\to$ users.id}\\
+\texttt{max\_members} (\texttt{1--4}), \texttt{status}};
+
+\node[tbl, text width=5.4cm] (pmembers) at (15.4,0.6) {\textbf{\texttt{project\_group\_members} (V4)}\\[-2pt]\rule{\linewidth}{0.5pt}\\[2pt]
+\textbf{PK} \texttt{id}, \texttt{UQ (group\_id, student\_id)}\\
+\textbf{FK} \texttt{group\_id $\to$ project\_groups.id}\\
+\textbf{FK} \texttt{section\_id $\to$ course\_sections.id}\\
+\textbf{FK} \texttt{student\_id $\to$ users.id}\\
+\texttt{role} (\texttt{leader}/\texttt{member}),\\
+\texttt{contribution\_weight}};
+
+% Self-FK cleanly above courses within horizontal bounds
+\draw[selfk] ([xshift=-1.3cm]courses.north) .. controls (-1.3,10.9) and (1.3,10.9) .. node[above=2pt, fklbl]{\texttt{prerequisite\_course\_id}} ([xshift=1.3cm]courses.north);
+
+% Horizontal FKs in top & bottom rows
+\draw[fk] (courses.east) -- node[above=2pt, fklbl]{\texttt{1:N}} (sections.west);
+\draw[fk, dashed] (sections.east) -- node[above=2pt, fklbl]{\texttt{FK tới V3}} (v3anchors.west);
+\draw[fk] (pgroups.east) -- node[above=2pt, fklbl]{\texttt{group\_id}} (pmembers.west);
+
+% Orthogonal FKs in clean middle corridor (y = 3.60 .. 4.60)
+\draw[fk] (sections.south) -- node[midway, fklbl]{\texttt{1:N}} (pgroups.north);
+\draw[fk] ([xshift=-1.6cm]sections.south) -- (6.0,4.50) -- (0,4.50) node[pos=0.48, fklbl]{\texttt{section\_id}} -- (enroll.north);
+\draw[fk] ([xshift=1.2cm]sections.south) -- (8.8,3.60) -- (14.1,3.60) node[pos=0.52, fklbl]{\texttt{section\_id}} -- ([xshift=-1.3cm]pmembers.north);
+\draw[fk, dashed] ([xshift=2.2cm]pgroups.north) -- (9.8,4.55) -- (14.1,4.55) -- ([xshift=-1.3cm]v3anchors.south);
+\node[fklbl] at (12.15,4.55) {\texttt{group\_id}, \texttt{parent\_registration\_id}};
+\end{tikzpicture}%
+}
+\caption[Sơ đồ ERD cụm mở rộng đồ án học phần tín chỉ (\texttt{DB08})]{Sơ đồ ERD cụm mở rộng đồ án học phần tín chỉ (\texttt{DB08}): 5 bảng mới và các khóa ngoại kết nối về trục thực thể lõi}\label{fig:ch2-erd-ccp}
+\end{figure}
+
+Cách phân hoạch 8 cụm trên Bảng~\ref{tab:ch2-erd-groups} và Hình~\ref{fig:ch2-erd-ccp} bảo đảm mọi bảng nghiệp vụ -- từ đồ án học phần tín chỉ đa học kỳ, khóa luận tốt nghiệp đến thực tập doanh nghiệp -- đều quy về đầu mối đăng ký và đợt học vụ thống nhất mà không phát sinh bảng ngoại vi ngoài chuẩn.
+
+\subsubsection{Lưu trữ hồ sơ quá trình, kiểm tra trùng lặp và quy chế phê duyệt điểm}
+Hệ thống phân tách rạch ròi giữa dữ liệu quá trình (có thể chỉnh sửa trước hạn) và kết quả học vụ đã phê duyệt nhằm ngăn chặn việc sửa đổi âm thầm hoặc tự công bố điểm ngoài thẩm quyền:
+\begin{itemize}
+    \item \textbf{Giao dịch nộp đề cương đảm bảo tính nguyên tử (atomic submission) và kiểm tra băm nội dung (\texttt{Submit\allowbreak{}Outline}, \texttt{Outline\allowbreak{}Integrity\allowbreak{}Scan}):} Thông tin nộp đề cương được cập nhật trên bảng \texttt{registrations} (\texttt{outline\_file}, \texttt{outline\_status}, \texttt{outline\_content\_hash}). \emph{Use Case} chỉ cho phép nộp khi đăng ký đang ở trạng thái \texttt{approved} và chưa có đề cương được duyệt trước đó. Bên trong giao dịch khóa \texttt{FOR UPDATE}, bộ quét trích xuất văn bản cục bộ (tệp \texttt{.pdf}, \texttt{.docx}, \texttt{.doc}), khử định danh và chuẩn hóa văn bản để tính mã băm \texttt{SHA-256}. Nếu phát hiện trùng khớp nguyên văn với hồ sơ khác, hệ thống gắn cảnh báo trùng băm cục bộ; ngược lại giữ ở trạng thái chờ giảng viên xác nhận (\texttt{Clear\allowbreak{}Outline\allowbreak{}Integrity}) và duy trì \texttt{plagiarism\_score = NULL} thay vì gán điểm giả. Chuỗi \texttt{expectedVersion} xử lý lặp \emph{idempotent} hoặc báo xung đột phiên bản.
+
+    \item \textbf{Nhật ký tuần, sản phẩm cuối, quét mã nguồn Winnowing theo nhóm/kế thừa và niêm phong SHTT:} Tiến độ hằng tuần của sinh viên đồ án đi vào \texttt{weekly\_\allowbreak{}reports}, còn nhật ký thực tập có xác nhận hai chiều đi vào \texttt{enterprise\_\allowbreak{}weekly\_\allowbreak{}reports}. Tệp sản phẩm cuối lưu tại \texttt{submissions} đi qua \texttt{Code\allowbreak{}Integrity\allowbreak{}Scan} áp dụng thuật toán \emph{code fingerprinting} Winnowing với cửa sổ trượt $k$-gram $k=20$ ký tự \cite{schleimer2003winnowing} trên mã nguồn giải nén từ tệp \texttt{.zip}, lưu dấu vân tay vào \texttt{code\_\allowbreak{}fingerprints} với ngưỡng cảnh báo tham khảo từ 30\%. Bộ quét tự động loại trừ các bản nộp cùng \texttt{group\_id} và tách biệt tỷ lệ kế thừa đề tài tiền thân (\texttt{self\_\allowbreak{}lineage\_\allowbreak{}overlap\_\allowbreak{}score}) khỏi tỷ lệ trùng lặp nhóm ngoài (\texttt{peer\_\allowbreak{}similarity\_\allowbreak{}score}). Song song đó, \texttt{Copyright\allowbreak{}Service} tạo phong bì \texttt{v1} với mã xác thực có khóa \texttt{HMAC-\allowbreak{}SHA-256} ghi vào \texttt{copyright\_\allowbreak{}ledger}; còn cờ \texttt{require\_outline} cho phép lớp đồ án tín chỉ cấu hình bắt buộc hoặc bỏ qua duyệt đề cương trước khi nộp \texttt{.ZIP} cuối kỳ.
+
+    \item \textbf{Lưu nhận xét nháp trung lập và quy tắc chấm điểm (\texttt{Official\allowbreak{}Grading\allowbreak{}Policy\allowbreak{}Qd369}, \texttt{Unified\allowbreak{}Grading\allowbreak{}Workflow}, \texttt{Sign\allowbreak{}Enterprise\allowbreak{}Evaluation}):}
+    Lớp \texttt{Grading\allowbreak{}Policy\allowbreak{}Resolver} mặc định áp dụng quy tắc chính thức Quyết định \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN} ngày \texttt{03/04/2025} (\texttt{BM~2.5}, cài đặt tại \texttt{Official\allowbreak{}GradingPolicy\allowbreak{}Qd369}).
+    Khóa luận tốt nghiệp tại trường dùng công thức \texttt{CT1} ($m \cdot (0{,}10\,\mathrm{TP2} + 0{,}10\,\mathrm{TP3} + 0{,}80\,\mathrm{TP4})$), với $\mathrm{TP4}$ là trung bình cộng 4 vai trò \texttt{chair}, \texttt{examiner}, \texttt{secretary}, \texttt{supervisor} và cờ cảnh báo khi chênh lệch vượt \texttt{2,0} giữa 3 thành viên Ban chấm.
+    Đề tài doanh nghiệp và thực tập tốt nghiệp dùng công thức \texttt{CT2} ($m \cdot (0{,}20\,\mathrm{TP1} + 0{,}10\,\mathrm{TP2} + 0{,}10\,\mathrm{TP3} + 0{,}60\,\mathrm{TP4})$), trong đó $\mathrm{TP4}$ là trung bình cộng 2 vai trò \texttt{supervisor} và \texttt{examiner}, kiểm tra cả hai điều kiện chênh lệch $|S_{\text{sup}} - S_{\text{exam}}| > 2{,}0$ và $|\mathrm{TP1} - \mathrm{TP4}| > 2{,}0$, còn $\mathrm{TP1}$ quy đổi theo 13 tiêu chí \texttt{BM~2.6.a/b} và ký khóa trực tiếp trong \emph{ACID transaction}.
+    Với cả hai công thức, hệ số phạt chuyên cần Điều~14 nhận giá trị $m = 1{,}00$ ở mức~0--1, $m = 0{,}75$ ở mức~2, $m = 0{,}50$ ở mức~3; cờ kỷ luật đình chỉ (\texttt{disciplinaryFailure}) đặt điểm cuối bằng $0{,}00$ sau khi làm tròn 2 chữ số thập phân.
+    Nếu nguồn quy chế truyền vào khác mã băm chuẩn hoặc phát sinh xung đột giữa các dự thảo, hệ thống tự động hạ về trạng thái lưu nháp trung lập: chỉ cho phép lưu nháp, khóa cờ tính điểm chính thức và không xuất công khai cho tới khi người có thẩm quyền xác nhận.
+    Sau khi hội đồng hoặc trưởng khoa phê duyệt chuyển trạng thái hoàn tất và chốt điểm (\texttt{completed} và \texttt{finalized}), mọi chỉnh sửa bảng điểm đều bị \texttt{GradeRecord::\allowbreak{}assertMutable()} từ chối trừ thủ tục phúc khảo (\texttt{Resolve\allowbreak{}GradeAppeal}) có kiểm toán.
+\end{itemize}
+
+\subsection{Thiết kế tích hợp trí tuệ nhân tạo, hệ hỗ trợ ra quyết định và Blockchain}\label{subsec:chap2_ai_ddss_blockchain}
+
+\subsubsection{Thiết kế tích hợp trí tuệ nhân tạo hỗ trợ tìm kiếm, gợi ý và phân tích tham khảo}\label{subsubsec:chap2_ai}
+Phân hệ AI (\texttt{M11 Intelligence}, cấu trúc Class theo sơ đồ \texttt{CL10} tại Hình~\ref{fig:ch2-cl-ai}) kết hợp dịch vụ đám mây Google Gemini, mô hình \emph{local embedding} \texttt{E5} và thuật toán \emph{Lexical Search} \texttt{BM25} cho ba nhóm tác vụ hỗ trợ lựa chọn, tuân thủ nguyên tắc lọc quyền trước khi truy xuất, khử PII và không can thiệp quyền quyết định học vụ.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/r21/class/CL10_Intelligence.pdf}
+\caption{Sơ đồ Class phân hệ Trí tuệ nhân tạo học vụ (\texttt{CL10})}\label{fig:ch2-cl-ai}
+\end{figure}
+
+Đối với tìm kiếm và gợi ý đề tài, hệ thống tích hợp dịch vụ nhúng Google Gemini thông qua lớp cầu nối \texttt{Topic\allowbreak{}Retrieval\allowbreak{}Bridge}, sử dụng mặc định \texttt{Gemini\allowbreak{}Embedding\allowbreak{}Adapter} và \texttt{Default\allowbreak{}Semantic\allowbreak{}Provider} \cite{google2026gemini_emb}.
+\emph{Adapter} gọi \texttt{API} chính thức tại \texttt{generative\allowbreak{}language.\allowbreak{}googleapis.com/\allowbreak{}v1beta/} với mô hình \texttt{models/\allowbreak{}gemini-\allowbreak{}embedding-2} sinh vector 768 chiều chuẩn hóa L2, truyền khóa \texttt{GEMINI\_\allowbreak{}API\_KEY} qua \emph{HTTP header} \texttt{x-goog-api-key} và lưu đệm theo mã băm SHA-256 nội dung.
+Lớp \texttt{Vector\allowbreak{}Collection\allowbreak{}Policy} tách biệt tập điểm \texttt{topics\_\allowbreak{}gemini\_\allowbreak{}768} (768 chiều) khỏi tập điểm \texttt{topics\_\allowbreak{}e5\_\allowbreak{}384} (384 chiều) nhằm ngăn trộn lẫn hai không gian vector qua mã lỗi \texttt{GEMINI\_\allowbreak{}VECTOR\_\allowbreak{}INCOMPATIBLE}.
+Trên giao diện \texttt{student/\allowbreak{}topics.php} và \texttt{student/\allowbreak{}recommendations.php}, người dùng chọn một trong ba chế độ: \texttt{BM25} ($k_1 = 1{,}2$, $b = 0{,}75$), \texttt{Ngữ nghĩa Gemini} (\texttt{SEMANTIC\_\allowbreak{}REAL}) hoặc \texttt{Kết hợp BM25 + Gemini} (\texttt{HYBRID\_\allowbreak{}REAL}) kèm đối tượng nguồn gốc \texttt{Retrieval\allowbreak{}Provenance}.
+Khi thiếu khóa API, sai khác không gian vector hoặc chạm hạn mức \texttt{HTTP~429}, chế độ kết hợp \texttt{HYBRID\_\allowbreak{}REAL} tự hạ cấp về \emph{Lexical Search} \texttt{BM25} (và dùng hợp nhất tuyến tính \emph{min--max} $0{,}5\,\tilde{s}_{\text{lex}} + 0{,}5\,\tilde{s}_{\text{sem}}$ khi cả hai nguồn khả dụng), còn chế độ thuần ngữ nghĩa \texttt{SEMANTIC\_\allowbreak{}REAL} trả về trạng thái bất khả dụng (\texttt{UNAVAILABLE}) thay vì thay thế thầm lặng.
+Riêng trường hợp vượt ngân sách truy vấn/thời gian (\texttt{BUDGET\_\allowbreak{}EXHAUSTED} quá 20 ứng viên hoặc 5.000~ms) hay vượt giới hạn tần suất (\texttt{RATE\_\allowbreak{}LIMITED}), cả hai chế độ đều chuyển về \texttt{LEXICAL\_\allowbreak{}BM25} và gắn cờ \texttt{degraded = true}.
+Chức năng \texttt{Recommend\allowbreak{}TopicsForStudent} xếp hạng tham khảo theo công thức heuristic thiết kế ($0{,}50 S_{\text{retrieval}} + 0{,}35 S_{\text{self\_skill}} + 0{,}15 S_{\text{self\_expertise}}$), kết hợp điểm truy hồi văn bản, tỷ lệ trùng khớp kỹ năng tự khai báo và độ gần chuyên môn.
+Song song đó, \texttt{Supervisor\allowbreak{}Recommendation\allowbreak{}Service} gợi ý giảng viên hướng dẫn dựa trên độ khớp ngữ nghĩa trừ hình phạt quá tải định mức ($\texttt{currentLoad} \ge \texttt{quota}$) và đúng bộ môn/khoa.
+
+Đối với gợi ý vị trí thực tập và ứng viên (\texttt{AI\allowbreak{} Talent\allowbreak{} Hunter}), dịch vụ \texttt{AITalent\allowbreak{}Hunter\allowbreak{}Service} phối hợp \texttt{Enterprise\allowbreak{}Topic\allowbreak{}Vector\allowbreak{}Service} theo luồng xử lý tại Hình~\ref{fig:ch2-ai-intern-pipeline}.
+Hệ thống chỉ đọc kỹ năng và chuyên môn tự khai báo (\texttt{users.skills}, \texttt{users.expertise}, vector \texttt{users.expertise\_vector}) của sinh viên đã bật đồng ý chia sẻ (\texttt{optin\_\allowbreak{}b2b\_\allowbreak{}candidate\_<id> = 1} trong \texttt{system\_\allowbreak{}settings}) cùng yêu cầu vị trí từ \texttt{enterprise\_\allowbreak{}topics}.
+Dịch vụ nhúng cục bộ \texttt{intfloat/\allowbreak{}multilingual-e5-small} (384 chiều) tạo vector trực tiếp từ chuỗi kỹ năng phi định danh và lưu trong MySQL thay vì đưa lên tập Qdrant hay gọi \texttt{DataRedactionService}.
+Khi cả hai vector khả dụng, PHP tính \emph{cosine similarity} trong bộ nhớ rồi nhân với hệ số tin cậy doanh nghiệp thuộc $[0{,}5;\; 1{,}5]$.
+Trường hợp thiếu vector hoặc dịch vụ \texttt{E5} tạm gián đoạn, luồng xử lý chuyển sang nhánh dự phòng so khớp tỷ lệ phủ \emph{token} kỹ năng (\texttt{lexicalFallbackScore}: $\min(1, |T_{\text{topic}} \cap T_{\text{student}}|/\max(1, |T_{\text{topic}}|))$) để không làm đứt quãng thao tác tuyển chọn.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex, line width=0.75pt,
+    inbox/.style={draw=black!80, fill=gray!5, rounded corners=4pt, align=center, font=\footnotesize, inner sep=4pt, text width=3.55cm, minimum height=1.18cm},
+    pbox/.style={draw=teal!60!black, fill=teal!5, rounded corners=4pt, align=center, font=\footnotesize, inner sep=4pt, text width=3.00cm, minimum height=1.15cm},
+    fbbox/.style={draw=orange!75!black, fill=orange!6, rounded corners=4pt, align=center, font=\footnotesize, inner sep=4pt, text width=5.40cm, minimum height=1.00cm},
+    outbox/.style={draw=blue!65!black, fill=blue!6, rounded corners=4pt, align=center, font=\footnotesize\bfseries, inner sep=4pt, text width=3.10cm, minimum height=1.15cm},
+    dtxt/.style={align=center, font=\scriptsize\bfseries, text width=1.95cm},
+    elbl/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center}
+]
+    \node[inbox] (in1) at (1.85,5.60) {\textbf{Nhánh đầu vào 1:}\\Kỹ năng SV tự khai báo\\(\texttt{users.skills}, \texttt{expertise}\\\& \texttt{optin\_\allowbreak{}b2b\_\allowbreak{}candidate\_\allowbreak{}<id>})};
+    \node[inbox] (in2) at (1.85,2.75) {\textbf{Nhánh đầu vào 2:}\\Yêu cầu vị trí thực tập\\(\texttt{enterprise\_topics}: \texttt{title},\\\texttt{skill\_requirements})};
+
+    \node[pbox, text width=2.85cm] (norm) at (5.55,4.15) {Tách kỹ năng \&\\kiểm điều kiện\\(\emph{opt-in} + phạm vi)};
+
+    \coordinate (dW) at (7.55,4.15);
+    \coordinate (dN) at (8.80,4.88);
+    \coordinate (dE) at (10.05,4.15);
+    \coordinate (dS) at (8.80,3.42);
+    \draw[draw=orange!75!black, fill=orange!6] (dW) -- (dN) -- (dE) -- (dS) -- cycle;
+    \node[dtxt] at (8.80,4.15) {Vector 384d /\\dịch vụ \texttt{E5}\\sẵn sàng?};
+
+    \node[pbox, text width=3.10cm] (e5)   at (12.15,5.60) {Nạp / tạo vector 384d\\bằng \texttt{E5} (\texttt{multilingual-\allowbreak{}e5-small})};
+    \node[pbox, text width=3.20cm] (qdr)  at (15.80,5.60) {Lưu \& đọc vector\\trong MySQL (\texttt{skills\_vector},\\\texttt{expertise\_vector})};
+    \node[pbox, text width=2.95cm] (cos)  at (19.35,5.60) {Tính cosine trong PHP\\\& hệ số tin cậy DN};
+
+    \node[fbbox] (bm25) at (13.80,1.40) {\textbf{Nhánh dự phòng -- Phủ \emph{token} kỹ năng (\texttt{lexicalFallbackScore})}\\Tính $\min(1, |T_{\text{topic}}\cap T_{\text{student}}|/\max(1,|T_{\text{topic}}|))$ khi thiếu vector hoặc \texttt{E5} ngoại tuyến};
+
+    \node[pbox, text width=2.95cm] (rank) at (19.35,3.45) {Trả danh sách xếp hạng\\kèm kỹ năng khớp \& nhãn chế độ};
+    \node[outbox] (usr) at (19.35,1.40) {Người xem gợi ý\\(SV / Doanh nghiệp)\\tự lựa chọn ứng tuyển / mời};
+
+    \draw[->] (in1.east) -| (norm.north);
+    \draw[->] (in2.east) -| (norm.south);
+    \draw[->] (norm.east) -- (dW);
+
+    \draw[->] (dN) |- (e5.west);
+    \node[elbl] at (9.55,5.95) {[Có -- Nhánh chính]};
+    \draw[->] (e5.east) -- (qdr.west);
+    \draw[->] (qdr.east) -- (cos.west);
+    \draw[->] (cos.south) -- (rank.north);
+
+    \draw[->, dashed, orange!75!black, line width=0.85pt] (dS) |- (bm25.west);
+    \node[elbl, text=orange!75!black] at (7.45,2.05) {[Không -- Mất kết nối /\\Chưa có vector]};
+    \draw[->, dashed, orange!75!black, line width=0.85pt] (bm25.east) -- (17.20,1.40) |- (rank.west);
+
+    \draw[->] (rank.south) -- (usr.north);
+\end{tikzpicture}%
+}
+\caption{Sơ đồ xử lý và gợi ý vị trí thực tập bằng trí tuệ nhân tạo}\label{fig:ch2-ai-intern-pipeline}
+\end{figure}
+
+Bên cạnh hai luồng truy hồi và gợi ý trên, dịch vụ \texttt{src/\allowbreak{}includes/\allowbreak{}AiService.php} (cùng mô-đun tương thích \texttt{AIMatchMaker}) kết nối trực tiếp Google Gemini API cho phân tích sơ bộ và sinh văn bản tham khảo (mô hình mặc định \texttt{models/\allowbreak{}gemini-\allowbreak{}2.5-flash}, cấu hình thực thi \texttt{models/\allowbreak{}gemini-\allowbreak{}3.1-flash-lite} kèm chuỗi dự phòng).
+Dịch vụ cung cấp chế độ giả lập tất định cho kiểm thử và tích hợp bộ làm sạch đầu ra \texttt{cleanOutputText} nhằm loại bỏ thẻ HTML, ký tự điều khiển cùng định dạng Markdown thừa trước khi hiển thị.
+Trên màn hình duyệt đề tài (\texttt{admin/\allowbreak{}approve\_topics.php}), tính năng \emph{Gemini AI Insights} đi qua hai chốt bảo vệ: \texttt{Data\allowbreak{}Redaction\allowbreak{}Service} che email, MSSV, số điện thoại và số căn cước trước khi gửi, còn \texttt{AiExternal\allowbreak{}Processing\allowbreak{}Policy} chỉ mở cho nhúng đề tài tối giản và mặc định chặn quyền (\emph{default-deny}) với các tác vụ sinh văn bản ngoài trừ khi quản trị viên chủ động bật cho phép.
+Song song đó, \texttt{Analyze\allowbreak{}ProjectHealth} tổng hợp chỉ báo tiến độ thuần túy từ nhật ký tuần, chặn thuật ngữ chẩn đoán tâm lý và trả về thông báo thiếu dữ liệu khi không đủ dữ liệu nền.
+Các số liệu đo kiểm hợp đồng vector 384d, độ trễ truy vấn Qdrant và phản hồi Google Gemini được đánh giá chi tiết trong Chương~\ref{chap3_intro}.
+
+\subsubsection{Thiết kế Hệ hỗ trợ ra quyết định cấp khoa (\texttt{M12~DDSS})}\label{subsubsec:chap2_ddss}
+Khác với luồng gợi ý đề tài cho từng cá nhân ở \texttt{M11}, phân hệ Hệ hỗ trợ ra quyết định cấp khoa (\texttt{DDSS} -- \texttt{src/\allowbreak{}modules/\allowbreak{}Ddss/}) phục vụ bài toán tổng hợp, phát hiện điểm nghẽn chuyển bước và hỗ trợ cân đối nguồn lực hướng dẫn/hội đồng cho Trưởng khoa (\texttt{dean}) và Quản trị viên học vụ (\texttt{admin}) theo từng khoa và đợt.
+Toàn bộ kiến trúc lớp của phân hệ được thể hiện trên sơ đồ Class chuẩn hóa \texttt{CL11} (Hình~\ref{fig:ch2-cl-ddss}).
+Thiết kế tách rời hoàn toàn tính toán miền khỏi truy cập CSDL trực tiếp và chặn mọi nguồn dữ liệu giả lập khi vận hành (\texttt{Ddss\allowbreak{}Presentation\allowbreak{}Bridge::\allowbreak{}provider()} ném ngoại lệ \texttt{FIXTURE\_\allowbreak{}FORBIDDEN} nếu cờ giả lập được bật, còn trình đọc SQL cũ đã bị thu hồi qua \texttt{LogicException}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{images/r21/class/CL11_Ddss.pdf}
+\caption{Sơ đồ Class phân hệ Hỗ trợ ra quyết định cấp khoa DDSS (\texttt{CL11})}\label{fig:ch2-cl-ddss}
+\end{figure}
+
+Trên nền sơ đồ Class Hình~\ref{fig:ch2-cl-ddss}, thiết kế kỹ thuật của \texttt{M12~DDSS} vận hành qua năm trụ cột liên hoàn (tóm tắt tại Bảng~\ref{tab:ch2-ddss-pillars}):
+\begin{enumerate}
+    \item \textbf{\emph{Read-only Snapshot} nhất quán và tệp cấu hình phạm vi ký số (\emph{Scope Registry}):}
+    Mọi lệnh thực thi thông qua \texttt{DdssEndpoint} và \texttt{Ddss\allowbreak{}Presentation\allowbreak{}Bridge} đều phải xác thực phiên hiện hành, kiểm tra giới hạn tải trọng POST (tối đa 16.384~byte) và nạp một \emph{read-only snapshot} bất biến cho đúng cặp \texttt{(actorId, facultyId, roundId, asOf)}.
+    Bản chụp bị chặn cứng ở trần dưới 5.000 dòng (\texttt{Sql\allowbreak{}Snapshot\allowbreak{}Repository} ngắt ngay bằng mã lỗi \texttt{SNAPSHOT\_\allowbreak{}TOO\_LARGE} khi chạm ngưỡng từ 5.000 trở lên).
+    Quyền phạm vi và quy định học vụ phiên bản hóa (\texttt{Versioned\allowbreak{}Academic\allowbreak{}Policy}) được lưu trong tệp cấu hình phạm vi ký số (\emph{Scope Registry}) đặt ngoài thư mục gốc web với phân quyền đọc ghi hạn chế cho tài khoản dịch vụ, không cho phép liên kết tượng trưng (\emph{symlink}), dung lượng tối đa 1~MB và tối đa 5.000 mục quyền; tệp được chuẩn hóa JSON theo \texttt{RFC~8785} và ký tách biệt bằng khóa mật mã \texttt{ECDSA~P-256} (\texttt{prime256v1}) khi vận hành chính thức.
+
+    \item \textbf{Phễu chuyển đổi 6 cổng và cân bằng tải giảng viên 3 luồng (\texttt{Funnel\allowbreak{}Calculator}, \texttt{Workload\allowbreak{}Calculator}):}
+    \texttt{Funnel\allowbreak{}Calculator} bóc tách hồ sơ theo 6 cổng chuyển tiếp chuẩn hóa: duyệt đề tài (\texttt{topic\_\allowbreak{}approval}), ghép nối đăng ký (\texttt{student\_\allowbreak{}topic\_\allowbreak{}matching}), nộp đề cương (\texttt{proposal\_\allowbreak{}submission}), hoàn thành thực tập doanh nghiệp (\texttt{enterprise\_\allowbreak{}internship} -- chỉ áp dụng cho nhánh thực tập để không trộn vào đồ án), điều kiện bảo vệ ghi nhận từ lõi (\texttt{pre\_defense\_\allowbreak{}eligibility}) và hoàn thành chấm chốt (\texttt{defense\_\allowbreak{}completion}).
+    Đối với các mốc \texttt{thesis\_\allowbreak{}milestones} (giai đoạn 1--4), hệ thống phát cảnh báo quá hạn, cận hạn, nộp trễ hoặc yêu cầu chỉnh sửa.
+    Trung vị thời gian duyệt (\texttt{median\_\allowbreak{}review\_\allowbreak{}turnaround\_\allowbreak{}seconds}) chỉ được tính khi có đủ hai mốc \texttt{submitted\_at} và \texttt{reviewed\_at}, đồng thời giữ nguyên giá trị \texttt{null} khi khuyết dấu thời gian thay vì quy đổi thành giá trị~0 giả tạo.
+    Song song đó, \texttt{Workload\allowbreak{}Calculator} đếm khối lượng theo 3 luồng (\texttt{thesis}, \texttt{internship}, \texttt{council}) và đối chiếu hạn mức qua \texttt{Quota\allowbreak{}Precedence\allowbreak{}Resolver} để tính chỉ số tải có trọng số, cờ vượt tải, cờ dưới ngưỡng theo từng đợt (không suy diễn thành định mức giờ chuẩn toàn thời gian) cùng phương sai phân bổ \texttt{Assignment\allowbreak{}Metrics}.
+
+    \item \textbf{Gợi ý phân công hội đồng có ràng buộc (\texttt{Council\allowbreak{}Optimizer v1.1.0}):}
+    Động cơ nhận đầu vào 1--50 mã đăng ký cùng một phân hệ (từ chối hỗn hợp đồ án và thực tập) và chạy tìm kiếm quay lui tất định có chặn biên (giới hạn \texttt{searchLimit} = 10.000 nút) trên 6--7 ràng buộc cứng: đủ điều kiện vai trò đã rà soát, tài khoản đang hoạt động, khớp học vị/chức danh, loại giảng viên hướng dẫn khỏi hội đồng chấm sinh viên mình, kiểm tra xung đột thân nhân, không trùng thành viên trong một hội đồng, không vượt hạn mức bổ sung chung và không trùng khung giờ bảo vệ.
+    Từ phương án khả thi đầu tiên, tùy chọn cân bằng tải chạy thuật toán leo dốc một bước đổi có chặn biên để cực tiểu hóa tổng bình phương số lượt $J = \sum_l (b_l + x_l)^2$ (với $b_l$ là số lượt hiện hữu và $x_l$ là số lượt đề xuất mới).
+    Mỗi bước chỉ xét phép hoán đổi thỏa mãn $\Delta J = 2(C_{\text{to}} - C_{\text{from}} + 1) < 0$ (trong đó $C_{\text{from}}$ và $C_{\text{to}}$ là tổng số lượt phân công hiện tại của giảng viên rút bớt và giảng viên nhận thêm), hoặc giữ ngang tải nhưng tăng điểm khớp chuyên môn \texttt{expertise\allowbreak{}Scores}, đồng thời gắn nhãn minh bạch không khẳng định tối ưu toàn cục.
+    Khi bài toán vô nghiệm, \texttt{build\allowbreak{}Partial\allowbreak{}Diagnostics()} trả về các hồ sơ khả thi đơn lẻ, danh sách hồ sơ tắc nghẽn và vai trò thiếu nhân lực.
+
+    \item \textbf{Phân tích khoảng trống kỹ năng kết hợp \emph{Semantic Embedding} (\texttt{SkillGap\allowbreak{}Calculator}, \texttt{LocalEmbedding\allowbreak{}SkillSimilarity\allowbreak{}Adapter}):}
+    Tập nhãn kỹ năng tự khai báo của sinh viên (\texttt{user\_skills}) được chuẩn hóa về dạng Unicode NFC thông qua \texttt{Reviewed\allowbreak{}SkillMap} và đối chiếu chính xác với yêu cầu đề tài hoặc vị trí doanh nghiệp.
+    Khi phát hiện nhãn chưa ánh xạ vào từ điển chuẩn, hệ thống tùy chọn gọi dịch vụ nhúng cục bộ \texttt{multilingual-\allowbreak{}e5-small} (384 chiều, ngưỡng cosine $0{,}78$, thời gian chờ 5.000~ms) để gợi ý mức tương đồng tham khảo.
+    Nếu dịch vụ nhúng gặp lỗi, mô-đun hạ cấp rõ ràng sang trạng thái ngoại tuyến mà không làm sai lệch tỷ lệ phủ từ điển hay nâng cấp kỹ năng tự khai báo thành chứng nhận năng lực xác thực.
+
+    \item \textbf{Mô phỏng \emph{What-If} và giao diện báo cáo điều hành (\texttt{WhatIf\allowbreak{}Simulator v1.1.0}, \texttt{dean/\allowbreak{}dashboard.php}, \texttt{dean/\allowbreak{}ddss-\allowbreak{}report.php}):}
+    Phân hệ hỗ trợ 4 kịch bản giả định gồm điều chỉnh định mức (\texttt{quota}), thay đổi ngưỡng GPA dự kiến (\texttt{eligibility}), thay đổi cơ cấu thành viên hội đồng (\texttt{council\_\allowbreak{}structure}) và điều chuyển sinh viên từ giảng viên quá tải sang ứng viên thay thế qua lõi \texttt{Council\allowbreak{}Optimizer} ở chế độ \texttt{supervision} (\texttt{redistribution}).
+    Mỗi lần chạy sinh một mã băm SHA-256 (\texttt{scenario\_id}) và giữ nhãn giả định chỉ đọc.
+    Trên giao diện, \texttt{dean/\allowbreak{}dashboard.php} tích hợp 6 thẻ điều hướng không tải lại trang (\texttt{funnel}, \texttt{workload}, \texttt{skill\_gap}, \texttt{simulation}, \texttt{trust}, \texttt{research}), chuẩn hóa mã lỗi tiếng Việt qua \texttt{ddss-\allowbreak{}dashboard.js} không dùng \texttt{innerHTML} và hiển thị thông báo đúng thực trạng dữ liệu cho nhánh đồ án tín chỉ; còn trang \texttt{dean/\allowbreak{}ddss-\allowbreak{}report.php} kết xuất báo cáo điều hành khổ A4 sẵn sàng in kèm chú giải giới hạn tham mưu.
+\end{enumerate}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.21\textwidth}@{}}
+\caption[Tổng hợp các thành phần phân tích và kiểm soát của DDSS (\texttt{M12})]{Tổng hợp các thành phần phân tích, ràng buộc và kiểm soát minh bạch của phân hệ DDSS (\texttt{M12})}\label{tab:ch2-ddss-pillars}\\
+\toprule
+\textbf{Thành phần / Động cơ} & \textbf{Đầu vào \& Chính sách} & \textbf{Cơ chế xử lý / Ràng buộc chính} & \textbf{Nhãn minh bạch đầu ra} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Thành phần / Động cơ} & \textbf{Đầu vào \& Chính sách} & \textbf{Cơ chế xử lý / Ràng buộc chính} & \textbf{Nhãn minh bạch đầu ra} \\
+\midrule\endhead
+\texttt{SqlSnapshot\allowbreak{}Repository} \& \texttt{JsonScope\allowbreak{}Provider} & Cặp \texttt{(actorId, facultyId, roundId)}, tệp cấu hình phạm vi ký số ngoài thư mục gốc web & Giới hạn \emph{snapshot} dưới 5.000 dòng; phân quyền đọc ghi hạn chế, không \emph{symlink}, chữ ký \texttt{ECDSA~P-256} + \texttt{RFC~8785}. & \texttt{SNAPSHOT\_TOO\_\allowbreak{}LARGE}, chặn \texttt{FIXTURE\_\allowbreak{}FORBIDDEN} \\
+\texttt{Funnel\allowbreak{}Calculator} \& \texttt{Workload\allowbreak{}Calculator} & Đăng ký, mốc \texttt{thesis\_\allowbreak{}milestones}, lịch sử 3 luồng GV & 6 cổng chuẩn; trung vị thời gian duyệt chỉ tính khi đủ 2 mốc; trọng số tải 3 luồng qua \texttt{QuotaPrecedence\allowbreak{}Resolver}. & \texttt{INTERNSHIP\_\allowbreak{}ONLY}, \texttt{null} khi khuyết dấu thời gian, không dùng FTE \\
+\texttt{Council\allowbreak{}Optimizer} (\texttt{v1.1.0}) & 1--50 ĐK cùng luồng, danh sách ứng viên, khung giờ, chuyên môn & Quay lui có chặn biên (10.000 nút) trên 6--7 ràng buộc cứng + leo dốc giảm $J = \sum (b_l + x_l)^2$ + \texttt{partial\_\allowbreak{}diagnostics}. & \texttt{GLOBAL\_NOT\_\allowbreak{}PROVEN}, \texttt{SCHEDULE\_\allowbreak{}CONFLICT\_\allowbreak{}NO\_\allowbreak{}CANDIDATE} \\
+\texttt{SkillGap\allowbreak{}Calculator} + \texttt{LocalEmbedding\allowbreak{}SkillSimilarity\allowbreak{}Adapter} & Kỹ năng \texttt{user\_skills}, \texttt{Reviewed\allowbreak{}SkillMap}, \texttt{e5-small} & Chuẩn hóa Unicode \texttt{NFC}; đối chiếu tập chuẩn; tùy chọn tương đồng cosine $\ge 0{,}78$ hạ cấp an toàn. & \texttt{SELF\_\allowbreak{}DECLARED}, \texttt{DEGRADED\_\allowbreak{}UNAVAILABLE} \\
+\texttt{WhatIf\allowbreak{}Simulator} (\texttt{v1.1.0}) \& \texttt{ddss-report} & 4 kịch bản \texttt{quota}, \texttt{eligibility}, \texttt{council\_\allowbreak{}structure}, \texttt{redistribution} & Chạy lại trên bản sao trong bộ nhớ gắn mã băm SHA-256; không phát sinh lệnh SQL ghi CSDL gốc. & \texttt{HYPOTHETICAL\_\allowbreak{}ONLY}, giữ nguyên CSDL gốc \\
+\texttt{CourseSection\allowbreak{}RiskPolicy} \& \texttt{ddss\_\allowbreak{}course\_\allowbreak{}projects} & Sĩ số lớp HP, hồ sơ chờ duyệt, nộp trễ $>14$ ngày, chốt điểm cuối kỳ & Chỉ đọc trực tiếp từ lớp học phần tín chỉ hiện hành (\texttt{Ddss\allowbreak{}Presentation\allowbreak{}Bridge}), gắn mức rủi ro \texttt{ON\_TRACK/\allowbreak{}NEEDS\_ATTENTION/\allowbreak{}HIGH\_RISK}. & \texttt{ADVISORY\_\allowbreak{}SIGNAL\_\allowbreak{}ONLY}, không sửa điểm \\
+\bottomrule
+\end{longtable}
+
+Khung kiểm chứng phân hệ DDSS được thiết kế gồm hai tuyến: tuyến kiểm thử chức năng, phân quyền, hợp đồng API và giao diện điều hành 6 thẻ của Trưởng khoa; và tuyến đo hiệu năng tính toán theo quy mô dòng cùng đối chứng 36 cặp tối ưu hóa trên bộ kịch bản mô phỏng trong bộ nhớ, với toàn bộ kết quả đo đạc và phân tích đối chứng trình bày tại Chương~\ref{chap3_intro} và Phụ lục~\ref{app:a6_empirical}.
+
+\subsubsection{Thiết kế chuỗi phát hành chứng nhận và xác minh hậu kiểm bằng Blockchain}\label{subsubsec:chap2_blockchain}
+Quy trình tin cậy của phân hệ \texttt{M13 Trust} (cấu trúc lớp theo sơ đồ \texttt{CL12} trên Hình~\ref{fig:ch2-cl-trust}) vận hành nối tiếp sau bước chốt kết quả qua sáu công đoạn trong hai pha nối tiếp nhau (trình tự chi tiết trên Hình~\ref{fig:ch2-seq-sepolia}):
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{images/r21/class/CL12_Trust.pdf}
+\caption{Sơ đồ Class phân hệ Tin cậy, Sở hữu trí tuệ và Blockchain (\texttt{CL12})}\label{fig:ch2-cl-trust}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Trích xuất sự kiện học vụ đã chốt:} Chỉ các đăng ký có trạng thái hoàn tất (\texttt{registrations.\allowbreak{}status} = \texttt{completed}) và bảng điểm đã khóa (\texttt{grading\_\allowbreak{}status} = \texttt{finalized}) mới được phát hành chứng nhận trên bảng \texttt{academic\_\allowbreak{}credentials}. Toàn bộ họ tên thật, MSSV thô và điểm chi tiết được thay thế bằng mã tham chiếu ẩn danh hóa một chiều bằng mã băm có khóa \texttt{HMAC-\allowbreak{}SHA-256}.
+    \item \textbf{Chuẩn hóa và băm SHA-256:} Tải trọng không chứa PII được tuần tự hóa theo chuẩn \texttt{RFC~8785} (JCS) \cite{rundgren2020jcs} để mọi nút kiểm tra thu được cùng chuỗi byte trước khi băm \texttt{SHA-256} 64 ký tự hex \cite{nist2015sha}.
+    \item \textbf{Ký số tổ chức và dấu thời gian \texttt{RFC~3161 TSA}:} Bộ ký \texttt{Configured\allowbreak{}Ed25519\allowbreak{}Credential\allowbreak{}Signer} tạo chữ ký \texttt{Ed25519} \cite{josefsson2017eddsa}, kết hợp cổng \texttt{OpenSsl\allowbreak{}Rfc3161\allowbreak{}Provider} tùy chọn xin dấu thời gian \texttt{RFC~3161} \cite{adams2001internet}.
+    \item \textbf{Gom lô \emph{Merkle Tree}:} Lớp \texttt{MerkleTree} gộp danh sách các lá băm trong một lô thành \emph{Merkle Tree} \cite{merkle1988digital} (nhân đôi nút cuối khi tầng có số nút lẻ) để sinh đúng một \emph{Merkle Root} 32~byte và \emph{Merkle Proof} $\pi_i$.
+    \item \textbf{Ghi neo qua tiến trình CLI tách biệt:} Tiến trình dòng lệnh \texttt{Anchor\allowbreak{}Finalized\allowbreak{}Facts} (giới hạn 1--5 bản ghi mỗi lô cho mỗi lượt gọi đơn lẻ) hoặc dịch vụ gộp lô lớn \texttt{MerkleBatchService::\allowbreak{}batchAndAnchor()} gửi duy nhất bộ ba gồm \emph{Merkle Root}, mã lô và số bản ghi vào hàm \texttt{anchorRoot} của \emph{Smart Contract} \texttt{AcademicAnchor.sol} trên mạng Ethereum Sepolia (\texttt{Chain~ID~11155111}). Đối với ảnh chụp E-Profile sinh viên, \texttt{ProfileMerkleSnapshotService} dựng cây 4 lá có muối bảo mật, ký cam kết \texttt{Ed25519} và neo lô tương ứng.
+    \item \textbf{Đóng gói và đối chiếu công khai (3 cổng Zero-PII):} Cổng \texttt{verify-\allowbreak{}academic-\allowbreak{}credential.php} kiểm tra chữ ký \texttt{Ed25519}, trạng thái hiệu lực (\texttt{ACTIVE}/\allowbreak{}\texttt{REVOKED}), gốc neo và kết xuất gói chứng nhận di động \texttt{SmartThesis-\allowbreak{}Portable-\allowbreak{}Proof-\allowbreak{}V1} (tham chiếu mô hình dữ liệu \texttt{W3C~VC~2.0} mà không phụ thuộc hạ tầng phân giải \texttt{JSON-LD/\allowbreak{}DID} ngoài). Cổng \texttt{verify-\allowbreak{}e-profile.php} chỉ đối chiếu nhánh \emph{Merkle} và gốc neo trên Sepolia (hiển thị trạng thái \texttt{Chứng thư công khai: NOT\_\allowbreak{}AVAILABLE}). Cổng thứ ba \texttt{verify-\allowbreak{}letter.php} tra cứu trạng thái giấy giới thiệu thực tập (\texttt{ISSUED}/\allowbreak{}\texttt{LOST}/\allowbreak{}\texttt{CANCELED}/\allowbreak{}\texttt{NOT\_\allowbreak{}FOUND}, số đợt và thời điểm cấp, kèm nhãn \texttt{Blockchain: NOT\_\allowbreak{}APPLICABLE}) bằng mã băm công khai \texttt{SHA-256} 64 ký tự hex tách biệt hoàn toàn với mã tiếp nhận QR 32 ký tự tại \texttt{verify\_qr.php} để không lộ PII sinh viên hay doanh nghiệp.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\setstretch{1.05}%
+\begin{tikzpicture}[>=Latex, line width=0.72pt,
+    lifehdr/.style={draw=black!85, fill=white, rounded corners=3pt, align=center, font=\footnotesize\bfseries, text width=3.35cm, minimum height=0.95cm},
+    msg/.style={font=\scriptsize, fill=white, inner sep=1.2pt},
+    phbox/.style={draw=black!75, rounded corners=4pt}
+]
+    \draw[fill=gray!6, draw=gray!50, rounded corners=5pt] (0.15,-0.35) rectangle (12.60,13.90);
+    \node[font=\footnotesize\bfseries, anchor=north west, text=black!80, text width=12.0cm, align=left] at (0.35,13.72) {VÙNG DỮ LIỆU NỘI BỘ (\emph{Off-chain} MySQL):\\PII, điểm chi tiết, chữ ký, hiệu lực \texttt{ACTIVE}/\texttt{REVOKED}};
+
+    \draw[fill=green!5, draw=green!55!black, rounded corners=5pt] (12.90,-0.35) rectangle (21.55,13.90);
+    \node[font=\footnotesize\bfseries, anchor=north west, text=green!45!black, text width=8.2cm, align=left] at (13.10,13.72) {XÁC MINH \& DỮ LIỆU \emph{ON-CHAIN} (Zero-PII):\\\texttt{merkleRoot} 32~byte, \texttt{batchId}, \texttt{recordCount}};
+
+    \node[lifehdr] (l1) at (1.90,11.25) {Quản trị /\\Người nhận tra cứu};
+    \node[lifehdr] (l2) at (6.15,11.25) {CSDL Học vụ \& Chứng nhận\\(\texttt{MySQL})};
+    \node[lifehdr] (l3) at (10.45,11.25) {Dịch vụ Mật mã \& Merkle\\(\texttt{M13 Trust CLI})};
+    \node[lifehdr, draw=blue!65!black, fill=blue!4] (l4) at (14.80,11.25) {Cổng xác minh \&\\Trình duyệt (\texttt{WebCrypto})};
+    \node[lifehdr, draw=green!50!black, fill=green!7] (l5) at (19.25,11.25) {\texttt{AcademicAnchor.sol}\\(Ethereum Sepolia)};
+
+    \foreach \x in {1.90, 6.15, 10.45, 14.80, 19.25} {
+        \draw[dashed, black!50] (\x,10.68) -- (\x,0.05);
+    }
+
+    \draw[phbox, draw=blue!60!black, fill=blue!2, fill opacity=0.35] (0.45,5.45) rectangle (21.20,10.35);
+    \node[font=\footnotesize\bfseries, text=blue!60!black, fill=blue!4, inner sep=2pt, anchor=west] at (0.65,10.02) {Pha 1 -- Phát hành: Từ kết quả chốt $\to$ ký chứng nhận, lập \emph{Merkle Tree} \& neo \emph{Merkle Root} lên Sepolia};
+
+    \draw[->, line width=0.8pt] (1.90,9.15) -- (6.15,9.15) node[midway, msg, above=1pt] {1. Chốt kết quả (\texttt{completed \& finalized})};
+    \draw[->, line width=0.8pt] (6.15,8.45) -- (10.45,8.45) node[midway, msg, above=1pt] {2. Xuất kết quả chốt, ẩn danh \texttt{HMAC} \& \texttt{RFC~8785}};
+    \draw[->, line width=0.8pt] (10.45,7.75) -- (6.15,7.75) node[midway, msg, above=1pt] {3. Ký \texttt{Ed25519}, băm \texttt{SHA-256} \& lưu \texttt{ACTIVE}};
+    \draw[fill=teal!8, draw=teal!60!black, rounded corners=2pt] (8.00,6.80) rectangle (12.90,7.35);
+    \node[font=\scriptsize] at (10.45,7.075) {4. Lập \emph{Merkle Tree} $\to$ \texttt{merkleRoot} \& $\pi_i$};
+    \draw[->, line width=0.85pt, green!45!black] (10.45,6.35) -- (19.25,6.35) node[midway, msg, above=1pt] {5. CLI \texttt{anchorRoot(merkleRoot, batchId, recordCount)} (Zero-PII)};
+    \draw[->, dashed, green!45!black] (19.25,5.75) -- (10.45,5.75) node[midway, msg, above=1pt] {6. Trả \texttt{txHash}, \texttt{blockNumber} (\texttt{RootAnchored})};
+
+    \draw[phbox, draw=teal!65!black, fill=teal!2, fill opacity=0.35] (0.45,0.15) rectangle (21.20,5.10);
+    \node[font=\footnotesize\bfseries, text=teal!65!black, fill=teal!4, inner sep=2pt, anchor=west] at (0.65,4.76) {Pha 2 -- Xác minh: Người nhận tra cứu $\to$ kiểm tra chữ ký, hiệu lực \& bằng chứng neo Sepolia};
+
+    \draw[->, line width=0.8pt] (1.90,3.95) -- (14.80,3.95) node[pos=0.42, msg, above=1pt] {7. Mở mã tra cứu / gói \texttt{Portable Proof V1}};
+    \draw[->, line width=0.8pt] (14.80,3.30) -- (6.15,3.30) node[pos=0.45, msg, above=1pt] {8. Truy vấn chữ ký, hiệu lực \& \emph{Merkle Proof}};
+    \draw[->, dashed] (6.15,2.65) -- (14.80,2.65) node[pos=0.45, msg, above=1pt] {9. Trả \emph{payload} Zero-PII, \texttt{Ed25519}, trạng thái (\texttt{ACTIVE}/\texttt{REVOKED}) \& $\pi_i$};
+    \draw[->, line width=0.85pt, green!45!black] (14.80,1.95) -- (19.25,1.95) node[midway, msg, above=1pt] {10. Đọc sự kiện \texttt{merkleRoot} trên Sepolia};
+    \draw[->, dashed, green!45!black] (19.25,1.35) -- (14.80,1.35) node[midway, msg, above=1pt] {11. Xác nhận \emph{Merkle Root} 32~byte \& dấu thời gian khối};
+    \draw[->, line width=0.85pt, blue!65!black] (14.80,0.65) -- (1.90,0.65) node[pos=0.48, msg, above=1pt] {12. Tự băm \texttt{WebCrypto} + kiểm chữ ký + hiệu lực $\to$ Kết luận hợp lệ / thu hồi};
+\end{tikzpicture}%
+}
+\caption[Sơ đồ Sequence phát hành và xác minh chứng nhận trên Sepolia]{Sơ đồ Sequence phát hành và xác minh chứng nhận học thuật trên Sepolia}\label{fig:ch2-seq-sepolia}
+\end{figure}
+
+Hình~\ref{fig:ch2-seq-sepolia} tách bạch hai pha phát hành và xác minh, trong đó chỉ giá trị \emph{Merkle Root} 32~byte và tham chiếu \emph{Merkle Proof} $\pi_i$ được đối chiếu ra ngoài mà không để lộ PII. Bảng~\ref{tab:ch2-off-on-verify} tiếp tục đối chiếu chi tiết ranh giới dữ liệu giữa kho lưu nội bộ (\emph{Off-chain}), giá trị ghi trên \emph{Smart Contract} Sepolia (\emph{On-chain}) và các bước kiểm tra công khai; kết quả neo thực tế và chi phí \texttt{gas} được báo cáo ở Chương~\ref{chap3_intro}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.38\textwidth}@{}}
+\caption[Phân tách dữ liệu \emph{off-chain}, \emph{on-chain} Sepolia và cổng công khai]{Phân tách dữ liệu \emph{off-chain}, dữ liệu \emph{on-chain} Sepolia và lớp kiểm tra trên cổng công khai}\label{tab:ch2-off-on-verify}\\
+\toprule
+\textbf{Nơi lưu / Tầng} & \textbf{Dữ liệu cụ thể} & \textbf{Ý nghĩa và điều kiện kiểm chứng} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Nơi lưu / Tầng} & \textbf{Dữ liệu cụ thể} & \textbf{Ý nghĩa và điều kiện kiểm chứng} \\
+\midrule\endhead
+Trong hệ thống (\emph{Off-chain} MySQL \& Kho tệp) & Họ tên, MSSV, bảng điểm chi tiết, phiếu nhận xét, đề cương, báo cáo, sổ đối chiếu danh tính và khóa bí mật phát hành. & Lưu tập trung trong kiểm soát của nhà trường; không công bố tự do nhằm bảo vệ PII theo Nghị định~13/2023/NĐ-CP \cite{nd13_2023}. \\
+Dấu thời gian học phần (\texttt{RFC~3161 TSA}) & Siêu dữ liệu không PII (\texttt{course\_code}, \texttt{section\_code}, \texttt{round\_id}, \texttt{group\_id}, \texttt{artifact\_sha256}, \texttt{final\_score}) đóng dấu \texttt{close-tsa}. & Áp dụng tự động hậu chốt điểm cho đồ án học phần tín chỉ; bốn cổng chặn \texttt{COURSE\_\allowbreak{}PROJECT\_\allowbreak{}VC\_\allowbreak{}FORBIDDEN} cấm phát hành chứng nhận tốt nghiệp hoặc neo Sepolia. \\
+\emph{On-chain} Sepolia (Zero-PII) & \emph{Merkle Root} 32~byte (\texttt{root}), mã lô (\texttt{batchId}), số bản ghi (\texttt{recordCount}), số khối và dấu thời gian khối (\texttt{RootAnchored}). & Ai cũng tra cứu được sự kiện giao dịch công khai để biết \emph{Merkle Root} $R$ từng tồn tại tại thời điểm khối; không suy ngược ra danh tính hay điểm số sinh viên. \\
+Kiểm tra tại trình duyệt người xem & \emph{Payload} JSON đã ẩn danh hóa một chiều bằng \texttt{HMAC-\allowbreak{}SHA-256} của gói \texttt{Portable Proof V1} và mảng \emph{Merkle Proof}. & Trình duyệt tự gọi \texttt{window.crypto.subtle} tính lại mã băm \texttt{SHA-256} và dựng \emph{Merkle Root} ngay cả khi ngoại tuyến. \\
+Kiểm tra cần nguồn ngoài & Khóa công khai \texttt{Ed25519} của trường, nút RPC Sepolia và truy vấn trạng thái \texttt{ACTIVE}/\allowbreak{}\texttt{REVOKED} từ cổng nhà trường. & Xác nhận đúng đơn vị phát hành hợp lệ, đối chiếu gốc đã neo lên mạng Sepolia thật và kiểm tra chứng nhận hiện còn hiệu lực hay đã bị thu hồi. \\
+\bottomrule
+\end{longtable}
+
+Phân tầng trên bảo đảm bên thứ ba vẫn tự kiểm chứng được tính toàn vẹn toán học và hiệu lực pháp lý của chứng nhận mà không cần truy cập trực tiếp vào bảng điểm hay hồ sơ cá nhân trong CSDL nhà trường.
+
+\subsubsection{Truy vết thiết kế xuyên suốt từ yêu cầu đến hạng mục kiểm chứng}\label{subsubsec:chap2_traceability}
+Bảng~\ref{tab:ch2-traceability} nối các yêu cầu chức năng đại diện từ Use Case, sơ đồ Class (\texttt{CL*}), cụm ERD/bảng dữ liệu (\texttt{DB*}) đến màn hình người dùng và hạng mục kiểm chứng đối ứng ở Chương~\ref{chap3_intro}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}@{}}
+\caption[Bảng truy vết từ yêu cầu, thiết kế đến màn hình và kiểm chứng]{Bảng truy vết xuyên suốt từ yêu cầu, Use Case, sơ đồ Class, ERD đến màn hình và hạng mục kiểm chứng}\label{tab:ch2-traceability}\\
+\toprule
+\textbf{Yêu cầu / UC} & \textbf{Sơ đồ Class \& module} & \textbf{Cụm ERD \& bảng chính} & \textbf{Màn hình / Giao diện} & \textbf{Hạng mục kiểm chứng (Chương~\ref{chap3_intro})} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Yêu cầu / UC} & \textbf{Sơ đồ Class \& module} & \textbf{Cụm ERD \& bảng chính} & \textbf{Màn hình / Giao diện} & \textbf{Hạng mục kiểm chứng (Chương~\ref{chap3_intro})} \\
+\midrule\endhead
+Định danh \& phân cổng đăng nhập (\texttt{UC-M01}) & \texttt{CL01}, \texttt{Identity}, \texttt{Login\allowbreak{}Portal\allowbreak{}Policy}, \texttt{Login\allowbreak{}Rate\allowbreak{}Limiter} & \texttt{DB01}: \texttt{users}, \texttt{enterprise\_\allowbreak{}memberships}, \texttt{audit\_logs} & \texttt{login.php}, \texttt{enterprise\_\allowbreak{}login.php}, \texttt{services/\allowbreak{}GoogleAuth.php} & Điều hướng phân vai; giới hạn tần suất; bảo vệ \texttt{return\_to} hợp lệ. \\
+Đợt, định mức \& phân bổ (\texttt{UC-ACA}, \texttt{UC-M04}) & \texttt{CL02}, \texttt{CL04}, \texttt{Academic}, \texttt{GaleShapley\allowbreak{}Matcher} & \texttt{DB01}, \texttt{DB02}: \texttt{registration\_\allowbreak{}rounds}, \texttt{topic\_\allowbreak{}offerings}, \texttt{registrations}, \texttt{preferences} & \texttt{admin/\allowbreak{}registration\_\allowbreak{}rounds.php}, \texttt{student/\allowbreak{}topics.php}, \texttt{student/\allowbreak{}my-\allowbreak{}registration.php} & Không \emph{blocking pair} Gale--Shapley; tách định mức theo đợt; toàn vẹn \texttt{round\_id}. \\
+Đề cương, nộp bài \& Winnowing (\texttt{UC-M06}) & \texttt{CL05}, \texttt{SubmitOutline}, \texttt{CodeIntegrity\allowbreak{}Scan}, \texttt{Copyright\allowbreak{}Service} & \texttt{DB02}, \texttt{DB03}: \texttt{registrations}, \texttt{weekly\_reports}, \texttt{submissions}, \texttt{code\_\allowbreak{}fingerprints} & \texttt{student/\allowbreak{}submissions.php}, \texttt{lecturer/\allowbreak{}submissions.php} & Khớp mã băm SHA-256 tệp nộp; chống gán điểm trùng lặp giả lập. \\
+Hội đồng \& chấm điểm QĐ~369 (\texttt{UC-M08}, \texttt{UC-M09}) & \texttt{CL06}, \texttt{CL07}, \texttt{Official\allowbreak{}GradingPolicy\allowbreak{}Qd369}, \texttt{GradeRecord} & \texttt{DB04}: \texttt{defense\_\allowbreak{}councils}, \texttt{defense\_\allowbreak{}schedules}, \texttt{grades}, \texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records} & \texttt{admin/\allowbreak{}defense.php}, \texttt{lecturer/\allowbreak{}assessment\_\allowbreak{}document.php}, \texttt{dean/\allowbreak{}appeals.php} & Khóa duyệt hội đồng; tách vai trò \texttt{secretary}/\allowbreak{}\texttt{dean}; chốt điểm \texttt{CT1}. \\
+Thực tập B2B \& phiếu ký khóa (\texttt{UC-M05}) & \texttt{CL08}, \texttt{B2BPortal\allowbreak{}Service}, \texttt{SignEnterprise\allowbreak{}Evaluation} & \texttt{DB05}: \texttt{enterprises}, \texttt{enterprise\_\allowbreak{}topics}, \texttt{enterprise\_\allowbreak{}internships}, \texttt{enterprise\_\allowbreak{}evaluations} & \texttt{enterprise/\allowbreak{}topics.php}, \texttt{enterprise/\allowbreak{}applications.php}, \texttt{enterprise/\allowbreak{}evaluations.php} & Xác nhận tiếp nhận QR; chặn vượt suất B2B; ký khóa phiếu \texttt{BM~2.6.a} chốt \texttt{CT2}. \\
+Tìm kiếm, gợi ý AI đa tầng (\texttt{UC-M11}, \texttt{UC-ENT-11}) & \texttt{CL10}, \texttt{Gemini\allowbreak{}Embedding\allowbreak{}Adapter}, \texttt{AiService}, \texttt{AITalent\allowbreak{}HunterService} & \texttt{DB02}, \texttt{DB05}, \texttt{DB07}: \texttt{topics}, \texttt{enterprise\_\allowbreak{}topics}, \texttt{ai\_suggestions}, \texttt{system\_settings} & \texttt{student/\allowbreak{}topics.php}, \texttt{admin/\allowbreak{}approve\_\allowbreak{}topics.php}, \texttt{enterprise/\allowbreak{}talent-\allowbreak{}hunter.php} & Kiểm định vector E5/Qdrant; gọi Gemini theo chính sách; tự hạ cấp \texttt{BM25}/phủ từ khóa. \\
+Hỗ trợ ra quyết định cấp khoa (\texttt{UC-M12}, \texttt{UC-DDS-\allowbreak{}01..05}) & \texttt{CL11}, \texttt{DdssService}, \texttt{Funnel/\allowbreak{}Workload}, \texttt{Council\allowbreak{}Optimizer}, \texttt{WhatIf\allowbreak{}Simulator} & \texttt{DB01}, \texttt{DB02}, \texttt{DB04}, \texttt{DB05}: \emph{read-only snapshot} + tệp cấu hình phạm vi ký số \texttt{ECDSA~P-256} & \texttt{dean/\allowbreak{}dashboard.php} (6 thẻ 0~ms), \texttt{dean/\allowbreak{}ddss-\allowbreak{}report.php}, \texttt{/api/\allowbreak{}dean/\allowbreak{}ddss\_*.php} & Chuyển 6 thẻ tức thì; trang in A4; hiệu năng co giãn \& 36 cặp cân bằng hội đồng. \\
+E-Profile, giấy giới thiệu \& hậu kiểm Sepolia (\texttt{UC-M10}, \texttt{UC-M13}, \texttt{UC-ENT-06}) & \texttt{CL09}, \texttt{CL12}, \texttt{MerkleTree}, \texttt{ProfileMerkle\allowbreak{}Snapshot\allowbreak{}Service}, \texttt{Verify\allowbreak{}FinalizedFact\allowbreak{}Proof}, \texttt{Document\allowbreak{}Verification\allowbreak{}Reference} & \texttt{DB05}, \texttt{DB06}: \texttt{academic\_\allowbreak{}credentials}, \texttt{tsa\_records}, \texttt{introduction\_\allowbreak{}letters}, \texttt{audit\_logs} & \texttt{student/\allowbreak{}e-profile.php}, \texttt{verify-\allowbreak{}academic-\allowbreak{}credential.php}, \texttt{verify-e-\allowbreak{}profile.php}, \texttt{verify-\allowbreak{}letter.php} & Chuẩn hóa JCS; chặn giả mạo; tra cứu 64-hex Zero-PII; hiệu năng Merkle/\texttt{gas} và giao dịch Sepolia thật. \\
+Đồ án tín chỉ đa học kỳ (\texttt{DB08}) & \texttt{Course}, \texttt{Course\allowbreak{}Section}, \texttt{Project\allowbreak{}Group}, \texttt{ResolveStudent\allowbreak{}Workspace}, \texttt{Course\allowbreak{}Project\allowbreak{}Assessment\allowbreak{}Workflow}, \texttt{Timestamp\allowbreak{}Course\allowbreak{}Project\allowbreak{}Artifact} & \texttt{DB08}, \texttt{DB02}, \texttt{DB04}, \texttt{DB06}: \texttt{courses}, \texttt{course\_\allowbreak{}sections}, \texttt{project\_\allowbreak{}groups}, \texttt{tsa\_\allowbreak{}records} & \texttt{admin/\allowbreak{}courses.php}, \texttt{admin/\allowbreak{}course\_\allowbreak{}sections.php}, \texttt{student/\allowbreak{}course-\allowbreak{}projects.php}, \texttt{api/\allowbreak{}student/\allowbreak{}workspace\_\allowbreak{}switch.php}, \texttt{lecturer/\allowbreak{}course\_\allowbreak{}sections.php} & Tiên quyết 2 kỳ; nhóm 1--4 SV; phân hóa 2 GV; Winnowing kế thừa; TSA \& chặn 4 cổng Sepolia; E-Profile đa kỳ. \\
+\bottomrule
+\end{longtable}
+
+Bảng~\ref{tab:ch2-traceability} hoàn tất chuỗi truy vết thiết kế của Chương~\ref{chap2_intro}, làm căn cứ đối chiếu trực tiếp cho các tình huống vận hành, thực nghiệm AI và kiểm chứng hậu kiểm được trình bày ở Chương~\ref{chap3_intro}.
+
+\section{Khảo sát - xử lý số liệu mô hình, quy trình, công cụ sử dụng}\label{sec:chap2_survey_process_tools}
+
+\subsection{Khảo sát - xử lý số liệu mô hình}\label{subsec:chap2_survey}
+
+Để xây dựng bộ dữ liệu phục vụ kiểm chứng học vụ, vận hành mô hình gợi ý AI, đánh giá các bộ tính toán của Hệ hỗ trợ ra quyết định cấp khoa (\texttt{DDSS}) và đo lường mô hình xác thực Blockchain mà không làm sai lệch số liệu thật, đề tài thực hiện thu thập từ năm nguồn khảo sát đầu vào:
+\begin{enumerate}
+    \item \textbf{Tài liệu quy chế và biểu mẫu chuẩn tại đơn vị:} Quyết định \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN} ngày \texttt{03/04/2025} cùng các văn bản đối chiếu (\texttt{339}, \texttt{336}, \texttt{345}) và biểu mẫu \texttt{BM~2.2}, \texttt{BM~2.3b}, \texttt{BM~2.4}, \texttt{BM~2.5}, \texttt{BM~2.6.a/b}, \texttt{BM21}, \texttt{BM22}, giấy giới thiệu thực tập \texttt{472/\allowbreak{}GGT-\allowbreak{}ĐHKTCN}.
+    \item \textbf{Dữ liệu hồ sơ học vụ lịch sử đa khóa (đã khử định danh):} Tập hợp bảng điểm qua nhiều khóa, phiếu chấm định dạng tài liệu văn bản (\texttt{.docx}, \texttt{.doc}) và 38~bản quét minh chứng gồm giấy giới thiệu có dấu xác nhận cùng phiếu đánh giá doanh nghiệp \texttt{BM~2.6.a}.
+    \item \textbf{Dữ liệu danh mục đề tài và kỹ năng theo chính sách RBAC:} Danh mục đề tài đồ án theo khoa/đợt, tin tuyển dụng thực tập của doanh nghiệp B2B và kỹ năng tự khai báo phục vụ kiểm tra tìm kiếm và ghép nối.
+    \item \textbf{Tệp cấu hình phạm vi ký số (\emph{Scope Registry}) và kịch bản đo kiểm DDSS:} Cặp cấu hình phạm vi -- chính sách phiên bản hóa (chuẩn hóa JSON theo \texttt{RFC~8785} và ký tách biệt bằng \texttt{ECDSA~P-256}), chuỗi bản chụp quy mô $N \in \{200;\; 1{.}000;\; 5{.}000\}$ dòng và bộ 36 kịch bản đối chứng cặp (tham số môi trường tổng hợp tại Bảng~\ref{tab:ch2-env-summary}).
+    \item \textbf{Bộ dữ liệu đối chứng hồi quy và kịch bản mô phỏng trong bộ nhớ:} Cơ sở dữ liệu đối chứng độc lập cho hai luồng tốt nghiệp và đồ án tín chỉ đa học kỳ, tập mô phỏng 50 thị trường Gale--Shapley, tập vector tổng hợp trên Qdrant và chuỗi kích thước lô Merkle ($N \in \{1;\; 10;\; 25;\; 50;\; 100;\; 250\}$).
+\end{enumerate}
+
+Quá trình chuyển hóa từ nguồn khảo sát thô thành bộ số liệu đầu vào sạch và nhất quán cho các mô hình thực nghiệm ở Chương~\ref{chap3_intro} được chuẩn hóa theo sáu chặng khép kín tại Bảng~\ref{tab:ch2-data-pipeline}, bảo đảm tuân thủ chính sách \emph{Zero-PII} và giữ nguyên vẹn cấu trúc cơ sở dữ liệu chuẩn.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.26\textwidth}@{}}
+\caption[Quy trình sáu chặng xử lý dữ liệu khảo sát thành đầu vào]{Quy trình sáu chặng xử lý dữ liệu khảo sát thành đầu vào mô hình cho thực nghiệm}\label{tab:ch2-data-pipeline}\\
+\toprule
+\textbf{Chặng xử lý} & \textbf{Dữ liệu nguồn tiếp nhận} & \textbf{Phép xử lý và quy tắc làm sạch} & \textbf{Đầu vào chuẩn hóa cho mô hình} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Chặng xử lý} & \textbf{Dữ liệu nguồn tiếp nhận} & \textbf{Phép xử lý và quy tắc làm sạch} & \textbf{Đầu vào chuẩn hóa cho mô hình} \\
+\midrule\endhead
+Kiểm toàn vẹn \& bóc tách đa định dạng & Hồ sơ học vụ lịch sử đa khóa (\texttt{.pdf}, \texttt{.docx}, \texttt{.doc}) và 38 bản quét minh chứng. & Kiểm \texttt{SHA-256} đầu vào; cách ly tệp thừa; trích xuất văn bản đa định dạng và đối chiếu trực quan 38 bản quét xác định pháp nhân, mã số thuế từ dấu xác nhận. & Bộ bản ghi chuẩn hóa gồm hồ sơ thực tập, đồ án, báo cáo và danh mục pháp nhân doanh nghiệp đã xác minh. \\
+Đối soát khóa tự nhiên \& cách ly ngoại lệ & Dữ liệu đã bóc tách và bộ ràng buộc khóa ngoại của lược đồ CSDL lõi 57 bảng. & Phân chia theo các đợt học vụ; nạp dữ liệu có kiểm tra trùng lặp (\emph{idempotent}); cách ly các phiếu xung đột hoặc thiếu định danh; ghi vết vào \texttt{audit\_logs}. & Cơ sở dữ liệu lịch sử nhất quán không bản ghi mồ côi, tách bạch hồ sơ đã chốt với hồ sơ đang xử lý. \\
+Chuẩn bị dữ liệu mô hình AI \& Qdrant & Danh mục đề tài đồ án, vị trí thực tập DN, truy vấn tìm kiếm và 50 thị trường mẫu. & Lọc phạm vi quyền trước; gọi \texttt{Data\allowbreak{}Redaction\allowbreak{}Service} khử PII cho đề tài trước khi đồng bộ vector 384d (\texttt{E5}) vào \texttt{topics\_e5\_384}, lập chỉ mục \texttt{BM25} và kích hoạt nhánh \texttt{Gemini} 768d; riêng vị trí và kỹ năng thực tập (\emph{opt-in}) nhúng \texttt{E5} 384d trực tiếp vào MySQL JSON. & Tập vector đề tài trên Qdrant, vector vị trí/kỹ năng thực tập trong MySQL, chỉ mục \texttt{BM25} và các truy vấn đo độ trễ; ghi nhận chưa có bộ nhãn đồng thuận chuyên gia. \\
+Khởi tạo tệp cấu hình phạm vi \& mô phỏng DDSS & Hồ sơ phạm vi khoa/đợt từ CSDL, chính sách quy định và kịch bản đo kiểm trong bộ nhớ. & Xuất tệp cấu hình phạm vi ký số (\emph{Scope Registry}) ngoài thư mục gốc web (\texttt{RFC~8785}, \texttt{ECDSA~P-256}); chuẩn hóa \texttt{NFC} kỹ năng tự khai báo; tạo chuỗi quy mô và 36 cặp đối chứng. & Tệp phạm vi ký số hợp lệ và bộ kịch bản chuẩn sẵn sàng đo hiệu năng/cân bằng DDSS ở Chương~\ref{chap3_intro}. \\
+Đóng gói dữ liệu mô hình Blockchain & Hồ sơ đã chốt hoàn tất từ Chặng~2 và chuỗi kích thước lô $N \in \{1;\; \dots;\; 250\}$. & Thay PII bằng mã ẩn danh hóa một chiều \texttt{HMAC-\allowbreak{}SHA-256}; chuẩn hóa \texttt{RFC~8785}; ký \texttt{Ed25519}; lập \emph{Merkle Tree}, \emph{Merkle Proof} và tạo kịch bản kiểm tra giả mạo. & Tập tải trọng Zero-PII chuẩn hóa đóng lô phục vụ neo Sepolia và kiểm thử bảo mật ở Chương~\ref{chap3_intro}. \\
+Thiết lập môi trường đối chứng hồi quy & Cơ sở dữ liệu đối chứng độc lập và hệ thống kiểm thử tự động. & Chuẩn bị môi trường cô lập để chạy kiểm thử hồi quy, kiểm thử DDSS và kiểm thử đầu-cuối (E2E) mà không tác động tới dữ liệu thật. & Môi trường thực thi cách ly bảo toàn số liệu gốc và hỗ trợ tái lập nhanh trong thực nghiệm Chương~\ref{chap3_intro}. \\
+\bottomrule
+\end{longtable}
+
+Ba giới hạn phương pháp được kiểm soát chặt trong suốt quá trình xử lý số liệu.
+Thứ nhất, các phiếu có dấu hiệu mâu thuẫn hoặc thiếu định danh người học (cũng như một số báo cáo thực tập thiếu điểm số) được cách ly ở danh mục chờ đơn vị đào tạo xác minh, tuyệt đối không tự suy diễn điểm.
+Thứ hai, do hiện chưa có bộ dữ liệu truy hồi tiếng Việt được gán nhãn đồng thuận từ chuyên gia, các chỉ số độ chính xác xếp hạng trên tập nhãn thực địa được giữ nguyên trạng thái chưa đo lường (\texttt{NOT\_MEASURED}).
+Thứ ba, mọi kết quả đo lường của phân hệ \texttt{DDSS} trên bộ kịch bản trong bộ nhớ được phân định rõ là số liệu mô phỏng kỹ thuật, tách biệt với đánh giá hiệu quả giáo dục ngoài thực tế.
+
+Về khả dụng dữ liệu, mã nguồn và khả năng tái lập thực nghiệm theo nguyên tắc FAIR và Nghị định~13/2023/NĐ-CP \cite{nd13_2023}, tài nguyên nghiên cứu được tổ chức thành bốn tuyến truy cập rõ ràng.
+Tuyến thứ nhất là \emph{tái lập tất định trong kho mã nguồn} đối với lược đồ cơ sở dữ liệu 62~bảng, kịch bản khởi tạo dữ liệu đối chứng, bộ sinh kịch bản đo kiểm DDSS và hệ thống kiểm thử tự động.
+Tuyến thứ hai là \emph{kiểm chứng công khai bất biến} đối với hợp đồng \texttt{AcademicAnchor} trên mạng thử nghiệm Ethereum Sepolia (chi tiết địa chỉ và 51 lô neo trình bày tại Bảng~\ref{tab:ch2-env-summary}).
+Tuyến thứ ba là \emph{lưu trữ kiểm soát nội bộ} đối với cơ sở dữ liệu lịch sử cùng 38 bản quét minh chứng nhằm bảo vệ PII người học, chỉ công bố thống kê tổng hợp và mã băm ẩn danh hóa một chiều \texttt{HMAC-\allowbreak{}SHA-256}.
+Tuyến thứ tư là \emph{khai báo minh bạch ranh giới chưa đo lường} đối với bộ nhãn đồng thuận chuyên gia tiếng Việt kèm công cụ chuẩn hóa quy trình thu thập nhãn trong giai đoạn tiếp theo.
+
+\subsection{Quy trình}\label{subsec:chap2_workflows}
+
+Từ ba sơ đồ Activity chi tiết ở Hình~\ref{fig:ch2-act-thesis}, Hình~\ref{fig:ch2-act-intern} và Hình~\ref{fig:ch2-act-course-project} cùng hai điểm tích hợp ở Hình~\ref{fig:ch2-ai-intern-pipeline} và Hình~\ref{fig:ch2-seq-sepolia}, có thể theo dõi đầy đủ đường đi và điều kiện chuyển trạng thái của từng hồ sơ trong cơ sở dữ liệu cùng tầng giám sát điều hành DDSS theo Bảng~\ref{tab:ch2-workflow-states} (bộ sơ đồ hoạt động con \texttt{WF01}--\texttt{WF07} đặt ở Phụ lục~\ref{app:a2_workflow}, còn ma trận kiểm thử và nhật ký thực nghiệm đối ứng nằm tại Chương~\ref{chap3_intro} và Phụ lục~\ref{app:a6_empirical}).
+
+Đối với quy trình khóa luận tốt nghiệp (Hình~\ref{fig:ch2-act-thesis}), giáo vụ và quản trị viên mở đợt trên \texttt{registration\_\allowbreak{}rounds} và gán định mức giảng viên theo đợt; giảng viên đề xuất đề tài để trưởng khoa phê duyệt trước khi công bố.
+Sinh viên sử dụng \emph{Hybrid Search} (\texttt{BM25}/Google Gemini/\texttt{E5}) để xem gợi ý tham khảo rồi đăng ký nguyện vọng hoặc nhận phân bổ qua thuật toán Gale--Shapley.
+Sau khi đăng ký được duyệt, sinh viên thực hiện giao dịch nộp đề cương đảm bảo tính nguyên tử, ghi nhật ký tuần và nộp sản phẩm cuối để giảng viên theo dõi và rà quét \texttt{SHA-256}/Winnowing.
+Tiếp đó, giáo vụ kiểm tra điều kiện bảo vệ và xếp lịch \emph{CSP} cho hội đồng (tham chiếu gợi ý phân công không xung đột từ \texttt{UC-DDS-03}), chấm điểm theo \texttt{CT1} để trưởng khoa chốt \texttt{finalized}; cuối cùng phân hệ \texttt{Trust} (Hình~\ref{fig:ch2-seq-sepolia}) ký \texttt{Ed25519} và neo \emph{Merkle Root} lên Ethereum Sepolia.
+
+Đối với quy trình đồ án tín chỉ đa học kỳ (Hình~\ref{fig:ch2-act-course-project}), quản trị viên định nghĩa danh mục học phần tiên quyết (\texttt{courses}), mở lớp học phần theo \texttt{round\_id} (\texttt{course\_sections}) kèm cấu hình tỷ trọng (\texttt{SUPERVISOR\_ONLY} hoặc \texttt{DUAL\_EXAMINER}), cờ bắt buộc đề cương (\texttt{require\_outline}) và ghi danh sinh viên không đòi hỏi điều kiện tốt nghiệp.
+Sinh viên chuyển đổi song song giữa nhiều lớp qua \emph{Workspace Switcher}, lập nhóm 1--4 thành viên (\texttt{project\_groups}, mã mời \texttt{join\_code}) hoặc kế thừa đề tài liên kỳ (\texttt{parent\_registration\_id}).
+Cơ chế \texttt{Winnowing} loại trừ bài nộp cùng nhóm và tách biệt tỷ lệ kế thừa hợp lệ (\texttt{self\_lineage\_overlap\_score}).
+Giảng viên hướng dẫn và giảng viên vấn đáp chấm độc lập rồi điều chỉnh cá nhân trong biên $[-3{,}00;\; +3{,}00]$ qua \texttt{CourseProjectGradingPolicy}; sau khi chốt điểm, \texttt{EvaluationBridge} tự động đóng dấu thời gian \texttt{RFC~3161~TSA} không chứa PII và đồng bộ lên \emph{E-Profile} đa học kỳ mà tuyệt đối không phát hành chứng chỉ tốt nghiệp hay ghi giao dịch Sepolia.
+
+Đối với quy trình thực tập doanh nghiệp (Hình~\ref{fig:ch2-act-intern}), doanh nghiệp đã xác minh công bố vị trí trên cổng B2B; sinh viên chủ động bật chia sẻ hồ sơ (\emph{opt-in}) để ứng tuyển, hoặc doanh nghiệp tìm ứng viên phù hợp qua \texttt{AI Talent Hunter} (Hình~\ref{fig:ch2-ai-intern-pipeline}).
+Sau khi đơn vị quản lý duyệt kép và cấp giấy giới thiệu kèm mã QR (\texttt{472/\allowbreak{}GGT-\allowbreak{}ĐHKTCN}), doanh nghiệp trực tiếp xác nhận tiếp nhận (\texttt{onboarded}) và cùng giảng viên phụ trách theo dõi nhật ký tuần song song.
+Kết thúc đợt, phiếu đánh giá 13 tiêu chí \texttt{BM~2.6.a/b} (\texttt{TP1}) đã khóa chữ ký của doanh nghiệp được bàn giao về nhà trường để giảng viên chấm báo cáo, tổng hợp công thức \texttt{CT2}, chốt hoàn tất và kích hoạt phát hành chứng nhận xác minh trên Sepolia.
+Song song suốt ba quy trình trên, Trưởng khoa và Quản trị viên học vụ vận hành phân hệ \texttt{M12~DDSS} hoàn toàn chỉ đọc trên \emph{read-only snapshot} để theo dõi phễu 6 cổng, tải giảng viên, rủi ro lớp tín chỉ (\texttt{CourseSectionRiskPolicy}), khoảng trống kỹ năng và mô phỏng \emph{What-If} mà không làm thay đổi trạng thái hồ sơ.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}@{}}
+\caption[Các điểm chuyển giao trạng thái và giám sát DDSS]{Các điểm chuyển giao trạng thái và giám sát DDSS trong ba quy trình nghiệp vụ}\label{tab:ch2-workflow-states}\\
+\toprule
+\textbf{Chặng xử lý} & \textbf{Đồ án KLTN \& Đồ án Tín chỉ (Hình~\ref{fig:ch2-act-thesis}, \ref{fig:ch2-act-course-project})} & \textbf{Luồng Thực tập (Hình~\ref{fig:ch2-act-intern})} & \textbf{Chuyển giao CSDL \& Giám sát DDSS} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Chặng xử lý} & \textbf{Đồ án KLTN \& Đồ án Tín chỉ (Hình~\ref{fig:ch2-act-thesis}, \ref{fig:ch2-act-course-project})} & \textbf{Luồng Thực tập (Hình~\ref{fig:ch2-act-intern})} & \textbf{Chuyển giao CSDL \& Giám sát DDSS} \\
+\midrule\endhead
+Mở đợt \& chọn hướng (AI) & Mở \texttt{round\_id} / \texttt{course\_\allowbreak{}sections} (kiểm tiên quyết), duyệt đề tài, \emph{Hybrid Search} / Gale--Shapley \& lập nhóm 1--4 SV. & Duyệt DN, mở vị trí B2B, bật \emph{opt-in} \& gợi ý \texttt{Talent Hunter} (Hình~\ref{fig:ch2-ai-intern-pipeline}). & Tách khóa \texttt{round\_id}, \texttt{section\_id}, \texttt{group\_id}, \texttt{parent\_\allowbreak{}registration\_\allowbreak{}id}; DDSS đọc phễu tuyển chọn \& khoảng trống kỹ năng. \\
+Thực hiện \& lọc trùng & Duyệt ĐK, chặn \texttt{require\_outline}, nhật ký tuần \& \texttt{Winnowing} (tách cùng nhóm / \emph{lineage}). & Duyệt kép, GGT QR, DN xác nhận \texttt{onboarded}, nhật ký tuần hai chiều. & Cập nhật \texttt{registrations}, \texttt{submissions}, băm \texttt{SHA-256}; DDSS cảnh báo mốc hạn, tải GV \& rủi ro lớp tín chỉ. \\
+Đánh giá \& chốt điểm & Hội đồng 4 vai trò \emph{CSP} (\texttt{CT1}) cho KLTN; hoặc chấm \texttt{SUPERVISOR\_\allowbreak{}ONLY}/\allowbreak{}\texttt{DUAL\_\allowbreak{}EXAMINER} $\pm 3{,}00$ cho đồ án tín chỉ. & DN ký khóa phiếu \texttt{BM~2.6.a/b} (\texttt{TP1}) $\to$ GV \& Trường chốt \texttt{CT2}. & Khóa điểm \texttt{finalized} (\texttt{GradeRecord} / \texttt{Course\allowbreak{}Project\allowbreak{}Grading\allowbreak{}Policy}); DDSS \emph{What-If} chỉ đọc. \\
+Hậu kiểm tin cậy & KLTN: \texttt{Ed25519}, Merkle, Sepolia (Hình~\ref{fig:ch2-seq-sepolia}). Đồ án tín chỉ: đóng dấu \texttt{RFC~3161~TSA} \& \emph{E-Profile} đa kỳ (không VC/Sepolia). & Xuất E-Profile thực tập, neo lô Sepolia \& kiểm tra \texttt{WebCrypto}. & Phát hành \texttt{ACTIVE}/\allowbreak{}\texttt{REVOKED}, lưu \texttt{tsa\_records} và đối chiếu \emph{Merkle Root} trên cổng công khai. \\
+\bottomrule
+\end{longtable}
+
+Bảng~\ref{tab:ch2-workflow-states} cho thấy mỗi chặng nghiệp vụ đều chốt trạng thái bằng ràng buộc quan hệ trên CSDL, trong khi tầng giám sát DDSS và tầng xác minh hậu kiểm tách hoàn toàn khỏi quyền ghi đè dữ liệu cốt lõi.
+
+\subsection{Môi trường thực nghiệm và công cụ sử dụng}\label{subsec:chap2_tools}
+
+Để bảo đảm khả năng tái lập nhất quán mà không làm rối mạch phân tích kiến trúc, toàn bộ cấu hình môi trường triển khai, vai trò các cơ sở dữ liệu cô lập, địa chỉ hợp đồng thông minh và hạt giống mô phỏng được tổng hợp tập trung tại Bảng~\ref{tab:ch2-env-summary}, tiếp theo là danh mục công cụ kỹ thuật tạo lập dữ liệu và kiểm chứng tại Bảng~\ref{tab:ch2-tools}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.68\textwidth}@{}}
+\caption[Tổng hợp môi trường triển khai và cấu hình kiểm chứng hệ thống]{Tổng hợp cấu hình môi trường triển khai, vai trò cơ sở dữ liệu cô lập và tham số kiểm chứng hệ thống}\label{tab:ch2-env-summary}\\
+\toprule
+\textbf{Thành phần môi trường} & \textbf{Cấu hình và thông số kiểm chứng} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Thành phần môi trường} & \textbf{Cấu hình và thông số kiểm chứng} \\
+\midrule\endhead
+Nền tảng ứng dụng \& CSDL & Container Docker Compose vận hành PHP~8.3 (web/CLI) và MySQL~8.4 (InnoDB, \texttt{utf8mb4\_unicode\_ci}); lược đồ cơ sở dữ liệu chuẩn hóa gồm 62~bảng, 619~cột và 121~ràng buộc khóa ngoại. \\
+Ba vai trò CSDL cô lập & (1) Kho hồ sơ lịch sử khử định danh (13~đợt học vụ, 363~hồ sơ đăng ký); (2) Cơ sở dữ liệu đối chứng độc lập cho quy trình tốt nghiệp và thực tập B2B; (3) Cơ sở dữ liệu đối chứng độc lập cho quy trình đồ án tín chỉ đa học kỳ. \\
+Tầng AI \& truy hồi vector & Dịch vụ nhúng cục bộ \texttt{intfloat/\allowbreak{}multilingual-e5-small} (384 chiều), \emph{Vector Database} Qdrant \texttt{v1.19.1} (REST cục bộ), Google Gemini API (\texttt{gemini-embedding-2} 768 chiều, \texttt{gemini-2.5/3.1-flash}) kèm tầng dự phòng \texttt{Okapi~BM25}. \\
+Tầng DDSS \& mô phỏng & Tệp cấu hình phạm vi ký số (\emph{Scope Registry}, chuẩn \texttt{RFC~8785}, ký \texttt{ECDSA~P-256}) đặt ngoài thư mục gốc web; bộ đo hiệu năng trong bộ nhớ với ba hạt giống tất định \texttt{1729}, \texttt{1730}, \texttt{1731}. \\
+Tầng Tin cậy \& Blockchain & \texttt{libsodium} (\texttt{Ed25519}), \texttt{OpenSSL} (\texttt{RFC~3161~TSA}), \texttt{Solidity \textasciicircum{}0.8.20} (\texttt{solc~0.8.37}), \texttt{Node.js~22} (\texttt{ethers~v6}), \texttt{Ganache} cục bộ và hợp đồng \texttt{AcademicAnchor.sol} trên mạng Ethereum Sepolia (\texttt{Chain~ID~11155111}, địa chỉ \texttt{0xEBb9A6CED24f1C14B07D\allowbreak{}39c6C0e6402677D188Da}, 51 lô \texttt{\#201}--\texttt{\#251}). \\
+Hạ tầng kiểm thử tự động & 55~bộ kiểm thử hợp đồng và hồi quy PHP, kiểm thử giao diện đầu-cuối Playwright (6 thẻ DDSS và đa khung nhìn tín chỉ) cùng máy chủ thư thử nghiệm Mailpit. \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}@{}}
+\caption[Danh mục công cụ xử lý dữ liệu và tạo số liệu thực nghiệm]{Danh mục công cụ kỹ thuật sử dụng trực tiếp để xử lý dữ liệu và tạo số liệu thực nghiệm}\label{tab:ch2-tools}\\
+\toprule
+\textbf{Công cụ / Thành phần} & \textbf{Phiên bản / Môi trường} & \textbf{Vai trò xử lý dữ liệu và tạo số liệu phục vụ thực nghiệm} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Công cụ / Thành phần} & \textbf{Phiên bản / Môi trường} & \textbf{Vai trò xử lý dữ liệu và tạo số liệu phục vụ thực nghiệm} \\
+\midrule\endhead
+PHP CLI, \texttt{PdfParser} \& \texttt{PhpWord} & PHP~8.3 (web/CLI) & Bóc tách hồ sơ lịch sử đa định dạng (\texttt{.pdf}, \texttt{.docx}, \texttt{.doc}), đối soát bản quét minh chứng và nạp dữ liệu có kiểm tra trùng lặp kèm kiểm toán \texttt{SHA-256} vào \texttt{audit\_logs}. \\
+Hệ quản trị CSDL MySQL (InnoDB) & MySQL~8.4 & Lưu trữ lược đồ 62 bảng (619 cột, 121 khóa ngoại), thực thi \emph{row-level locking} \texttt{FOR UPDATE}, tách biệt kho dữ liệu thật với cơ sở dữ liệu đối chứng độc lập và xuất kiểm định toàn vẹn khóa ngoại. \\
+Dịch vụ nhúng cục bộ \texttt{multilingual-\allowbreak{}e5-small} \& Google Gemini API & \texttt{e5-small} (384d), \texttt{gemini-\allowbreak{}embedding-2} (768d), \texttt{gemini-2.5/\allowbreak{}3.1-flash} & Sinh vector 384d cục bộ (cho \texttt{AI Talent Hunter} và so khớp kỹ năng \texttt{DDSS}) và vector 768d đám mây, phục vụ kiểm định hợp đồng \emph{Embedding}, làm sạch đầu ra và thử nghiệm hạ cấp \texttt{BM25}. \\
+\emph{Vector Database} Qdrant \& chỉ mục \texttt{Bm25Topic\allowbreak{}SearchIndex} & Qdrant~v1.19.1 (REST cục bộ) & Lưu tách hai tập \texttt{topics\_e5\_384} và \texttt{topics\_gemini\_768}, thực thi truy vấn \emph{ANN} và đo phân phối độ trễ lập chỉ mục/truy vấn. \\
+Bộ công cụ cấu hình \& đo kiểm DDSS & PHP~8.3 / OpenSSL \texttt{prime256v1} / \texttt{RFC~8785} & Khởi tạo, chuẩn hóa JCS và ký \texttt{ECDSA~P-256} tệp cấu hình phạm vi ký số (\emph{Scope Registry}); sinh số liệu co giãn bộ tính toán, 36 cặp đối chứng hội đồng/hướng dẫn và kiểm thử hợp đồng DDSS. \\
+\texttt{libsodium}, \texttt{OpenSSL}, \texttt{Rfc8785\allowbreak{}Canonicalizer} \& \texttt{MerkleTree} & \texttt{Ed25519}, \texttt{RFC~3161~TSA}, \texttt{RFC~8785} & Chuẩn hóa JSON Zero-PII, ký số chứng nhận, lập \emph{Merkle Tree}, tạo mẫu kiểm định chống giả mạo và đo thời gian dựng/kiểm chứng \emph{Merkle Proof}. \\
+\texttt{solc}, \texttt{Node.js} (\texttt{ethers.js}), \texttt{Ganache} \& Ethereum Sepolia & Solidity \texttt{\textasciicircum{}0.8.20} (\texttt{solc 0.8.37}), Node~22, \texttt{ethers v6}, Chain~11155111 & Biên dịch \texttt{AcademicAnchor.sol}, đo quy mô chi phí \texttt{gas} theo kích thước lô trên \texttt{Ganache} và ghi giao dịch neo \emph{Merkle Root} lên Ethereum Sepolia. \\
+Docker Compose, trình chạy kiểm thử PHP, \texttt{Playwright} \& \texttt{Mailpit} & Môi trường đối chứng độc lập \& bộ kiểm thử tự động & Thực thi chuỗi kịch bản hồi quy theo vai trò, mô phỏng Gale--Shapley, kiểm định 39 ca đồ án tín chỉ, kiểm thử giao diện \texttt{Playwright} (6 thẻ DDSS và đa khung nhìn tín chỉ) và kiểm định hàng đợi gửi thư. \\
+\bottomrule
+\end{longtable}
+
+Toàn bộ cấu hình môi trường và danh mục công cụ trên Bảng~\ref{tab:ch2-env-summary} và Bảng~\ref{tab:ch2-tools} đóng vai trò hạ tầng tạo lập dữ liệu, chạy kiểm định và ghi nhận kết quả vận hành thực tế được trình bày theo từng hành trình người dùng tại Chương~\ref{chap3_intro} và tổng hợp định lượng tại Phụ lục~\ref{app:a6_empirical}.

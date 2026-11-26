@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DDSS versioned policy admission record",
+  "description": "Status is declared metadata, not cryptographic verification. Domain admission and Agent B evidence validation are required; filenames and draft hashes do not authorize institutional policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "version",
+    "status",
+    "effective_from",
+    "effective_to",
+    "document_number",
+    "document_date",
+    "source_reference",
+    "source_document_hash",
+    "approval_reference",
+    "approval_scope",
+    "parameters",
+    "conflict_status",
+    "source_state",
+    "source_verification_reference",
+    "institutional_verification_reference"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "policy_id": {
+      "type": "string",
+      "pattern": "^POLICY-[A-Z0-9_.-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[A-Za-z0-9.]+)?$"
+    },
+    "status": {
+      "enum": [
+        "SOURCE_VERIFIED",
+        "PROJECT_APPROVED",
+        "INSTITUTIONALLY_APPROVED",
+        "PROPOSED",
+        "MISSING",
+        "CONFLICTING"
+      ]
+    },
+    "effective_from": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "effective_to": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "document_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "document_date": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "source_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_document_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "approval_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "approval_scope": {
+      "enum": [
+        "NONE",
+        "SIMULATION_ONLY",
+        "OPERATIONAL_ADVISORY"
+      ]
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "conflict_status": {
+      "enum": [
+        "NONE",
+        "UNRESOLVED",
+        "RESOLVED"
+      ]
+    },
+    "source_state": {
+      "enum": [
+        "UNVERIFIED",
+        "DRAFT_CONFIRMED",
+        "SIGNED_SOURCE_VERIFIED"
+      ]
+    },
+    "source_verification_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "institutional_verification_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "approval_notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INSTITUTIONALLY_APPROVED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_state": {
+            "const": "SIGNED_SOURCE_VERIFIED"
+          },
+          "conflict_status": {
+            "enum": [
+              "NONE",
+              "RESOLVED"
+            ]
+          },
+          "approval_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "institutional_verification_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_verification_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_document_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "document_number": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PROJECT_APPROVED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

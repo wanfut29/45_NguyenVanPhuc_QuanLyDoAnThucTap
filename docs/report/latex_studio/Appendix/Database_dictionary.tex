@@ -1,0 +1,1174 @@
+\section{Từ điển dữ liệu vật lý chuẩn hóa (62 bảng, 619 cột, 121 ràng buộc FOREIGN KEY)}\label{sec:appendix_db_dictionary}\label{app:a5_dictionary}
+
+Từ điển dữ liệu dưới đây được trích xuất tự động từ lược đồ chuẩn \texttt{database/\allowbreak{}schema\_\allowbreak{}canon\_\allowbreak{}v4.sql} (SHA-256: \texttt{44721033cfbe6dfe...\allowbreak{}bbfe45a6}), mở rộng cộng thêm từ nền V3 (57 bảng, 545 cột, 100 khóa ngoại) lên đầy đủ 62/62 bảng cơ sở, 619/619 cột và 121 ràng buộc \texttt{FOREIGN KEY} vật lý (gồm 118 khóa ngoại đơn cột hiển thị trực tiếp ở cột Tham chiếu FK và 3 khóa ngoại tổ hợp theo đợt ở các bảng \texttt{defenses} và \texttt{registrations}; 62/62 bảng đều tham gia liên kết quan hệ, 0 bảng cô lập). Về ký hiệu khóa trong cột \textbf{Khóa}: \texttt{PK} là khóa chính, \texttt{UQ} là ràng buộc duy nhất đơn cột, còn \texttt{UQ(k)} biểu thị cột là thành phần của khóa duy nhất tổ hợp nhiều cột (chi tiết danh mục 14 khóa \texttt{UQ(k)} trên 13 bảng, 2 cột sinh ảo \texttt{GENERATED ALWAYS AS (...) VIRTUAL} tại \texttt{project\_\allowbreak{}group\_\allowbreak{}members.\allowbreak{}active\_\allowbreak{}member\_\allowbreak{}guard} và \texttt{registrations.\allowbreak{}active\_\allowbreak{}section\_\allowbreak{}student\_\allowbreak{}guard}, cùng đầy đủ 20 ràng buộc \texttt{CHECK} vật lý được tổng hợp tại Mục~\ref{sec:db_constraints_summary}). Toàn bộ giá trị kiểu \texttt{enum(...)} được liệt kê đầy đủ theo định nghĩa SQL gốc.
+
+\subsection{Bảng \texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{academic\_assessment\_records}]{Cấu trúc vật lý bảng \texttt{academic\_assessment\_records}}\label{tab:db_academic_assessment_records}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{registrations.\allowbreak{}id} \\
+\texttt{actor\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{users.\allowbreak{}id} \\
+\texttt{kind} & \texttt{varchar(40)} & NO & \texttt{(none)} & UQ(k) & -- \\
+\texttt{assessor\_\allowbreak{}role} & \texttt{varchar(30)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{policy\_\allowbreak{}version} & \texttt{varchar(80)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{version} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & -- \\
+\texttt{state} & \texttt{enum('SUBMITTED',\allowbreak{}'APPROVED')} & NO & \texttt{(none)} & -- & -- \\
+\texttt{content} & \texttt{json} & NO & \texttt{(none)} & -- & -- \\
+\texttt{content\_\allowbreak{}hash} & \texttt{char(64)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{submitted\_\allowbreak{}at} & \texttt{datetime} & NO & \texttt{(none)} & -- & -- \\
+\texttt{approved\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{approved\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{academic\_\allowbreak{}credentials} (Trust/Security)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{academic\_credentials}]{Cấu trúc vật lý bảng \texttt{academic\_credentials}}\label{tab:db_academic_credentials}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{registrations.\allowbreak{}id} \\
+\texttt{version} & \texttt{int} & NO & \texttt{'1'} & UQ(k) & -- \\
+\texttt{status} & \texttt{enum('NOT\_\allowbreak{}ELIGIBLE',\allowbreak{}'BUILDING',\allowbreak{}'GRADUATION\_\allowbreak{}CONFIRMED',\allowbreak{}'ISSUED',\allowbreak{}'ACTIVE')} & NO & \texttt{(none)} & -- & -- \\
+\texttt{confirmed\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{confirmed\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{issued\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{issued\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{activated\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{activated\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{verification\_\allowbreak{}id} & \texttt{char(64)} & YES & \texttt{NULL} & UQ & -- \\
+\texttt{snapshot} & \texttt{json} & YES & \texttt{NULL} & -- & -- \\
+\texttt{snapshot\_\allowbreak{}hash} & \texttt{char(64)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{signature} & \texttt{json} & YES & \texttt{NULL} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{datetime} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{ai\_\allowbreak{}feedbacks} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{ai\_feedbacks}]{Cấu trúc vật lý bảng \texttt{ai\_feedbacks}}\label{tab:db_ai_feedbacks}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{topic\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{topics.\allowbreak{}id} \\
+\texttt{prompt\_\allowbreak{}text} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{is\_\allowbreak{}relevant} & \texttt{tinyint(1)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{ai\_\allowbreak{}suggestions} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{ai\_suggestions}]{Cấu trúc vật lý bảng \texttt{ai\_suggestions}}\label{tab:db_ai_suggestions}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{topic\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{topics.\allowbreak{}id} \\
+\texttt{similarity\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}3)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{match\_\allowbreak{}reason} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{announcements} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{announcements}]{Cấu trúc vật lý bảng \texttt{announcements}}\label{tab:db_announcements}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{title} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{content} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{deleted\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{audit\_\allowbreak{}logs} (Trust/Security)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{audit\_logs}]{Cấu trúc vật lý bảng \texttt{audit\_logs}}\label{tab:db_audit_logs}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{user\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{action} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{entity\_\allowbreak{}type} & \texttt{varchar(100)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{entity\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & -- \\
+\texttt{old\_\allowbreak{}value} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{new\_\allowbreak{}value} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{ip\_\allowbreak{}address} & \texttt{varchar(45)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{background\_\allowbreak{}jobs} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{background\_jobs}]{Cấu trúc vật lý bảng \texttt{background\_jobs}}\label{tab:db_background_jobs}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{job\_\allowbreak{}type} & \texttt{varchar(50)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{payload} & \texttt{longtext} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'processing',\allowbreak{}'completed',\allowbreak{}'failed')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{error\_\allowbreak{}message} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{attempts} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\texttt{available\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{updated\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{triggered\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{cancel\_\allowbreak{}requests} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{cancel\_requests}]{Cấu trúc vật lý bảng \texttt{cancel\_requests}}\label{tab:db_cancel_requests}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{reason} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{code\_\allowbreak{}fingerprints} (Submission)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{code\_fingerprints}]{Cấu trúc vật lý bảng \texttt{code\_fingerprints}}\label{tab:db_code_fingerprints}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{submission\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{submissions.\allowbreak{}id} \\
+\texttt{fingerprint} & \texttt{bigint unsigned} & NO & \texttt{(none)} & -- & -- \\
+\texttt{file\_\allowbreak{}name} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{copyright\_\allowbreak{}ledger} (Trust/Security)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{copyright\_ledger}]{Cấu trúc vật lý bảng \texttt{copyright\_ledger}}\label{tab:db_copyright_ledger}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{submission\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{submissions.\allowbreak{}id} \\
+\texttt{file\_\allowbreak{}hash} & \texttt{varchar(64)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{digital\_\allowbreak{}signature} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{tsa\_\allowbreak{}token} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{council\_\allowbreak{}assignments} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{council\_assignments}]{Cấu trúc vật lý bảng \texttt{council\_assignments}}\label{tab:db_council_assignments}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{council\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{councils.\allowbreak{}id} \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{time\_\allowbreak{}slot} & \texttt{time} & NO & \texttt{(none)} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{council\_\allowbreak{}members} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{council\_members}]{Cấu trúc vật lý bảng \texttt{council\_members}}\label{tab:db_council_members}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{council\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{defense\_\allowbreak{}councils.\allowbreak{}id} \\
+\texttt{lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{users.\allowbreak{}id} \\
+\texttt{role} & \texttt{enum('Chủ tịch',\allowbreak{}'Phó chủ tịch',\allowbreak{}'Thư ký',\allowbreak{}'Thành viên')} & NO & \texttt{(none)} & -- & -- \\
+\texttt{role\_\allowbreak{}in\_\allowbreak{}council} & \texttt{enum('president',\allowbreak{}'secretary',\allowbreak{}'examiner',\allowbreak{}'supervisor',\allowbreak{}'member')} & NO & \texttt{(none)} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{councils} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{councils}]{Cấu trúc vật lý bảng \texttt{councils}}\label{tab:db_councils}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{name} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{room} & \texttt{varchar(100)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{defense\_\allowbreak{}date} & \texttt{date} & NO & \texttt{(none)} & -- & -- \\
+\texttt{session} & \texttt{enum('morning',\allowbreak{}'afternoon')} & YES & \texttt{NULL} & -- & -- \\
+\texttt{location} & \texttt{varchar(100)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('draft',\allowbreak{}'scheduled',\allowbreak{}'completed')} & YES & \texttt{'draft'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{course\_\allowbreak{}section\_\allowbreak{}enrollments} (Course Projects (V4))}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{course\_section\_enrollments}]{Cấu trúc vật lý bảng \texttt{course\_section\_enrollments}}\label{tab:db_course_section_enrollments}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{section\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{course\_\allowbreak{}sections.\allowbreak{}id} \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{users.\allowbreak{}id} \\
+\texttt{status} & \texttt{enum('enrolled',\allowbreak{}'dropped',\allowbreak{}'completed')} & NO & \texttt{'enrolled'} & -- & -- \\
+\texttt{enrolled\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{enrolled\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{course\_\allowbreak{}sections} (Course Projects (V4))}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{course\_sections}]{Cấu trúc vật lý bảng \texttt{course\_sections}}\label{tab:db_course_sections}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{course\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{courses.\allowbreak{}id} \\
+\texttt{round\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{registration\_\allowbreak{}rounds.\allowbreak{}id} \\
+\texttt{section\_\allowbreak{}code} & \texttt{varchar(64)} & NO & \texttt{(none)} & UQ(k) & -- \\
+\texttt{lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{examiner\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{grading\_\allowbreak{}mode} & \texttt{enum('SUPERVISOR\_\allowbreak{}ONLY',\allowbreak{}'DUAL\_\allowbreak{}EXAMINER')} & NO & \texttt{'SUPERVISOR\_\allowbreak{}ONLY'} & -- & -- \\
+\texttt{supervisor\_\allowbreak{}weight} & \texttt{decimal(4,\allowbreak{}2)} & NO & \texttt{'1.\allowbreak{}00'} & -- & -- \\
+\texttt{examiner\_\allowbreak{}weight} & \texttt{decimal(4,\allowbreak{}2)} & NO & \texttt{'0.\allowbreak{}00'} & -- & -- \\
+\texttt{min\_\allowbreak{}team\_\allowbreak{}size} & \texttt{tinyint unsigned} & NO & \texttt{'1'} & -- & -- \\
+\texttt{max\_\allowbreak{}team\_\allowbreak{}size} & \texttt{tinyint unsigned} & NO & \texttt{'4'} & -- & -- \\
+\texttt{max\_\allowbreak{}students} & \texttt{smallint unsigned} & NO & \texttt{'60'} & -- & -- \\
+\texttt{max\_\allowbreak{}groups} & \texttt{smallint unsigned} & NO & \texttt{'20'} & -- & -- \\
+\texttt{require\_\allowbreak{}outline} & \texttt{tinyint(1)} & NO & \texttt{'0'} & -- & -- \\
+\texttt{allow\_\allowbreak{}lineage\_\allowbreak{}inheritance} & \texttt{tinyint(1)} & NO & \texttt{'1'} & -- & -- \\
+\texttt{enroll\_\allowbreak{}open\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{enroll\_\allowbreak{}close\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{status} & \texttt{enum('draft',\allowbreak{}'open',\allowbreak{}'in\_\allowbreak{}progress',\allowbreak{}'closed',\allowbreak{}'archived')} & NO & \texttt{'open'} & -- & -- \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{updated\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{deleted\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{courses} (Course Projects (V4))}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{courses}]{Cấu trúc vật lý bảng \texttt{courses}}\label{tab:db_courses}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{course\_\allowbreak{}code} & \texttt{varchar(32)} & NO & \texttt{(none)} & UQ & -- \\
+\texttt{course\_\allowbreak{}name} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{department} & \texttt{varchar(100)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{credits} & \texttt{tinyint unsigned} & NO & \texttt{'3'} & -- & -- \\
+\texttt{sequence\_\allowbreak{}order} & \texttt{tinyint unsigned} & NO & \texttt{'1'} & -- & -- \\
+\texttt{prerequisite\_\allowbreak{}course\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{courses.\allowbreak{}id} \\
+\texttt{default\_\allowbreak{}grading\_\allowbreak{}mode} & \texttt{enum('SUPERVISOR\_\allowbreak{}ONLY',\allowbreak{}'DUAL\_\allowbreak{}EXAMINER')} & NO & \texttt{'SUPERVISOR\_\allowbreak{}ONLY'} & -- & -- \\
+\texttt{default\_\allowbreak{}min\_\allowbreak{}team\_\allowbreak{}size} & \texttt{tinyint unsigned} & NO & \texttt{'1'} & -- & -- \\
+\texttt{default\_\allowbreak{}max\_\allowbreak{}team\_\allowbreak{}size} & \texttt{tinyint unsigned} & NO & \texttt{'4'} & -- & -- \\
+\texttt{description} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{is\_\allowbreak{}active} & \texttt{tinyint(1)} & NO & \texttt{'1'} & -- & -- \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{updated\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{deleted\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{defense\_\allowbreak{}council\_\allowbreak{}members} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{defense\_council\_members}]{Cấu trúc vật lý bảng \texttt{defense\_council\_members}}\label{tab:db_defense_council_members}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{defense\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & PK & \texttt{defenses.\allowbreak{}id} \\
+\texttt{lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & PK & \texttt{users.\allowbreak{}id} \\
+\texttt{council\_\allowbreak{}role} & \texttt{enum('Chủ tịch',\allowbreak{}'Thư ký',\allowbreak{}'Phản biện',\allowbreak{}'Ủy viên')} & NO & \texttt{(none)} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{defense\_\allowbreak{}councils} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{defense\_councils}]{Cấu trúc vật lý bảng \texttt{defense\_councils}}\label{tab:db_defense_councils}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK,\allowbreak{} UQ(k) & -- \\
+\texttt{council\_\allowbreak{}name} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{program\_\allowbreak{}type} & \texttt{enum('standard',\allowbreak{}'high\_\allowbreak{}quality')} & NO & \texttt{(none)} & -- & -- \\
+\texttt{defense\_\allowbreak{}date} & \texttt{date} & NO & \texttt{(none)} & -- & -- \\
+\texttt{session} & \texttt{enum('morning',\allowbreak{}'afternoon')} & YES & \texttt{NULL} & -- & -- \\
+\texttt{time\_\allowbreak{}slot} & \texttt{varchar(50)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{room} & \texttt{varchar(100)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('scheduled',\allowbreak{}'completed',\allowbreak{}'cancelled')} & YES & \texttt{'scheduled'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{round\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & UQ(k) & \texttt{registration\_\allowbreak{}rounds.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{defense\_\allowbreak{}schedules} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{defense\_schedules}]{Cấu trúc vật lý bảng \texttt{defense\_schedules}}\label{tab:db_defense_schedules}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{defense\_\allowbreak{}date} & \texttt{datetime} & NO & \texttt{(none)} & -- & -- \\
+\texttt{location} & \texttt{varchar(100)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{council\_\allowbreak{}members} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{defenses} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{defenses}]{Cấu trúc vật lý bảng \texttt{defenses}}\label{tab:db_defenses}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{council\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{defense\_\allowbreak{}councils.\allowbreak{}id} \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{defense\_\allowbreak{}date} & \texttt{datetime} & NO & \texttt{(none)} & -- & -- \\
+\texttt{location} & \texttt{varchar(150)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('scheduled',\allowbreak{}'completed',\allowbreak{}'cancelled')} & YES & \texttt{'scheduled'} & -- & -- \\
+\texttt{deleted\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{dean\_\allowbreak{}approval\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{dean\_\allowbreak{}signature\_\allowbreak{}token} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{approved\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{start\_\allowbreak{}time} & \texttt{time} & YES & \texttt{NULL} & -- & -- \\
+\texttt{end\_\allowbreak{}time} & \texttt{time} & YES & \texttt{NULL} & -- & -- \\
+\texttt{round\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{document\_\allowbreak{}signatures} (Trust/Security)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{document\_signatures}]{Cấu trúc vật lý bảng \texttt{document\_signatures}}\label{tab:db_document_signatures}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{document\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{documents.\allowbreak{}id} \\
+\texttt{user\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{role} & \texttt{varchar(50)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{signature\_\allowbreak{}img\_\allowbreak{}path} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{step\_\allowbreak{}order} & \texttt{tinyint} & NO & \texttt{(none)} & -- & -- \\
+\texttt{previous\_\allowbreak{}hash} & \texttt{varchar(64)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{file\_\allowbreak{}hash} & \texttt{varchar(64)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{signed\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{document\_\allowbreak{}templates} (Trust/Security)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{document\_templates}]{Cấu trúc vật lý bảng \texttt{document\_templates}}\label{tab:db_document_templates}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{template\_\allowbreak{}name} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{html\_\allowbreak{}content} & \texttt{longtext} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{documents} (Submission)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{documents}]{Cấu trúc vật lý bảng \texttt{documents}}\label{tab:db_documents}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{title} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{content} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{html\_\allowbreak{}content} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('draft',\allowbreak{}'waiting\_\allowbreak{}signer\_\allowbreak{}1',\allowbreak{}'waiting\_\allowbreak{}signer\_\allowbreak{}2',\allowbreak{}'finalized',\allowbreak{}'completed')} & YES & \texttt{'draft'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{updated\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{template\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{document\_\allowbreak{}templates.\allowbreak{}id} \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{enterprise\_\allowbreak{}evaluations} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{enterprise\_evaluations}]{Cấu trúc vật lý bảng \texttt{enterprise\_evaluations}}\label{tab:db_enterprise_evaluations}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{internship\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprise\_\allowbreak{}internships.\allowbreak{}id} \\
+\texttt{score\_\allowbreak{}json} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{criteria\_\allowbreak{}1} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}2} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}3} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}4} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}5} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}6} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}7} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}8} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}9} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}10} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}11} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}12} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{criteria\_\allowbreak{}13} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{total\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{enterprise\_\allowbreak{}internships} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{enterprise\_internships}]{Cấu trúc vật lý bảng \texttt{enterprise\_internships}}\label{tab:db_enterprise_internships}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{enterprise\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprises.\allowbreak{}id} \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{topic\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{enterprise\_\allowbreak{}topics.\allowbreak{}id} \\
+\texttt{score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{digital\_\allowbreak{}signature\_\allowbreak{}hash} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{status} & \texttt{enum('ongoing',\allowbreak{}'completed',\allowbreak{}'revoked',\allowbreak{}'suspended',\allowbreak{}'approved')} & YES & \texttt{'ongoing'} & -- & -- \\
+\texttt{signed\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{is\_\allowbreak{}locked} & \texttt{tinyint(1)} & YES & \texttt{'0'} & -- & -- \\
+\texttt{digital\_\allowbreak{}signature} & \texttt{varchar(256)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{penalty\_\allowbreak{}level} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\texttt{grading\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'finalized',\allowbreak{}'flagged')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{tp3\_\allowbreak{}proof\_\allowbreak{}url} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{tp3\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & NO & \texttt{'pending'} & -- & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & UQ & \texttt{registrations.\allowbreak{}id} \\
+\texttt{application\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & UQ & \texttt{topic\_\allowbreak{}applications.\allowbreak{}id} \\
+\texttt{start\_\allowbreak{}date} & \texttt{date} & YES & \texttt{NULL} & -- & -- \\
+\texttt{end\_\allowbreak{}date} & \texttt{date} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{enterprise\_\allowbreak{}memberships} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.215\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{enterprise\_memberships}]{Cấu trúc vật lý bảng \texttt{enterprise\_memberships}}\label{tab:db_enterprise_memberships}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{account\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{users.\allowbreak{}id} \\
+\texttt{enterprise\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{enterprises.\allowbreak{}id} \\
+\texttt{membership\_\allowbreak{}role} & \texttt{enum(\allowbreak{}'REPRESENTATIVE')} & NO & \texttt{'REPRESENTATIVE'} & -- & -- \\
+\texttt{status} & \texttt{enum('active',\allowbreak{}'inactive')} & NO & \texttt{'active'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{datetime} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{enterprise\_\allowbreak{}reviews} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{enterprise\_reviews}]{Cấu trúc vật lý bảng \texttt{enterprise\_reviews}}\label{tab:db_enterprise_reviews}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{enterprise\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprises.\allowbreak{}id} \\
+\texttt{rating} & \texttt{tinyint} & YES & \texttt{NULL} & -- & -- \\
+\texttt{reason\_\allowbreak{}type} & \texttt{enum('NOT\_\allowbreak{}MATCH\_\allowbreak{}MAJOR',\allowbreak{}'TOXIC\_\allowbreak{}ENVIRONMENT',\allowbreak{}'PERSONAL',\allowbreak{}'GOOD\_\allowbreak{}EXPERIENCE')} & YES & \texttt{NULL} & -- & -- \\
+\texttt{comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{enterprise\_\allowbreak{}topics} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{enterprise\_topics}]{Cấu trúc vật lý bảng \texttt{enterprise\_topics}}\label{tab:db_enterprise_topics}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{enterprise\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprises.\allowbreak{}id} \\
+\texttt{title} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{description} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{skill\_\allowbreak{}requirements} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{budget\_\allowbreak{}sponsored} & \texttt{decimal(15,\allowbreak{}2)} & YES & \texttt{'0.\allowbreak{}00'} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'active',\allowbreak{}'closed')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{skills\_\allowbreak{}vector} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{audit\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{audit\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{commitment\_\allowbreak{}hash} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{enterprise\_\allowbreak{}weekly\_\allowbreak{}reports} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{enterprise\_weekly\_reports}]{Cấu trúc vật lý bảng \texttt{enterprise\_weekly\_reports}}\label{tab:db_enterprise_weekly_reports}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{internship\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{enterprise\_\allowbreak{}internships.\allowbreak{}id} \\
+\texttt{week\_\allowbreak{}number} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & -- \\
+\texttt{report\_\allowbreak{}paper} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{report\_\allowbreak{}product} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{file\_\allowbreak{}path} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{lecturer\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{company\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'revision\_\allowbreak{}required')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}score} & \texttt{float} & YES & \texttt{NULL} & -- & -- \\
+\texttt{integrity\_\allowbreak{}report\_\allowbreak{}url} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{enterprise\_\allowbreak{}verified\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'verified',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{enterprise\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{verified\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{enterprises} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{enterprises}]{Cấu trúc vật lý bảng \texttt{enterprises}}\label{tab:db_enterprises}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{name} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{full\_\allowbreak{}name\_\allowbreak{}vn} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{tax\_\allowbreak{}code} & \texttt{varchar(50)} & NO & \texttt{(none)} & UQ & -- \\
+\texttt{website\_\allowbreak{}url} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{email} & \texttt{varchar(255)} & NO & \texttt{(none)} & UQ & -- \\
+\texttt{representative\_\allowbreak{}name} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{rep\_\allowbreak{}position} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{rep\_\allowbreak{}phone} & \texttt{varchar(20)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{address} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('active',\allowbreak{}'inactive')} & YES & \texttt{'active'} & -- & -- \\
+\texttt{max\_\allowbreak{}letters} & \texttt{int} & YES & \texttt{'5'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{trust\_\allowbreak{}score} & \texttt{decimal(3,\allowbreak{}2)} & YES & \texttt{'5.\allowbreak{}00'} & -- & -- \\
+\texttt{is\_\allowbreak{}verified} & \texttt{tinyint(1)} & YES & \texttt{'0'} & -- & -- \\
+\texttt{license\_\allowbreak{}path} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{seal\_\allowbreak{}image\_\allowbreak{}path} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{exception\_\allowbreak{}requests} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{exception\_requests}]{Cấu trúc vật lý bảng \texttt{exception\_requests}}\label{tab:db_exception_requests}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{reason} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{proof\_\allowbreak{}file} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{exit\_\allowbreak{}interviews} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{exit\_interviews}]{Cấu trúc vật lý bảng \texttt{exit\_interviews}}\label{tab:db_exit_interviews}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{enterprise\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprises.\allowbreak{}id} \\
+\texttt{internship\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprise\_\allowbreak{}internships.\allowbreak{}id} \\
+\texttt{reason\_\allowbreak{}type} & \texttt{enum('NOT\_\allowbreak{}MATCH\_\allowbreak{}MAJOR',\allowbreak{}'TOXIC\_\allowbreak{}ENVIRONMENT',\allowbreak{}'PERSONAL')} & NO & \texttt{(none)} & -- & -- \\
+\texttt{detail\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{grade\_\allowbreak{}appeals} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{grade\_appeals}]{Cấu trúc vật lý bảng \texttt{grade\_appeals}}\label{tab:db_grade_appeals}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{reason} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{dean\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{grades} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{grades}]{Cấu trúc vật lý bảng \texttt{grades}}\label{tab:db_grades}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{type} & \texttt{enum('thesis',\allowbreak{}'internship',\allowbreak{}'b2b',\allowbreak{}'course\_\allowbreak{}project')} & NO & \texttt{'thesis'} & -- & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ & \texttt{registrations.\allowbreak{}id} \\
+\texttt{tp1\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{tp2\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{tp3\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{tp4\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{pre\_\allowbreak{}defense\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{supervisor\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{examiner\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{council\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{final\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{group\_\allowbreak{}base\_\allowbreak{}score} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{individual\_\allowbreak{}adjustment} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{grading\_\allowbreak{}mode} & \texttt{enum('SUPERVISOR\_\allowbreak{}ONLY',\allowbreak{}'DUAL\_\allowbreak{}EXAMINER',\allowbreak{}'COUNCIL\_\allowbreak{}QD369')} & YES & \texttt{NULL} & -- & -- \\
+\texttt{council\_\allowbreak{}remark} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{tp3\_\allowbreak{}proof\_\allowbreak{}url} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{score\_\allowbreak{}1} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{score\_\allowbreak{}2} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{score\_\allowbreak{}3} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{internship\_\allowbreak{}placements} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{internship\_placements}]{Cấu trúc vật lý bảng \texttt{internship\_placements}}\label{tab:db_internship_placements}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{enterprise\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprises.\allowbreak{}id} \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{digital\_\allowbreak{}signature} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{signed\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'accepted',\allowbreak{}'completed')} & YES & \texttt{'pending'} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{introduction\_\allowbreak{}letters} (Enterprise)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{introduction\_letters}]{Cấu trúc vật lý bảng \texttt{introduction\_letters}}\label{tab:db_introduction_letters}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{qr\_\allowbreak{}token} & \texttt{varchar(64)} & YES & \texttt{NULL} & UQ & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{enterprise\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprises.\allowbreak{}id} \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{topic\_\allowbreak{}application\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{topic\_\allowbreak{}applications.\allowbreak{}id} \\
+\texttt{batch\_\allowbreak{}number} & \texttt{varchar(50)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'issued',\allowbreak{}'canceled',\allowbreak{}'lost')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{reason\_\allowbreak{}for\_\allowbreak{}status} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{issued\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{updated\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{sla\_\allowbreak{}deadline} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{onboarded\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{onboarded\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'onboarded')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{acceptance\_\allowbreak{}form\_\allowbreak{}pdf} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{jobs} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{jobs}]{Cấu trúc vật lý bảng \texttt{jobs}}\label{tab:db_jobs}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{queue} & \texttt{varchar(255)} & YES & \texttt{'default'} & -- & -- \\
+\texttt{payload} & \texttt{longtext} & NO & \texttt{(none)} & -- & -- \\
+\texttt{attempts} & \texttt{tinyint} & YES & \texttt{'0'} & -- & -- \\
+\texttt{reserved\_\allowbreak{}at} & \texttt{int} & YES & \texttt{NULL} & -- & -- \\
+\texttt{available\_\allowbreak{}at} & \texttt{int} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{int} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{mail\_\allowbreak{}queue} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{mail\_queue}]{Cấu trúc vật lý bảng \texttt{mail\_queue}}\label{tab:db_mail_queue}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{recipient\_\allowbreak{}email} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{subject} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{body} & \texttt{longtext} & NO & \texttt{(none)} & -- & -- \\
+\texttt{priority} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'sending',\allowbreak{}'sent',\allowbreak{}'failed')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{attempts} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\texttt{error\_\allowbreak{}message} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{sent\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{user\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{notifications} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{notifications}]{Cấu trúc vật lý bảng \texttt{notifications}}\label{tab:db_notifications}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{user\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{title} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{message} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{type} & \texttt{enum('success',\allowbreak{}'warning',\allowbreak{}'info',\allowbreak{}'error')} & YES & \texttt{'info'} & -- & -- \\
+\texttt{link} & \texttt{varchar(255)} & YES & \texttt{'\#'} & -- & -- \\
+\texttt{is\_\allowbreak{}read} & \texttt{tinyint(1)} & YES & \texttt{'0'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{password\_\allowbreak{}resets} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{password\_resets}]{Cấu trúc vật lý bảng \texttt{password\_resets}}\label{tab:db_password_resets}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{email} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{token} & \texttt{varchar(64)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{expires\_\allowbreak{}at} & \texttt{datetime} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{user\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{plagiarism\_\allowbreak{}scans} (Submission)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{plagiarism\_scans}]{Cấu trúc vật lý bảng \texttt{plagiarism\_scans}}\label{tab:db_plagiarism_scans}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{file\_\allowbreak{}path} & \texttt{varchar(512)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{similarity\_\allowbreak{}score} & \texttt{decimal(5,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{report\_\allowbreak{}summary} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{scanned\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{preferences} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{preferences}]{Cấu trúc vật lý bảng \texttt{preferences}}\label{tab:db_preferences}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{user\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{target\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & -- \\
+\texttt{preference\_\allowbreak{}type} & \texttt{enum('student\_\allowbreak{}to\_\allowbreak{}topic',\allowbreak{}'lecturer\_\allowbreak{}to\_\allowbreak{}student')} & NO & \texttt{(none)} & -- & -- \\
+\texttt{priority} & \texttt{int} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{project\_\allowbreak{}group\_\allowbreak{}members} (Course Projects (V4))}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{project\_group\_members}]{Cấu trúc vật lý bảng \texttt{project\_group\_members}}\label{tab:db_project_group_members}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{group\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{project\_\allowbreak{}groups.\allowbreak{}id} \\
+\texttt{section\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{course\_\allowbreak{}sections.\allowbreak{}id} \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{users.\allowbreak{}id} \\
+\texttt{role} & \texttt{enum('leader',\allowbreak{}'member')} & NO & \texttt{'member'} & -- & -- \\
+\texttt{contribution\_\allowbreak{}weight} & \texttt{decimal(5,\allowbreak{}2)} & NO & \texttt{'100.\allowbreak{}00'} & -- & -- \\
+\texttt{status} & \texttt{enum('active',\allowbreak{}'left',\allowbreak{}'removed')} & NO & \texttt{'active'} & -- & -- \\
+\texttt{active\_\allowbreak{}member\_\allowbreak{}guard} & \texttt{varchar(64)} & YES & \texttt{GENERATED VIRTUAL} & UQ & -- \\
+\texttt{joined\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{left\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{project\_\allowbreak{}groups} (Course Projects (V4))}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{project\_groups}]{Cấu trúc vật lý bảng \texttt{project\_groups}}\label{tab:db_project_groups}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{section\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{course\_\allowbreak{}sections.\allowbreak{}id} \\
+\texttt{group\_\allowbreak{}code} & \texttt{varchar(32)} & NO & \texttt{(none)} & UQ(k) & -- \\
+\texttt{group\_\allowbreak{}name} & \texttt{varchar(150)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{join\_\allowbreak{}code} & \texttt{varchar(16)} & NO & \texttt{(none)} & UQ(k) & -- \\
+\texttt{leader\_\allowbreak{}student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{topic\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{topics.\allowbreak{}id} \\
+\texttt{max\_\allowbreak{}members} & \texttt{tinyint unsigned} & NO & \texttt{'4'} & -- & -- \\
+\texttt{status} & \texttt{enum('forming',\allowbreak{}'locked',\allowbreak{}'completed',\allowbreak{}'dissolved')} & NO & \texttt{'forming'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{updated\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{registration\_\allowbreak{}rounds} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{registration\_rounds}]{Cấu trúc vật lý bảng \texttt{registration\_rounds}}\label{tab:db_registration_rounds}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{semester} & \texttt{varchar(50)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{academic\_\allowbreak{}year} & \texttt{varchar(50)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{start\_\allowbreak{}date} & \texttt{datetime} & NO & \texttt{(none)} & -- & -- \\
+\texttt{end\_\allowbreak{}date} & \texttt{datetime} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('open',\allowbreak{}'closed')} & YES & \texttt{'open'} & -- & -- \\
+\texttt{research\_\allowbreak{}directions} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{quotas} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{supervisors} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{supplemental\_\allowbreak{}info} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{created\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{registrations} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{registrations}]{Cấu trúc vật lý bảng \texttt{registrations}}\label{tab:db_registrations}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK,\allowbreak{} UQ(k) & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{topic\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{topics.\allowbreak{}id} \\
+\texttt{outline\_\allowbreak{}file} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected',\allowbreak{}'cancelled',\allowbreak{}'in\_\allowbreak{}progress',\allowbreak{}'completed')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{outline\_\allowbreak{}status} & \texttt{enum('none',\allowbreak{}'pending',\allowbreak{}'submitted',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'none'} & -- & -- \\
+\texttt{rejection\_\allowbreak{}reason} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{registration\_\allowbreak{}date} & \texttt{datetime} & YES & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{start\_\allowbreak{}date} & \texttt{date} & YES & \texttt{NULL} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}score} & \texttt{float} & YES & \texttt{NULL} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}status} & \texttt{varchar(20)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}report} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{outline\_\allowbreak{}vector} & \texttt{mediumtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{outline\_\allowbreak{}content\_\allowbreak{}hash} & \texttt{varchar(64)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{eligible\_\allowbreak{}for\_\allowbreak{}defense} & \texttt{tinyint(1)} & YES & \texttt{'0'} & -- & -- \\
+\texttt{resolution\_\allowbreak{}file} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{secretary\_\allowbreak{}review\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{final\_\allowbreak{}submission\_\allowbreak{}status} & \texttt{enum('none',\allowbreak{}'submitted',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'none'} & -- & -- \\
+\texttt{approved\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{final\_\allowbreak{}hard\_\allowbreak{}copy\_\allowbreak{}count} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\texttt{final\_\allowbreak{}soft\_\allowbreak{}copy\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'submitted',\allowbreak{}'verified')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{binding\_\allowbreak{}color} & \texttt{enum('blue',\allowbreak{}'green')} & YES & \texttt{NULL} & -- & -- \\
+\texttt{penalty\_\allowbreak{}level} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\texttt{grading\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'finalized',\allowbreak{}'flagged')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{tp3\_\allowbreak{}proof\_\allowbreak{}url} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{tp3\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & NO & \texttt{'pending'} & -- & -- \\
+\texttt{post\_\allowbreak{}defense\_\allowbreak{}status} & \texttt{enum('not\_\allowbreak{}required',\allowbreak{}'pending',\allowbreak{}'submitted',\allowbreak{}'verified')} & YES & \texttt{'not\_\allowbreak{}required'} & -- & -- \\
+\texttt{post\_\allowbreak{}defense\_\allowbreak{}file} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{round\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & UQ(k) & \texttt{registration\_\allowbreak{}rounds.\allowbreak{}id} \\
+\texttt{section\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{course\_\allowbreak{}sections.\allowbreak{}id} \\
+\texttt{group\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{project\_\allowbreak{}groups.\allowbreak{}id} \\
+\texttt{parent\_\allowbreak{}registration\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{active\_\allowbreak{}section\_\allowbreak{}student\_\allowbreak{}guard} & \texttt{varchar(64)} & YES & \texttt{GENERATED VIRTUAL} & UQ & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{research\_\allowbreak{}achievements} (Operations/AI)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{research\_achievements}]{Cấu trúc vật lý bảng \texttt{research\_achievements}}\label{tab:db_research_achievements}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{internship\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{enterprise\_\allowbreak{}internships.\allowbreak{}id} \\
+\texttt{type\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & -- \\
+\texttt{title} & \texttt{varchar(500)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{evidence\_\allowbreak{}url} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{points} & \texttt{decimal(4,\allowbreak{}2)} & YES & \texttt{'0.\allowbreak{}00'} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{reviews} (Defense/Evaluation)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{reviews}]{Cấu trúc vật lý bảng \texttt{reviews}}\label{tab:db_reviews}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{score} & \texttt{decimal(4,\allowbreak{}2)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{digital\_\allowbreak{}signature} & \texttt{varchar(256)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{signed\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{security\_\allowbreak{}vault\_\allowbreak{}logs} (Trust/Security)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{security\_vault\_logs}]{Cấu trúc vật lý bảng \texttt{security\_vault\_logs}}\label{tab:db_security_vault_logs}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{user\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{original\_\allowbreak{}hash} & \texttt{varchar(64)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{redacted\_\allowbreak{}keywords} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{skills} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{skills}]{Cấu trúc vật lý bảng \texttt{skills}}\label{tab:db_skills}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{skill\_\allowbreak{}name} & \texttt{varchar(100)} & NO & \texttt{(none)} & UQ & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{submissions} (Submission)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{submissions}]{Cấu trúc vật lý bảng \texttt{submissions}}\label{tab:db_submissions}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{internship\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{enterprise\_\allowbreak{}internships.\allowbreak{}id} \\
+\texttt{file\_\allowbreak{}path} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{file\_\allowbreak{}name} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{note} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'scanning',\allowbreak{}'completed',\allowbreak{}'failed')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}score} & \texttt{decimal(5,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{ai\_\allowbreak{}generated\_\allowbreak{}score} & \texttt{decimal(5,\allowbreak{}2)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{integrity\_\allowbreak{}report\_\allowbreak{}url} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{copyright\_\allowbreak{}hash} & \texttt{varchar(64)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{tsa\_\allowbreak{}serial} & \texttt{varchar(100)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}details} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{submitted\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{lecturer\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{system\_\allowbreak{}settings} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{system\_settings}]{Cấu trúc vật lý bảng \texttt{system\_settings}}\label{tab:db_system_settings}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{setting\_\allowbreak{}key} & \texttt{varchar(50)} & NO & \texttt{(none)} & UQ & -- \\
+\texttt{setting\_\allowbreak{}value} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{updated\_\allowbreak{}by} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{thesis\_\allowbreak{}milestones} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{thesis\_milestones}]{Cấu trúc vật lý bảng \texttt{thesis\_milestones}}\label{tab:db_thesis_milestones}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{reg\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{registrations.\allowbreak{}id} \\
+\texttt{phase\_\allowbreak{}name} & \texttt{varchar(100)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{phase\_\allowbreak{}order} & \texttt{tinyint} & NO & \texttt{'1'} & UQ(k) & -- \\
+\texttt{deadline\_\allowbreak{}date} & \texttt{date} & YES & \texttt{NULL} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'submitted',\allowbreak{}'approved',\allowbreak{}'rejected')} & NO & \texttt{'pending'} & -- & -- \\
+\texttt{file\_\allowbreak{}path} & \texttt{varchar(512)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{submitted\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{reviewed\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{lecturer\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{topic\_\allowbreak{}applications} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{topic\_applications}]{Cấu trúc vật lý bảng \texttt{topic\_applications}}\label{tab:db_topic_applications}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{topic\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{enterprise\_\allowbreak{}topics.\allowbreak{}id} \\
+\texttt{match\_\allowbreak{}score} & \texttt{decimal(5,\allowbreak{}2)} & YES & \texttt{'0.\allowbreak{}00'} & -- & -- \\
+\texttt{student\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{lecturer\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{application\_\allowbreak{}date} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'accepted',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{feedback} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{mentor\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{enterprise\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{co\_\allowbreak{}mentor\_\allowbreak{}name} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{commitment\_\allowbreak{}signature} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{commitment\_\allowbreak{}signed\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{topic\_\allowbreak{}change\_\allowbreak{}requests} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{topic\_change\_requests}]{Cấu trúc vật lý bảng \texttt{topic\_change\_requests}}\label{tab:db_topic_change_requests}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{new\_\allowbreak{}title} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{reason} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{topic\_\allowbreak{}offerings} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{topic\_offerings}]{Cấu trúc vật lý bảng \texttt{topic\_offerings}}\label{tab:db_topic_offerings}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{topic\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & PK & \texttt{topics.\allowbreak{}id} \\
+\texttt{round\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & PK & \texttt{registration\_\allowbreak{}rounds.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{topic\_\allowbreak{}transfer\_\allowbreak{}requests} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{topic\_transfer\_requests}]{Cấu trúc vật lý bảng \texttt{topic\_transfer\_requests}}\label{tab:db_topic_transfer_requests}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{old\_\allowbreak{}topic\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{topics.\allowbreak{}id} \\
+\texttt{new\_\allowbreak{}topic\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{topics.\allowbreak{}id} \\
+\texttt{old\_\allowbreak{}lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{new\_\allowbreak{}lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{reason} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{old\_\allowbreak{}lecturer\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{new\_\allowbreak{}lecturer\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{final\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{topics} (Topics/Registration)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{topics}]{Cấu trúc vật lý bảng \texttt{topics}}\label{tab:db_topics}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{title} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{description} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{max\_\allowbreak{}slots} & \texttt{int} & NO & \texttt{'1'} & -- & -- \\
+\texttt{lecturer\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{creator\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{users.\allowbreak{}id} \\
+\texttt{source} & \texttt{enum('lecturer',\allowbreak{}'student')} & YES & \texttt{'lecturer'} & -- & -- \\
+\texttt{status} & \texttt{enum('open',\allowbreak{}'closed')} & YES & \texttt{'open'} & -- & -- \\
+\texttt{approval\_\allowbreak{}status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'rejected')} & YES & \texttt{'approved'} & -- & -- \\
+\texttt{rejection\_\allowbreak{}reason} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{type} & \texttt{enum('thesis',\allowbreak{}'internship',\allowbreak{}'course\_\allowbreak{}project')} & NO & \texttt{'thesis'} & -- & -- \\
+\texttt{course\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{courses.\allowbreak{}id} \\
+\texttt{section\_\allowbreak{}id} & \texttt{int} & YES & \texttt{NULL} & -- & \texttt{course\_\allowbreak{}sections.\allowbreak{}id} \\
+\texttt{description\_\allowbreak{}vector} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{deleted\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{is\_\allowbreak{}deleted} & \texttt{tinyint(1)} & YES & \texttt{'0'} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{tsa\_\allowbreak{}records} (Trust/Security)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{tsa\_records}]{Cấu trúc vật lý bảng \texttt{tsa\_records}}\label{tab:db_tsa_records}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & -- & \texttt{registrations.\allowbreak{}id} \\
+\texttt{file\_\allowbreak{}hash} & \texttt{char(64)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{timestamp\_\allowbreak{}token} & \texttt{text} & NO & \texttt{(none)} & -- & -- \\
+\texttt{proof\_\allowbreak{}signature} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{user\_\allowbreak{}skills} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{user\_skills}]{Cấu trúc vật lý bảng \texttt{user\_skills}}\label{tab:db_user_skills}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{user\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & PK & \texttt{users.\allowbreak{}id} \\
+\texttt{skill\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & PK & \texttt{skills.\allowbreak{}id} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{users} (Identity/Academic)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{users}]{Cấu trúc vật lý bảng \texttt{users}}\label{tab:db_users}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{username} & \texttt{varchar(50)} & NO & \texttt{(none)} & UQ & -- \\
+\texttt{password} & \texttt{varchar(255)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{full\_\allowbreak{}name} & \texttt{varchar(100)} & NO & \texttt{(none)} & -- & -- \\
+\texttt{email} & \texttt{varchar(100)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{phone} & \texttt{varchar(20)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{role} & \texttt{enum('admin',\allowbreak{}'lecturer',\allowbreak{}'student',\allowbreak{}'dean',\allowbreak{}'secretary',\allowbreak{}'it\_\allowbreak{}admin',\allowbreak{}'enterprise')} & NO & \texttt{'student'} & -- & -- \\
+\texttt{department} & \texttt{varchar(100)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{academic\_\allowbreak{}rank} & \texttt{varchar(50)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{expertise} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{skills} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{expertise\_\allowbreak{}vector} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{class\_\allowbreak{}name} & \texttt{varchar(50)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{credits\_\allowbreak{}accumulated} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\texttt{gpa} & \texttt{decimal(3,\allowbreak{}2)} & YES & \texttt{'0.\allowbreak{}00'} & -- & -- \\
+\texttt{thesis\_\allowbreak{}eligible} & \texttt{tinyint(1)} & YES & \texttt{'0'} & -- & -- \\
+\texttt{is\_\allowbreak{}active} & \texttt{tinyint(1)} & NO & \texttt{'1'} & -- & -- \\
+\texttt{account\_\allowbreak{}status} & \texttt{enum('active',\allowbreak{}'suspended',\allowbreak{}'graduated',\allowbreak{}'retired')} & YES & \texttt{'active'} & -- & -- \\
+\texttt{last\_\allowbreak{}login\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{NULL} & -- & -- \\
+\texttt{total\_\allowbreak{}credits\_\allowbreak{}required} & \texttt{int} & YES & \texttt{'150'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{datetime} & YES & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{google\_\allowbreak{}id} & \texttt{varchar(64)} & YES & \texttt{NULL} & UQ & -- \\
+\texttt{avatar\_\allowbreak{}url} & \texttt{varchar(512)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{deleted\_\allowbreak{}at} & \texttt{timestamp} & YES & \texttt{NULL} & -- & -- \\
+\texttt{is\_\allowbreak{}deleted} & \texttt{tinyint(1)} & YES & \texttt{'0'} & -- & -- \\
+\texttt{max\_\allowbreak{}students\_\allowbreak{}quota} & \texttt{int} & YES & \texttt{'5'} & -- & -- \\
+\texttt{conduct\_\allowbreak{}points} & \texttt{int} & YES & \texttt{'75'} & -- & -- \\
+\texttt{capability\_\allowbreak{}vector} & \texttt{longtext} & YES & \texttt{(none)} & -- & -- \\
+\texttt{training\_\allowbreak{}points} & \texttt{int} & YES & \texttt{'0'} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bảng \texttt{weekly\_\allowbreak{}reports} (Submission)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}@{}}
+\caption[Cấu trúc bảng \texttt{weekly\_reports}]{Cấu trúc vật lý bảng \texttt{weekly\_reports}}\label{tab:db_weekly_reports}\\
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endfirsthead
+\toprule \textbf{Cột} & \textbf{Kiểu SQL} & \textbf{Null} & \textbf{Mặc định} & \textbf{Khóa} & \textbf{Tham chiếu FK} \\ \midrule\endhead
+\texttt{id} & \texttt{int} & NO & \texttt{(none)} & PK & -- \\
+\texttt{registration\_\allowbreak{}id} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & \texttt{registrations.\allowbreak{}id} \\
+\texttt{week\_\allowbreak{}number} & \texttt{int} & NO & \texttt{(none)} & UQ(k) & -- \\
+\texttt{report\_\allowbreak{}paper} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{report\_\allowbreak{}product} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{file\_\allowbreak{}path} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\texttt{lecturer\_\allowbreak{}comment} & \texttt{text} & YES & \texttt{(none)} & -- & -- \\
+\texttt{status} & \texttt{enum('pending',\allowbreak{}'approved',\allowbreak{}'revision\_\allowbreak{}required')} & YES & \texttt{'pending'} & -- & -- \\
+\texttt{created\_\allowbreak{}at} & \texttt{timestamp} & NO & \texttt{CURRENT\_\allowbreak{}TIMESTAMP} & -- & -- \\
+\texttt{plagiarism\_\allowbreak{}score} & \texttt{float} & YES & \texttt{NULL} & -- & -- \\
+\texttt{integrity\_\allowbreak{}report\_\allowbreak{}url} & \texttt{varchar(255)} & YES & \texttt{NULL} & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Tổng hợp ràng buộc toàn vẹn vật lý: 14 khóa duy nhất tổ hợp, 2 cột sinh ảo và 20 ràng buộc CHECK}\label{sec:db_constraints_summary}
+Ngoài các khóa chính và khóa ngoại đơn cột, lược đồ \texttt{SCHEMA-\allowbreak{}CANON-\allowbreak{}V4} cưỡng chế trực tiếp tại tầng MySQL~8.0: (1) 14 khóa duy nhất tổ hợp nhiều cột (\texttt{UQ(k)}) trên 13 bảng nhằm ngăn trùng lặp phiên bản, vai trò hội đồng hoặc bản ghi theo đợt/lớp học phần; (2) 2 cột sinh ảo (\texttt{GENERATED ALWAYS AS ... VIRTUAL}) kết hợp chỉ mục duy nhất có điều kiện để chặn sinh viên tham gia đồng thời hai nhóm hoặc hai đăng ký hiệu lực trong cùng một lớp học phần; và (3) toàn bộ 20 ràng buộc kiểm tra miền giá trị và trạng thái (\texttt{CONSTRAINT ... CHECK}) được liệt kê chi tiết ở Bảng~\ref{tab:db_composite_uq_virtual} và Bảng~\ref{tab:db_check_constraints}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\caption[14 khóa duy nhất tổ hợp UQ(k) và 2 cột sinh ảo GENERATED VIRTUAL]{Danh mục 14 khóa duy nhất tổ hợp \texttt{UQ(k)} (13 bảng) và 2 cột sinh ảo \texttt{GENERATED VIRTUAL} trong \texttt{SCHEMA-CANON-V4}}\label{tab:db_composite_uq_virtual}\\
+\toprule \textbf{Bảng} & \textbf{Tên chỉ mục / cột} & \textbf{Cấu trúc tổ hợp / Biểu thức sinh} \\ \midrule\endfirsthead
+\toprule \textbf{Bảng} & \textbf{Tên chỉ mục / cột} & \textbf{Cấu trúc tổ hợp / Biểu thức sinh} \\ \midrule\endhead
+\texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records} & \texttt{uq\_\allowbreak{}assessment\_\allowbreak{}version} & \texttt{UNIQUE (registration\_\allowbreak{}id, kind, actor\_\allowbreak{}id, version)} \\
+\texttt{academic\_\allowbreak{}credentials} & \texttt{uq\_\allowbreak{}credential\_\allowbreak{}version} & \texttt{UNIQUE (registration\_\allowbreak{}id, version)} \\
+\texttt{council\_\allowbreak{}members} & \texttt{unique\_\allowbreak{}council\_\allowbreak{}role} & \texttt{UNIQUE (council\_\allowbreak{}id, lecturer\_\allowbreak{}id)} \\
+\texttt{course\_\allowbreak{}section\_\allowbreak{}enrollments} & \texttt{uq\_\allowbreak{}cse\_\allowbreak{}section\_\allowbreak{}student} & \texttt{UNIQUE (section\_\allowbreak{}id, student\_\allowbreak{}id)} \\
+\texttt{course\_\allowbreak{}sections} & \texttt{uq\_\allowbreak{}course\_\allowbreak{}sections\_\allowbreak{}code\_\allowbreak{}round} & \texttt{UNIQUE (section\_\allowbreak{}code, round\_\allowbreak{}id)} \\
+\texttt{defense\_\allowbreak{}councils} & \texttt{uq\_\allowbreak{}council\_\allowbreak{}period} & \texttt{UNIQUE (id, round\_\allowbreak{}id)} \\
+\texttt{enterprise\_\allowbreak{}memberships} & \texttt{uq\_\allowbreak{}membership\_\allowbreak{}account\_\allowbreak{}enterprise} & \texttt{UNIQUE (account\_\allowbreak{}id, enterprise\_\allowbreak{}id)} \\
+\texttt{enterprise\_\allowbreak{}weekly\_\allowbreak{}reports} & \texttt{uq\_\allowbreak{}ent\_\allowbreak{}weekly\_\allowbreak{}report\_\allowbreak{}intern\_\allowbreak{}week} & \texttt{UNIQUE (internship\_\allowbreak{}id, week\_\allowbreak{}number)} \\
+\texttt{project\_\allowbreak{}group\_\allowbreak{}members} & \texttt{uq\_\allowbreak{}pgm\_\allowbreak{}group\_\allowbreak{}student} & \texttt{UNIQUE (group\_\allowbreak{}id, student\_\allowbreak{}id)} \\
+\texttt{project\_\allowbreak{}groups} & \texttt{uq\_\allowbreak{}pg\_\allowbreak{}section\_\allowbreak{}code} & \texttt{UNIQUE (section\_\allowbreak{}id, group\_\allowbreak{}code)} \\
+\texttt{project\_\allowbreak{}groups} & \texttt{uq\_\allowbreak{}pg\_\allowbreak{}section\_\allowbreak{}join\_\allowbreak{}code} & \texttt{UNIQUE (section\_\allowbreak{}id, join\_\allowbreak{}code)} \\
+\texttt{registrations} & \texttt{uq\_\allowbreak{}registration\_\allowbreak{}period} & \texttt{UNIQUE (id, round\_\allowbreak{}id)} \\
+\texttt{thesis\_\allowbreak{}milestones} & \texttt{uq\_\allowbreak{}milestone\_\allowbreak{}reg\_\allowbreak{}phase} & \texttt{UNIQUE (reg\_\allowbreak{}id, phase\_\allowbreak{}order)} \\
+\texttt{weekly\_\allowbreak{}reports} & \texttt{uq\_\allowbreak{}weekly\_\allowbreak{}report\_\allowbreak{}reg\_\allowbreak{}week} & \texttt{UNIQUE (registration\_\allowbreak{}id, week\_\allowbreak{}number)} \\
+\midrule
+\texttt{project\_\allowbreak{}group\_\allowbreak{}members} & \texttt{active\_\allowbreak{}member\_\allowbreak{}guard} (VIRTUAL + UQ) & \texttt{IF(status = 'active', CONCAT(student\_\allowbreak{}id, ':', section\_\allowbreak{}id), NULL)} \\
+\texttt{registrations} & \texttt{active\_\allowbreak{}section\_\allowbreak{}student\_\allowbreak{}guard} (VIRTUAL + UQ) & \texttt{IF(section\_\allowbreak{}id IS NOT NULL AND status IN ('pending',\allowbreak{}'approved',\allowbreak{}'in\_\allowbreak{}progress'), CONCAT(student\_\allowbreak{}id, ':', section\_\allowbreak{}id), NULL)} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\caption[20 ràng buộc kiểm tra CHECK vật lý trong SCHEMA-CANON-V4]{Tổng hợp đầy đủ 20 ràng buộc kiểm tra (\texttt{CONSTRAINT ... CHECK}) trong lược đồ \texttt{SCHEMA-CANON-V4}}\label{tab:db_check_constraints}\\
+\toprule \textbf{Bảng} & \textbf{Tên ràng buộc CHECK} & \textbf{Biểu thức điều kiện SQL} \\ \midrule\endfirsthead
+\toprule \textbf{Bảng} & \textbf{Tên ràng buộc CHECK} & \textbf{Biểu thức điều kiện SQL} \\ \midrule\endhead
+\texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records} & \texttt{chk\_\allowbreak{}assessment\_\allowbreak{}approval} & \texttt{(state <> 'APPROVED') OR (approved\_\allowbreak{}by IS NOT NULL AND approved\_\allowbreak{}at IS NOT NULL)} \\
+\texttt{academic\_\allowbreak{}assessment\_\allowbreak{}records} & \texttt{chk\_\allowbreak{}assessment\_\allowbreak{}version} & \texttt{version > 0} \\
+\texttt{academic\_\allowbreak{}credentials} & \texttt{chk\_\allowbreak{}credential\_\allowbreak{}active} & \texttt{(status <> 'ACTIVE') OR (activated\_\allowbreak{}at IS NOT NULL AND activated\_\allowbreak{}by IS NOT NULL)} \\
+\texttt{academic\_\allowbreak{}credentials} & \texttt{chk\_\allowbreak{}credential\_\allowbreak{}issuance} & \texttt{(status NOT IN ('ISSUED',\allowbreak{}'ACTIVE')) OR (snapshot, snapshot\_\allowbreak{}hash, signature, issued\_\allowbreak{}at, issued\_\allowbreak{}by, confirmed\_\allowbreak{}at, confirmed\_\allowbreak{}by, verification\_\allowbreak{}id IS NOT NULL)} \\
+\texttt{academic\_\allowbreak{}credentials} & \texttt{chk\_\allowbreak{}credential\_\allowbreak{}version} & \texttt{version > 0} \\
+\texttt{course\_\allowbreak{}sections} & \texttt{chk\_\allowbreak{}cs\_\allowbreak{}capacity} & \texttt{(max\_\allowbreak{}students >= 1) AND (max\_\allowbreak{}groups >= 1)} \\
+\texttt{course\_\allowbreak{}sections} & \texttt{chk\_\allowbreak{}cs\_\allowbreak{}dual\_\allowbreak{}mode} & \texttt{(grading\_\allowbreak{}mode <> 'DUAL\_\allowbreak{}EXAMINER') OR (examiner\_\allowbreak{}weight > 0.00)} \\
+\texttt{course\_\allowbreak{}sections} & \texttt{chk\_\allowbreak{}cs\_\allowbreak{}examiner\_\allowbreak{}distinct} & \texttt{(examiner\_\allowbreak{}id IS NULL) OR (examiner\_\allowbreak{}id <> lecturer\_\allowbreak{}id)} \\
+\texttt{course\_\allowbreak{}sections} & \texttt{chk\_\allowbreak{}cs\_\allowbreak{}team\_\allowbreak{}size} & \texttt{(min\_\allowbreak{}team\_\allowbreak{}size >= 1) AND (max\_\allowbreak{}team\_\allowbreak{}size <= 4) AND (min\_\allowbreak{}team\_\allowbreak{}size <= max\_\allowbreak{}team\_\allowbreak{}size)} \\
+\texttt{course\_\allowbreak{}sections} & \texttt{chk\_\allowbreak{}cs\_\allowbreak{}weights} & \texttt{(supervisor\_\allowbreak{}weight >= 0.00) AND (examiner\_\allowbreak{}weight >= 0.00) AND ((supervisor\_\allowbreak{}weight + examiner\_\allowbreak{}weight) = 1.00)} \\
+\texttt{courses} & \texttt{chk\_\allowbreak{}courses\_\allowbreak{}credits} & \texttt{(credits >= 1) AND (credits <= 15)} \\
+\texttt{courses} & \texttt{chk\_\allowbreak{}courses\_\allowbreak{}team\_\allowbreak{}bounds} & \texttt{(default\_\allowbreak{}min\_\allowbreak{}team\_\allowbreak{}size >= 1) AND (default\_\allowbreak{}max\_\allowbreak{}team\_\allowbreak{}size <= 4) AND (default\_\allowbreak{}min\_\allowbreak{}team\_\allowbreak{}size <= default\_\allowbreak{}max\_\allowbreak{}team\_\allowbreak{}size)} \\
+\texttt{enterprise\_\allowbreak{}evaluations} & \texttt{enterprise\_\allowbreak{}evaluations\_\allowbreak{}chk\_\allowbreak{}1} & \texttt{json\_\allowbreak{}valid(score\_\allowbreak{}json)} \\
+\texttt{enterprise\_\allowbreak{}internships} & \texttt{chk\_\allowbreak{}ei\_\allowbreak{}period} & \texttt{(end\_\allowbreak{}date IS NULL) OR ((start\_\allowbreak{}date IS NOT NULL) AND (end\_\allowbreak{}date >= start\_\allowbreak{}date))} \\
+\texttt{enterprise\_\allowbreak{}reviews} & \texttt{enterprise\_\allowbreak{}reviews\_\allowbreak{}chk\_\allowbreak{}1} & \texttt{rating BETWEEN 1 AND 5} \\
+\texttt{enterprise\_\allowbreak{}topics} & \texttt{enterprise\_\allowbreak{}topics\_\allowbreak{}chk\_\allowbreak{}1} & \texttt{json\_\allowbreak{}valid(skills\_\allowbreak{}vector)} \\
+\texttt{plagiarism\_\allowbreak{}scans} & \texttt{plagiarism\_\allowbreak{}scans\_\allowbreak{}chk\_\allowbreak{}1} & \texttt{json\_\allowbreak{}valid(report\_\allowbreak{}summary)} \\
+\texttt{project\_\allowbreak{}group\_\allowbreak{}members} & \texttt{chk\_\allowbreak{}pgm\_\allowbreak{}weight} & \texttt{(contribution\_\allowbreak{}weight >= 0.00) AND (contribution\_\allowbreak{}weight <= 150.00)} \\
+\texttt{project\_\allowbreak{}groups} & \texttt{chk\_\allowbreak{}pg\_\allowbreak{}max\_\allowbreak{}members} & \texttt{(max\_\allowbreak{}members >= 1) AND (max\_\allowbreak{}members <= 4)} \\
+\texttt{users} & \texttt{users\_\allowbreak{}chk\_\allowbreak{}1} & \texttt{json\_\allowbreak{}valid(capability\_\allowbreak{}vector)} \\
+\bottomrule
+\end{longtable}
+
+Ngoài 118 khóa ngoại đơn cột hiển thị trong từng bảng ở trên, lược đồ chuẩn \texttt{schema\_\allowbreak{}canon\_\allowbreak{}v4.sql} còn áp đặt 3 khóa ngoại tổ hợp nhằm cô lập dữ liệu theo đợt đăng ký (\texttt{round\_\allowbreak{}id}): \texttt{defenses(council\_\allowbreak{}id,\allowbreak{} round\_\allowbreak{}id)} $\to$ \texttt{defense\_\allowbreak{}councils(id,\allowbreak{} round\_\allowbreak{}id)}, \texttt{defenses(registration\_\allowbreak{}id,\allowbreak{} round\_\allowbreak{}id)} $\to$ \texttt{registrations(id,\allowbreak{} round\_\allowbreak{}id)} và \texttt{registrations(topic\_\allowbreak{}id,\allowbreak{} round\_\allowbreak{}id)} $\to$ \texttt{topic\_\allowbreak{}offerings(topic\_\allowbreak{}id,\allowbreak{} round\_\allowbreak{}id)}.

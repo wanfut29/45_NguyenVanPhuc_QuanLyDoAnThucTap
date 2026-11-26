@@ -1,0 +1,50 @@
+{
+  "classification": "MEASURED_ON_SYNTHETIC_IN_MEMORY_DATA_NOT_REAL_POPULATION_EFFECTIVENESS",
+  "generator_version": "ddss-benchmark-v1",
+  "seeds": [
+    1729,
+    1730,
+    1731
+  ],
+  "repetitions": 7,
+  "as_of": "2026-10-30T12:00:00+07:00",
+  "environment": {
+    "php": "8.3.36",
+    "os": "Linux",
+    "architecture": "x86_64",
+    "cpu": "Intel(R) Core(TM) Ultra 5 125H",
+    "memory_limit": "256M",
+    "peak_php_bytes": 41943040
+  },
+  "fixture_hashes": {
+    "small:1729": "935a8fbda71387358f52c25bd556a0ebff52f0828af99cdbc733c42d9de8f732",
+    "small:1730": "7032b1b9afd0ba6012bd39b7a60695a9c5f030e041ff00b47d78b0f466e61059",
+    "small:1731": "07afaca68af4ea54d9a792606c6e92bf7454672fe7290213793bff6724bdca4b",
+    "medium:1729": "b9d0c8d2ef323cf1537a66c6575473ec1d89b6bdb86706c1fc74f32f69b3c02e",
+    "medium:1730": "20941ef2d422fafe929ef57559c1a3b03228d9f1a60a22fbe4aa4c5b856ead66",
+    "medium:1731": "e690b62d6cfba6c80b1c3641c36a4ac2d92a8f92f056aae0b026d90337b33dda",
+    "constrained:1729": "8dabd818fc260c27a4817854d5526bc6f0e75cd2d7183b941121670c94a5b61d",
+    "constrained:1730": "7f38655e88f83032eab642cd7c15716707432d20ba7e9e2c6a8889320fb201af",
+    "constrained:1731": "246faabf2737fbf849c8c6eadb4eaa19fe2b45622ee35cd0d0013dfe47675fd2",
+    "infeasible:1729": "9e1e85bd797078801da1210f7ef4d1fbf0c2e669aeb999753d54d8bb3e5dfe04",
+    "infeasible:1730": "ffa908012ea36af80b0c0a0727bd3fbe24db1b953282c0f13076c12e4d50faac",
+    "infeasible:1731": "ee714718e29099a670b8f913271a33f5b0e50eb1f1db567bf101becef7404ae7",
+    "truncated:1729": "634db2a1d16b226df08ec4660fa64f5748cef1615efe54a740bca76d50f48044",
+    "truncated:1730": "5f6aa90a87bc22cfa380efdaa553a75dabf1114604494c776542dc131a72427e",
+    "truncated:1731": "7ccc89c4bb5de2ef562774a516b9b13b1a908f0ceaeb0a69d6092d3889871907",
+    "large:1729": "422d113d68878a0753b2262572adade219cbfbc42f12b9f5231ab8c1c3fdefe3",
+    "large:1730": "65729f78b92e5f52065e0cc924c6339f2cb253ddff6c14aa7f0396c8699bd1ba",
+    "large:1731": "ff8a10aae941ed814ec9d7f7acb3cd7fd10b6da38b400e9684d7602427b47606"
+  },
+  "source": {
+    "executed_code_head": "3d5eca0e5cfb6aaf49b9815b727dbc09eb9bef03",
+    "benchmark_sha256": "0d539a604035a9a2ca87162d43a5757a89abb45e87e7bcdb2a19239e18581e55",
+    "script_sha256": "f395cfceb142c8b6439f008ecbd8bc1d68758c66c98d46daed87736c584fb42f",
+    "fixture_sha256": "781b2f7479360be193ce17a6b19e5832522b8079f8980930c3d55f524c7b6e6b"
+  },
+  "scaling_fixture_hashes": {
+    "200": "b283affd87867c7e25373b94b22171124c2ba292132ff22497f9e086f689ff2d",
+    "1000": "85670a195e5aa94663b631a80a777f5580999535dc851af8a4484180b0f29862",
+    "5000": "88f497365673fd62efb98ec5f5195fcb23598c58f82993acc90690b713164c35"
+  }
+}

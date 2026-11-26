@@ -1,0 +1,95 @@
+@startuml
+title Sơ đồ Tuần tự: Giấy Giới thiệu Thực tập, Tra cứu Công khai & Check-in QR (SEQ-04: G05)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Quản trị viên\n(admin)" as Admin
+actor "Người tra cứu\n(Public Verifier)" as PublicVerifier
+actor "Doanh nghiệp\n(enterprise)" as Enterprise
+boundary "admin/manage-letters.php\n& verify-letter.php" as LetterUI
+boundary "verify_qr.php &\napi/onboard_student.php" as QrUI
+control "CsrfManager" as Csrf
+control "RegistrationBridge &\nManageIntroductionLetters" as RegBridge
+control "DocumentVerificationReference &\nLocalQRGenerator" as CryptoRef
+control "DocumentGeneratorService" as DocGen
+database "MySQL\n(introduction_letters)" as DB
+
+group Pha 1: Phát hành hàng loạt Giấy giới thiệu & QR Ngoại tuyến
+  Admin -> LetterUI : POST manage-letters.php?action=batch_issue (ids[], csrf_token)
+  activate LetterUI
+  LetterUI -> Csrf : validateToken(csrf_token)
+  activate Csrf
+  Csrf --> LetterUI : valid
+  deactivate Csrf
+  loop từng letterId trong ids
+    LetterUI -> RegBridge : issueIntroductionLetter(letterId, batchNumber)
+    activate RegBridge
+    RegBridge -> DB : UPDATE introduction_letters\nSET status='issued', batch_number=?, qr_token=32hex, issued_at=NOW()
+    activate DB
+    DB --> RegBridge : OK
+    deactivate DB
+    RegBridge --> LetterUI : Result::success
+    deactivate RegBridge
+  end
+  LetterUI -> CryptoRef : Sinh mã QR offline (qr_token) & publicToken()
+  activate CryptoRef
+  CryptoRef --> LetterUI : QR image & Public verification URL
+  deactivate CryptoRef
+  LetterUI --> Admin : JSON {success: true, batch, count}
+  deactivate LetterUI
+end
+
+group Pha 2: Tra cứu hiệu lực Giấy giới thiệu Công khai (Zero-PII)
+  PublicVerifier -> LetterUI : GET /verify-letter.php?token=<64-hex-public-token>
+  activate LetterUI
+  LetterUI -> CryptoRef : validPublicToken(token) & kiểm tra không có ?id / ?hash
+  activate CryptoRef
+  CryptoRef --> LetterUI : true / false
+  deactivate CryptoRef
+  alt Token sai định dạng hoặc truyền tham số id/hash
+    LetterUI --> PublicVerifier : HTTP 400 Bad Request
+  else Token hợp lệ
+    LetterUI -> DB : SELECT status, issued_at FROM introduction_letters\nWHERE SHA2(CONCAT('Smart-Thesis:letter-public:v1:', qr_token), 256) = ?
+    activate DB
+    DB --> LetterUI : 0..1 row (không truy vấn PII sinh viên)
+    deactivate DB
+    LetterUI --> PublicVerifier : HTTP 200 (ISSUED / NOT_VERIFIED) + Blockchain: NOT_APPLICABLE
+  end
+  deactivate LetterUI
+end
+
+group Pha 3: Doanh nghiệp quét QR tiếp nhận thực tập (Onboarding)
+  Enterprise -> QrUI : GET /verify_qr.php?token=<qr_token>
+  activate QrUI
+  QrUI -> DB : SELECT il.*, u.full_name, u.username, e.name\nFROM introduction_letters il JOIN users JOIN enterprises\nWHERE il.qr_token = ?
+  activate DB
+  DB --> QrUI : Thông tin sinh viên & trạng thái onboarded_status
+  deactivate DB
+  QrUI --> Enterprise : Hiển thị thẻ xác nhận tiếp nhận (nếu onboarded_status == 'pending')
+  deactivate QrUI
+
+  Enterprise -> QrUI : Click "Xác nhận Tiếp nhận" -> POST /api/onboard_student.php {token}
+  activate QrUI
+  QrUI -> RegBridge : onboardInternshipStudentViaQr(token)
+  activate RegBridge
+  RegBridge -> DB : UPDATE introduction_letters\nSET onboarded_status='onboarded', onboarded_at=NOW()\nWHERE qr_token=? AND status='issued' AND onboarded_status='pending'
+  activate DB
+  DB --> RegBridge : Updated letter_id
+  deactivate DB
+  RegBridge --> QrUI : Result::success(letterData)
+  deactivate RegBridge
+
+  opt Tạo biểu mẫu xác nhận PDF (cô lập lỗi PDF)
+    QrUI -> DocGen : generateAcceptanceForm(letter_id)
+    activate DocGen
+    DocGen --> QrUI : Lưu đường dẫn acceptance_form_pdf
+    deactivate DocGen
+  end
+  QrUI --> Enterprise : JSON {status: "success", message: "Xác nhận tiếp nhận thành công."}
+  deactivate QrUI
+end
+@enduml

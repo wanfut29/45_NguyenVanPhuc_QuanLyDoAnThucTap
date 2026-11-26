@@ -1,0 +1,62 @@
+{
+    "benchmark_date": "2026-09-12 15:03:20",
+    "queries_count": 10,
+    "corpus_count": 30,
+    "results": {
+        "EXP-AI-001": {
+            "name": "TF-IDF + Cosine (Lexical)",
+            "dimension": 0,
+            "p@5": 0.42,
+            "r@5": 0.775,
+            "ndcg@5": 0.8413,
+            "mrr": 1,
+            "latency_p50_ms": 0.04,
+            "latency_p95_ms": 0.044,
+            "storage_kb_doc": 0
+        },
+        "EXP-AI-002": {
+            "name": "Local E5 Multilingual (Dense)",
+            "dimension": 768,
+            "p@5": 0.08,
+            "r@5": 0.15,
+            "ndcg@5": 0.1281,
+            "mrr": 0.1283,
+            "latency_p50_ms": 0.901,
+            "latency_p95_ms": 1.144,
+            "storage_kb_doc": 3
+        },
+        "EXP-AI-003": {
+            "name": "Gemini Embedding 2 (768d)",
+            "dimension": 768,
+            "p@5": 0.08,
+            "r@5": 0.1417,
+            "ndcg@5": 0.0967,
+            "mrr": 0.1833,
+            "latency_p50_ms": 0.837,
+            "latency_p95_ms": 1.087,
+            "storage_kb_doc": 3
+        },
+        "EXP-AI-004": {
+            "name": "Gemini Embedding 2 (1536d)",
+            "dimension": 1536,
+            "p@5": 0.08,
+            "r@5": 0.1417,
+            "ndcg@5": 0.1069,
+            "mrr": 0.2333,
+            "latency_p50_ms": 1.603,
+            "latency_p95_ms": 1.63,
+            "storage_kb_doc": 6
+        },
+        "EXP-AI-005": {
+            "name": "Gemini Embedding 2 (3072d)",
+            "dimension": 3072,
+            "p@5": 0.08,
+            "r@5": 0.1417,
+            "ndcg@5": 0.1069,
+            "mrr": 0.2333,
+            "latency_p50_ms": 3.294,
+            "latency_p95_ms": 3.599,
+            "storage_kb_doc": 12
+        }
+    }
+}

@@ -1,0 +1,46 @@
+\label{sec:uc_actors_requirements}
+Mô hình tác nhân và kiểm soát truy cập dựa trên vai trò (\textit{RBAC}) của Smart-Thesis được xác định đồng nhất giữa tệp phân quyền \texttt{src/\allowbreak{}modules/\allowbreak{}Identity/\allowbreak{}Domain/\allowbreak{}Role.\allowbreak{}php}, bảng \texttt{users.role} trong lược đồ \texttt{database/\allowbreak{}schema\_\allowbreak{}canon\_\allowbreak{}v4.\allowbreak{}sql} và đặc tả UML~2.5.1 \cite{omg2017uml}. Hệ thống phân định rõ 16~tác nhân chuẩn hóa: 1~tác nhân tổng quát trừu tượng (\texttt{A00} -- Người dùng đã xác thực), 7~vai trò người dùng có tài khoản nội bộ (\texttt{A01}--\texttt{A07}), 1~tác nhân tra cứu công khai không đăng nhập (\texttt{A08}) và 7~tác nhân hệ thống ngoài cùng bộ lập lịch (\texttt{S01}--\texttt{S07}). Tuân thủ quy chuẩn OMG~UML~2.5.1, mọi thành phần nội tại của ứng dụng (máy chủ web PHP, cơ sở dữ liệu MySQL, hàng đợi nội bộ, dịch vụ kiểm toán) đều không được mô hình hóa thành tác nhân ngoài ranh giới hệ thống. Bảng~\ref{tab:actors} trình bày đầy đủ vai trò, trách nhiệm và phạm vi thao tác của từng nhóm tác nhân.
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}\emergencystretch=2em\sloppy
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.53\textwidth}@{}}
+\caption{Phân loại tác nhân, vai trò và phạm vi thao tác hệ thống Smart-Thesis (OMG UML 2.5.1)}\label{tab:actors}\\
+\toprule \textbf{Mã / Nhóm} & \textbf{Tên tác nhân (Role)} & \textbf{Trách nhiệm chính và giới hạn thẩm quyền}\\ \midrule\endfirsthead
+\toprule \textbf{Mã / Nhóm} & \textbf{Tên tác nhân (Role)} & \textbf{Trách nhiệm chính và giới hạn thẩm quyền}\\ \midrule\endhead
+\texttt{A00} (Trừu tượng) & Người dùng đã xác thực & Khái quát hóa các thao tác dùng chung sau đăng nhập (đăng xuất, xem hộp thông báo cá nhân, cập nhật phiên làm việc) cho 7 vai trò nội bộ.\\
+\texttt{A01} (Nội bộ) & Sinh viên (\texttt{student}) & Quản lý hồ sơ cá nhân tự khai báo (\texttt{SELF\_\allowbreak{}DECLARED}), xem E-Profile chính tắc, tìm kiếm và đăng ký đề tài, nộp đề cương/\allowbreak{}nhật ký tuần/\allowbreak{}khóa luận, gửi yêu cầu hỗ trợ, khiếu nại điểm và thực hiện thực tập B2B.\\
+\texttt{A02} (Nội bộ) & Giảng viên (\texttt{lecturer}) & Đề xuất/\allowbreak{}chỉnh sửa đề tài, xét duyệt đăng ký trực tiếp, phản hồi tiến độ, duyệt đề cương/\allowbreak{}báo cáo thực tập, tham gia hội đồng chấm điểm theo vai trò được phân công và xem giải trình SLA hướng dẫn.\\
+\texttt{A03} (Nội bộ) & Trưởng khoa (\texttt{dean}) & Thẩm quyền học thuật cao nhất (\texttt{SCHOOL\_\allowbreak{}AUTHORITATIVE}): duyệt đợt và ngoại lệ học vụ, phê duyệt đề tài cấp khoa, duyệt nghị quyết hội đồng bảo vệ, quyết định phúc khảo và mở khóa điểm, khai thác báo cáo DDSS và xử lý leo thang SLA.\\
+\texttt{A04} (Nội bộ) & Giáo vụ khoa (\texttt{secretary}) & Lập lịch hội đồng bảo vệ, quản lý thư ký biên bản, phát hành thông báo toàn khoa, tổng hợp kết quả, xuất biểu mẫu BM22 và hỗ trợ kiểm tra hồ sơ.\\
+\texttt{A05} (Nội bộ) & Quản trị viên học vụ (\texttt{admin}) & Điều phối vận hành đào tạo: mở/\allowbreak{}khóa đợt đăng ký, gán định mức giảng viên, kích hoạt phân bổ Gale--Shapley, tiếp nhận gia hạn nộp muộn, phát hành giấy giới thiệu và kích hoạt chứng nhận học thuật.\\
+\texttt{A06} (Nội bộ) & Quản trị kỹ thuật (\texttt{it\_admin}) & Vận hành hạ tầng CNTT: quản trị tài khoản/RBAC, đồng bộ ERP, tái lập chỉ mục AI/Qdrant, chạy tác vụ CLI đóng gói lô Merkle và neo gốc EVM Sepolia, kiểm định TSA, sao lưu/\allowbreak{}khôi phục.\\
+\texttt{A07} (Đối tác) & Doanh nghiệp (\texttt{enterprise}) & Đăng ký doanh nghiệp đối tác, đề xuất đề tài thực tập B2B, tiếp nhận sinh viên, xác nhận nhật ký tuần, chấm điểm và ký số đánh giá thực tập trong phạm vi đơn vị sở hữu.\\
+\texttt{A08} (Công khai) & Người tra cứu công khai & Tác nhân không cần đăng nhập: đăng nhập, yêu cầu khôi phục mật khẩu, tra cứu hợp lệ giấy giới thiệu, xem trang xác thực E-Profile công khai và kiểm tra gói \texttt{Portable Proof V1} (chỉ dữ liệu phi PII).\\
+\texttt{S01}--\texttt{S07} (Hệ thống ngoài) & ERP, OAuth/reCAPTCHA, AI/Vector, TSA, EVM Sepolia, Email/Drive, Cron & Giao tiếp qua các cổng hạ tầng (\textit{Ports \& Adapters}) tách rời: \texttt{S01} đồng bộ danh mục đào tạo; \texttt{S02} xác thực Google OAuth/reCAPTCHA v3; \texttt{S03} Google Gemini/E5 cục bộ và Qdrant; \texttt{S04} máy chủ TSA RFC~3161; \texttt{S05} Ganache/Sepolia RPC; \texttt{S06} SMTP/Drive; \texttt{S07} tác vụ định kỳ nhắc hạn và hàng đợi thư.\\
+\bottomrule
+\end{longtable}
+\setlength{\tabcolsep}{6pt}\normalsize
+
+\textbf{Ranh giới giữa \texttt{admin}, \texttt{secretary}, \texttt{dean} và \texttt{it\_admin} (theo \texttt{Role.php} và mã nguồn trang điều khiển).}
+Việc tách bạch vai trò điều hành nhằm triệt tiêu điểm đơn lỗi thẩm quyền và tránh xung đột lợi ích: \emph{Trưởng khoa} (\texttt{dean}) giữ quyền quyết định học vụ tối hậu đối với đề tài, đơn ngoại lệ, nghị quyết hội đồng và mở khóa bảng điểm; \emph{Giáo vụ khoa} (\texttt{secretary}) tập trung điều phối hành chính hội đồng, biên bản và biểu mẫu; \emph{Quản trị viên học vụ} (\texttt{admin}) vận hành đợt đăng ký và điều phối quy trình hằng ngày; còn \emph{Quản trị kỹ thuật} (\texttt{it\_admin}) quản lý hạ tầng, đồng bộ ERP, \emph{vector index} và neo \emph{on-chain} theo nguyên tắc bất biến nghiệp vụ (không có quyền chỉnh sửa điểm hay quyết định học vụ). Dù cấu trúc bảng \texttt{users.role} phân định tách bạch các vai trò này, kết quả đối chiếu mã nguồn thời gian chạy ghi nhận một số trang trong \texttt{src/admin/} như \texttt{src/\allowbreak{}admin/\allowbreak{}defense.\allowbreak{}php} hiện kiểm tra quyền chấp nhận cả nhóm \texttt{admin}, \texttt{dean} hoặc \texttt{secretary}; sự khác biệt giữa chuẩn mực tách quyền lý thuyết và lớp kiểm tra thực tế được giữ nguyên làm căn cứ phản biện ở Chương~3. Bảng~\ref{tab:admin-role-boundary} chuẩn hóa ma trận quyền thực thi theo nhóm chức năng chính.
+
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}\emergencystretch=2em\sloppy
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.31\textwidth}>{\centering\arraybackslash}p{.145\textwidth}>{\centering\arraybackslash}p{.145\textwidth}>{\centering\arraybackslash}p{.145\textwidth}>{\centering\arraybackslash}p{.145\textwidth}@{}}
+\caption{Phân định ranh giới quyền hạn giữa bốn vai trò quản trị -- điều hành trong Smart-Thesis}\label{tab:admin-role-boundary}\\
+\toprule \textbf{Nhóm thao tác điều hành} & \textbf{Quản trị viên (\texttt{admin})} & \textbf{Giáo vụ khoa (\texttt{secretary})} & \textbf{Trưởng khoa (\texttt{dean})} & \textbf{Quản trị KT (\texttt{it\_admin})}\\ \midrule\endfirsthead
+\toprule \textbf{Nhóm thao tác điều hành} & \textbf{Quản trị viên (\texttt{admin})} & \textbf{Giáo vụ khoa (\texttt{secretary})} & \textbf{Trưởng khoa (\texttt{dean})} & \textbf{Quản trị KT (\texttt{it\_admin})}\\ \midrule\endhead
+Quản lý người dùng \& phân quyền RBAC & Giới hạn xem & Không & Tham vấn & Toàn quyền\\
+Mở/\allowbreak{}đóng đợt đăng ký, gán định mức & Toàn quyền & Xem & Duyệt chính sách & Không\\
+Duyệt đề tài \& chuyển đổi đề tài & Theo dõi & Theo dõi & Phê duyệt cấp khoa & Không\\
+Phân bổ Gale--Shapley \& thư giới thiệu & Điều phối & Quản lý biểu mẫu & Phê duyệt ngoại lệ & Không\\
+Lập lịch hội đồng CSP \& biên bản & Hỗ trợ (\textit{ngoại lệ} \texttt{defense.php}) & Điều phối chính & Phê duyệt nghị quyết & Không\\
+Mở khóa điểm \& giải quyết phúc khảo & Theo dõi & Tiếp nhận hồ sơ & Phê duyệt cuối cùng & Không\\
+DDSS phân tích phễu \& mô phỏng What-If & Xem báo cáo & Xem báo cáo & Sử dụng chính & Cấu hình\\
+Quản trị ERP, AI/Qdrant, CLI Merkle/Sepolia & Không & Không & Giám sát kết quả & Vận hành trực tiếp\\
+\bottomrule
+\end{longtable}
+\setlength{\tabcolsep}{6pt}\normalsize
+
+\textbf{Xác định hệ thống ngoài và phạm vi loại trừ.}
+Các hệ thống bên ngoài được kết nối qua giao diện trừu tượng nhằm bảo đảm cô lập lỗi (\textit{Failure Independence}): nếu \texttt{S02}--\texttt{S06} gặp sự cố mạng hoặc giới hạn hạn mức (ví dụ \texttt{HTTP 429} từ Gemini hay nghẽn RPC), luồng giao dịch học vụ cốt lõi trong \texttt{ACADEMIC\_\allowbreak{}CORE} không bị đổ vỡ theo. Các tác nhân ngoài phạm vi triển khai hiện hành của hệ thống bao gồm cổng thanh toán học phí trực tuyến, hệ thống LMS giảng dạy trực tuyến (Canvas/Moodle) và sổ đăng ký DID công khai thuộc bên thứ ba.

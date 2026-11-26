@@ -1,0 +1,81 @@
+\clearpage
+\phantomsection
+\chapter*{Lời mở đầu}\label{chap:loi-mo-dau}
+\thispagestyle{plain}\markboth{}{}
+\addcontentsline{toc}{chapter}{Lời mở đầu}
+
+\section*{1 Lý do chọn đề tài}
+
+Trong bối cảnh chuyển đổi số giáo dục đại học, quản trị đào tạo đòi hỏi tái cấu trúc quy trình hành chính -- học vụ và luồng dữ liệu theo hướng liên thông, minh bạch \cite{benavides2020dt,alenezi2023digital}.
+Tại Việt Nam, Quyết định số~131/QĐ-TTg xác định trọng tâm đẩy mạnh công nghệ thông tin trong quản lý, đánh giá và liên thông cơ sở dữ liệu dùng chung \cite{ttg2022qd131}, song hành với Quy chế đào tạo tín chỉ theo Thông tư số~08/2021/TT-BGDĐT \cite{moet2021tt08}.
+Khác với các môn lý thuyết kết thúc bằng kỳ thi tập trung, chuỗi đồ án môn học theo học chế tín chỉ (Đồ án~1, Đồ án~2, Đồ án~3, Đồ án Chuyên ngành) cùng khóa luận tốt nghiệp và thực tập doanh nghiệp -- thuộc mô hình \emph{Work-Integrated Learning} (WIL) \cite{curto2025wil} -- vận hành theo chu trình kéo dài nhiều tuần.
+Quá trình này có sự tham gia đồng thời của nhiều tác nhân: sinh viên, nhóm 1--4 thành viên, giảng viên hướng dẫn, giảng viên vấn đáp, giáo vụ, trưởng khoa, hội đồng bảo vệ và doanh nghiệp đối tác \emph{Business-to-Business} (B2B).
+Trên thực tế đào tạo tín chỉ, sinh viên thường đăng ký song song nhiều lớp đồ án trước khi đủ điều kiện tốt nghiệp và cần kế thừa mã nguồn, kiến trúc liên học kỳ từ Đồ án~1 sang Đồ án~2, Đồ án~3.
+
+Gắn trực tiếp với điều kiện công nhận tốt nghiệp và bước chuyển tiếp sang thị trường lao động, công tác quản lý đồ án và thực tập giữ vai trò trọng yếu trong bảo đảm chất lượng đào tạo đa khoa, đa ngành \cite{grech2017blockchain,curto2025wil}.
+Trên một khung quy chế cấp trường, mỗi khoa và mỗi đợt mở lớp vẫn có danh mục đề tài, hạn mức hướng dẫn theo học hàm -- học vị, đầu mối phụ trách và mốc hạn nộp riêng.
+Hồ sơ tốt nghiệp vừa là căn cứ xét duyệt học vụ chính thức của nhà trường, vừa là chứng thực năng lực đầu ra phục vụ tuyển dụng \cite{grech2017blockchain}.
+Đồng thời, quy trình lưu trữ và khai thác hồ sơ phải tuân thủ nghiêm ngặt quy định bảo vệ \emph{Personally Identifiable Information} (PII) theo Nghị định số~13/2023/NĐ-CP và GDPR \cite{nd13_2023,eu2016gdpr}, gắn liền với nguyên tắc giữ quyền quyết định ở con người \cite{turban2011dss,unesco2024cft}.
+
+Tuy nhiên, thực tiễn vận hành và các nghiên cứu gần đây cho thấy vẫn còn ba khoảng trống kỹ thuật chưa được giải quyết đồng bộ.
+Thứ nhất, nhiều đơn vị vẫn xử lý rời rạc qua bảng tính, thư điện tử hoặc \emph{Learning Management System} (LMS) vốn thiết kế cho lưu trữ học liệu đơn lẻ.
+Cách làm này dễ nhầm lẫn phạm vi đợt, phát sinh \emph{race condition} khi cùng duyệt các suất cuối và thiếu liên thông với doanh nghiệp đối tác \cite{benavides2020dt,curto2025wil}.
+Thứ hai, \emph{Lexical Search} truyền thống (TF--IDF, Okapi~BM25) \cite{manning2008ir} khó nhận diện ngữ nghĩa tiếng Việt giữa kỹ năng với đề tài.
+Ngược lại, việc phụ thuộc trực tiếp vào \emph{Large Language Models} (LLM) qua API bên ngoài tiềm ẩn nguy cơ lộ PII, \emph{hallucination} hoặc gián đoạn khi mất mạng \cite{reimers2019sentence,wang2024multilinguale5,baidoo2023education,unesco2024cft}, trong khi lãnh đạo khoa thiếu \emph{Decision Support System} (DSS) để mô phỏng phân tải trên \emph{read-only snapshot} \cite{turban2011dss}.
+Thứ ba, nhiều mô hình xác thực văn bằng bằng Blockchain tách rời hệ thống học vụ gốc, tốn phí khi ghi giao dịch \emph{on-chain} riêng lẻ, dễ lộ PII và thiếu cơ chế thu hồi tức thời \cite{alammary2019,zyskind2015decentralizing,fartitchou2024blockmedc,opencerts2023}.
+
+Việc khắc phục đồng bộ ba khoảng trống kỹ thuật trên mang lại ý nghĩa thiết thực cho quản trị đào tạo, an toàn dữ liệu và minh bạch học thuật.
+Chuẩn hóa quy trình dựa trên \emph{ACID transaction}, \emph{row-level locking} và \emph{Role-Based Access Control} (RBAC) theo khoa, ngành và đợt học vụ giúp ngăn chặn vượt hạn mức, lưu vết \emph{audit log} khi chốt điểm và giảm tải đối chiếu thủ công \cite{gale1962college,turban2011dss}.
+Song song đó, kiến trúc \emph{Hybrid Search} kết hợp Okapi~BM25 với \emph{Semantic Embedding} sau bước lọc phạm vi và ẩn danh dữ liệu đầu vào giúp mở rộng khả năng gợi ý ngữ nghĩa \emph{Artificial Intelligence} (AI) mà vẫn duy trì tầng dự phòng nội bộ \cite{manning2008ir,wang2024multilinguale5}.
+Việc tách PII khỏi cam kết \emph{Merkle Tree} và giao dịch \emph{on-chain} theo lô cho phép bên thứ ba kiểm chứng độc lập, tức thì tính toàn vẹn và hiệu lực chứng nhận theo mô hình Zero-PII \cite{merkle1988digital,w3c2025vc,nd13_2023}.
+
+Từ bối cảnh chuyển đổi số và ba khoảng trống kỹ thuật nêu trên, đề tài Đồ án~3 lựa chọn nghiên cứu và xây dựng hệ thống Smart-Thesis phục vụ quản lý tập trung đồ án môn học tín chỉ đa học kỳ, khóa luận tốt nghiệp và thực tập doanh nghiệp ở quy mô cấp trường.
+Giải pháp phân định rõ thẩm quyền giữa ba tầng kiến trúc.
+Tầng cốt lõi dùng cơ sở dữ liệu quan hệ triển khai RBAC theo khoa, ngành, học phần và đợt học vụ, giữ vai trò \emph{Single Source of Truth} (SSOT) cho mọi quyết định chính thức.
+Tầng AI cùng phân hệ DSS cấp khoa chỉ thực hiện tìm kiếm, gợi ý ghép cặp và mô phỏng tham khảo có phương án dự phòng nội bộ dưới ràng buộc bảo vệ PII.
+Cuối cùng, chữ ký số Ed25519, dấu thời gian RFC~3161~TSA và \emph{Merkle Tree} neo qua \emph{Smart Contract} trên mạng Blockchain Ethereum Sepolia đảm nhận xác minh hậu kiểm \emph{Zero-PII} sau khi kết quả đã chốt.
+
+\section*{2 Mục tiêu nghiên cứu}
+
+Mục tiêu tổng quát của nghiên cứu là xây dựng hệ thống Smart-Thesis phục vụ quản lý tập trung đồ án môn học tín chỉ đa học kỳ, khóa luận tốt nghiệp và thực tập đại học ở quy mô cấp trường, đồng thời tích hợp gợi ý lựa chọn bằng AI, giám sát điều hành cấp khoa và xác minh chứng nhận học thuật theo phân tầng tin cậy.
+
+Để đạt được mục tiêu tổng quát, đề tài đặt ra bốn mục tiêu cụ thể:
+\begin{enumerate}
+    \item \textbf{Mô hình hóa và số hóa ba luồng nghiệp vụ học vụ liên thông:} Chuẩn hóa luồng \emph{đồ án tín chỉ đa học kỳ} (danh mục tiên quyết, mở lớp, ghi danh song song, lập nhóm 1--4 sinh viên, kế thừa đề tài liên kỳ và chấm phân hóa 1--2 giảng viên), luồng \emph{khóa luận tốt nghiệp} và luồng \emph{thực tập doanh nghiệp} với điều kiện chuyển trạng thái và khóa đồng thời chặt chẽ.
+    \item \textbf{Tổ chức xử lý và phân quyền RBAC theo khoa và đợt học vụ:} Thiết kế cấu trúc dữ liệu và RBAC để từng vai trò chỉ xem, cập nhật và phê duyệt đúng phạm vi hồ sơ thuộc đơn vị, ngành và đợt phụ trách, bảo đảm an toàn dữ liệu ở các bước duyệt suất và khóa điểm.
+    \item \textbf{Tích hợp chức năng tìm kiếm và gợi ý bằng AI trên dữ liệu được phép sử dụng:} Hỗ trợ tra cứu đề tài theo từ khóa hoặc ngữ nghĩa và đối chiếu kỹ năng của sinh viên đã đồng ý chia sẻ hồ sơ với yêu cầu vị trí thực tập của doanh nghiệp, trong đó kết quả AI chỉ mang tính gợi ý tham khảo.
+    \item \textbf{Cung cấp chức năng phát hành, tra cứu và xác minh chứng nhận học thuật:} Xuất bản Hồ sơ học thuật điện tử (\emph{E-Profile}) và chứng nhận hoàn thành từ kết quả đã chốt, ghi neo cam kết băm theo lô lên mạng thử nghiệm Blockchain không lưu PII và xây dựng cổng xác minh công khai cho người nhận cùng đơn vị tiếp nhận.
+\end{enumerate}
+
+\section*{3 Đối tượng và phạm vi nghiên cứu}
+
+Đối tượng nghiên cứu gồm quy trình nghiệp vụ quản lý đồ án và thực tập đại học, cấu trúc dữ liệu hồ sơ qua từng trạng thái, cơ chế phân quyền RBAC và hai điểm tích hợp công nghệ là tìm kiếm -- gợi ý bằng AI cùng xác minh chứng nhận bằng Blockchain.
+Các vai trò chính tham gia trên hệ thống bao gồm sinh viên, giảng viên hướng dẫn và phản biện, giáo vụ khoa, trưởng khoa, hội đồng bảo vệ, quản trị viên hệ thống và doanh nghiệp đối tác.
+
+Phạm vi nghiên cứu được xác định trên hai phương diện chức năng và môi trường kiểm chứng:
+\begin{itemize}
+    \item \emph{Phạm vi nghiệp vụ:} Bao quát trọn chu trình đào tạo từ chuỗi đồ án môn học theo học chế tín chỉ (tổ chức theo lớp và nhóm 1--4 sinh viên), đến khóa luận tốt nghiệp và thực tập doanh nghiệp. Hệ thống bảo đảm liên thông kế thừa đề tài đa học kỳ, giám sát rủi ro tiến độ cấp khoa (DDSS) và phân tầng xác thực đầu ra.
+    \item \emph{Phạm vi tổ chức và môi trường kiểm chứng:} Cấu trúc dữ liệu và RBAC được thiết kế đáp ứng mô hình nhiều khoa, ngành, học phần và đợt học vụ ở quy mô cấp trường. Trong phạm vi kiểm chứng, hệ thống vận hành trên môi trường container hóa (PHP~8.3 và MySQL~8.4 với lược đồ chuẩn hóa gồm 62~bảng, 619~cột và 121~khóa ngoại) thông qua ba cơ sở dữ liệu tách biệt: bộ hồ sơ lịch sử khử định danh, bộ đối chứng tốt nghiệp và bộ đối chứng đồ án tín chỉ đa học kỳ. Các thành phần tích hợp gồm mô hình nhúng cục bộ Multilingual~E5, cơ sở dữ liệu vector Qdrant, Google Gemini API kèm tầng dự phòng từ khóa nội bộ (Okapi~BM25 và so khớp từ khóa kỹ năng), dịch vụ dấu thời gian \texttt{RFC~3161~TSA} cùng \emph{Smart Contract} triển khai trên mạng thử nghiệm Ethereum Sepolia.
+\end{itemize}
+
+\section*{4 Phương pháp nghiên cứu}
+
+Nghiên cứu triển khai chuyển đổi số ba luồng quy trình học vụ liên thông theo trình tự năm bước: chuẩn hóa quy chế và biểu mẫu $\rightarrow$ đặc tả \emph{Use Case} và phân quyền $\rightarrow$ thiết kế kiến trúc, \emph{Domain Model} và CSDL $\rightarrow$ tích hợp AI đa tầng, DDSS và hậu kiểm Blockchain $\rightarrow$ xử lý dữ liệu đa nguồn và kiểm chứng đối soát.
+Trên tiến trình đó, đề tài kết hợp ba phương pháp nghiên cứu cụ thể:
+\begin{itemize}
+    \item \textbf{Phương pháp nghiên cứu lý thuyết:} Tìm hiểu quy định, biểu mẫu quản lý đồ án và thực tập đại học cùng cơ sở lý luận về kiến trúc \emph{Modular Monolith}, cơ sở dữ liệu quan hệ hỗ trợ \emph{ACID transaction} MySQL/InnoDB và các thuật toán tìm kiếm -- ghép cặp (Okapi~BM25, Multilingual~E5, Qdrant, Gale--Shapley). Đồng thời, hệ thống tổng hợp các chuẩn mật mã hậu kiểm gồm chuẩn hóa JSON RFC~8785, chữ ký số Ed25519, dấu thời gian RFC~3161~TSA, \emph{Merkle Tree} và \emph{Smart Contract} Ethereum. Từ nền tảng này, thiết kế xác lập rõ tác nhân, điều kiện chuyển bước và ranh giới thẩm quyền: AI hỗ trợ tìm kiếm -- gợi ý lựa chọn, còn Blockchain đảm nhận xác minh hậu kiểm sau khi kết quả học vụ đã chốt.
+    \item \textbf{Phương pháp thực nghiệm:} Xây dựng ứng dụng web Smart-Thesis trên môi trường Docker (PHP~8.3, MySQL~8.4), kết nối dịch vụ nhúng cục bộ \texttt{multilingual-\allowbreak{}e5-\allowbreak{}small} (384~chiều), cơ sở dữ liệu vector Qdrant, tầng dự phòng từ khóa nội bộ, Google Gemini API (sau khử PII và làm sạch đầu ra), phân hệ Hỗ trợ ra quyết định cấp khoa (DDSS) và \emph{Smart Contract} \texttt{AcademicAnchor} trên Ethereum Sepolia. Thực nghiệm được tiến hành độc lập trên ba cơ sở dữ liệu tách biệt: (i) bộ hồ sơ lịch sử cấp khoa đã khử định danh (13~đợt học vụ, 363~hồ sơ đăng ký, 204~đề tài đồ án, 26~vị trí thực tập đồng bộ vector và 245~chứng nhận neo trong 51~lô trên Sepolia); (ii) bộ dữ liệu đối chứng hồi quy cho luồng tốt nghiệp theo từng vai trò; và (iii) bộ dữ liệu đối chứng đồ án tín chỉ đa học kỳ (62~bảng, 619~cột, 121~khóa ngoại) nhằm kiểm chứng làm việc nhóm 1--4 sinh viên, kế thừa đề tài liên kỳ, chấm phân hóa hai giảng viên và dấu thời gian \texttt{RFC~3161~TSA}.
+    \item \textbf{Phương pháp phân tích và đánh giá:} Giải pháp được đánh giá trên ba phương diện chính. Về tính đúng đắn nghiệp vụ và bảo mật, hệ thống thực thi 55~bộ kiểm thử tự động cùng các kịch bản kiểm thử chuyên biệt về tín chỉ, phân quyền RBAC, giao diện, đối khớp mã băm minh chứng và xác minh \texttt{Ed25519}/\emph{Merkle Proof} Zero-PII công khai. Về hiệu năng và chi phí kỹ thuật, báo cáo đo lường độ trễ nhúng \texttt{E5} và truy vấn Qdrant, tốc độ tính toán tối ưu hóa hội đồng DDSS, thời gian dựng -- kiểm tra \emph{Merkle Proof} và mức tiết kiệm \texttt{gas} khi gom lô so với ghi từng hồ sơ đơn lẻ. Về giới hạn phương pháp, nghiên cứu ghi nhận rõ trạng thái chưa có bộ dữ liệu gán nhãn đồng thuận từ chuyên gia tiếng Việt cho các chỉ số đánh giá xếp hạng ngữ nghĩa sâu. Chi tiết phương pháp thiết kế và quy trình thực nghiệm được trình bày tại Chương~\ref{chap2_intro}.
+\end{itemize}
+
+\section*{5 Cấu trúc của báo cáo}
+
+Nội dung chính của báo cáo được tổ chức thành bốn chương:
+\begin{itemize}
+    \item \textbf{Chương~\ref{chap1_intro} -- Tổng quan lý thuyết và cơ sở nghiên cứu:} Trình bày thực trạng quản lý đồ án và thực tập đại học, tổng quan các nghiên cứu về truy hồi thông tin, hỗ trợ quyết định, xác thực chứng nhận số và xác lập cơ sở lý thuyết cùng mô hình giải pháp của Smart-Thesis.
+    \item \textbf{Chương~\ref{chap2_intro} -- Phương pháp nghiên cứu:} Giải thích phương pháp chuyển đổi số ba luồng quy trình học vụ liên thông, phân tích -- thiết kế kiến trúc, cơ sở dữ liệu 62~bảng (619~cột, 121~khóa ngoại), kiểm soát RBAC và cách tích hợp AI, DDSS cùng Blockchain vào hệ thống.
+    \item \textbf{Chương~\ref{chap3_intro} -- Kết quả và thảo luận:} Minh họa các chức năng đã xây dựng qua tình huống quản lý đồ án tốt nghiệp, thực tập doanh nghiệp, đồ án tín chỉ đa học kỳ, gợi ý bằng AI và xác minh hậu kiểm bằng TSA/Blockchain, đồng thời đánh giá mức độ đạt mục tiêu, ưu điểm và nhược điểm của giải pháp.
+    \item \textbf{Chương~\ref{chap4_intro} -- Kết luận và đề xuất:} Tổng kết những kết quả đã đạt được trong phạm vi nghiên cứu và nêu các kiến nghị về vận hành học vụ, cải thiện dữ liệu gợi ý AI và quản lý chứng nhận sau phát hành.
+\end{itemize}
+
+Cuối báo cáo là danh mục Tài liệu tham khảo và phần Phụ lục cung cấp bộ sơ đồ thiết kế, đặc tả \emph{Use Case}, từ điển dữ liệu cùng tư liệu kiểm thử kỹ thuật chi tiết.

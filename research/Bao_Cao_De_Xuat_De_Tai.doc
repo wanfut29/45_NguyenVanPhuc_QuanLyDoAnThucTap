@@ -1,0 +1,103 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset='utf-8'>
+    <title>Báo Cáo Đề Xuất Đề Tài</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; font-size: 13pt; line-height: 1.5; padding: 20px; }
+        h1, h2, h3 { font-family: 'Times New Roman', serif; }
+        .center { text-align: center; }
+        .bold { font-weight: bold; }
+        .italic { font-style: italic; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="center bold">
+        CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>
+        Độc lập – Tự do – Hạnh phúc<br>
+        ***
+    </div>
+
+    <h2 class="center mt-20 mb-20">BÁO CÁO ĐỀ XUẤT ĐỀ TÀI NGHIÊN CỨU KHOA HỌC / KHÓA LUẬN TỐT NGHIỆP</h2>
+
+    <div>
+        <p><span class="bold">Kính gửi:</span> Thầy/Cô [Tên Giảng viên hướng dẫn dự kiến]</p>
+        <p><span class="bold">Nhóm sinh viên thực hiện:</span> [Tên sinh viên 1, Tên sinh viên 2...]</p>
+        <p><span class="bold">Lớp / Mã SV:</span> [Thông tin lớp/MSV]</p>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">1. Tên đề tài dự kiến:</p>
+        <p>Nghiên cứu và xây dựng Nền tảng quản lý vòng đời học thuật thông minh tích hợp Trí tuệ nhân tạo (AI) và công nghệ Chuỗi khối (Blockchain).</p>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">2. Lý do chọn đề tài (Tính cấp thiết):</p>
+        <p>Hiện nay, dữ liệu học thuật của sinh viên tại các trường Đại học (từ Đồ án môn học, Báo cáo thực tập đến Khóa luận tốt nghiệp) thường bị lưu trữ phân mảnh theo từng học kỳ. Điều này dẫn đến sự đứt gãy "Sợi chỉ đỏ" (Digital Thread) trong việc theo dõi sự phát triển kỹ năng của sinh viên. Đồng thời, vấn nạn làm giả văn bằng, báo cáo hoặc sao chép đồ án ngày càng tinh vi. Các hệ thống phần mềm quản lý giáo dục (LMS/SIS) truyền thống chủ yếu phục vụ lưu trữ thụ động, thiếu đi sự hỗ trợ của trí tuệ nhân tạo trong việc phân tích văn bản và thiếu cơ chế kỹ thuật để bảo chứng tính toàn vẹn (Integrity) của dữ liệu mà không phụ thuộc vào bên thứ ba.</p>
+        <p>Vì vậy, nhóm mong muốn nghiên cứu và phát triển một khung hệ thống (Framework) giải quyết triệt để 3 vấn đề: Nối liền vòng đời học thuật, Phân tích dữ liệu thông minh, và Xác thực niềm tin tuyệt đối.</p>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">3. Mục tiêu nghiên cứu:</p>
+        <ul style="margin-top: 0;">
+            <li><span class="bold">Mục tiêu lý thuyết:</span> Đề xuất một mô hình kiến trúc phần mềm lai (Hybrid Architecture) kết hợp hệ thống trung tâm (Modular Monolith) với mạng lưới phi tập trung (Web3/Blockchain) và mô hình Trí tuệ nhân tạo (RAG/Embeddings) áp dụng riêng cho ngữ cảnh học thuật.</li>
+            <li><span class="bold">Mục tiêu thực tiễn:</span> Xây dựng thành công nguyên mẫu phần mềm (Prototype) có tên là Smart-Thesis với các năng lực:
+                <ul>
+                    <li>Quản lý toàn trình các sản phẩm học thuật (Academic Artifacts).</li>
+                    <li>Ứng dụng thuật toán AI để gợi ý đề tài dựa trên kỹ năng tích lũy, và phân tích ngữ nghĩa báo cáo.</li>
+                    <li>Ứng dụng Smart Contract trên Blockchain để băm (Hash) và lưu vết xác thực tài liệu (Zero-Knowledge Provenance) chống giả mạo.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">4. Đối tượng và Phạm vi nghiên cứu:</p>
+        <ul style="margin-top: 0;">
+            <li><span class="bold">Đối tượng:</span> Luồng quy trình nghiệp vụ đào tạo đại học; Các thuật toán LLM/RAG (Retrieval-Augmented Generation); Kiến trúc Blockchain EVM.</li>
+            <li><span class="bold">Phạm vi:</span>
+                <ul>
+                    <li>Ứng dụng không hướng tới việc thay thế hệ thống quản lý điểm của nhà trường, mà tập trung vào lõi Quản lý Sản phẩm Học thuật (Artifact Lifecycle).</li>
+                    <li>Hệ thống Blockchain sử dụng ở mức Testnet (ví dụ Polygon Amoy) để kiểm chứng lý thuyết.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">5. Phương pháp nghiên cứu:</p>
+        <ul style="margin-top: 0;">
+            <li><span class="bold">Design Science Research (DSR):</span> Nhận diện vấn đề, thiết kế kiến trúc giải pháp, xây dựng nguyên mẫu (Prototype), và kiểm chứng đánh giá.</li>
+            <li><span class="bold">Phương pháp thực nghiệm (Experimental):</span> Triển khai ứng dụng thực tế để đo lường các chỉ số hiệu năng (Latency, Throughput), độ chính xác của AI (Precision/Recall), mức tiêu thụ Gas của Blockchain và khảo sát mức độ chấp nhận của người dùng (SUS Score).</li>
+        </ul>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">6. Dự kiến kết quả đạt được (Sản phẩm bàn giao):</p>
+        <ol style="margin-top: 0;">
+            <li><span class="bold">Sản phẩm phần mềm (Prototype):</span> Nền tảng Web-based Smart-Thesis với kiến trúc API-first.</li>
+            <li><span class="bold">Sản phẩm khoa học:</span> Một bài báo khoa học (Paper) mô tả kiến trúc hệ thống (Dự kiến có thể nộp cho hội nghị/tạp chí chuyên ngành KTPM hoặc EdTech).</li>
+            <li><span class="bold">Báo cáo tổng kết:</span> Quyển Khóa luận/Báo cáo NCKH phân tích chi tiết quy trình thiết kế và kết quả đánh giá thực nghiệm.</li>
+        </ol>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">7. Kế hoạch thực hiện sơ bộ:</p>
+        <ul style="margin-top: 0;">
+            <li><span class="bold">Giai đoạn 1 (Tháng 1 - Tháng 2):</span> Phân tích hệ thống cũ, tổng quan tài liệu (Literature Review) và thiết kế Kiến trúc hệ thống, Database.</li>
+            <li><span class="bold">Giai đoạn 2 (Tháng 3 - Tháng 4):</span> Lập trình các Module học thuật cốt lõi (Core Business Logic).</li>
+            <li><span class="bold">Giai đoạn 3 (Tháng 5 - Tháng 6):</span> Tích hợp AI (Vector Database, LLM) và triển khai Smart Contract lên Blockchain.</li>
+            <li><span class="bold">Giai đoạn 4 (Tháng 7):</span> Chạy kiểm thử hệ thống (Load test, độ chính xác AI, chi phí Gas).</li>
+            <li><span class="bold">Giai đoạn 5 (Tháng 8):</span> Viết báo cáo khóa luận, thiết kế Slides và chuẩn bị bảo vệ.</li>
+        </ul>
+    </div>
+
+    <div class="mt-20">
+        <p>Nhóm sinh viên kính mong Thầy/Cô xem xét, góp ý và đồng ý nhận lời hướng dẫn nhóm thực hiện đề tài này.</p>
+        <p class="bold">Trân trọng cảm ơn Thầy/Cô!</p>
+    </div>
+
+</body>
+</html>

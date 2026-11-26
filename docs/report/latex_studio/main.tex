@@ -1,0 +1,445 @@
+% !TeX program = pdflatex
+% !BIB program = biber
+% BÁO CÁO ĐỒ ÁN 3 - KHOA CÔNG NGHỆ THÔNG TIN
+% =========================================================================
+\documentclass[12pt,english,vietnamese]{report}
+\usepackage[T1,T5]{fontenc}   % T5 mặc định cho Tiếng Việt, T1 hỗ trợ ký tự châu Âu (BibTeX)
+\usepackage[utf8]{vietnam}    % Nhận diện ký tự Tiếng Việt UTF-8 (kích hoạt T5)
+\usepackage{amsmath}
+\usepackage{tgtermes}         % Font Times (TeX Gyre Termes) đầy đủ bộ ký tự T5 và T1
+\usepackage{newtxmath}        % Bộ font toán Times chuẩn, nhúng đầy đủ ký hiệu l, \pi, \Delta
+
+% Ánh xạ ký tự có dấu châu Âu ngoài bảng mã T5 sang T1 cùng họ TeX Gyre Termes
+\DeclareTextCompositeCommand{\"}{T5}{u}{{\fontencoding{T1}\selectfont\"u}}
+\DeclareTextCompositeCommand{\"}{T5}{o}{{\fontencoding{T1}\selectfont\"o}}
+\DeclareTextCompositeCommand{\"}{T5}{a}{{\fontencoding{T1}\selectfont\"a}}
+\DeclareTextCompositeCommand{\"}{T5}{U}{{\fontencoding{T1}\selectfont\"U}}
+\DeclareTextCompositeCommand{\"}{T5}{O}{{\fontencoding{T1}\selectfont\"O}}
+\DeclareTextCompositeCommand{\"}{T5}{A}{{\fontencoding{T1}\selectfont\"A}}
+\DeclareTextCompositeCommand{\'}{T5}{c}{{\fontencoding{T1}\selectfont\'c}}
+\DeclareTextCompositeCommand{\'}{T5}{C}{{\fontencoding{T1}\selectfont\'C}}
+\DeclareTextCompositeCommand{\v}{T5}{c}{{\fontencoding{T1}\selectfont\v{c}}}
+\DeclareTextCompositeCommand{\v}{T5}{C}{{\fontencoding{T1}\selectfont\v{C}}}
+\DeclareTextCompositeCommand{\v}{T5}{s}{{\fontencoding{T1}\selectfont\v{s}}}
+\DeclareTextCompositeCommand{\v}{T5}{S}{{\fontencoding{T1}\selectfont\v{S}}}
+\usepackage[autopunct=false, threshold=0]{csquotes}
+%\DeclareQuoteAlias{english}{vietnamese}
+
+%\addbibresource{ref.bib}
+% \DefineBibliographyStrings{english}{%
+%   page              = {tr\.},
+%   pages             = {tr\.},
+%   and               = {và},
+%   editor            = {chủ biên},
+%   editors           = {chủ biên},
+%   in                = {trong}, 
+% }
+%===========================================================================
+%\usepackage[noamssymbols]{newtxmath} 
+% Giờ thì bạn nạp amsfonts và amssymb thoải mái ở đây mà không bao giờ sợ bị trùng lặp hay xung đột nữa
+
+\usepackage[a4paper, left=3cm, right=2cm, top=2cm, bottom=2cm, headheight=1cm, footskip=1cm]{geometry}
+
+\usepackage{setspace}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{enumitem}
+\setlist[itemize]{label=--, topsep=4pt, itemsep=4pt, parsep=2pt}
+\setlist[enumerate]{topsep=4pt, itemsep=4pt, parsep=2pt}
+\usepackage{adjustbox} 
+\usepackage{etoolbox}  
+\usepackage{tikz}
+\usepackage{eso-pic}
+%\usepackage{fontspec}
+%\setmainfont{TeX Gyre Termes} % Font chuẩn thay thế Times New Roman trên Overleaf
+
+% (newtxmath đã định nghĩa đầy đủ các ký hiệu AMS, không cần hủy \Bbbk)
+
+% --- GÓI TIẾNG VIỆT (NẾU CẦN) ---
+% 1. Khai báo gói lệnh quản lý từ viết tắt
+% 1. Khai báo gói lệnh quản lý từ viết tắt (Đặt ở Preamble)
+\usepackage{booktabs}
+% Viết tắt
+
+% Thiết lập kích thước chữ và thụt đầu dòng chuẩn
+% Thiết lập kích thước chữ chuẩn không gây vòng lặp trang
+\renewcommand{\normalsize}{\fontsize{13pt}{16pt}\selectfont}
+\normalsize
+\emergencystretch=3em
+%\renewcommand{\labelenumi}{\alph{enumi}.}
+% --- CẤU HÌNH TIKZ CHUẨN, KHÔNG DÙNG EXTERNAL (TRÁNH LỖI TIMEOUT) ---
+
+
+% Khấu trừ/Xóa bỏ hoàn toàn mọi dòng có chữ externalize tại đây
+
+
+% ------------------- ĐỒ HỌA & BIỂU ĐỒ (TỐI ƯU HÓA TỐC ĐỘ BIÊN DỊCH) -------------------
+\usetikzlibrary{patterns, calc, arrows.meta}
+%\usepackage{pgfplots}
+%\pgfplotsset{compat=1.18} % Xác định phiên bản cố định để tránh Overleaf quét lại thư viện mặc định
+
+% GIẢI PHÁP SỬA TIME OUT CHO ĐỒ THỊ: 
+% Tự động biên dịch đồ thị TikZ/Pgfplots thành file ảnh độc lập sau lần chạy đầu, tránh vẽ lại từ đầu
+%\usepgfplotslibrary{external}
+%\tikzexternalize[prefix=figures-compiled/] 
+
+\usepackage{float}     
+
+% ------------------- HÌNH ẢNH & HÌNH PHỤ -------------------
+\usepackage{graphicx}      
+\graphicspath{ {images/} }
+\usepackage{caption}
+\usepackage{subcaption} 
+
+% ------------------- ĐỊNH DẠNG BẢNG BIỂU -------------------
+\usepackage{pdflscape} 
+\usepackage{multirow}   
+
+% --- ĐỊNH NGHĨA FONT CHO CAPTION (AN TOÀN, KHÔNG XUNG ĐỘT) ---
+\DeclareCaptionFont{myLabelFont}{\bfseries\fontsize{13pt}{15.6pt}\selectfont}
+\DeclareCaptionFont{myTextFont}{\itshape\fontsize{11pt}{13.2pt}\selectfont}
+
+% Cấu hình cho Bảng (Table)
+\captionsetup[table]{
+    labelfont=myLabelFont, 
+    textfont=myTextFont,
+    labelsep=colon,
+    justification=centering,
+    singlelinecheck=false,
+    position=above
+}
+
+% Cấu hình cho Hình (Figure)
+\captionsetup[figure]{
+    labelfont=myLabelFont,
+    textfont=myTextFont,
+    labelsep=colon,
+    justification=centering,
+    position=below
+}
+
+\makeatletter
+\g@addto@macro\@floatboxreset\centering
+\makeatother
+
+% ------------------- TOÁN HỌC CAO CẤP -------------------
+% (newtxmath đã cung cấp đầy đủ ký hiệu của amsfonts và amssymb)
+\DeclareMathOperator*{\argmax}{argmax}
+
+% ------------------- ĐỊNH DẠNG HEADER - FOOTER -------------------
+% Định dạng đánh số trang
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Xóa sạch cấu hình mặc định
+\renewcommand{\chaptermark}[1]{}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+
+% 1. Cấu hình số trang lên ĐẦU cho các trang nội dung thông thường
+\fancyhead[C]{\fontsize{12pt}{14pt}\selectfont \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 2. ÉP số trang lên ĐẦU cho các trang bắt đầu Chương (\chapter)
+\fancypagestyle{plain}{
+    \fancyhf{} % Xóa số trang ở cuối của mặc định plain
+    \fancyhead[C]{\fontsize{12pt}{14pt}\selectfont \thepage} % Đưa số trang lên giữa - trên
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Đè cấu hình này lên trang đầu của chương (\chapter) và trang Tài liệu tham khảo
+\usepackage{indentfirst}       
+\setlength{\parindent}{1cm}   
+\setlength{\parskip}{6pt}      
+%\renewcommand{\baselinestretch}{1.2} 
+\setstretch{1.2}
+
+% ------------------- ĐỊNH DẠNG TIÊU ĐỀ MỤC (SECTIONS) -------------------
+\usepackage{titlesec}   
+\usepackage{textcase}
+\setcounter{secnumdepth}{3}
+
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\titleformat{\section}
+  {\fontsize{13pt}{16pt}\selectfont\bfseries}
+  {\thesection}{0.6em}
+  {\MakeTextUppercase}
+\titleformat{name=\section,numberless}
+  {\fontsize{13pt}{16pt}\selectfont\bfseries}
+  {}{0pt}
+  {\MakeTextUppercase}
+
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\titleformat*{\subsection}{\fontsize{13pt}{16pt}\selectfont \bfseries}
+
+\titlespacing*{\subsubsection}{0pt}{6pt}{4pt}
+\titleformat*{\subsubsection}{\fontsize{13pt}{16pt}\selectfont \bfseries \itshape}
+
+% ------------------- ĐỊNH DẠNG TIÊU ĐỀ CHƯƠNG (CHAPTERS) -------------------
+\titlespacing*{\chapter}{0pt}{-26pt}{30pt}
+
+\titleformat{\chapter}[block]
+  {\fontsize{14pt}{18pt}\selectfont\bfseries\filcenter}
+  {\MakeTextUppercase{\chaptertitlename\ \thechapter: }}{0pt}
+  {\MakeTextUppercase}
+\titleformat{name=\chapter,numberless}[block]
+  {\fontsize{14pt}{18pt}\selectfont\bfseries\filcenter}
+  {}{0pt}
+  {\MakeTextUppercase}
+
+% ------------------- KIỂM SOÁT VỊ TRÍ HÌNH NỔI & BẢNG DÀI -------------------
+\usepackage[section]{placeins}
+\pretocmd{\subsection}{\FloatBarrier}{}{}
+\pretocmd{\subsubsection}{\FloatBarrier}{}{}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\emergencystretch=2em\sloppy}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+% ------------------- TÙY CHỈNH HÌNH THỨC MỤC LỤC -------------------
+\usepackage{tocloft}
+\cftsetpnumwidth{3.0em}
+\cftsetrmarg{3.8em}
+\makeatletter
+\renewcommand{\@pnumwidth}{3.0em}
+\renewcommand{\@tocrmarg}{3.8em}
+\makeatother
+% Tùy chỉnh kiểu định dạng của mục lục (Đã tách vspace ra ngoài an toàn)
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\setlength{\cftbeforetoctitleskip}{-40pt} 
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{16pt}{19.2pt}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+% Danh sách bảng
+% -------------- LIST OF TABLES -----------
+\setlength{\cftbeforelottitleskip}{-40pt}
+\renewcommand{\cftlottitlefont}{\hfill\fontsize{16pt}{19.2pt}\selectfont\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% --- CẤU HÌNH DANH MỤC BẢNG (LOẠI BỎ LỖI ENCODING T1) ---
+\renewcommand{\cfttabpresnum}{Bảng }
+\newlength{\lotdocit}
+\settowidth{\lotdocit}{\textbf{\detokenize{Bảng} 9.9}}
+\addtolength{\cfttabnumwidth}{\lotdocit}
+\renewcommand{\cfttabaftersnum}{:}
+% Danh sách hình
+% Tùy chỉnh kiểu định dạng của danh sách hình
+\setlength{\cftbeforeloftitleskip}{-40pt}
+\renewcommand{\cftloftitlefont}{\hfill\fontsize{16pt}{19.2pt}\selectfont\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+
+
+\renewcommand{\cftfigpresnum}{Hình }
+\newlength{\lofdocit} 
+\settowidth{\lofdocit}{\bfseries Hình A.} 
+\addtolength{\cftfignumwidth}{\lofdocit}
+
+\newlength{\mylen}
+\settowidth{\mylen}{\bfseries{\detokenize{CHƯƠNG} 1:}} 
+\addtolength{\cftchapnumwidth}{\mylen}     
+\renewcommand{\cftchappresnum}{CHƯƠNG }
+\renewcommand{\cftchapaftersnum}{:}
+
+% ------------------- TRÌNH BÀY SOURCE CODE & THUẬT TOÁN -------------------
+\usepackage{listings} 
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
+%\usepackage[ruled,vlined]{algorithm2e} 
+\usepackage[ruled,vlined,algo2e]{algorithm2e}
+%========================================================================
+% Tài liệu tham khảo
+
+\usepackage[style=numeric,citestyle=ieee,language=english,sorting=none,backend=biber]{biblatex}
+\addbibresource{ref.bib}
+\newbibmacro*{note+date}{}
+
+\DeclareNameAlias{default}{family-given}
+\renewcommand*{\revsdnamepunct}{\space} 
+\renewcommand*{\multinamedelim}{\space và\space}
+\renewcommand*{\finalnamedelim}{\space và\space}
+\renewcommand*{\newunitpunct}{\addcomma\space} 
+
+\renewcommand*{\finentrypunct}{\addperiod} 
+\AtEveryBibitem{\renewcommand*{\finentrypunct}{\addperiod}}
+
+\DeclareFieldFormat{isbn}{}
+\DeclareFieldFormat{issn}{}
+
+\DeclareFieldFormat{edition}{tái bản lần #1}
+\DeclareFieldFormat[article,inproceedings,incollection,online,misc]{title}{#1}
+\DeclareFieldFormat[book,thesis]{title}{\textit{#1}}
+\DeclareFieldFormat{booktitle}{\textit{#1}}
+\DeclareFieldFormat{journaltitle}{\textit{#1}}
+
+
+     
+% --- BỔ SUNG: Xóa triệt để tên editor (hội thảo) và ẩn hoàn toàn ISBN/ISSN để tránh dấu phẩy thừa cuối mục ---
+\AtEveryBibitem{%
+  \clearfield{isbn}%
+  \clearfield{issn}%
+  \ifentrytype{inproceedings}{%
+    \clearname{editor}% 
+  }{}%
+}
+% --- SỬA LỖI NGHÊN: Loại bỏ hoàn toàn \nocite{} gây vòng lặp vô hạn ---
+\renewbibmacro*{author}{%
+  \ifentrytype{incollection}{%
+    \ifnameundef{editor}{}{%
+      \printnames{editor}\space\mkbibparens{chủ biên}\addcomma\space
+      \clearname{editor}%
+    }%
+  }{}%
+  % Kiểm tra an toàn bảo vệ cấu trúc biên dịch
+  \ifnameundef{author}%
+    {\ifnameundef{editor}{}{\printnames{editor}}}% ĐÃ BỎ \nocite{} Ở ĐÂY
+    {\printnames{author}}%
+  \setunit{\addspace}%
+  \setunit{\addspace}%
+  % In năm an toàn, kiểm tra xem trường year có tồn tại không trước khi in
+  \iffieldundef{year}{}{%
+    \printtext[parens]{\thefield{year}}%
+    \clearfield{year}%
+    \clearfield{month}%
+  }%
+}
+
+\renewbibmacro*{publisher+location+date}{%
+  \printlist{publisher}%
+  \setunit*{\addcomma\space}%
+  \printlist{location}%
+  \setunit*{\addcomma\space}%
+  \printfield{year}%
+  \newunit}
+
+\renewbibmacro*{url+urldate}{%
+  \setunit{\addcomma\space}%
+  \usebibmacro{url}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{urldate}}
+
+\DeclareFieldFormat[article]{volume}{tập #1}
+\DeclareFieldFormat[article]{number}{\mkbibparens{#1}}
+
+\renewbibmacro*{journal+issuetitle}{%
+  \usebibmacro{journal}%
+  \setunit*{\addcomma\space}%
+  \printfield{volume}%
+  \setunit*{\addspace}%
+  \printfield{number}%
+  \setunit*{\addcomma\space}%
+  \usebibmacro{note+date}%
+  \newunit}
+
+
+\DeclareFieldFormat{url}{Website: \url{#1}}
+\DeclareFieldFormat{doi}{DOI: \ifhyperref{\href{https://doi.org/#1}{\nolinkurl{#1}}}{\nolinkurl{#1}}}
+\DeclareFieldFormat{eprint:arxiv}{arXiv: \ifhyperref{\href{https://arxiv.org/abs/#1}{\nolinkurl{#1}}}{\nolinkurl{#1}}\iffieldundef{eprintclass}{}{ [\nolinkurl{\thefield{eprintclass}}]}}
+\DeclareFieldFormat{urldate}{Truy cập ngày: \ifnum\thefield{urlday}<10 0\fi\thefield{urlday}/\ifnum\thefield{urlmonth}<10 0\fi\thefield{urlmonth}/\thefield{urlyear}}
+\renewbibmacro*{in:}{\printtext{trong}\space}
+
+\makeatletter
+\def\blx@warn@csquotes#1{} % Ép hệ thống im lặng, không cảnh báo csquotes nữa
+\makeatother
+
+\DefineBibliographyStrings{english}{%
+  page              = {tr.},
+  pages             = {tr.},
+  and               = {và},
+  andothers         = {và cs\adddot},
+  editor            = {chủ biên},
+  editors           = {chủ biên},
+  in                = {trong},
+  volume            = {tập},
+  number            = {số},
+  techreport        = {Báo cáo kỹ thuật},
+  mathesis          = {Luận văn Thạc sĩ},
+  phdthesis         = {Luận án Tiến sĩ},
+  bathesis          = {Khóa luận Cử nhân},
+  urlseen           = {Truy cập ngày},
+  version           = {phiên bản},
+}
+%===========================================================================
+% ------------------- LIÊN KẾT & ĐIỀU HƯỚNG PDF -------------------
+\usepackage{xurl}
+\Urlmuskip=0mu\relax
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+\setcounter{biburllcpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
+\setcounter{biburlnumpenalty}{9000}
+\appto\biburlsetup{\Urlmuskip=0mu\relax\def\UrlBreaks{\do\/\do-\do.\do_\do:}}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+    colorlinks=false,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black,
+    pdftitle={Ứng dụng Trí tuệ nhân tạo và công nghệ Blockchain trong quản lý, xác thực đồ án và thực tập đại học},
+    pdfauthor={Nguyễn Văn Phúc - KTPM2311006},
+    pdfsubject={Báo cáo Đồ án 3 - Ngành Kỹ thuật phần mềm - CTUT}
+}
+% =========================================================================
+% BẮT ĐẦU NỘI DUNG TÀI LIỆU
+% =========================================================================
+%\makeatletter
+%\let\ps@plain\ps@fancy
+%\makeatother
+
+% Hook hỗ trợ biên dịch sẵn preamble (.fmt qua mylatexformat) và biên dịch chọn lọc theo chương
+% (An toàn 100% khi biên dịch thường/Overleaf vì tự động bỏ qua nếu không bật)
+\csname endofdump\endcsname
+\IfFileExists{build_includeonly.tex}{\input{build_includeonly.tex}}{}
+
+\begin{document}
+\pagestyle{plain}
+%------------------- PHẦN TRƯỚC VĂN BẢN -----------------------
+\hypersetup{pageanchor=false}
+\input{Chapter_0/1_2_TrangBia}
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\include{Chapter_0/Chapter0_main}
+\clearpage
+%------------------- NỘI DUNG CHÍNH ĐỒ ÁN -----------------------
+\pagenumbering{arabic}
+\include{LoiMoDau/LoiMoDau_main}
+\include{Chapter_1/Chuong1_main}
+\include{Chapter_2/Chuong2_main}
+\include{Chapter_3/Chuong3_main}
+\include{Chapter_4/Chuong4_main}
+
+% ------------------- TÀI LIỆU THAM KHẢO -----------------
+\clearpage
+\phantomsection
+\chapter*{Tài liệu tham khảo}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begingroup
+\setlength{\bibitemsep}{3pt}
+\sloppy
+\printbibliography[heading=none]
+\endgroup
+%------------------- PHẦN PHỤ LỤC ĐÍNH KÈM -----------------------
+\include{Appendix/PhuLuc_main}
+
+\end{document}

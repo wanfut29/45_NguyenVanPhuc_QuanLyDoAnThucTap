@@ -1,0 +1,137 @@
+@startuml
+title Sơ đồ Use Case Tổng quát Hệ thống Smart-Thesis (UC-00: Phân hệ Cấp 1)
+!pragma layout smetana
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam usecase<<SCHOOL_AUTHORITATIVE>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam usecase<<AI_SUGGESTED>> {
+  BackgroundColor #FEF3C7
+  BorderColor #B45309
+}
+skinparam usecase<<VERIFICATION_ONLY>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+actor "Sinh viên\n(student)" as Student
+actor "Giảng viên\n(lecturer)" as Lecturer
+actor "Trưởng khoa\n(dean)" as Dean
+actor "Thư ký khoa\n(secretary)" as Secretary
+actor "Quản trị viên\n(admin)" as Admin
+actor "Quản trị kỹ thuật\n(it_admin)" as ITAdmin
+actor "Doanh nghiệp\n(enterprise)" as Enterprise
+actor "Người tra cứu công khai\n(Public Verifier)" as PublicVerifier
+actor "Hệ thống & Dịch vụ ngoài\n(ERP/Gemini/Qdrant/TSA/Sepolia/SMTP)" as ExternalSystems
+
+rectangle "Hệ thống Smart-Thesis" {
+  package "Academic Core <<SCHOOL_AUTHORITATIVE>>" {
+    usecase "UC-SYS-01: Xác thực, Tài khoản & RBAC\n(G01: FN-G01-01..06)" <<SCHOOL_AUTHORITATIVE>> as UC_G01
+    usecase "UC-SYS-02: Quản lý Học vụ & Đợt ĐK\n(G02: FN-G02-01..06)" <<SCHOOL_AUTHORITATIVE>> as UC_G02
+    usecase "UC-SYS-03: Quản lý & Thẩm định Đề tài\n(G03: FN-G03-01..06)" <<SCHOOL_AUTHORITATIVE>> as UC_G03
+    usecase "UC-SYS-04: Đăng ký & Phân bổ Gale-Shapley\n(G04: FN-G04-01..05)" <<SCHOOL_AUTHORITATIVE>> as UC_G04
+    usecase "UC-SYS-05: Thực tập Doanh nghiệp B2B\n(G05: FN-G05-01..08)" <<SCHOOL_AUTHORITATIVE>> as UC_G05
+    usecase "UC-SYS-06: Đề cương, Tiến độ, Sản phẩm & Hỗ trợ\n(G06..G09)" <<SCHOOL_AUTHORITATIVE>> as UC_G06_09
+    usecase "UC-SYS-07: Hội đồng, Bảo vệ, Chấm điểm & Hậu BV\n(G10..G12)" <<SCHOOL_AUTHORITATIVE>> as UC_G10_12
+    usecase "UC-SYS-08: Hồ sơ Học thuật Điện tử (E-Profile)\n(G13: FN-G13-01..04, Chỉ đọc sự kiện chốt)" <<SCHOOL_AUTHORITATIVE>> as UC_G13
+  }
+
+  package "Academic Intelligence & DDSS <<AI_SUGGESTED>>" {
+    usecase "UC-SYS-09: Tìm kiếm lai, Gợi ý & Cảnh báo sớm\n(G14: FN-G14-01..05)" <<AI_SUGGESTED>> as UC_G14
+    usecase "UC-SYS-10: Hỗ trợ Ra quyết định Cấp khoa DDSS\n(G15: FN-G15-01..06)" <<AI_SUGGESTED>> as UC_G15
+  }
+
+  package "Trust & Blockchain <<VERIFICATION_ONLY>>" {
+    usecase "UC-SYS-11: Ký số Ed25519, TSA, Merkle & Sepolia\n(G16: FN-G16-01..06, Post-Fact Zero-PII)" <<VERIFICATION_ONLY>> as UC_G16
+  }
+
+  package "Truyền thông, Vận hành & Bổ sung" {
+    usecase "UC-SYS-12: Thông báo, Báo cáo, Vận hành & Mở rộng\n(G17..G20)" as UC_G17_20
+  }
+}
+
+' Liên kết tác nhân -> Phân hệ
+Student --> UC_G01
+Student --> UC_G03
+Student --> UC_G04
+Student --> UC_G05
+Student --> UC_G06_09
+Student --> UC_G10_12
+Student --> UC_G13
+Student --> UC_G14
+Student --> UC_G16
+Student --> UC_G17_20
+
+Lecturer --> UC_G01
+Lecturer --> UC_G03
+Lecturer --> UC_G04
+Lecturer --> UC_G06_09
+Lecturer --> UC_G10_12
+Lecturer --> UC_G13
+Lecturer --> UC_G14
+Lecturer --> UC_G17_20
+
+Dean --> UC_G01
+Dean --> UC_G02
+Dean --> UC_G03
+Dean --> UC_G04
+Dean --> UC_G06_09
+Dean --> UC_G10_12
+Dean --> UC_G13
+Dean --> UC_G15
+Dean --> UC_G17_20
+
+Secretary --> UC_G01
+Secretary --> UC_G02
+Secretary --> UC_G10_12
+Secretary --> UC_G13
+Secretary --> UC_G17_20
+
+Admin --> UC_G01
+Admin --> UC_G02
+Admin --> UC_G03
+Admin --> UC_G04
+Admin --> UC_G05
+Admin --> UC_G06_09
+Admin --> UC_G10_12
+Admin --> UC_G13
+Admin --> UC_G16
+Admin --> UC_G17_20
+
+ITAdmin --> UC_G01
+ITAdmin --> UC_G14
+ITAdmin --> UC_G16
+ITAdmin --> UC_G17_20
+
+Enterprise --> UC_G01
+Enterprise --> UC_G05
+Enterprise --> UC_G06_09
+Enterprise --> UC_G10_12
+Enterprise --> UC_G17_20
+
+PublicVerifier --> UC_G05
+PublicVerifier --> UC_G13
+PublicVerifier --> UC_G16
+
+UC_G01 --> ExternalSystems
+UC_G02 --> ExternalSystems
+UC_G14 --> ExternalSystems
+UC_G16 --> ExternalSystems
+UC_G17_20 --> ExternalSystems
+
+' Ràng buộc liên phân hệ
+UC_G13 ..> UC_G10_12 : <<include>>\nChỉ đọc sự kiện đã chốt
+UC_G16 ..> UC_G13 : <<extend>>\nPhát hành hậu kiểm
+@enduml

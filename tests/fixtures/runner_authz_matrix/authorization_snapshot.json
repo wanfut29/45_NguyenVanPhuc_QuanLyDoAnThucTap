@@ -1,0 +1,113 @@
+{
+  "schema_version": "AUTHZ-1",
+  "snapshot_id": "runner-matrix-authz-1",
+  "grant_source": "AUTHORIZED_FIXTURE",
+  "source_revision": "9597814e86d1151084eeb131874409eaa6c7b805",
+  "policy_reference": "AUTHZ-1; SYNTHETIC_REVIEWED_GRANTS",
+  "corpus_sha256": "8a62a034854016c3e639a616f532ae9fddbdc9f03395c9d3e600936d31ea498c",
+  "queries_sha256": "b57af1dd2071f266c41c2d269e9468a21c5d93cf107994aa45f77c363fcde5ab",
+  "records": [
+    {
+      "query_id": "empty",
+      "query_text_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "runner-matrix-authz-1",
+        "actor_pseudo_id": "S_empty",
+        "allowed_scopes": [],
+        "public_access": false,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "query_id": "nonmatching",
+      "query_text_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "runner-matrix-authz-1",
+        "actor_pseudo_id": "S_none",
+        "allowed_scopes": [
+          "NoMatchingScope"
+        ],
+        "public_access": false,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "query_id": "scoped",
+      "query_text_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "runner-matrix-authz-1",
+        "actor_pseudo_id": "S_scoped",
+        "allowed_scopes": [
+          "L1"
+        ],
+        "public_access": false,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "query_id": "public",
+      "query_text_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "runner-matrix-authz-1",
+        "actor_pseudo_id": "S_public",
+        "allowed_scopes": [],
+        "public_access": true,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "query_id": "role",
+      "query_text_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "runner-matrix-authz-1",
+        "actor_pseudo_id": "S_role",
+        "allowed_scopes": [
+          "L1"
+        ],
+        "public_access": false,
+        "grant_source": "AUTHORIZED_FIXTURE",
+        "actor_role": "student"
+      },
+      "eligible_doc_ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "query_id": "ceiling",
+      "query_text_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "runner-matrix-authz-1",
+        "actor_pseudo_id": "S_ceiling",
+        "allowed_scopes": [],
+        "public_access": true,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+/*
+   Smart-Thesis: B2B Enterprise Portal Design System v3
+   Institutional Ink & Crisp Slate (Unslop — calm surfaces, crisp hairlines, zero neon/mesh)
+*/
+@import url('responsive.css');
+
+:root {
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --bg-dark: #0f1117;
+    --surface: #151922;
+    --surface-raised: #1d2330;
+    --hairline-border: #262e3d;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size-adjust: from-font;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, .font-headline {
+    font-family: var(--font-heading);
+    font-size-adjust: from-font;
+    font-weight: 600;
+}
+
+.bg-mesh {
+    display: none;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 256px;
+    height: 100vh;
+    background: #0b0e14;
+    border-right: 1px solid var(--hairline-border);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: #1d4ed8;
+    color: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-menu {
+    list-style: none;
+    flex-grow: 1;
+}
+
+.nav-item {
+    margin-bottom: 4px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    min-height: 36px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover, .nav-link.active {
+    background: var(--surface-raised);
+    color: var(--text-primary);
+}
+
+.nav-link.active i {
+    color: #60a5fa;
+}
+
+.main-content {
+    margin-left: 256px;
+    padding: 24px 32px;
+    min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.active { transform: translateX(0); }
+    .main-content { margin-left: 0; padding: 20px 16px; }
+}
+
+.glass-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline-border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.24);
+    color: #93c5fd;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}

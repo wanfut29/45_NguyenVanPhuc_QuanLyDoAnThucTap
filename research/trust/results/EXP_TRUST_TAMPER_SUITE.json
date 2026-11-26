@@ -1,0 +1,57 @@
+{
+    "benchmark_date": "2026-09-12 15:16:20",
+    "total_scenarios": 7,
+    "detection_rate": 100,
+    "false_acceptance_rate": 0,
+    "results": {
+        "EXP-TRUST-T01": {
+            "name": "Clean Authentic Baseline",
+            "description": "Unmodified credential, valid signature, valid Merkle proof, anchored on-chain.",
+            "expected_status": "VERIFIED_VALID",
+            "actual_status": "VERIFIED_VALID",
+            "detected": true
+        },
+        "EXP-TRUST-T02": {
+            "name": "1-Byte Payload Tamper",
+            "description": "Single character modification in topic title payload without re-signing.",
+            "expected_status": "REJECT_INVALID_SIGNATURE",
+            "actual_status": "REJECT_INVALID_SIGNATURE",
+            "detected": true
+        },
+        "EXP-TRUST-T03": {
+            "name": "Altered Academic Grade (8.75 -> 9.50)",
+            "description": "Malicious modification of grade from 8.75 to 9.50.",
+            "expected_status": "REJECT_INVALID_SIGNATURE",
+            "actual_status": "REJECT_INVALID_SIGNATURE",
+            "detected": true
+        },
+        "EXP-TRUST-T04": {
+            "name": "Forged Issuer Key",
+            "description": "Valid JSON structure re-signed with unauthorized adversary keypair.",
+            "expected_status": "REJECT_INVALID_SIGNATURE",
+            "actual_status": "REJECT_INVALID_SIGNATURE",
+            "detected": true
+        },
+        "EXP-TRUST-T05": {
+            "name": "Sibling Hash Bit-Flip in Merkle Proof",
+            "description": "Altered sibling hash in Merkle inclusion proof path.",
+            "expected_status": "REJECT_PROOF_MISMATCH",
+            "actual_status": "REJECT_PROOF_MISMATCH",
+            "detected": true
+        },
+        "EXP-TRUST-T06": {
+            "name": "Revoked Credential Query",
+            "description": "Authentic credential with revoked status flag in institutional registry.",
+            "expected_status": "REJECT_REVOKED",
+            "actual_status": "REJECT_REVOKED",
+            "detected": true
+        },
+        "EXP-TRUST-T07": {
+            "name": "Superseded Credential Version",
+            "description": "Authentic past credential marked superseded by re-issued version.",
+            "expected_status": "FLAG_SUPERSEDED",
+            "actual_status": "FLAG_SUPERSEDED",
+            "detected": true
+        }
+    }
+}

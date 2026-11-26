@@ -1,0 +1,813 @@
+{
+  "version": "1.1.0",
+  "institution": {
+    "ministry": "BỘ GIÁO DỤC VÀ ĐÀO TẠO",
+    "university": "TRƯỜNG ĐẠI HỌC KỸ THUẬT - CÔNG NGHỆ CẦN THƠ",
+    "university_en": "CAN THO UNIVERSITY OF TECHNOLOGY (CTUT)",
+    "faculty": "Khoa Công nghệ thông tin",
+    "faculty_upper": "KHOA CÔNG NGHỆ THÔNG TIN",
+    "address": "256 Nguyễn Văn Cừ, Phường An Hòa, Quận Ninh Kiều, Thành phố Cần Thơ",
+    "regulation_ref": "Quyết định số 369/QĐ-ĐHKTCN và Quyết định số 339/QĐ-ĐHKTCN của Hiệu trưởng Trường Đại học Kỹ thuật - Công nghệ Cần Thơ"
+  },
+  "deterministic_constants": {
+    "seed": 20261006,
+    "as_of": "2026-10-06",
+    "as_of_utc": "2026-10-06T00:00:00Z",
+    "sql_timestamp_epoch": 1791244800,
+    "zip_info_date_time": [2026, 10, 6, 0, 0, 0],
+    "pdf_creation_date": "D:20261006000000Z"
+  },
+  "majors": [
+    {
+      "code": "CNTT",
+      "name": "Công nghệ thông tin",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Công nghệ Thông tin",
+      "primary_clusters": ["CLU-WEB-ENT", "CLU-EDU-GOV", "CLU-NET-SEC", "CLU-IOT-EDGE"],
+      "default_skills": ["PHP", "SQL", "JavaScript", "Linux", "Docker", "RESTful API", "Git & CI/CD"]
+    },
+    {
+      "code": "KTPM",
+      "name": "Kỹ thuật phần mềm",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Kỹ thuật Phần mềm",
+      "primary_clusters": ["CLU-SE-MICRO", "CLU-WEB-ENT", "CLU-FINTECH-ERP", "CLU-EDU-GOV"],
+      "default_skills": ["PHP", "SQL", "JavaScript", "UML", "Testing", "Clean Architecture", "Microservices", "React"]
+    },
+    {
+      "code": "HTTT",
+      "name": "Hệ thống thông tin",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Hệ thống Thông tin",
+      "primary_clusters": ["CLU-DATA-BI", "CLU-FINTECH-ERP", "CLU-EDU-GOV", "CLU-WEB-ENT"],
+      "default_skills": ["SQL", "ETL", "BPMN", "Python", "Statistics", "PostgreSQL", "MySQL Optimization"]
+    },
+    {
+      "code": "KHMT",
+      "name": "Khoa học máy tính",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Khoa học Máy tính",
+      "primary_clusters": ["CLU-AI-NLP", "CLU-DATA-BI", "CLU-IOT-EDGE", "CLU-SE-MICRO"],
+      "default_skills": ["Python", "Machine Learning", "Statistics", "NLP", "Computer Vision", "Qdrant Vector DB", "FastAPI"]
+    },
+    {
+      "code": "MMT",
+      "name": "Mạng máy tính và truyền thông dữ liệu",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Mạng máy tính và Truyền thông",
+      "primary_clusters": ["CLU-NET-SEC", "CLU-IOT-EDGE", "CLU-SE-MICRO", "CLU-WEB-ENT"],
+      "default_skills": ["Linux", "Networks", "Security", "IoT", "Docker", "Ed25519 Cryptography", "Python"]
+    }
+  ],
+  "cohorts": {
+    "2022": {"yy": "22", "kk": "10", "label": "K2022 (Khóa 10)", "legacy_k": "K47", "credits_base": 142, "thesis_eligible_default": 1},
+    "2023": {"yy": "23", "kk": "11", "label": "K2023 (Khóa 11)", "legacy_k": "K48", "credits_base": 124, "thesis_eligible_default": 1},
+    "2024": {"yy": "24", "kk": "12", "label": "K2024 (Khóa 12)", "legacy_k": "K49", "credits_base": 82, "thesis_eligible_default": 0},
+    "2025": {"yy": "25", "kk": "13", "label": "K2025 (Khóa 13)", "legacy_k": "K50", "credits_base": 36, "thesis_eligible_default": 0}
+  },
+  "skills": [
+    {"id": 1, "skill_name": "PHP"},
+    {"id": 2, "skill_name": "SQL"},
+    {"id": 3, "skill_name": "JavaScript"},
+    {"id": 4, "skill_name": "Java"},
+    {"id": 5, "skill_name": "UML"},
+    {"id": 6, "skill_name": "Testing"},
+    {"id": 7, "skill_name": "Python"},
+    {"id": 8, "skill_name": "ETL"},
+    {"id": 9, "skill_name": "BPMN"},
+    {"id": 10, "skill_name": "Machine Learning"},
+    {"id": 11, "skill_name": "Statistics"},
+    {"id": 12, "skill_name": "Linux"},
+    {"id": 13, "skill_name": "Networks"},
+    {"id": 14, "skill_name": "Security"},
+    {"id": 15, "skill_name": "Docker"},
+    {"id": 16, "skill_name": "React"},
+    {"id": 17, "skill_name": "Computer Vision"},
+    {"id": 18, "skill_name": "NLP"},
+    {"id": 19, "skill_name": "IoT"},
+    {"id": 20, "skill_name": "Node.js"},
+    {"id": 21, "skill_name": "TypeScript"},
+    {"id": 22, "skill_name": "PostgreSQL"},
+    {"id": 23, "skill_name": "MySQL Optimization"},
+    {"id": 24, "skill_name": "Redis"},
+    {"id": 25, "skill_name": "Qdrant Vector DB"},
+    {"id": 26, "skill_name": "Ed25519 Cryptography"},
+    {"id": 27, "skill_name": "RESTful API"},
+    {"id": 28, "skill_name": "Tailwind CSS"},
+    {"id": 29, "skill_name": "Git & CI/CD"},
+    {"id": 30, "skill_name": "Microservices"},
+    {"id": 31, "skill_name": "FastAPI"},
+    {"id": 32, "skill_name": "Clean Architecture"}
+  ],
+  "person_names": {
+    "family": [
+      "Nguyễn", "Trần", "Lê", "Phạm", "Huỳnh", "Hoàng", "Phan", "Vũ", "Võ", "Đặng",
+      "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý", "Đinh", "Lâm", "Mai", "Trương",
+      "Đoàn", "Tô", "Cao", "Tạ", "Châu", "Hà", "Quách", "Lương", "Từ", "Kiều"
+    ],
+    "middle": [
+      "Minh", "Thanh", "Ngọc", "Gia", "Quang", "Hoàng", "Khánh", "Bảo", "Phương", "Hải",
+      "Thành", "Hữu", "Đức", "Thiên", "Tường", "Nhật", "Anh", "Trúc", "Tuệ", "Diệu",
+      "Quốc", "Văn", "Thị", "Xuân", "Thu", "Đình", "Trọng", "Khắc", "Vĩnh", "Phúc"
+    ],
+    "given": [
+      "An", "Bình", "Châu", "Dũng", "Hạnh", "Khang", "Linh", "Nam", "Nguyên", "Phúc",
+      "Quỳnh", "Sơn", "Thảo", "Trâm", "Trang", "Uyên", "Vi", "Vinh", "Yến", "Đạt",
+      "Khoa", "Huy", "Tuấn", "Kiệt", "Thịnh", "Phát", "Tâm", "Trí", "Tín", "Nhân",
+      "Ngân", "My", "Lan", "Hương", "Hiếu", "Long", "Khôi", "Lộc", "Tài", "Việt"
+    ]
+  },
+  "title_patterns": [
+    "Nghiên cứu và xây dựng {system} dựa trên {method} nhằm giải quyết bài toán {problem} tại {context}",
+    "Phân tích, thiết kế và hiện thực hóa {system} ứng dụng {method} phục vụ {problem} cho {context}",
+    "Xây dựng nền tảng {system} tích hợp {method} hỗ trợ kiểm soát {problem} trong mô hình vận hành {context}",
+    "Ứng dụng kỹ thuật {method} kết hợp kiến trúc phân tầng để tối ưu hóa {problem} trên {system} tại {context}",
+    "Phát triển phân hệ {system} theo chuẩn {method} bảo đảm {problem} áp dụng thực nghiệm tại {context}",
+    "Thiết kế kiến trúc và triển khai {system} sử dụng {method} đáp ứng yêu cầu {problem} tại {context}",
+    "Nghiên cứu cơ chế {method} nâng cao độ tin cậy cho quy trình {problem} trong {system} tại {context}",
+    "Xây dựng giải pháp {system} kết hợp {method} phục vụ giám sát và đối soát {problem} cho {context}",
+    "Tối ưu hóa luồng xử lý {problem} trong {system} bằng phương pháp {method} triển khai tại {context}",
+    "Phát triển khung phần mềm {system} dựa trên {method} tự động hóa {problem} phục vụ {context}",
+    "Thiết kế mô-đun {system} áp dụng {method} nhằm ngăn chặn rủi ro và chuẩn hóa {problem} tại {context}",
+    "Hiện thực hóa dịch vụ {system} trên nền tảng {method} giải quyết {problem} cho đơn vị {context}",
+    "Tìm hiểu quy trình vận hành {system} và ứng dụng {method} xử lý {problem} trong thực tế tại {context}",
+    "Tham gia xây dựng và kiểm thử phân hệ {system} sử dụng {method} bảo đảm {problem} tại {context}"
+  ],
+  "cluster_aliases": {
+    "CLU-SE-WEB": "CLU-WEB-ENT",
+    "CLU-AI-CV": "CLU-AI-NLP",
+    "CLU-SEC": "CLU-NET-SEC",
+    "CLU-CHAIN": "CLU-NET-SEC",
+    "CLU-IOT": "CLU-IOT-EDGE",
+    "CLU-MOBILE": "CLU-FINTECH-ERP"
+  },
+  "clusters": {
+    "CLU-WEB-ENT": {
+      "cluster_id": "CLU-WEB-ENT",
+      "name_vi": "Kiến trúc Web Doanh nghiệp, Cổng Dịch vụ Số & Thương mại Điện tử",
+      "name_en": "Enterprise Web Architecture & Digital Service Portals",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Công nghệ Thông tin",
+      "majors": ["CNTT", "KTPM", "HTTT"],
+      "core_skills": ["PHP", "SQL", "JavaScript", "RESTful API", "Tailwind CSS", "Clean Architecture", "Testing"],
+      "allowed_extensions": [".php", ".js", ".sql", ".json", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "composer.json",
+        "database/schema.sql",
+        "src/Domain/EntityModel.php",
+        "src/Application/WorkflowUseCase.php",
+        "src/Infrastructure/PdoRepository.php",
+        "public/index.html",
+        "public/app.js",
+        "public/styles.css"
+      ],
+      "architecture_nodes": [
+        "Tầng Trình diễn (Presentation Layer — HTML5 / Tailwind CSS / Fetch API)",
+        "Tầng Điều phối Ứng dụng (Application Use Cases & RBAC/CSRF Guard)",
+        "Tầng Miền Nghiệp vụ (Domain Entities, Value Objects & Business Rules)",
+        "Tầng Hạ tầng Dữ liệu (PDO MySQL 8.4 Repository & Row-Level Locking)"
+      ],
+      "technical_constraints_table": [
+        ["Ràng buộc toàn vẹn giao dịch", "Sử dụng PDO Transaction kết hợp khóa dòng SELECT ... FOR UPDATE", "Không phát sinh bản ghi mồ côi khi 2 yêu cầu chạy đồng thời"],
+        ["Kiểm soát phân quyền & chống IDOR", "Đối chiếu trực tiếp actor_id trong phiên đăng nhập với chủ sở hữu bản ghi", "Từ chối truy cập trái phép với mã trạng thái HTTP 403"],
+        ["Chuẩn hóa tiếng Việt Unicode", "Ép chuẩn Normalizer::FORM_C (NFC) trước khi lưu trữ và băm SHA-256", "100% chuỗi UTF-8 không chứa dấu thanh tổ hợp rời U+0300..U+036F"],
+        ["Thời gian phản hồi truy vấn danh sách", "Đánh chỉ mục tổ hợp (Composite B-Tree Index) trên cột trạng thái và thời gian", "Truy vấn phân trang 50 bản ghi ổn định dưới ngưỡng thiết kế"]
+      ],
+      "systems": [
+        "hệ thống quản lý hồ sơ đăng ký dịch vụ trực tuyến",
+        "cổng thông tin điều phối đơn hàng đa kênh và đối soát vận chuyển",
+        "phân hệ quản trị lịch hẹn khám bệnh và phân luồng quầy tiếp nhận",
+        "nền tảng quản lý hợp đồng dịch vụ và theo dõi tiến độ nghiệm thu",
+        "hệ thống quản lý kho vật tư theo lô và cảnh báo hạn sử dụng",
+        "cổng tiếp nhận yêu cầu hỗ trợ kỹ thuật và theo dõi cam kết SLA",
+        "hệ thống quản lý tài sản thiết bị phòng thí nghiệm và lịch bảo trì",
+        "nền tảng đặt lịch phòng họp và điều phối tài nguyên dùng chung",
+        "hệ thống quản lý danh mục sản phẩm nông sản chế biến và truy xuất lô hàng",
+        "phân hệ quản lý phiếu thu chi nội bộ và phê duyệt chứng từ hai cấp",
+        "cổng thông tin kết nối doanh nghiệp tuyển dụng và hồ sơ ứng viên thực tập",
+        "hệ thống quản lý quy trình duyệt văn bản nội bộ và lưu trữ biên nhận số"
+      ],
+      "problems": [
+        "xử lý tranh chấp cập nhật đồng thời và chống gửi lặp giao dịch (idempotency)",
+        "kiểm soát phân quyền theo vai trò kết hợp bảo vệ chống tham chiếu đối tượng trực tiếp (IDOR)",
+        "đồng bộ trạng thái máy hữu hạn (FSM) và ghi vết kiểm toán bất biến",
+        "kiểm tra tính hợp lệ của tệp đính kèm theo chữ ký byte MIME và giới hạn dung lượng",
+        "phân trang hiệu năng cao kết hợp bộ lọc không tải lại trang (zero-reload filtering)",
+        "bảo toàn tính toàn vẹn khóa ngoại và phục hồi giao dịch khi xảy ra lỗi ngoại lệ",
+        "quản lý lịch sử phiên bản tài liệu và đối chiếu mã băm SHA-256 chống sửa đổi",
+        "chuẩn hóa dữ liệu đầu vào tiếng Việt Unicode NFC và chống tấn công XSS/CSRF",
+        "đối soát hạn mức đăng ký theo thời gian thực với khóa bi quan cấp bản ghi",
+        "tự động phát hiện xung đột lịch trình và cảnh báo vượt ngưỡng công suất phục vụ"
+      ],
+      "methods": [
+        "kiến trúc phân tầng Clean Architecture kết hợp giao dịch PDO nguyên tử",
+        "cơ chế khóa bi quan SELECT FOR UPDATE và mẫu thiết kế Repository tách biệt",
+        "máy trạng thái hữu hạn (Finite State Machine) có kiểm chứng điều kiện tiền đề",
+        "kiểm soát truy cập dựa trên thuộc tính quan hệ (Relationship-Based Access Control)",
+        "chuẩn hóa chuỗi Unicode NFC kết hợp kiểm chứng lược đồ JSON Schema chặt chẽ",
+        "cơ chế hàng đợi sự kiện miền nội bộ và nhật ký kiểm toán hai pha",
+        "kỹ thuật khóa phiên bản lạc quan (Optimistic Concurrency Control) kèm mã biên nhận",
+        "mô hình cổng chuyển đổi Port-Adapter cô lập hoàn toàn phụ thuộc ngoại vi"
+      ],
+      "contexts": [
+        "khối trung tâm dịch vụ hành chính và hỗ trợ sinh viên tại Thành phố Cần Thơ",
+        "chuỗi cung ứng và phân phối nông sản vùng Đồng bằng sông Cửu Long",
+        "đơn vị vận hành thương mại điện tử và kho vận khu vực Tây Nam Bộ",
+        "trung tâm chăm sóc sức khỏe và phòng khám đa khoa tại Quận Ninh Kiều",
+        "hệ thống phòng thí nghiệm thực hành Khoa Công nghệ thông tin — CTUT",
+        "doanh nghiệp cung ứng giải pháp phần mềm quản trị tại Khu Công nghiệp Trà Nóc",
+        "mạng lưới hợp tác xã sản xuất và tiêu thụ lúa gạo chất lượng cao Hậu Giang",
+        "trung tâm điều phối dịch vụ logistics đường thủy nội địa Cần Thơ — Vĩnh Long"
+      ]
+    },
+    "CLU-SE-MICRO": {
+      "cluster_id": "CLU-SE-MICRO",
+      "name_vi": "Kỹ thuật Phần mềm Hướng Dịch vụ, Giao dịch Phân tán & Kiểm thử Tự động",
+      "name_en": "Service-Oriented Software Engineering & Automated Verification",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Kỹ thuật Phần mềm",
+      "majors": ["KTPM", "CNTT", "KHMT"],
+      "core_skills": ["PHP", "Python", "SQL", "Docker", "Microservices", "Clean Architecture", "Testing", "Git & CI/CD"],
+      "allowed_extensions": [".php", ".py", ".js", ".sql", ".json", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "composer.json",
+        "database/schema.sql",
+        "src/Domain/AggregateRoot.php",
+        "src/Application/CommandHandler.php",
+        "src/Infrastructure/OutboxPublisher.py",
+        "src/Gateway/ApiRouter.js",
+        "tests/verify_invariants.php"
+      ],
+      "architecture_nodes": [
+        "Cổng Điều phối API (API Gateway & Rate Limiter / Request Validator)",
+        "Mô-đun Xử lý Lệnh Nghiệp vụ (Command Handler & Domain Invariant Guard)",
+        "Bảng Hộp thư Sự kiện Giao dịch (Transactional Outbox & Idempotency Store)",
+        "Trình Kiểm chứng Bất biến Tự động (Automated Regression & Contract Verifier)"
+      ],
+      "technical_constraints_table": [
+        ["Tính lũy đẳng của lệnh (Idempotency)", "Mỗi yêu cầu ghi mang khóa idempotency_key duy nhất lưu kèm mã băm payload", "Gửi lặp cùng yêu cầu trả về đúng kết quả ban đầu, không nhân đôi bản ghi"],
+        ["Cô lập lỗi phụ thuộc ngoài (Failure Independence)", "Bọc toàn bộ lời gọi dịch vụ phụ trợ qua lớp Circuit Breaker và Fallback cục bộ", "Hệ thống cốt lõi tiếp tục vận hành bình thường khi dịch vụ ngoài ngắt kết nối"],
+        ["Ranh giới phụ thuộc kiến trúc", "Tầng Domain chỉ chứa logic thuần túy, không gọi trực tiếp PDO hay biến toàn cục", "100% kiểm thử đơn vị tầng Domain thực thi độc lập không cần kết nối mạng"],
+        ["Kiểm soát tương tranh hạn mức", "Áp dụng khóa hàng theo thứ tự định danh tăng dần để triệt tiêu nguy cơ Deadlock", "Đảm bảo tổng số lượt cấp phát không bao giờ vượt quá quota tối đa"]
+      ],
+      "systems": [
+        "khung điều phối quy trình nghiệp vụ đa bước có khả năng chịu lỗi",
+        "dịch vụ quản lý hạn mức cấp phát tài nguyên và cân bằng tải tác vụ",
+        "hệ thống đồng bộ dữ liệu hai chiều giữa các phân hệ nghiệp vụ độc lập",
+        "nền tảng kiểm thử hợp đồng giao diện (Contract Testing) và kiểm chứng bất biến",
+        "phân hệ xử lý hàng đợi công việc bất đồng bộ với cơ chế thử lại có kiểm soát",
+        "hệ thống quản lý cấu hình tính năng và kiểm soát phát hành theo giai đoạn",
+        "dịch vụ ghi nhận sự kiện kiểm toán tập trung và đối soát chuỗi trạng thái",
+        "công cụ phân tích độ phủ kịch bản kiểm thử và phát hiện hồi quy tự động",
+        "hệ thống điều phối đặt chỗ và khóa tài nguyên phân tán theo cửa sổ thời gian",
+        "nền tảng tích hợp dịch vụ thanh toán học phí và đối soát biên lai tự động",
+        "phân hệ quản lý vòng đời hồ sơ xét duyệt đa cấp với chữ ký xác nhận nội bộ",
+        "hệ thống giám sát sức khỏe dịch vụ (Health Check) và cảnh báo suy giảm hiệu năng"
+      ],
+      "problems": [
+        "đảm bảo tính nhất quán cuối cùng (Eventual Consistency) qua mẫu Transactional Outbox",
+        "ngăn chặn hiện tượng Race Condition khi nhiều tiến trình cùng tranh chấp hạn mức",
+        "tách biệt hoàn toàn miền nghiệp vụ cốt lõi khỏi các dịch vụ tư vấn phi thẩm quyền",
+        "xử lý thoái lui an toàn (Graceful Degradation) khi dịch vụ ngoại vi quá thời gian chờ",
+        "phát hiện sớm xung đột lược đồ dữ liệu và sai lệch hợp đồng API giữa các mô-đun",
+        "tự động tái tạo môi trường dữ liệu kiểm thử tất định (Deterministic Test Fixtures)",
+        "kiểm soát thứ tự thực thi giao dịch và phòng chống khóa chết (Deadlock Prevention)",
+        "xác minh tính toàn vẹn của luồng chuyển trạng thái qua bộ quy tắc bất biến miền",
+        "đối soát nhật ký sự kiện và khôi phục trạng thái chính xác sau sự cố gián đoạn",
+        "chuẩn hóa thông điệp lỗi có cấu trúc và ẩn hoàn toàn chi tiết nhạy cảm hệ thống"
+      ],
+      "methods": [
+        "mẫu thiết kế Transactional Outbox kết hợp bộ tiêu thụ lũy đẳng (Idempotent Consumer)",
+        "kiến trúc Hexagonal (Ports and Adapters) và nguyên lý Đảo ngược Phụ thuộc (SOLID DIP)",
+        "cơ chế Circuit Breaker với chính sách cô lập lỗi độc lập (Failure Independence)",
+        "kiểm thử dựa trên bất biến (Property-Based Invariant Testing) và đồng hồ giả lập tất định",
+        "giao thức đối soát hai pha và khóa bi quan có thứ tự định danh",
+        "mô hình tách biệt trách nhiệm đọc-ghi (CQRS) tối ưu hóa cho bảng điều khiển giám sát",
+        "pipeline kiểm chứng cú pháp đa ngôn ngữ và kiểm định lược đồ tự động",
+        "cơ chế đóng băng hạt giống ngẫu nhiên (Deterministic Seeding) phục vụ tái lập kết quả"
+      ],
+      "contexts": [
+        "hạ tầng phần mềm lõi phục vụ quản trị đào tạo tại Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
+        "trung tâm phát triển phần mềm doanh nghiệp tại Quận Ninh Kiều, Thành phố Cần Thơ",
+        "hệ thống dịch vụ số tích hợp của các doanh nghiệp công nghệ vùng Đồng bằng sông Cửu Long",
+        "môi trường kiểm thử tích hợp liên tục (CI/CD) trên hạ tầng container Linux cô lập",
+        "khối kỹ thuật nền tảng của doanh nghiệp đối tác thực tập tại Khu Công nghệ số Hậu Giang",
+        "nhóm nghiên cứu kiến trúc phần mềm tin cậy thuộc Bộ môn Kỹ thuật Phần mềm — CTUT",
+        "hệ thống cổng giao dịch trực tuyến chịu tải cao trong các đợt đăng ký học vụ cao điểm",
+        "nền tảng tích hợp dữ liệu liên thông giữa các phòng ban chuyên môn trong trường đại học"
+      ]
+    },
+    "CLU-DATA-BI": {
+      "cluster_id": "CLU-DATA-BI",
+      "name_vi": "Hệ thống Thông tin Quản lý, Kho Dữ liệu ETL & Phân tích Hỗ trợ Quyết định (DDSS)",
+      "name_en": "Management Information Systems, ETL Data Pipelines & Decision Support Analytics",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Hệ thống Thông tin",
+      "majors": ["HTTT", "KHMT", "CNTT"],
+      "core_skills": ["SQL", "ETL", "BPMN", "Python", "Statistics", "PostgreSQL", "MySQL Optimization"],
+      "allowed_extensions": [".py", ".php", ".sql", ".json", ".js", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "config.json",
+        "database/schema.sql",
+        "src/Etl/ExtractorPipeline.py",
+        "src/Etl/DataQualityValidator.py",
+        "src/Analytics/KpiAggregator.php",
+        "public/dashboard.html",
+        "public/charts.js"
+      ],
+      "architecture_nodes": [
+        "Tầng Thu thập & Làm sạch Dữ liệu (ETL Extractor & Unicode NFC Normalizer)",
+        "Tầng Kiểm định Chất lượng Dữ liệu (Data Quality Gate & Anti-Fake-Zero Guard)",
+        "Kho Dữ liệu Tổng hợp Đa chiều (Star-Schema Analytical Store & SQL Views)",
+        "Bảng Điều khiển Hỗ trợ Quyết định (Executive Bento DDSS & Bottleneck Alerts)"
+      ],
+      "technical_constraints_table": [
+        ["Chính sách chống số 0 giả (Anti-Fake-Zero)", "Phân biệt nghiêm ngặt giá trị NULL (chưa có dữ liệu) với giá trị số 0.00", "Hiển thị nhãn 'Chưa cập nhật' khi trường điểm hoặc chỉ số đang ở trạng thái NULL"],
+        ["Đối soát số liệu đa nguồn", "Mọi thẻ KPI trên giao diện phải khớp 100% với truy vấn COUNT/AVG trực tiếp trên CSDL", "Sai số đối soát giữa biểu đồ tổng hợp và bảng chi tiết bằng 0"],
+        ["Truy cập chỉ đọc an toàn (Read-Only Analytics)", "Tài khoản phân tích sử dụng quyền SELECT tối thiểu, không làm biến đổi dữ liệu nguồn", "Cô lập hoàn toàn tải truy vấn báo cáo khỏi luồng giao dịch ghi chính"],
+        ["Chuẩn hóa thời gian theo mốc đối chiếu", "Mọi phép tính tuổi hồ sơ và độ trễ SLA đều neo theo mốc thời gian cấu hình as_of", "Kết quả thống kê hoàn toàn tất định và tái lập chính xác qua nhiều lần chạy"]
+      ],
+      "systems": [
+        "hệ thống hỗ trợ ra quyết định (DDSS) giám sát tiến độ học vụ và cảnh báo điểm nghẽn",
+        "pipeline trích xuất, làm sạch và tích hợp dữ liệu (ETL) đa nguồn phục vụ báo cáo quản trị",
+        "kho dữ liệu phân tích tải công việc giảng viên và hiệu suất phân bổ chỉ tiêu hướng dẫn",
+        "hệ thống đối soát chất lượng dữ liệu và phát hiện bất thường trong hồ sơ đào tạo",
+        "bảng điều khiển phân tích phễu chuyển đổi trạng thái hồ sơ theo thời gian thực",
+        "phân hệ tổng hợp chỉ số đánh giá năng lực thực tập doanh nghiệp theo bộ tiêu chí chuẩn",
+        "hệ thống phân tích chuỗi thời gian dự báo nhu cầu tài nguyên phòng thí nghiệm",
+        "công cụ kiểm toán tính nhất quán dữ liệu liên bảng và báo cáo độ phủ nghiệp vụ",
+        "hệ thống theo dõi chỉ số tuân thủ thời hạn phản hồi SLA 72 giờ theo từng bộ môn",
+        "nền tảng trực quan hóa phân bố điểm số học thuật theo quy chế đánh giá 4 thành phần",
+        "hệ thống quản lý danh mục quy trình nghiệp vụ BPMN và đo lường thời gian chu kỳ xử lý",
+        "phân hệ phân tích dữ liệu khảo sát phản hồi của sinh viên và doanh nghiệp đối tác"
+      ],
+      "problems": [
+        "xử lý dữ liệu khuyết thiếu đúng ngữ nghĩa (Anti-Fake-Zero) tránh bóp méo chỉ số trung bình",
+        "đồng bộ hóa định danh thực thể và loại bỏ bản ghi trùng lặp từ nhiều nguồn nhập liệu",
+        "phát hiện sớm điểm nghẽn phê duyệt vượt ngưỡng 72 giờ và phân loại mức độ rủi ro",
+        "tối ưu hóa truy vấn tổng hợp phức tạp trên tập dữ liệu lịch sử đa niên khóa",
+        "đảm bảo tính truy vết từ chỉ số tổng hợp trên biểu đồ về từng bản ghi gốc trong CSDL",
+        "chuẩn hóa định dạng ngày giờ, điểm số thang 10 và thang 4 theo quy chế đào tạo tín chỉ",
+        "kiểm chứng tính cân bằng của phân phối tải hướng dẫn giữa các nhóm chuyên môn",
+        "tách biệt rõ ràng giữa số liệu thống kê thực nghiệm đã xác thực và chỉ báo dự báo tham khảo",
+        "tự động kiểm tra ràng buộc toàn vẹn tham chiếu trước khi xuất báo cáo tổng kết học kỳ",
+        "xây dựng chỉ số đánh giá đa chiều kết hợp trọng số minh bạch có giải trình công thức"
+      ],
+      "methods": [
+        "mô hình dữ liệu đa chiều kết hợp quy tắc kiểm định chất lượng dữ liệu sáu chiều",
+        "thuật toán phát hiện ngoại lai thống kê (Robust Z-Score & IQR) trên dữ liệu chuỗi thời gian",
+        "kiến trúc pipeline ETL lũy đẳng với cơ chế kiểm tra mã băm SHA-256 từng lô dữ liệu",
+        "phương pháp phân tích phễu trạng thái (Funnel Analysis) và đo lường độ trễ phân vị",
+        "kỹ thuật tối ưu hóa kế hoạch thực thi truy vấn SQL bằng chỉ mục bao phủ (Covering Index)",
+        "mô hình bảng điều khiển Executive Bento tuân thủ nguyên tắc trung thực trạng thái dữ liệu",
+        "quy trình đối soát chéo tự động giữa báo cáo kết xuất Excel/PDF và trạng thái CSDL trực tiếp",
+        "phương pháp phân tầng nhóm đối tượng (Cohort Analysis) theo khóa tuyển sinh và chuyên ngành"
+      ],
+      "contexts": [
+        "Ban Chủ nhiệm Khoa Công nghệ thông tin — Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
+        "bộ phận giáo vụ và đảm bảo chất lượng đào tạo đại học tại Thành phố Cần Thơ",
+        "trung tâm phân tích dữ liệu vận hành doanh nghiệp bán lẻ và phân phối vùng ĐBSCL",
+        "hệ thống thông tin quản lý nguồn nước và quan trắc môi trường nông nghiệp Cần Thơ",
+        "đơn vị điều phối chương trình hợp tác doanh nghiệp và thực tập sinh khu vực Tây Nam Bộ",
+        "khối quản trị kế hoạch tài chính và vật tư của doanh nghiệp sản xuất tại Vĩnh Long",
+        "tổ công tác chuyển đổi số và chuẩn hóa cơ sở dữ liệu dùng chung trong trường đại học",
+        "mạng lưới trạm thu thập dữ liệu kinh tế - xã hội phục vụ quy hoạch đô thị Cần Thơ"
+      ]
+    },
+    "CLU-AI-NLP": {
+      "cluster_id": "CLU-AI-NLP",
+      "name_vi": "Trí tuệ Nhân tạo, Xử lý Ngôn ngữ Tự nhiên Tiếng Việt & Khuyến nghị Học thuật Có Trách nhiệm",
+      "name_en": "Artificial Intelligence, Vietnamese NLP & Non-Authoritative Academic Advisory",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Khoa học Máy tính",
+      "majors": ["KHMT", "CNTT", "KTPM"],
+      "core_skills": ["Python", "Machine Learning", "NLP", "Computer Vision", "Statistics", "Qdrant Vector DB", "FastAPI"],
+      "allowed_extensions": [".py", ".php", ".sql", ".json", ".js", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "config.json",
+        "database/schema.sql",
+        "src/Nlp/VietnameseNfcTokenizer.py",
+        "src/Retrieval/Bm25HybridMatcher.py",
+        "src/Advisory/PrivacyRedactionGuard.py",
+        "src/Api/AdvisoryController.php",
+        "tests/test_advisory_boundary.py"
+      ],
+      "architecture_nodes": [
+        "Bộ Tiền xử lý & Ẩn danh Hóa PII (Unicode NFC Normalizer & PII Redaction Guard)",
+        "Mô-đun Biểu diễn Ngữ nghĩa & Chỉ mục Từ vựng (Multilingual-E5 / Offline BM25 Index)",
+        "Bộ Xếp hạng Tương đồng & Ghép cặp (Cosine Similarity & Stable Marriage Matcher)",
+        "Lớp Trình diễn Tư vấn Phi Thẩm quyền (Advisory UI with Method Label & Opt-in Consent)"
+      ],
+      "technical_constraints_table": [
+        ["Ranh giới phi thẩm quyền (INV-CORE-03)", "Mọi kết quả AI chỉ mang tính gợi ý tham khảo (AI_SUGGESTED), không tự động quyết định", "100% quyết định duyệt đề tài và chấm điểm phải do giảng viên hoặc hội đồng thực hiện"],
+        ["Bảo vệ dữ liệu cá nhân (PII Redaction)", "Loại bỏ hoàn toàn họ tên, MSSV, email, số điện thoại trước khi trích xuất đặc trưng", "Không có bất kỳ trường PII nào xuất hiện trong payload gửi tới mô hình ngôn ngữ"],
+        ["Chế độ dự phòng ngoại tuyến (Offline Fallback)", "Khi vector store hoặc dịch vụ embedding ngắt kết nối, tự động chuyển sang chỉ mục BM25 cục bộ", "Chức năng tìm kiếm và gợi ý đề tài luôn hoạt động 100% trong môi trường offline E3"],
+        ["Tính minh bạch phương pháp (Method Provenance)", "Gắn nhãn rõ phương pháp tính toán (BM25 Lexical hoặc Vector Cosine) kèm điểm số", "Người dùng luôn biết rõ cơ sở gợi ý và có quyền bật/tắt đồng ý tham gia (Opt-in)"]
+      ],
+      "systems": [
+        "hệ thống gợi ý ghép cặp đề tài và giảng viên hướng dẫn dựa trên độ tương đồng ngữ nghĩa",
+        "mô-đun phát hiện trùng lặp đề cương nghiên cứu tiếng Việt kết hợp chỉ mục từ vựng BM25",
+        "công cụ phân loại chủ đề học liệu và trích xuất từ khóa kỹ năng tự động từ mô tả đề tài",
+        "hệ thống hỗ trợ tra cứu quy chế học vụ thông minh dựa trên truy hồi đoạn văn bản (RAG)",
+        "phân hệ đánh giá độ phủ nội dung báo cáo tiến độ tuần so với mục tiêu đề cương đã duyệt",
+        "mô-đun ẩn danh hóa thông tin định danh cá nhân (PII Redaction) trong văn bản học thuật tiếng Việt",
+        "hệ thống gợi ý vị trí thực tập doanh nghiệp phù hợp với hồ sơ kỹ năng tự khai báo của sinh viên",
+        "công cụ phân tích tương đồng cấu trúc mã nguồn đa ngôn ngữ bằng thuật toán vân tay Winnowing",
+        "hệ thống nhận dạng và trích xuất thông tin biểu mẫu hành chính tiếng Việt từ ảnh quét tài liệu",
+        "nền tảng kiểm định chất lượng văn bản học thuật dựa trên độ đa dạng từ vựng MATTR và entropy Shannon",
+        "mô-đun cảnh báo sớm nguy cơ chậm tiến độ đồ án dựa trên đặc trưng chuỗi hoạt động nộp bài",
+        "hệ thống phân cụm tự động ngân hàng đề tài khóa luận theo tám lĩnh vực chuyên ngành CNTT"
+      ],
+      "problems": [
+        "xử lý hiện tượng đa nghĩa và biến thể từ ghép tiếng Việt sau khi chuẩn hóa Unicode NFC",
+        "đảm bảo ranh giới đạo đức AI phi thẩm quyền và không suy diễn tâm lý hay chẩn đoán cá nhân",
+        "duy trì khả năng truy hồi chính xác trong môi trường ngoại tuyến hoàn toàn qua chỉ mục BM25",
+        "kết hợp điểm tương đồng ngữ nghĩa với thuật toán ghép cặp ổn định Gale-Shapley có ràng buộc quota",
+        "loại bỏ thành phần thông tin định danh sinh viên trước khi tính toán mã băm nội dung đề cương",
+        "giảm thiểu tỷ lệ cảnh báo giả khi so khớp tương đồng giữa các báo cáo cùng khung mẫu biểu",
+        "giải thích minh bạch các yếu tố đóng góp vào điểm số gợi ý để người dùng kiểm chứng độc lập",
+        "kiểm soát hiện tượng trôi dạt phân phối từ vựng giữa các khóa tuyển sinh và học kỳ khác nhau",
+        "tối ưu hóa bộ nhớ và thời gian phản hồi khi tìm kiếm lân cận gần nhất trên tập vector 384 chiều",
+        "bảo toàn tuyệt đối quyền đồng ý tham gia (Opt-in Consent) của sinh viên trước khi kích hoạt gợi ý"
+      ],
+      "methods": [
+        "kết hợp truy hồi từ vựng BM25Okapi với biểu diễn ngữ nghĩa đa ngôn ngữ và xếp hạng lai",
+        "thuật toán băm vân tay trượt Winnowing (k-gram k=20, cửa sổ w=4) trên chuỗi token chuẩn hóa",
+        "thuật toán ghép cặp ổn định nhiều-một (Stable Marriage / Hospital-Residents) tôn trọng hạn mức",
+        "quy trình che giấu thực thể định danh bằng biểu thức chính quy có kiểm chứng từ điển tiếng Việt",
+        "phương pháp đo lường entropy từ vựng Shannon kết hợp tỷ lệ từ phân biệt trượt MATTR-100",
+        "kiến trúc tư vấn có kiểm soát (Human-in-the-Loop Advisory) với nhãn nguồn gốc phương pháp rõ ràng",
+        "kỹ thuật tách từ tiếng Việt hướng miền học thuật và lọc từ dừng chuyên ngành công nghệ thông tin",
+        "mô hình đánh giá độ tương đồng Jaccard n-gram có chuẩn hóa cấu trúc tiêu đề bắt buộc"
+      ],
+      "contexts": [
+        "ngân hàng đề tài khóa luận và đồ án tốt nghiệp tại Khoa Công nghệ thông tin — CTUT",
+        "kho lưu trữ học liệu số và báo cáo nghiên cứu khoa học sinh viên tại Thành phố Cần Thơ",
+        "hệ thống hỗ trợ cố vấn học tập và định hướng chuyên ngành cho sinh viên CNTT",
+        "cổng kết nối thực tập doanh nghiệp công nghệ thông tin vùng Đồng bằng sông Cửu Long",
+        "phòng thí nghiệm Trí tuệ nhân tạo và Khoa học dữ liệu thuộc Bộ môn Khoa học Máy tính",
+        "môi trường kiểm định tính liêm chính học thuật ngoại tuyến (Air-Gapped E3 Verification)",
+        "trung tâm học liệu và thư viện điện tử phục vụ tra cứu tài liệu kỹ thuật tiếng Việt",
+        "nhóm nghiên cứu xử lý ngôn ngữ tự nhiên và khai phá văn bản học thuật tại Cần Thơ"
+      ]
+    },
+    "CLU-NET-SEC": {
+      "cluster_id": "CLU-NET-SEC",
+      "name_vi": "An toàn Thông tin, Mật mã Hậu kiểm, Chữ ký Số Ed25519 & Cây Băm Merkle",
+      "name_en": "Information Security, Post-Fact Cryptography, Ed25519 Signatures & Merkle Provenance",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Mạng máy tính và Truyền thông",
+      "majors": ["MMT", "CNTT", "KHMT"],
+      "core_skills": ["Linux", "Networks", "Security", "Ed25519 Cryptography", "Python", "PHP", "Docker"],
+      "allowed_extensions": [".php", ".py", ".js", ".sql", ".json", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "config.json",
+        "database/schema.sql",
+        "src/Crypto/Rfc8785Canonicalizer.php",
+        "src/Crypto/Ed25519SignerVerifier.php",
+        "src/Merkle/MerkleTreeBuilder.py",
+        "public/verifier.html",
+        "public/webcrypto_verify.js"
+      ],
+      "architecture_nodes": [
+        "Bộ Chuẩn hóa Byte Tất định (Unicode NFC Normalizer & RFC 8785 JCS Canonicalizer)",
+        "Mô-đun Ký số & Cấp Chứng nhận W3C VC 2.0 (Ed25519 Signer & BitstringStatusList)",
+        "Bộ Tạo Cây Băm Nhị phân & Bằng chứng Nhánh (SHA-256 Merkle Tree & Inclusion Proof)",
+        "Cổng Xác minh Độc lập Phía Trình duyệt (Client-Side WebCrypto API Verifier)"
+      ],
+      "technical_constraints_table": [
+        ["Quy trình mật mã 6 bước tất định", "Thực thi nghiêm ngặt: Input -> Unicode NFC -> RFC 8785 JCS -> UTF-8 -> SHA-256 -> Ed25519", "Mọi sai lệch tổ hợp dấu NFD đều bị phát hiện và chặn trước khi ký"],
+        ["Không lưu PII trên chuỗi/bằng chứng công khai", "Chỉ đưa mã băm SHA-256 và Merkle Root vào bản ghi neo kiểm chứng công khai", "0% thông tin cá nhân của sinh viên bị lộ trong bằng chứng Merkle"],
+        ["Cơ chế thu hồi chứng chỉ tức thời", "Sử dụng danh sách trạng thái BitstringStatusList kết hợp khóa cấu hình cred_revoked", "Chứng chỉ bị thu hồi hiển thị ngay trạng thái REVOKED trên cổng xác minh"],
+        ["Xác minh hậu kiểm độc lập (Post-Fact Trust)", "Tách biệt hoàn toàn quyết định học vụ của Nhà trường khỏi lớp bảo chứng mật mã", "Trình duyệt xác minh trực tiếp chữ ký và nhánh Merkle qua WebCrypto API không cần máy chủ ngoài"]
+      ],
+      "systems": [
+        "hệ thống cấp phát và xác minh chứng nhận học thuật số theo chuẩn W3C Verifiable Credentials 2.0",
+        "phân hệ chuẩn hóa dữ liệu JSON RFC 8785 và ký số tất định Ed25519 cho văn bản học vụ",
+        "hệ thống gom lô bằng chứng hoàn thành khóa luận bằng cây băm nhị phân Merkle (Merkle Batch Anchoring)",
+        "cổng xác minh độc lập phía trình duyệt sử dụng WebCrypto API kiểm tra nhánh bằng chứng Merkle",
+        "hệ thống giám sát nhật ký truy cập bảo mật và phát hiện hành vi leo thang đặc quyền trái phép",
+        "phân hệ quản lý vòng đời mã thông báo phê duyệt một lần (Opaque Approval Token) cho nghị quyết hội đồng",
+        "hệ thống kiểm toán tính toàn vẹn tệp lưu trữ bằng chuỗi băm liên kết SHA-256 và dấu thời gian RFC 3161",
+        "mô-đun bảo vệ tải lên tệp tin chống giả mạo chữ ký MIME và kiểm tra cấu trúc gói nén an toàn",
+        "hệ thống quản lý danh sách thu hồi chứng chỉ số bằng cấu trúc BitstringStatusList nén GZIP",
+        "công cụ phân tích lưu lượng mạng nội bộ và cảnh báo sớm các đợt quét cổng hoặc vét cạn mật khẩu",
+        "phân hệ kiểm soát phiên đăng nhập an toàn, giới hạn tần suất yêu cầu và chống giả mạo yêu cầu chéo trang",
+        "hệ thống chứng nhận quyền tác giả học thuật hậu kiểm dựa trên mã băm nội dung và biên nhận ký số"
+      ],
+      "problems": [
+        "đảm bảo tính bất biến của chuỗi byte UTF-8 tiếng Việt trước khi thực hiện canonical hóa RFC 8785",
+        "xác minh tính toàn vẹn của hồ sơ học thuật đã chốt mà không tiết lộ dữ liệu cá nhân nhạy cảm",
+        "duy trì khả năng xác thực chữ ký số Ed25519 hoàn toàn ngoại tuyến khi cổng blockchain hoặc TSA ngắt kết nối",
+        "ngăn chặn tấn công thay đổi thứ tự khóa JSON hoặc chèn ký tự trắng làm sai lệch mã băm chứng chỉ",
+        "quản lý trạng thái thu hồi chứng chỉ minh bạch và kiểm chứng được ngay trên giao diện công khai",
+        "phát hiện chính xác mọi chỉnh sửa trái phép dù chỉ một bit trên tệp PDF văn bản học vụ đã đóng băng",
+        "bảo vệ khóa bí mật ký số của đơn vị cấp phát và cô lập hoàn toàn khỏi mã nguồn phía trình duyệt",
+        "chống tấn công phát lại (Replay Attack) trên các liên kết xác nhận và mã QR giấy giới thiệu thực tập",
+        "kiểm chứng tính đúng đắn của đường dẫn băm anh em (Sibling Path) từ lá lên gốc cây Merkle",
+        "đảm bảo tính độc lập lỗi (FAIL-IND-02) giữa lớp lưu trữ hồ sơ gốc và dịch vụ đóng dấu thời gian ngoài"
+      ],
+      "methods": [
+        "lược đồ chuẩn hóa JSON tất định IETF RFC 8785 (JCS) kết hợp chuẩn hóa Unicode NFC tiền xử lý",
+        "thuật toán chữ ký số đường cong elliptic Ed25519 (RFC 8032) qua thư viện chuẩn libsodium",
+        "cấu trúc cây băm nhị phân Merkle SHA-256 với cơ chế tách miền lá và nút trong",
+        "giao thức đóng dấu thời gian mật mã chuẩn IETF RFC 3161 thông qua OpenSSL ASN.1 DER",
+        "tiêu chuẩn chứng nhận số có thể xác minh W3C Verifiable Credentials Data Model 2.0",
+        "cơ chế xác thực mật mã cục bộ trên trình duyệt bằng chuẩn W3C Web Cryptography API",
+        "phương pháp kiểm tra chữ ký ma thuật tệp nhị phân (Magic Bytes Inspection) và cô lập thư mục ngoài web-root",
+        "mô hình phân quyền tối thiểu kết hợp mã thông báo xác thực HMAC-SHA256 có gắn ngữ cảnh bản ghi"
+      ],
+      "contexts": [
+        "cổng xác minh chứng nhận học thuật và hồ sơ điện tử tại Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
+        "hạ tầng mạng và trung tâm dữ liệu nội bộ Khoa Công nghệ thông tin — CTUT",
+        "hệ thống lưu trữ bằng chứng số ngoài thư mục web-root phục vụ kiểm toán chất lượng giáo dục",
+        "mạng lưới xác thực văn bản và giấy giới thiệu thực tập giữa Nhà trường và doanh nghiệp đối tác ĐBSCL",
+        "phòng thực hành An toàn thông tin và Mạng máy tính thuộc Bộ môn Mạng máy tính và Truyền thông",
+        "môi trường kiểm chứng độc lập của đơn vị tuyển dụng khi tra cứu hồ sơ tốt nghiệp sinh viên",
+        "hệ thống bảo chứng bản quyền sản phẩm phần mềm đồ án và công trình nghiên cứu khoa học sinh viên",
+        "hạ tầng dịch vụ công và lưu trữ hồ sơ điện tử yêu cầu tính toàn vẹn mật mã cao tại Cần Thơ"
+      ]
+    },
+    "CLU-IOT-EDGE": {
+      "cluster_id": "CLU-IOT-EDGE",
+      "name_vi": "Internet Vạn vật (IoT), Điện toán Biên & Giám sát Nông nghiệp - Môi trường ĐBSCL",
+      "name_en": "IoT Systems, Edge Computing & Mekong Delta Smart Agriculture Monitoring",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Mạng máy tính và Truyền thông",
+      "majors": ["MMT", "CNTT", "KHMT"],
+      "core_skills": ["Python", "IoT", "Linux", "SQL", "JavaScript", "Networks", "Docker"],
+      "allowed_extensions": [".py", ".js", ".php", ".sql", ".json", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "config.json",
+        "database/schema.sql",
+        "src/Edge/SensorTelemetryIngestor.py",
+        "src/Edge/AnomalyThresholdFilter.py",
+        "src/Api/TelemetryDashboardApi.php",
+        "public/monitor.html",
+        "public/telemetry_chart.js"
+      ],
+      "architecture_nodes": [
+        "Nút Cảm biến & Thiết bị Biên (Edge Telemetry Node & Local Ring Buffer)",
+        "Cổng Thu thập & Kiểm tra Khung tin (Telemetry Gateway & Frame Checksum Validator)",
+        "Bộ Lọc Nhiễu & Phát hiện Vượt ngưỡng (Sliding-Window Filter & Alert Engine)",
+        "Cơ sở Dữ liệu Chuỗi Thời gian & Bảng Giám sát (Time-Series SQL Store & Live Monitor)"
+      ],
+      "technical_constraints_table": [
+        ["Chống mất mẫu khi đứt kết nối", "Thiết bị biên lưu bộ đệm vòng cục bộ và đồng bộ bù theo số thứ tự khung tin", "0% bản ghi cảm biến bị thất thoát hoặc ghi trùng khi mạng chập chờn"],
+        ["Kiểm tra toàn vẹn gói tin đo", "Mỗi gói JSON đo đạc kèm mã kiểm tra CRC32/SHA-256 và dấu thời gian chuẩn UTC", "Loại bỏ hoàn toàn các gói tin lỗi khung hoặc cảm biến kẹt giá trị ngoài ngưỡng vật lý"],
+        ["Độ trễ phát cảnh báo vượt ngưỡng", "Đánh giá quy tắc ngưỡng ngay tại tầng thu thập trước khi ghi lô xuống đĩa", "Cảnh báo độ mặn/nhiệt độ bất thường được kích hoạt tức thời"],
+        ["Tiết kiệm băng thông truyền dẫn", "Nén lô dữ liệu chu kỳ tĩnh và chỉ truyền tức thời khi độ lệch vượt ngưỡng delta", "Giảm thiểu dung lượng truyền tải qua mạng di động nông thôn"]
+      ],
+      "systems": [
+        "hệ thống giám sát độ mặn, độ pH và mực nước tự động phục vụ canh tác nông nghiệp thông minh",
+        "nền tảng thu thập dữ liệu vi khí hậu nhà màng và điều khiển tưới nhỏ giọt theo ngưỡng độ ẩm",
+        "hệ thống quan trắc chất lượng nước ao nuôi thủy sản tuần hoàn và cảnh báo thiếu oxy hòa tan",
+        "phân hệ giám sát điện năng tiêu thụ và nhiệt độ tủ rack phòng máy chủ theo thời gian thực",
+        "hệ thống theo dõi chuỗi lạnh bảo quản nông sản sau thu hoạch trong quá trình vận chuyển",
+        "mạng cảm biến giám sát sạt lở bờ sông và cảnh báo sớm biến động địa chất ven sông Hậu",
+        "hệ thống quản lý thiết bị trạm bơm thủy lợi nội đồng và nhật ký vận hành từ xa",
+        "nền tảng thu thập dữ liệu trạm thời tiết nông nghiệp và hỗ trợ lịch thời vụ xuống giống",
+        "hệ thống giám sát môi trường kho lưu trữ hạt giống và điều hòa độ ẩm tự động",
+        "phân hệ theo dõi trạng thái hoạt động cụm thiết bị thực hành IoT tại phòng thí nghiệm",
+        "hệ thống đo đếm lưu lượng nước cấp sinh hoạt và phát hiện rò rỉ đường ống khu dân cư",
+        "nền tảng tích hợp dữ liệu cảm biến biên phục vụ truy xuất điều kiện canh tác vùng trồng"
+      ],
+      "problems": [
+        "xử lý hiện tượng mất gói tin, trễ truyền dẫn và đồng bộ lại bộ đệm khi mạng gián đoạn",
+        "lọc nhiễu tín hiệu cảm biến và phát hiện tình trạng đầu đo bị trôi hoặc kẹt giá trị",
+        "đồng bộ hóa nhãn thời gian giữa các nút đo phân tán không có đồng hồ thời gian thực chính xác",
+        "tối ưu hóa lưu trữ và truy vấn tổng hợp trên chuỗi dữ liệu đo đạc tần suất cao",
+        "thiết lập cơ chế cảnh báo đa cấp có độ trễ thấp và chống bão thông báo lặp lại",
+        "bảo mật kênh truyền dữ liệu từ thiết bị biên về máy chủ trung tâm qua xác thực mã thông báo",
+        "quản lý danh mục hiệu chuẩn định kỳ cho từng đầu đo và gắn nhãn độ tin cậy dữ liệu",
+        "đối soát dữ liệu đo tự động với nhật ký kiểm tra thực địa của cán bộ kỹ thuật",
+        "kết hợp dữ liệu từ nhiều loại cảm biến để nâng cao độ chính xác khi kích hoạt cơ cấu chấp hành",
+        "đảm bảo hệ thống điều khiển tại chỗ vẫn vận hành an toàn khi mất kết nối tới máy chủ đám mây"
+      ],
+      "methods": [
+        "kiến trúc xử lý dữ liệu tại biên (Edge Filtering) kết hợp hàng đợi đồng bộ bất đồng bộ",
+        "thuật toán lọc trung vị trượt và phát hiện biến động đột ngột theo ngưỡng thích nghi",
+        "giao thức truyền thông điệp nhẹ có xác nhận thứ tự khung tin và khóa chống ghi trùng",
+        "mô hình phân vùng bảng dữ liệu chuỗi thời gian theo cửa sổ ngày và chỉ mục B-Tree tổ hợp",
+        "cơ chế máy trạng thái cảnh báo có vùng trễ (Hysteresis) ngăn chặn dao động đóng ngắt liên tục",
+        "phương pháp kiểm tra tổng kiểm (Checksum Verification) và xác thực chữ ký HMAC trên khung dữ liệu",
+        "kỹ thuật tổng hợp dữ liệu theo khung giờ (Roll-up Aggregation) phục vụ biểu đồ xu hướng dài hạn",
+        "mô hình mô phỏng luồng dữ liệu cảm biến tất định phục vụ kiểm thử chịu tải và biên vật lý"
+      ],
+      "contexts": [
+        "vùng canh tác lúa - tôm và cây ăn trái thích ứng biến đổi khí hậu tại Đồng bằng sông Cửu Long",
+        "các hợp tác xã nuôi trồng thủy sản công nghệ cao tại Cần Thơ, Sóc Trăng và Bạc Liêu",
+        "khu nhà kính thực nghiệm nông nghiệp công nghệ cao tại Thành phố Cần Thơ và Hậu Giang",
+        "hệ thống trạm quan trắc xâm nhập mặn dọc theo nhánh sông Hậu và sông Tiền",
+        "phòng thí nghiệm Hệ thống nhúng và Mạng cảm biến thuộc Khoa Công nghệ thông tin — CTUT",
+        "các doanh nghiệp chế biến và bảo quản kho lạnh nông sản xuất khẩu tại Khu Công nghiệp Trà Nóc",
+        "hạ tầng phòng máy chủ và trung tâm thực hành máy tính tại Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
+        "mạng lưới trạm giám sát môi trường nước mặt phục vụ sản xuất nông nghiệp tại Vĩnh Long và Đồng Tháp"
+      ]
+    },
+    "CLU-FINTECH-ERP": {
+      "cluster_id": "CLU-FINTECH-ERP",
+      "name_vi": "Hệ thống Hoạch định Nguồn lực Doanh nghiệp (ERP), Kế toán Số & Chuỗi Cung ứng B2B",
+      "name_en": "Enterprise Resource Planning (ERP), Digital Ledger & B2B Supply Chain Systems",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Hệ thống Thông tin",
+      "majors": ["HTTT", "KTPM", "CNTT"],
+      "core_skills": ["PHP", "SQL", "JavaScript", "BPMN", "React", "PostgreSQL", "Testing", "Clean Architecture"],
+      "allowed_extensions": [".php", ".js", ".py", ".sql", ".json", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "composer.json",
+        "database/schema.sql",
+        "src/Domain/LedgerEntry.php",
+        "src/Application/ReconciliationService.php",
+        "src/Infrastructure/SqlLedgerRepository.php",
+        "public/erp_view.html",
+        "public/reconcile.js"
+      ],
+      "architecture_nodes": [
+        "Phân hệ Tiếp nhận Chứng từ & Đơn hàng B2B (Order & Voucher Intake Portal)",
+        "Bộ Kiểm tra Quy tắc Kế toán Kép & Hạn mức (Double-Entry & Quota Invariant Engine)",
+        "Sổ Cái Giao dịch Nguyên tử & Khóa Dòng (Transactional Ledger with Row Locking)",
+        "Mô-đun Đối soát Cuối kỳ & Xuất Báo cáo Kiểm toán (Reconciliation & Audit Exporter)"
+      ],
+      "technical_constraints_table": [
+        ["Nguyên tắc cân bằng bút toán kép", "Tổng phát sinh Nợ bắt buộc bằng Tổng phát sinh Có trong mọi giao dịch ghi sổ", "Bất kỳ giao dịch lệch cân bằng đều bị rollback toàn bộ ở tầng CSDL"],
+        ["Bất biến chứng từ đã khóa sổ", "Chứng từ ở trạng thái FINALIZED không cho phép UPDATE hoặc DELETE trực tiếp", "Mọi điều chỉnh sau khóa sổ phải thực hiện qua bút toán điều chỉnh có truy vết"],
+        ["Độ chính xác số học tiền tệ và điểm số", "Sử dụng kiểu DECIMAL cố định dấu phẩy, cấm dùng kiểu dấu phẩy động FLOAT cho tiền tệ", "0 sai số làm tròn tích lũy qua hàng nghìn phép cộng trừ đối soát"],
+        ["Cô lập dữ liệu đa pháp nhân (Multi-Tenant)", "Mọi truy vấn nghiệp vụ bắt buộc gắn điều kiện lọc theo enterprise_id được cấp quyền", "Tài khoản doanh nghiệp không thể xem hoặc tác động dữ liệu của doanh nghiệp khác"]
+      ],
+      "systems": [
+        "phân hệ quản lý mua hàng, nhập kho và đối soát công nợ nhà cung cấp theo hợp đồng B2B",
+        "hệ thống sổ cái kế toán nội bộ áp dụng nguyên tắc bút toán kép và khóa sổ định kỳ",
+        "nền tảng quản lý chuỗi cung ứng nông sản từ vùng nguyên liệu đến nhà máy chế biến xuất khẩu",
+        "hệ thống quản lý định mức nguyên vật liệu (BOM) và theo dõi chi phí sản xuất theo lệnh",
+        "phân hệ đối soát giao dịch thanh toán điện tử và tự động phát hiện chênh lệch biên lai",
+        "hệ thống quản lý hạn mức tín dụng thương mại và phê duyệt đơn hàng bán sỉ đa cấp",
+        "nền tảng quản lý hợp đồng thực tập doanh nghiệp, chấm công và đánh giá hiệu suất theo tiêu chí",
+        "hệ thống quản lý thu chi học phí, học bổng và kết xuất báo cáo quyết toán tài chính",
+        "phân hệ quản lý tồn kho đa chi nhánh với cơ chế điều chuyển nội bộ và tính giá bình quân",
+        "hệ thống quản lý hồ sơ nhà cung cấp, đánh giá mức độ tuân thủ và lịch sử giao nhận hàng",
+        "nền tảng đồng bộ dữ liệu đơn hàng ngoại tuyến cho đội ngũ phân phối khu vực nông thôn",
+        "hệ thống kiểm soát ngân sách dự án và cảnh báo vượt dự toán theo từng hạng mục công việc"
+      ],
+      "problems": [
+        "đảm bảo tính nguyên tử của bút toán kép và ngăn chặn sửa đổi chứng từ sau khi đã khóa sổ",
+        "loại bỏ hoàn toàn sai số làm tròn số thập phân trong các phép tính tiền tệ và chiết khấu",
+        "cô lập tuyệt đối dữ liệu giữa các đối tác doanh nghiệp trên cùng hệ thống đa thuê bao",
+        "xử lý đồng bộ đơn hàng ngoại tuyến và giải quyết xung đột tồn kho khi kết nối mạng phục hồi",
+        "đối soát tự động hàng nghìn giao dịch giữa sổ phụ ngân hàng và sổ cái nội bộ",
+        "kiểm soát chặt chẽ quy trình phê duyệt chứng từ theo ma trận thẩm quyền và hạn mức giá trị",
+        "bảo toàn lịch sử biến động giá và truy vết đầy đủ chứng từ gốc của từng lô hàng xuất nhập",
+        "ngăn chặn hiện tượng xuất kho âm hoặc cấp phát vượt số lượng khả dụng trong các đợt cao điểm",
+        "tự động kiểm tra tính hợp lệ của mã số thuế, thông tin pháp nhân và thời hạn hiệu lực hợp đồng",
+        "kết xuất báo cáo đối soát định dạng bảng tính OpenXML và PDF có chữ ký số xác thực"
+      ],
+      "methods": [
+        "mô hình sổ cái chỉ ghi thêm (Append-Only Ledger) kết hợp bút toán đảo khi cần điều chỉnh",
+        "sử dụng kiểu dữ liệu số thập phân chính xác DECIMAL cùng quy tắc làm tròn chuẩn kế toán",
+        "kiến trúc đa thuê bao cô lập theo khóa pháp nhân (Tenant-Scoped Query Guard) ở tầng Repository",
+        "cơ chế khóa dòng bi quan SELECT FOR UPDATE trên tài khoản công nợ và bản ghi tồn kho lô hàng",
+        "quy trình đối soát ba chiều (Three-Way Matching) giữa Đơn đặt hàng, Phiếu nhập kho và Hóa đơn",
+        "mô hình quy trình chuẩn BPMN 2.0 điều phối phê duyệt đa bước có ghi nhận nhật ký kiểm toán",
+        "kỹ thuật hàng đợi đồng bộ ngoại tuyến có đóng dấu phiên bản vector (Version Vector Sync)",
+        "kiểm thử bất biến tài chính tự động đảm bảo tổng số dư đầu kỳ cộng phát sinh khớp số dư cuối kỳ"
+      ],
+      "contexts": [
+        "các doanh nghiệp chế biến và xuất khẩu nông thủy sản tại Thành phố Cần Thơ và vùng ĐBSCL",
+        "hệ thống phân phối vật tư nông nghiệp và lương thực khu vực Hậu Giang, Vĩnh Long, An Giang",
+        "khối doanh nghiệp đối tác liên kết đào tạo và tiếp nhận thực tập sinh của Khoa CNTT — CTUT",
+        "đơn vị cung ứng dịch vụ phần mềm quản trị doanh nghiệp ERP tại Quận Ninh Kiều và Cái Răng",
+        "các công ty thương mại và logistics vận tải hàng hóa tại Khu Công nghiệp Trà Nóc, Cần Thơ",
+        "bộ phận kế hoạch - tài chính và quản lý tài sản trong các đơn vị sự nghiệp giáo dục đại học",
+        "mạng lưới cửa hàng bán lẻ và chuỗi cung ứng thực phẩm sạch tại các tỉnh Tây Nam Bộ",
+        "trung tâm ươm tạo doanh nghiệp công nghệ và đổi mới sáng tạo tại Thành phố Cần Thơ"
+      ]
+    },
+    "CLU-EDU-GOV": {
+      "cluster_id": "CLU-EDU-GOV",
+      "name_vi": "Chuyển đổi Số Giáo dục Đại học, Quản trị Học vụ Chuẩn Quy chế & Hồ sơ Học thuật Điện tử",
+      "name_en": "Higher Education Digital Transformation, Academic Governance & Electronic Academic Profiles",
+      "department": "Khoa Công nghệ thông tin",
+      "sub_department": "Bộ môn Công nghệ Thông tin",
+      "majors": ["CNTT", "HTTT", "KTPM"],
+      "core_skills": ["PHP", "SQL", "JavaScript", "UML", "BPMN", "Clean Architecture", "Ed25519 Cryptography"],
+      "allowed_extensions": [".php", ".js", ".py", ".sql", ".json", ".html", ".css", ".md"],
+      "zip_layout": [
+        "README.md",
+        "composer.json",
+        "database/schema.sql",
+        "src/Domain/AcademicPolicyRule.php",
+        "src/Application/FinalizeEvaluationUseCase.php",
+        "src/Infrastructure/SqlAcademicRepository.php",
+        "public/e_profile.html",
+        "public/tab_filter.js"
+      ],
+      "architecture_nodes": [
+        "Cổng Học vụ Đa Vai trò (Student / Lecturer / Secretary / Dean / Enterprise Portals)",
+        "Bộ Kiểm tra Quy chế Đào tạo & Điều kiện Tiên quyết (QĐ-369 Eligibility & Rubric Engine)",
+        "Mô-đun Chốt Điểm Nguyên tử & Văn bản Số QĐ-339 (FOR UPDATE Finalizer & Frozen PDF Signer)",
+        "Hồ sơ Học thuật Điện tử Tách biệt (Read-Only Authoritative E-Profile vs Self-Declared Profile)"
+      ],
+      "technical_constraints_table": [
+        ["Tách biệt Hồ sơ Cá nhân và Hồ sơ Học thuật Điện tử", "profile.php chỉ lưu kỹ năng tự khai báo (SELF_DECLARED); e-profile.php chỉ hiển thị dữ liệu đã chốt (SCHOOL_AUTHORITATIVE)", "Không bao giờ trộn lẫn dữ liệu tự khai của sinh viên vào hồ sơ học thuật chính thức"],
+        ["Công thức tính điểm 4 thành phần chuẩn QĐ-369", "Tự động tính TP1 (Đề cương), TP2 (NCKH), TP3 (Tiến độ/Thực tập), TP4 (Bảo vệ) và làm tròn 2 chữ số thập phân", "Khóa cứng bảng điểm sau khi Trưởng khoa/Thư ký phê duyệt chốt điểm"],
+        ["Bất biến thành phần Hội đồng Bảo vệ", "Hội đồng gồm Chủ tịch, Thư ký, Phản biện; Giảng viên hướng dẫn không được làm Phản biện chính sinh viên mình", "Kiểm tra tự động không trùng lịch phòng và khung giờ giữa các hội đồng"],
+        ["Đóng băng văn bản học vụ QĐ-339", "Biểu mẫu BM11..BM32 sau khi ký duyệt được nhúng bản chụp PDF Base64 và chữ ký Ed25519", "Mọi văn bản hành chính xuất ra đều xác thực được tính toàn vẹn"]
+      ],
+      "systems": [
+        "hệ thống quản lý toàn trình khóa luận tốt nghiệp và đồ án chuyên ngành theo học chế tín chỉ",
+        "nền tảng quản lý hồ sơ học thuật điện tử (E-Profile) tách biệt rõ phân tầng thẩm quyền dữ liệu",
+        "phân hệ lập lịch hội đồng bảo vệ khóa luận tự động đảm bảo không xung đột giảng viên và phòng học",
+        "hệ thống chấm điểm hội đồng theo phiếu tiêu chí (Rubric) và chốt điểm nguyên tử theo Quyết định 369",
+        "nền tảng số hóa và ký xác thực bộ biểu mẫu hành chính học vụ theo Quyết định 339",
+        "hệ thống quản lý đăng ký đề tài, phân bổ chỉ tiêu giảng viên hướng dẫn và xét duyệt đề cương đa phiên bản",
+        "phân hệ quản lý thực tập doanh nghiệp từ khâu cấp giấy giới thiệu mã QR đến đánh giá kết thúc",
+        "hệ thống tiếp nhận, thẩm định và tính điểm quy đổi minh chứng nghiên cứu khoa học sinh viên",
+        "cổng xử lý các thủ tục học vụ đặc thù gồm đơn xin đổi đề tài, chuyển giảng viên, hủy học phần và phúc khảo",
+        "hệ thống giám sát cam kết thời hạn phản hồi hướng dẫn 72 giờ và hỗ trợ điều phối cấp bộ môn",
+        "nền tảng lưu trữ và đóng gói hồ sơ học kỳ phục vụ công tác kiểm định chất lượng chương trình đào tạo",
+        "hệ thống tra cứu công khai và xác minh trực tuyến văn bằng, chứng nhận hoàn thành khóa luận tốt nghiệp"
+      ],
+      "problems": [
+        "bảo đảm ranh giới bất biến giữa dữ liệu chính thống của Nhà trường và thông tin tự khai báo của người học",
+        "ngăn chặn xung đột lợi ích khi phân công vai trò phản biện trong hội đồng chấm khóa luận tốt nghiệp",
+        "duy trì tính toàn vẹn của chuỗi phiên bản đề cương từ lúc nộp lần đầu, bị từ chối đến khi phê duyệt",
+        "tự động phát hiện và gắn cờ cảnh báo khi độ lệch điểm giữa các thành viên hội đồng vượt ngưỡng quy chế",
+        "quản lý đồng bộ dữ liệu giữa mô hình hội đồng hiện đại và các bảng quản trị báo cáo tương thích ngược",
+        "kiểm soát chặt chẽ điều kiện tiên quyết giữa các chặng từ duyệt đăng ký, duyệt đề cương đến nộp đồ án cuối kỳ",
+        "đảm bảo tính minh bạch và khả năng kiểm toán đầy đủ cho mọi thao tác thay đổi điểm số hoặc trạng thái hồ sơ",
+        "xử lý chính xác các trường hợp ngoại lệ học vụ như thu hồi chứng nhận, thất lạc giấy giới thiệu hoặc dừng thực tập sớm",
+        "tối ưu hóa trải nghiệm chuyển tab không tải lại trang (Zero-Reload Tabs) đồng bộ với lịch sử URL trình duyệt",
+        "chuẩn hóa toàn bộ văn bản biểu mẫu và quyết định học vụ theo đúng thể thức hành chính đại học Việt Nam"
+      ],
+      "methods": [
+        "kiến trúc miền hướng sự kiện kết hợp kiểm chứng điều kiện tiên quyết tại từng cổng chuyển trạng thái",
+        "phân tầng nguồn gốc dữ liệu bốn cấp (SCHOOL_AUTHORITATIVE, ENTERPRISE_PARTNER, AI_SUGGESTED, SELF_DECLARED)",
+        "cơ chế khóa bi quan cấp bản ghi khi chốt điểm hội đồng kết hợp mã thông báo phê duyệt của Trưởng khoa",
+        "thuật toán lập lịch thỏa mãn ràng buộc (Constraint Satisfaction) cho phòng bảo vệ và thành viên hội đồng",
+        "quy trình lưu trữ biên nhận đề cương đa phiên bản liên kết chuỗi parent_revision và mã băm nội dung",
+        "mô hình kết xuất văn bản học vụ đóng băng PDF nhúng chữ ký số Ed25519 và mã kiểm tra toàn vẹn",
+        "thiết kế giao diện Executive Bento kết hợp điều hướng tab tức thời (0ms Client-Side Tab Switching)",
+        "bộ quy tắc kiểm định tự động 18 bất biến SQL và 11 bất biến trình tự thời gian trên toàn bộ lược đồ"
+      ],
+      "contexts": [
+        "Khoa Công nghệ thông tin — Trường Đại học Kỹ thuật - Công nghệ Cần Thơ (CTUT)",
+        "các bộ môn chuyên ngành Công nghệ thông tin, Kỹ thuật phần mềm, Hệ thống thông tin, Khoa học máy tính và Mạng máy tính",
+        "Phòng Đào tạo và công tác quản lý học vụ tín chỉ tại Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
+        "hội đồng chấm khóa luận tốt nghiệp và tiểu ban chuyên môn cấp Khoa tại Thành phố Cần Thơ",
+        "chương trình hợp tác đào tạo và thực tập doanh nghiệp giữa CTUT và các đơn vị CNTT vùng ĐBSCL",
+        "công tác tự đánh giá và kiểm định chất lượng chương trình đào tạo đại học theo tiêu chuẩn Bộ GD&ĐT",
+        "cổng thông tin sinh viên và hồ sơ năng lực học thuật số phục vụ xét tốt nghiệp và tuyển dụng",
+        "hệ thống quản trị đại học số hóa toàn diện hướng tới minh bạch học thuật và bảo chứng hậu kiểm"
+      ]
+    }
+  },
+  "enterprises": [
+    {"id": 1, "code": "DN26001", "name": "Công ty Cổ phần Phần mềm Cửu Long Tech", "tax_code": "LOCAL-DN-0001", "industry": "Phát triển phần mềm doanh nghiệp & ERP", "address": "Số 128 Đường 3/2, Phường Xuân Khánh, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Nguyễn Hoàng Minh", "rep_pos": "Giám đốc Điều hành"},
+    {"id": 2, "code": "DN26002", "name": "Công ty TNHH Giải pháp Số Tây Đô", "tax_code": "LOCAL-DN-0002", "industry": "Chuyển đổi số & Tích hợp hệ thống", "address": "Số 45 Nguyễn Văn Cừ, Phường An Hòa, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Trần Thanh Sơn", "rep_pos": "Giám đốc Kỹ thuật"},
+    {"id": 3, "code": "DN26003", "name": "Công ty Cổ phần Công nghệ Dữ liệu Mekong Data", "tax_code": "LOCAL-DN-0003", "industry": "Phân tích dữ liệu, Kho dữ liệu & BI", "address": "Tầng 5 Tòa nhà Hòa Bình, Đại lộ Hòa Bình, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Lê Ngọc Thảo", "rep_pos": "Trưởng phòng Khoa học Dữ liệu"},
+    {"id": 4, "code": "DN26004", "name": "Công ty TNHH Hệ thống Thông tin Ninh Kiều", "tax_code": "LOCAL-DN-0004", "industry": "Hệ thống thông tin quản lý & Chính phủ điện tử", "address": "Số 82 Mậu Thân, Phường An Nghiệp, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Phạm Quốc Vinh", "rep_pos": "Giám đốc Dự án"},
+    {"id": 5, "code": "DN26005", "name": "Công ty Cổ phần An ninh mạng Hậu Giang CyberSec", "tax_code": "LOCAL-DN-0005", "industry": "An toàn thông tin & Kiểm toán bảo mật", "address": "Khu Công nghệ số Hậu Giang, Phường Vị Tân, TP. Vị Thanh, Tỉnh Hậu Giang", "rep_name": "Huỳnh Đức Khang", "rep_pos": "Giám đốc An toàn Thông tin"},
+    {"id": 6, "code": "DN26006", "name": "Công ty TNHH Nông nghiệp Thông minh AgriIoT Cần Thơ", "tax_code": "LOCAL-DN-0006", "industry": "IoT nông nghiệp & Điện toán biên", "address": "Lô 14 Khu Công nghiệp Trà Nóc 1, Quận Bình Thủy, TP. Cần Thơ", "rep_name": "Võ Thành Đạt", "rep_pos": "Trưởng bộ phận R&D IoT"},
+    {"id": 7, "code": "DN26007", "name": "Công ty Cổ phần Trí tuệ Nhân tạo Vàm Cỏ AI Lab", "tax_code": "LOCAL-DN-0007", "industry": "Trí tuệ nhân tạo, NLP & Thị giác máy tính", "address": "Số 210 Võ Văn Kiệt, Phường An Thới, Quận Bình Thủy, TP. Cần Thơ", "rep_name": "Đặng Gia Bảo", "rep_pos": "Giám đốc Nghiên cứu AI"},
+    {"id": 8, "code": "DN26008", "name": "Công ty TNHH Phần mềm Logistics Cái Răng", "tax_code": "LOCAL-DN-0008", "industry": "Phần mềm chuỗi cung ứng & Kho vận", "address": "Khu đô thị Nam Cần Thơ, Phường Phú Thứ, Quận Cái Răng, TP. Cần Thơ", "rep_name": "Bùi Minh Tuấn", "rep_pos": "Giám đốc Sản phẩm"},
+    {"id": 9, "code": "DN26009", "name": "Công ty Cổ phần Giải pháp Đám mây Phương Nam Cloud", "tax_code": "LOCAL-DN-0009", "industry": "Hạ tầng đám mây & DevOps/Microservices", "address": "Số 19 Cách Mạng Tháng Tám, Phường An Thới, Quận Bình Thủy, TP. Cần Thơ", "rep_name": "Đỗ Khánh Linh", "rep_pos": "Kiến trúc sư Giải pháp"},
+    {"id": 10, "code": "DN26010", "name": "Công ty TNHH Công nghệ Tài chính FinMekong", "tax_code": "LOCAL-DN-0010", "industry": "Công nghệ tài chính & Thanh toán số", "address": "Số 64 Lý Tự Trọng, Phường An Cư, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Hồ Quang Phúc", "rep_pos": "Giám đốc Công nghệ"},
+    {"id": 11, "code": "DN26011", "name": "Công ty Cổ phần Phần mềm Giáo dục EduViet Cần Thơ", "tax_code": "LOCAL-DN-0011", "industry": "Công nghệ giáo dục & Quản trị học vụ", "address": "Số 112 Trần Hưng Đạo, Phường An Nghiệp, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Ngô Phương Trang", "rep_pos": "Giám đốc Trung tâm Phát triển"},
+    {"id": 12, "code": "DN26012", "name": "Công ty TNHH Giải pháp Y tế Số MedTech Tây Nam", "tax_code": "LOCAL-DN-0012", "industry": "Hệ thống thông tin bệnh viện & Hồ sơ y tế", "address": "Số 305 Nguyễn Văn Linh, Phường An Khánh, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Dương Hải Nam", "rep_pos": "Trưởng phòng Kỹ thuật Phần mềm"},
+    {"id": 13, "code": "DN26013", "name": "Công ty Cổ phần Tự động hóa và IoT Vĩnh Long", "tax_code": "LOCAL-DN-0013", "industry": "Hệ thống nhúng, Cảm biến & Quan trắc", "address": "Số 76 Phạm Thái Bường, Phường 4, TP. Vĩnh Long, Tỉnh Vĩnh Long", "rep_name": "Lý Thiên Ân", "rep_pos": "Giám đốc Kỹ thuật"},
+    {"id": 14, "code": "DN26014", "name": "Công ty TNHH Phần mềm Thương mại Điện tử An Giang", "tax_code": "LOCAL-DN-0014", "industry": "Thương mại điện tử & Cổng thanh toán B2B", "address": "Số 154 Hà Hoàng Hổ, Phường Mỹ Xuyên, TP. Long Xuyên, Tỉnh An Giang", "rep_name": "Đinh Nhật Khoa", "rep_pos": "Giám đốc Điều hành"},
+    {"id": 15, "code": "DN26015", "name": "Công ty Cổ phần Công nghệ Chuỗi khối Lotus Chain", "tax_code": "LOCAL-DN-0015", "industry": "Mật mã học, Chữ ký số & Truy xuất nguồn gốc", "address": "Số 48 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Tỉnh Đồng Tháp", "rep_name": "Lâm Tường Vi", "rep_pos": "Trưởng phòng Mật mã & Bảo mật"},
+    {"id": 16, "code": "DN26016", "name": "Công ty TNHH Phát triển Phần mềm Bình Thủy Soft", "tax_code": "LOCAL-DN-0016", "industry": "Gia công phần mềm & Kiểm thử tự động", "address": "Số 91 Lê Hồng Phong, Phường Trà An, Quận Bình Thủy, TP. Cần Thơ", "rep_name": "Mai Hữu Thịnh", "rep_pos": "Trưởng bộ phận QA/QC"},
+    {"id": 17, "code": "DN26017", "name": "Công ty Cổ phần Giải pháp Thủy sản Thông minh AquaSense", "tax_code": "LOCAL-DN-0017", "industry": "IoT thủy sản & Phân tích môi trường nước", "address": "Khu Công nghiệp An Nghiệp, Huyện Châu Thành, Tỉnh Sóc Trăng", "rep_name": "Trương Quốc Huy", "rep_pos": "Giám đốc Công nghệ"},
+    {"id": 18, "code": "DN26018", "name": "Công ty TNHH Dịch vụ An toàn Mạng NetGuard Cần Thơ", "tax_code": "LOCAL-DN-0018", "industry": "Giám sát SOC, Mạng doanh nghiệp & Bảo mật", "address": "Số 142 Nguyễn Trãi, Phường Cái Khế, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Đoàn Trọng Kiệt", "rep_pos": "Trưởng trung tâm SOC"},
+    {"id": 19, "code": "DN26019", "name": "Công ty Cổ phần Hệ thống Quản trị Doanh nghiệp DeltaERP", "tax_code": "LOCAL-DN-0019", "industry": "Tư vấn & Triển khai hệ thống ERP/HRM", "address": "Số 55 Đường 30/4, Phường Hưng Lợi, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Tô Diệu Hạnh", "rep_pos": "Giám đốc Triển khai ERP"},
+    {"id": 20, "code": "DN26020", "name": "Công ty TNHH Trí tuệ Dữ liệu và Thị giác Máy tính VisionDelta", "tax_code": "LOCAL-DN-0020", "industry": "Computer Vision, OCR & Kiểm tra chất lượng nông sản", "address": "Tầng 3 Khu Công nghệ Phần mềm Cần Thơ, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Cao Minh Phát", "rep_pos": "Trưởng nhóm Nghiên cứu AI"},
+    {"id": 21, "code": "DN26021", "name": "Công ty Cổ phần Công nghệ Phần mềm Quang Trung Chi nhánh Cần Thơ", "tax_code": "LOCAL-DN-0021", "industry": "Phát triển ứng dụng Web & Vi dịch vụ", "address": "Số 220 Trần Phú, Phường Cái Khế, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Tạ Quang Dũng", "rep_pos": "Giám đốc Chi nhánh"},
+    {"id": 22, "code": "DN26022", "name": "Công ty TNHH Giải pháp Chính quyền Số E-Gov Mekong", "tax_code": "LOCAL-DN-0022", "industry": "Cổng dịch vụ công & Số hóa hồ sơ hành chính", "address": "Số 38 Nam Kỳ Khởi Nghĩa, Phường Tân An, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Châu Thanh Bình", "rep_pos": "Giám đốc Giải pháp"},
+    {"id": 23, "code": "DN26023", "name": "Công ty Cổ phần Phân tích Dữ liệu Bán lẻ OmniRetail Tech", "tax_code": "LOCAL-DN-0023", "industry": "Kho dữ liệu ETL & Phân tích hành vi khách hàng", "address": "Số 175 Nguyễn Văn Cừ nối dài, Phường An Bình, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Hà Ngọc Quỳnh", "rep_pos": "Trưởng phòng Phân tích BI"},
+    {"id": 24, "code": "DN26024", "name": "Công ty TNHH Kỹ thuật Phần mềm và Kiểm định Chất lượng VeriSoft", "tax_code": "LOCAL-DN-0024", "industry": "Kiểm thử phần mềm, Bảo mật mã nguồn & CI/CD", "address": "Số 68 Võ Nguyên Giáp, Phường Hưng Phú, Quận Cái Răng, TP. Cần Thơ", "rep_name": "Quách Bảo Sơn", "rep_pos": "Giám đốc Chất lượng Phần mềm"},
+    {"id": 25, "code": "DN26025", "name": "Công ty Cổ phần Hạ tầng Viễn thông và Điện toán Biên SouthEdge", "tax_code": "LOCAL-DN-0025", "industry": "Mạng máy tính, Truyền thông dữ liệu & Edge Cloud", "address": "Lô 8 Khu Công nghiệp Hưng Phú 1, Quận Cái Răng, TP. Cần Thơ", "rep_name": "Lương Vĩnh Tâm", "rep_pos": "Giám đốc Hạ tầng Mạng"},
+    {"id": 26, "code": "DN26026", "name": "Công ty TNHH Giải pháp Ngôn ngữ Tự nhiên VietNLP Studio", "tax_code": "LOCAL-DN-0026", "industry": "Xử lý ngôn ngữ tự nhiên tiếng Việt & Trợ lý tri thức", "address": "Số 104 Đề Thám, Phường An Cư, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Từ Minh Trí", "rep_pos": "Trưởng bộ phận NLP"},
+    {"id": 27, "code": "DN26027", "name": "Công ty Cổ phần Phần mềm Quản lý Chuỗi Cung ứng Lúa Gạo RiceChain", "tax_code": "LOCAL-DN-0027", "industry": "Truy xuất nguồn gốc nông sản & Quản trị kho vận", "address": "Số 89 Quốc lộ 91, Phường Thốt Nốt, Quận Thốt Nốt, TP. Cần Thơ", "rep_name": "Kiều Thành Tín", "rep_pos": "Giám đốc Vận hành"},
+    {"id": 28, "code": "DN26028", "name": "Công ty TNHH Công nghệ Phần mềm Biển Tây Kiên Giang", "tax_code": "LOCAL-DN-0028", "industry": "Phần mềm quản lý cảng biển, du lịch & dịch vụ số", "address": "Số 215 Nguyễn Trung Trực, Phường Vĩnh Bảo, TP. Rạch Giá, Tỉnh Kiên Giang", "rep_name": "Nguyễn Trọng Nhân", "rep_pos": "Giám đốc Kỹ thuật"},
+    {"id": 29, "code": "DN26029", "name": "Công ty Cổ phần Giải pháp Bảo chứng Số TrustSign Việt Nam", "tax_code": "LOCAL-DN-0029", "industry": "Chữ ký số, Dấu thời gian mật mã & Lưu trữ điện tử", "address": "Khu Công nghệ cao TP. Thủ Đức, TP. Hồ Chí Minh (Văn phòng Cần Thơ)", "rep_name": "Trần Khánh Ngân", "rep_pos": "Giám đốc Giải pháp Mật mã"},
+    {"id": 30, "code": "DN26030", "name": "Công ty TNHH Hệ thống Nhúng và Quan trắc Môi trường EcoNode", "tax_code": "LOCAL-DN-0030", "industry": "Trạm quan trắc nước, không khí & IoT công nghiệp", "address": "Khu Công nghệ số Hậu Giang, TP. Vị Thanh, Tỉnh Hậu Giang", "rep_name": "Lê Hoàng Hiếu", "rep_pos": "Trưởng phòng Kỹ thuật IoT"},
+    {"id": 31, "code": "DN26031", "name": "Công ty Cổ phần Phần mềm Kế toán và Kiểm toán Số LedgerPro", "tax_code": "LOCAL-DN-0031", "industry": "Phần mềm kế toán, hóa đơn điện tử & đối soát thuế", "address": "Số 134 Phan Đình Phùng, Phường Tân An, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Phạm Thanh Long", "rep_pos": "Giám đốc Sản phẩm"},
+    {"id": 32, "code": "DN26032", "name": "Công ty TNHH Giải pháp Tích hợp Dữ liệu Đại học UniData", "tax_code": "LOCAL-DN-0032", "industry": "Kho dữ liệu giáo dục, Bảng điều khiển DDSS & Kiểm định", "address": "Số 52 Mạc Đĩnh Chi, Phường An Cư, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Huỳnh Minh Khôi", "rep_pos": "Kiến trúc sư Dữ liệu"},
+    {"id": 33, "code": "DN26033", "name": "Công ty Cổ phần Công nghệ Phần mềm Sài Gòn - Cần Thơ", "tax_code": "LOCAL-DN-0033", "industry": "Phát triển hệ thống Web/Mobile & Tích hợp API", "address": "Công viên Phần mềm Quang Trung, Quận 12, TP. Hồ Chí Minh (Chi nhánh Cần Thơ)", "rep_name": "Hoàng Phước Lộc", "rep_pos": "Giám đốc Trung tâm Phần mềm"},
+    {"id": 34, "code": "DN26034", "name": "Công ty TNHH An toàn Ứng dụng và Kiểm thử Xâm nhập SecAudit", "tax_code": "LOCAL-DN-0034", "industry": "Đánh giá bảo mật ứng dụng Web, RBAC & Kiểm toán mã nguồn", "address": "Số 77 Xô Viết Nghệ Tĩnh, Phường An Cư, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Phan Đức Tài", "rep_pos": "Trưởng nhóm Kiểm toán Bảo mật"},
+    {"id": 35, "code": "DN26035", "name": "Công ty Cổ phần Nền tảng Số và Tự động hóa Quy trình FlowWorks", "tax_code": "LOCAL-DN-0035", "industry": "Tự động hóa quy trình BPMN & Quản lý tài liệu số", "address": "Số 160 Đường 3/2, Phường Hưng Lợi, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Vũ Quốc Việt", "rep_pos": "Giám đốc Công nghệ"},
+    {"id": 36, "code": "DN26036", "name": "Công ty TNHH Công nghệ Chế biến Nông sản Thông minh AgroSmart", "tax_code": "LOCAL-DN-0036", "industry": "Hệ thống điều khiển dây chuyền & Truy xuất lô sản xuất", "address": "Khu Công nghiệp Trà Nóc 2, Phường Phước Thới, Quận Ô Môn, TP. Cần Thơ", "rep_name": "Võ Ngọc Lan", "rep_pos": "Trưởng phòng Hệ thống Thông tin"},
+    {"id": 37, "code": "DN26037", "name": "Công ty Cổ phần Giải pháp Thương mại và Kho vận Sông Hậu", "tax_code": "LOCAL-DN-0037", "industry": "Quản lý kho bãi WMS, vận tải TMS & Đối soát đơn hàng", "address": "Số 29 Lê Lợi, Phường Cái Khế, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Đặng Thanh Hương", "rep_pos": "Giám đốc Vận hành Số"},
+    {"id": 38, "code": "DN26038", "name": "Công ty TNHH Nghiên cứu và Phát triển Trí tuệ Nhân tạo MekongAI", "tax_code": "LOCAL-DN-0038", "industry": "Học máy, Hệ khuyến nghị & Phân tích văn bản tiếng Việt", "address": "Số 118 Nguyễn Văn Cừ, Phường An Hòa, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Bùi Gia Uyên", "rep_pos": "Trưởng phòng R&D"},
+    {"id": 39, "code": "DN26039", "name": "Công ty Cổ phần Dịch vụ Hạ tầng Số và Bảo mật CloudShield", "tax_code": "LOCAL-DN-0039", "industry": "Quản trị hệ thống Linux, Container Docker & Giám sát mạng", "address": "Số 95 Trần Văn Khéo, Phường Cái Khế, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Đỗ Tuấn Vinh", "rep_pos": "Giám đốc Kỹ thuật Hạ tầng"},
+    {"id": 40, "code": "DN26040", "name": "Công ty TNHH Phần mềm Quản trị Nhân sự và Đào tạo TalentDelta", "tax_code": "LOCAL-DN-0040", "industry": "Hệ thống quản lý năng lực, Hồ sơ điện tử & Đánh giá KPI", "address": "Số 41 Hòa Bình, Phường Tân An, Quận Ninh Kiều, TP. Cần Thơ", "rep_name": "Hồ Trúc My", "rep_pos": "Giám đốc Nhân sự & Đào tạo"}
+  ]
+}

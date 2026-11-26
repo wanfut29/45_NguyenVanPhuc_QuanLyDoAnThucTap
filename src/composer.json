@@ -1,0 +1,19 @@
+{
+    "require": {
+        "google/apiclient": "^2.19",
+        "hashids/hashids": "^5.0",
+        "phpoffice/phpspreadsheet": "^5.6",
+        "fakerphp/faker": "^1.24",
+        "smalot/pdfparser": "^2.12",
+        "phpoffice/phpword": "^1.4",
+        "dompdf/dompdf": "^3.1",
+        "mpdf/mpdf": "^8.2",
+        "bacon/bacon-qr-code": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SmartThesis\\Shared\\": "shared/",
+            "SmartThesis\\Modules\\": "modules/"
+        }
+    }
+}

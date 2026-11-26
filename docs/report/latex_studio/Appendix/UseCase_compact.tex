@@ -1,0 +1,89 @@
+\subsection{Phân loại 5 chức năng kỹ thuật/phát triển và Bảng ánh xạ Use Case cũ--mới}
+\label{sec:uc_compact_remaining}
+Nhằm bảo toàn 100\% phạm vi của 97 chức năng (\texttt{FN-G01-01}--\texttt{FN-G20-05}) mà không vi phạm chuẩn OMG~UML~2.5.1 (không biến thao tác tải tệp, tìm kiếm giao diện, điểm kiểm tra sức khỏe hạ tầng hay công cụ sinh dữ liệu phát triển thành Use Case nghiệp vụ), Bảng~\ref{tab:non_uc_fns} phân loại tường minh 5 chức năng ngoài danh mục UC và Bảng~\ref{tab:uc_migration} ánh xạ toàn bộ 67 mã UC cũ (R2.3/R3.0) sang 87 mã UC chuẩn hóa mới.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.12\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
+\caption[Phân loại 5 chức năng hạ tầng/giao diện/dev ngoài danh mục UC]{Phân loại minh bạch 5 chức năng hạ tầng/giao diện/dev ngoài danh mục Use Case}\label{tab:non_uc_fns}\\
+\toprule \textbf{Mã FN} & \textbf{Phân loại} & \textbf{Hỗ trợ UC} & \textbf{Căn cứ loại khỏi danh mục UC nghiệp vụ} \\ \midrule\endfirsthead
+\toprule \textbf{Mã FN} & \textbf{Phân loại} & \textbf{Hỗ trợ UC} & \textbf{Căn cứ loại khỏi danh mục UC nghiệp vụ} \\ \midrule\endhead
+\texttt{FN-G08-03} & Hạ tầng kỹ thuật dùng chung (Infrastructure Capability) & \texttt{UC-SUB-01, UC-SUB-03, UC-SUB-05, UC-SUB-06} & Tải và lưu trữ tệp qua Proxy phân quyền (src/\allowbreak{}download.php, GoogleDriveService) là cơ chế bảo mật/\allowbreak{}lưu trữ hạ tầng phục vụ chung cho UC-SUB-01, UC-SUB-03, UC-SUB-05, UC-SUB-06, không phải mục tiêu nghiệp vụ độc lập (OMG UML 2.5.1). \\
+\texttt{FN-G19-04} & Điểm kiểm tra hạ tầng vận hành (DevOps Health Probe) & \texttt{UC-OPS-06} & Endpoint api/\allowbreak{}health.php phục vụ Docker/\allowbreak{}trình giám sát hạ tầng kiểm tra liveness/\allowbreak{}readiness, không phải Use Case nghiệp vụ của tác nhân người dùng. \\
+\texttt{FN-G20-03} & Trang giới thiệu tĩnh (Public Landing Page) & \texttt{UC-ID-01} & Trang giới thiệu công khai src/\allowbreak{}index.php chỉ cung cấp thông tin tổng quan và điều hướng đăng nhập, không có giao dịch nghiệp vụ cốt lõi. \\
+\texttt{FN-G20-04} & Tiện ích điều hướng giao diện (Cross-cutting UI Utility) & \texttt{UC-OPS-01} & Thanh tìm kiếm toàn cục api/\allowbreak{}global\_\allowbreak{}search.php và điều hướng SPA là tiện ích hỗ trợ giao diện dùng chung, không phải Use Case nghiệp vụ độc lập. \\
+\texttt{FN-G20-05} & Công cụ phát triển và kiểm thử nội bộ (Non-Production Dev/\allowbreak{}Mock Tools) & \texttt{UC-ACA-05} & Bộ mô phỏng ERP (api\_\allowbreak{}mock/\allowbreak{}erp\_\allowbreak{}api.php), kịch bản gieo dữ liệu (dev\_\allowbreak{}tools/\allowbreak{}, scripts/\allowbreak{}) chỉ phục vụ phát triển/\allowbreak{}kiểm thử kỹ thuật, bị loại khỏi mô hình nghiệp vụ vận hành. \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.59\textwidth}@{}}
+\caption[Bảng ánh xạ chuyển đổi 67 mã UC cũ sang 87 UC chuẩn hóa]{Bảng ánh xạ chuyển đổi 67 mã Use Case cũ (R2.3/R3.0) sang mô hình chuẩn hóa 87 UC}\label{tab:uc_migration}\\
+\toprule \textbf{Mã cũ} & \textbf{Mã chuẩn hóa} & \textbf{Quy tắc hợp nhất / Tách / Chuyển miền} \\ \midrule\endfirsthead
+\toprule \textbf{Mã cũ} & \textbf{Mã chuẩn hóa} & \textbf{Quy tắc hợp nhất / Tách / Chuyển miền} \\ \midrule\endhead
+\texttt{UC-ID-01} & \texttt{UC-ID-01} & Giữ nguyên (hợp nhất đăng nhập nội bộ + Google SSO + quản lý phiên) \\
+\texttt{UC-ID-02} & \texttt{UC-ID-02} & Giữ nguyên (tách rõ quyền chung qua tác nhân tổng quát Người dùng đã xác thực) \\
+\texttt{UC-ID-03} & \texttt{UC-ID-03} & Hợp nhất với UC-ID-04 cũ thành 1 mục tiêu khôi phục \& đặt lại mật khẩu; sửa chiều $\ll$extend$\gg$ \\
+\texttt{UC-ID-04} & \texttt{UC-ID-03} & Hợp nhất vào UC-ID-03 mới (bước đặt lại mật khẩu thuộc cùng mục tiêu khôi phục truy cập) \\
+\texttt{UC-ID-05} & \texttt{UC-ID-04} & Đổi mã liên tục sang UC-ID-04; bổ sung chuyên biệt hóa UC-ID-05 cho kỹ năng tự khai báo \& Opt-in \\
+\texttt{UC-ID-06} & \texttt{UC-ID-06} & Giữ nguyên mã và mục tiêu; chuẩn hóa tác nhân Doanh nghiệp \\
+\texttt{UC-ID-07} & \texttt{UC-ID-07} & Giữ nguyên; loại bỏ $\ll$include$\gg$ audit log sai ngữ nghĩa, ghi rõ ranh giới RBAC \\
+\texttt{UC-ACA-01} & \texttt{UC-ACA-01} & Giữ nguyên; loại bỏ $\ll$extend$\gg$ thông báo sai ngữ nghĩa \\
+\texttt{UC-ACA-02} & \texttt{UC-ACA-02} & Giữ nguyên \\
+\texttt{UC-ACA-03} & \texttt{UC-ACA-03} & Giữ nguyên; loại bỏ việc bị $\ll$include$\gg$ từ phía Sinh viên \\
+\texttt{UC-ACA-04} & \texttt{UC-ACA-04} & Giữ nguyên; bổ sung rõ tác nhân gửi yêu cầu (Sinh viên) và phê duyệt (Trưởng khoa) \\
+\texttt{UC-ACA-05} & \texttt{UC-ACA-05} & Hợp nhất với UC-OPS-05 cũ thành luồng đồng bộ ERP thống nhất (thủ công \& M2M) \\
+\texttt{UC-ACA-06} & \texttt{UC-ACA-06} & Chuẩn hóa phạm vi quản lý biểu mẫu, văn bản hành chính và chữ ký tài liệu học vụ \\
+\texttt{UC-TOP-01} & \texttt{UC-TOP-01} & Hợp nhất thao tác UI Xem chi tiết đề tài (UC-TOP-02 cũ) vào UC-TOP-01 \\
+\texttt{UC-TOP-02} & \texttt{UC-TOP-01} & Loại bỏ UC thao tác giao diện nhỏ; gộp vào luồng chính của UC-TOP-01 \\
+\texttt{UC-TOP-03} & \texttt{UC-TOP-02} & Đổi mã liên tục sang UC-TOP-02 (Đề xuất, quản lý đề tài và mở đợt đề tài) \\
+\texttt{UC-TOP-04} & \texttt{UC-TOP-03} & Đổi mã liên tục sang UC-TOP-03; loại bỏ is-a và $\ll$include$\gg$ sai ngữ nghĩa \\
+\texttt{UC-TOP-05} & \texttt{UC-TOP-04} & Đổi mã liên tục sang UC-TOP-04; gắn mở rộng $\ll$extend$\gg$ từ UC-TOP-05 (kiểm tra trùng lặp) \\
+\texttt{UC-TOP-06} & \texttt{UC-TOP-06} & Giữ nguyên; tách khỏi ellipse gộp trên sơ đồ Sinh viên cũ \\
+\texttt{UC-TOP-07} & \texttt{UC-TOP-07} & Giữ nguyên; tách khỏi ellipse gộp trên sơ đồ Sinh viên cũ \\
+\texttt{UC-REG-01} & \texttt{UC-REG-01} & Hợp nhất Theo dõi trạng thái đăng ký (UC-REG-02 cũ) vào UC-REG-01 \\
+\texttt{UC-REG-02} & \texttt{UC-REG-01} & Hợp nhất vào UC-REG-01 (xem trạng thái là bước kiểm tra trong cùng mục tiêu quản lý đăng ký) \\
+\texttt{UC-REG-03} & \texttt{UC-REG-02} & Đổi mã liên tục sang UC-REG-02; loại bỏ $\ll$include$\gg$ thông báo \\
+\texttt{UC-REG-04} & \texttt{UC-REG-03} & Đổi mã liên tục sang UC-REG-03; tách rõ tác nhân Sinh viên (yêu cầu) và Quản trị viên (duyệt) \\
+\texttt{UC-REG-05} & \texttt{UC-REG-04} & Đổi mã liên tục sang UC-REG-04; bổ sung tác nhân Bộ lập lịch Cron, loại bỏ $\ll$include$\gg$ UC-ACA-02 \\
+\texttt{UC-REG-06} & \texttt{UC-REG-05} & Đổi mã liên tục sang UC-REG-05; bao phủ giám sát đăng ký và điều chuyển GVHD \\
+\texttt{UC-REG-07} & \texttt{UC-ENT-08} & Chuyển về đúng miền Thực tập B2B (UC-ENT-08), tích hợp khảo sát rời đơn vị (FN-G20-02) \\
+\texttt{UC-REG-08} & \texttt{UC-ENT-05} & Chuyển về đúng miền Thực tập B2B (UC-ENT-05) kèm mã QR ngoại tuyến \\
+\texttt{UC-SUB-01} & \texttt{UC-SUB-01} & Giữ nguyên; tích hợp kiểm tra tính toàn vẹn đề cương, loại bỏ $\ll$include$\gg$ audit log \\
+\texttt{UC-SUB-02} & \texttt{UC-SUB-03} & Sắp xếp lại theo tiến trình (Đề cương 01--02 $\rightarrow$ Tiến độ 03--04 $\rightarrow$ Cuối kỳ 05--07) \\
+\texttt{UC-SUB-03} & \texttt{UC-SUB-02} & Đổi mã sang UC-SUB-02 (Thẩm định và phê duyệt đề cương) \\
+\texttt{UC-SUB-04} & \texttt{UC-SUB-04} & Hợp nhất với UC-ENT-05 cũ (cả Giảng viên lẫn Doanh nghiệp phản hồi nhật ký tuần) \\
+\texttt{UC-SUB-05} & \texttt{UC-SUB-05} & Hợp nhất với UC-SUB-06 cũ (cùng mục tiêu nộp sản phẩm tổng kết cuối kỳ) \\
+\texttt{UC-SUB-06} & \texttt{UC-SUB-05} & Hợp nhất vào UC-SUB-05 (lộ trình hồ sơ thực tập cuối là luồng thay thế của nộp cuối kỳ) \\
+\texttt{UC-SUB-07} & \texttt{UC-SUB-07} & Giữ nguyên cho xử lý ngoại lệ nộp muộn; tách riêng thẩm định sản phẩm cuối sang UC-SUB-06 \\
+\texttt{UC-DEF-01} & \texttt{UC-DEF-01} & Giữ nguyên; loại bỏ Quản trị kỹ thuật và $\ll$include$\gg$ audit log \\
+\texttt{UC-DEF-02} & \texttt{UC-DEF-02} & Chuẩn hóa riêng thành Thành lập đợt và hội đồng bảo vệ (tách khỏi lập lịch) \\
+\texttt{UC-DEF-03} & \texttt{UC-DEF-03} & Giữ nguyên cho Trưởng khoa phân công hội đồng; gắn $\ll$extend$\gg$ từ UC-DDS-03 \\
+\texttt{UC-DEF-04} & \texttt{UC-DEF-04} & Giữ nguyên cho lập lịch tự động CSP và điều phối thủ công (Giáo vụ/\allowbreak{}Quản trị viên) \\
+\texttt{UC-DEF-05} & \texttt{UC-DEF-05} & Giữ nguyên cho Trưởng khoa phê duyệt nghị quyết lịch bảo vệ (Dean Approval Token) \\
+\texttt{UC-DEF-06} & \texttt{UC-DEF-06} & Giữ nguyên riêng cho Sinh viên \& Giảng viên tra cứu lịch bảo vệ công bố \\
+\texttt{UC-DEF-07} & \texttt{UC-DEF-07} & Giữ nguyên riêng cho quản lý biên bản hội đồng; loại bỏ Quản trị kỹ thuật \\
+\texttt{UC-EVA-01} & \texttt{UC-EVA-01} & Giữ nguyên; sửa lỗi nghiêm trọng cũ (loại bỏ $\ll$include$\gg$ lập lịch bảo vệ) \\
+\texttt{UC-EVA-02} & \texttt{UC-EVA-02} & Giữ nguyên; bao gồm tổng hợp, chốt khóa bảng điểm và kỷ luật học thuật \\
+\texttt{UC-EVA-03} & \texttt{UC-EVA-03} & Giữ nguyên \\
+\texttt{UC-EVA-04} & \texttt{UC-EVA-04} & Giữ nguyên riêng cho Sinh viên gửi đơn khiếu nại/\allowbreak{}phúc khảo \\
+\texttt{UC-EVA-05} & \texttt{UC-EVA-05} & Giữ nguyên riêng cho Trưởng khoa giải quyết đơn phúc khảo (SCHOOL\_\allowbreak{}AUTHORITATIVE) \\
+\texttt{UC-EVA-06} & \texttt{UC-EVA-07} & Đổi mã sang UC-EVA-07; loại bỏ $\ll$include$\gg$ chốt điểm sai ngữ nghĩa \\
+\texttt{UC-EVA-07} & \texttt{UC-EVA-06} & Đổi mã sang UC-EVA-06 (Yêu cầu và phê duyệt mở khóa bảng điểm) \\
+\texttt{UC-ENT-01} & \texttt{UC-ENT-01} & Giữ nguyên riêng cho Doanh nghiệp quản lý hồ sơ đơn vị của mình \\
+\texttt{UC-ENT-02} & \texttt{UC-ENT-03} & Đổi mã sang UC-ENT-03 sau khi chèn UC-ENT-02 (Thẩm định \& xác minh DN) \\
+\texttt{UC-ENT-03} & \texttt{UC-ENT-04} & Đổi mã sang UC-ENT-04 (Ứng tuyển và xét duyệt hồ sơ thực tập) \\
+\texttt{UC-ENT-04} & \texttt{UC-ENT-07} & Đổi mã sang UC-ENT-07 (Tiếp nhận sinh viên qua mã QR và giám sát thực tập) \\
+\texttt{UC-ENT-05} & \texttt{UC-SUB-04} & Hợp nhất với phản hồi nhật ký tiến độ tuần UC-SUB-04 (đa tác nhân Giảng viên/\allowbreak{}Doanh nghiệp) \\
+\texttt{UC-ENT-06} & \texttt{UC-ENT-09} & Đổi mã sang UC-ENT-09 (Đánh giá và ký xác nhận kết quả thực tập, bao gồm xem phiếu UC-ENT-07 cũ) \\
+\texttt{UC-ENT-07} & \texttt{UC-ENT-09} & Hợp nhất thao tác Sinh viên xem phiếu đánh giá vào UC-ENT-09 \\
+\texttt{UC-ENT-08} & \texttt{UC-ENT-10} & Đổi mã sang UC-ENT-10 (Sinh viên đánh giá chất lượng đơn vị thực tập) \\
+\texttt{UC-ENT-09} & \texttt{UC-ENT-02} & Đổi mã sang UC-ENT-02 (Thẩm định, xác minh doanh nghiệp và gán nhân sự đại diện) \\
+\texttt{UC-OPS-01} & \texttt{UC-OPS-01, UC-OPS-02} & Tách rạch ròi theo mục tiêu và quyền hạn: UC-OPS-01 (Bảng điều khiển tổng quan theo vai trò) và UC-OPS-02 (Xuất báo cáo/\allowbreak{}BM22 quản trị) \\
+\texttt{UC-OPS-02} & \texttt{UC-OPS-03, UC-OPS-04} & Tách rạch ròi theo quyền hạn RBAC: UC-OPS-03 (Xem hộp thông báo cá nhân cho A00) và UC-OPS-04 (Phát hành thông báo toàn khoa chỉ cho Quản trị viên/\allowbreak{}Giáo vụ/\allowbreak{}Trưởng khoa) \\
+\texttt{UC-OPS-03} & \texttt{UC-OPS-06} & Đổi mã sang UC-OPS-06 (Quản trị cấu hình, \emph{audit log} và chẩn đoán toàn vẹn) \\
+\texttt{UC-OPS-04} & \texttt{NON-UC (FN-G20-04)} & Hạ bậc khỏi danh mục UC nghiệp vụ thành Tiện ích tìm kiếm giao diện dùng chung (giữ truy vết 100\%) \\
+\texttt{UC-OPS-05} & \texttt{UC-ACA-05} & Hợp nhất vào UC-ACA-05 (Đồng bộ dữ liệu đào tạo từ ERP --- thủ công và M2M) \\
+\texttt{UC-OPS-06} & \texttt{NON-UC (FN-G19-04)} & Hạ bậc khỏi danh mục UC nghiệp vụ thành Điểm kiểm tra sức khỏe hạ tầng DevOps (api/\allowbreak{}health.php) \\
+\texttt{UC-OPS-07} & \texttt{UC-OPS-07} & Hợp nhất với UC-OPS-08 cũ thành UC-OPS-07 (Sao lưu và khôi phục CSDL qua CLI) \\
+\texttt{UC-OPS-08} & \texttt{UC-OPS-07} & Hợp nhất vào UC-OPS-07 (Sao lưu và khôi phục CSDL qua CLI) \\
+\texttt{UC-OPS-09} & \texttt{UC-ENT-06} & Chuyển về đúng miền Thực tập B2B (UC-ENT-06: Xác minh giấy giới thiệu công khai Zero-PII); tách biệt với xác thực chứng chỉ Portable Proof V1 (UC-TRU-05) \\
+\bottomrule
+\end{longtable}

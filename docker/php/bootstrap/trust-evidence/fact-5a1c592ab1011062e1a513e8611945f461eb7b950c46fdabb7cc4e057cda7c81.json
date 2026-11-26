@@ -1,0 +1,15 @@
+{
+    "root": "b60776ae3b11a4c273935d7d89803b9a474be32df74d114eef3b481ecaa4fc6b",
+    "proof": {
+        "leaf_hash": "76d3df7bdf8ccfefcb9c2ec7d560dff4c37527a1a12c1424d4781b1ee8fbf102",
+        "root_hash": "b60776ae3b11a4c273935d7d89803b9a474be32df74d114eef3b481ecaa4fc6b",
+        "leaf_index": 0,
+        "path_depth": 1,
+        "path": [
+            {
+                "sibling": "3c3851433ca02568419e869a0a29f46c15c1b97d49463356de1f5dbe796e75a8",
+                "direction": "right"
+            }
+        ]
+    }
+}

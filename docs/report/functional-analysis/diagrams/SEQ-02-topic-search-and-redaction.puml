@@ -1,0 +1,126 @@
+@startuml
+title Sơ đồ Tuần tự: Tìm kiếm, Gợi ý Đề tài & Khử Định danh AI (SEQ-02: G03 / G14)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Sinh viên\n(student)" as Student
+boundary "api/ai_suggest.php" as API
+control "CsrfManager" as Csrf
+control "StudentTopicIntelligence" as Intel
+control "RateLimiter &\nAiProductDisclosureScope" as Guard
+control "RetrieveRelevantTopics\n(Application)" as UseCase
+control "AiExternalProcessingPolicy &\nDataRedactionService" as Privacy
+control "DefaultSemanticProvider &\nGeminiEmbeddingAdapter" as Semantic
+control "Bm25TopicSearchIndex\n(Lexical)" as Lexical
+database "MySQL\n(topics)" as DB
+collections "Google Gemini API\n(gemini-embedding-2)" as Gemini
+
+Student -> API : POST /api/ai_suggest.php\n{text, limit, type='topics', mode='HYBRID', X-CSRF-TOKEN}
+activate API
+API -> Csrf : validateToken(X-CSRF-TOKEN)
+activate Csrf
+Csrf --> API : valid
+deactivate Csrf
+
+API -> API : Kiểm tra role == 'student', mb_strlen(text) <= 2000,\ntype == 'topics' (chặn lecturers -> 403)
+API -> Intel : recommend(rawInput, limit, mode)
+activate Intel
+
+Intel -> Guard : attempt('ai_suggest', studentId, 10, 60)
+activate Guard
+Guard --> Intel : allowed / rate_limited
+deactivate Guard
+note right of Intel
+  Nếu vượt ngưỡng 10 req/60s,
+  effectiveMode bị ép về LEXICAL_BM25
+  và gắn fallback_reason = 'RATE_LIMITED'.
+end note
+
+Intel -> Guard : visibleTopic(candidates) via SqlAuthorizedTopicCandidateSource
+activate Guard
+Guard -> DB : Truy vấn đề tài đã duyệt trong phạm vi hợp lệ
+activate DB
+DB --> Guard : Danh sách TopicIntelligenceView được ủy quyền
+deactivate DB
+Guard --> Intel : Authorized candidates + AI02-AUTH-SCOPE-V1
+deactivate Guard
+
+Intel -> UseCase : execute(actor, query, filters, limit, effectiveMode)
+activate UseCase
+
+UseCase -> Lexical : tokenize() & scoreBm25(query, candidates)
+activate Lexical
+Lexical --> UseCase : Lexical scores (BM25 k1=1.2, b=0.75, titleBoost=1.5)
+deactivate Lexical
+
+alt effectiveMode == HYBRID_REAL hoặc SEMANTIC_REAL
+  UseCase -> Privacy : requireAllowed('student_topic_query')
+  activate Privacy
+  Privacy --> UseCase : PROCESSING_ALLOWED
+  deactivate Privacy
+
+  UseCase -> Semantic : generateEmbedding(query) [Deadline = 5000ms]
+  activate Semantic
+  Semantic -> Privacy : redact(strip_tags(query)) & redactNames(actorName)
+  activate Privacy
+  Privacy --> Semantic : safeQuery (đã thay PII bằng *_REDACTED)
+  deactivate Privacy
+  Semantic -> Gemini : POST :embedContent(safeQuery)
+  activate Gemini
+  alt Gemini trả về vector 768 chiều
+    Gemini --> Semantic : EmbeddingVector(768)
+    Semantic --> UseCase : queryVector
+  else Lỗi HTTP 429 / Timeout / Network
+    Gemini --> Semantic : Error / Timeout
+    Semantic --> UseCase : throws EmbeddingUnavailable
+  end
+  deactivate Gemini
+  deactivate Semantic
+
+  opt queryVector khả dụng (lặp tối đa 20 ứng viên trong ngân sách)
+    loop từng Topic ứng viên (i <= 20)
+      UseCase -> Semantic : embedTopic(topic)
+      activate Semantic
+      alt Cache topics.description_vector khớp GEMINI_SEARCH_V1 & content_hash
+        Semantic --> UseCase : Cached EmbeddingVector(768)
+      else Cache cũ / trống
+        Semantic -> Privacy : requireAllowed('topic_embedding') & redactNames(lecturerName)
+        activate Privacy
+        Privacy --> Semantic : safeTitle, safeBody
+        deactivate Privacy
+        Semantic -> Gemini : POST :embedContent(title + text)
+        activate Gemini
+        Gemini --> Semantic : EmbeddingVector(768) / Error
+        deactivate Gemini
+        opt Thành công & REAL_REMOTE_MODEL
+          Semantic -> DB : UPDATE topics SET description_vector = ?\nWHERE id=? AND title=? AND description=?
+        end
+        Semantic --> UseCase : topicVector / EmbeddingUnavailable
+      end
+      deactivate Semantic
+    end
+  end
+
+  alt Pha ngữ nghĩa thất bại
+    alt Yêu cầu ban đầu là HYBRID_REAL
+      UseCase -> UseCase : Hạ cấp an toàn sang LEXICAL_BM25\n(degraded = true, fallback_reason)
+    else Yêu cầu ban đầu là SEMANTIC_REAL
+      UseCase --> Intel : Trạng thái UNAVAILABLE (không mạo danh AI)
+    end
+  else Pha ngữ nghĩa thành công
+    UseCase -> UseCase : Chuẩn hóa min-max & tính\n0.5 * Lex_norm + 0.5 * Sem_norm
+  end
+end
+
+UseCase --> Intel : Ranked candidates + RetrievalProvenance
+deactivate UseCase
+Intel -> Intel : Gắn nhãn 'Gợi ý tham khảo', 'Kỹ năng tự khai báo' (SELF_DECLARED)
+Intel --> API : result (data + provenance)
+deactivate Intel
+API --> Student : JSON Response (200 OK / 429 RATE_LIMITED / 503 UNAVAILABLE)
+deactivate API
+@enduml

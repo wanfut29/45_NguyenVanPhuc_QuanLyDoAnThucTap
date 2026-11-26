@@ -1,0 +1,8 @@
+{
+  "source_revision": "f8fb29e^",
+  "source_path": "src/services/AITalentHunterService.php",
+  "original_git_blob": "cd1d7a5816ca9001033b5d1ab2a9996a90846110",
+  "transformation": "Only class name changed AITalentHunterService -> SecParentTalentHunterService",
+  "fixture_sha256": "22f6c984b11db76706a4c4e330e3dc56434fcd97f607a2a6cccc812be289c63c",
+  "purpose": "Real historical negative control; SQL only, no provider calls."
+}

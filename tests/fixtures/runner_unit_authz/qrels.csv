@@ -1,0 +1,9 @@
+query_id,doc_id,annotator_id,relevance
+unit-query,d1,SYNTHETIC,0
+unit-query,d2,SYNTHETIC,0
+unit-query,d3,SYNTHETIC,0
+unit-query,unauth_d,SYNTHETIC,0
+unit-empty,d1,SYNTHETIC,0
+unit-empty,d2,SYNTHETIC,0
+unit-empty,d3,SYNTHETIC,0
+unit-empty,unauth_d,SYNTHETIC,0

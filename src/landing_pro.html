@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-Thesis | Pro. Tuyệt vời hơn bao giờ hết.</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        headline: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        apple: {
+                            black: '#000000',
+                            dark: '#1d1d1f',
+                            gray: '#86868b',
+                            blue: '#2997ff'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite alternate ease-in-out',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '100%': { transform: 'translate(30px, 50px) scale(1.1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #000; color: #f5f5f7; overflow-x: hidden; }
+        
+        /* Gradient Text */
+        .text-apple-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Premium Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: saturate(180%) blur(40px);
+            -webkit-backdrop-filter: saturate(180%) blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+        
+        /* Animated Background Orbs */
+        .bg-orbs {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.5;
+            transition: transform 0.5s ease-out;
+        }
+        
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: rgba(41, 151, 255, 0.25); animation: blob 15s infinite alternate; }
+        .orb-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: rgba(142, 68, 173, 0.2); animation: blob 20s infinite alternate-reverse; }
+        .orb-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: rgba(52, 199, 89, 0.15); animation: blob 12s infinite alternate; }
+
+        /* Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(40px) scale(0.98); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+        
+        /* Hover interactions */
+        .hover-lift { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-apple-blue selection:text-white">
+
+    <!-- Ambient Background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1" id="orb1"></div>
+        <div class="orb orb-2" id="orb2"></div>
+        <div class="orb orb-3" id="orb3"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full top-0 z-50 glass-nav border-b border-white/5 transition-all duration-300">
+        <div class="max-w-[1024px] mx-auto px-6 h-14 flex justify-between items-center">
+            <div class="flex items-center gap-3 font-semibold tracking-tight text-sm text-white/90 hover:text-white transition cursor-pointer">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9L4 10.63V17L12 21L20 17V10.63L23 9L12 3Z"/></svg>
+                <span>Smart-Thesis</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-[13px] font-medium text-white/60">
+                <a href="#about" class="hover:text-white transition-colors duration-300">Tổng quan</a>
+                <a href="#video" class="hover:text-white transition-colors duration-300">Tính năng Pro</a>
+                <a href="#features" class="hover:text-white transition-colors duration-300">Bảo mật</a>
+            </div>
+            <a href="#" class="bg-white text-black px-4 py-1.5 rounded-full text-[12px] font-bold hover:scale-105 hover:bg-gray-200 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)]">Mở App</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="about" class="pt-48 pb-24 px-6 relative flex flex-col items-center justify-center min-h-[90vh]">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wNSkiLz48L3N2Zz4=')] opacity-50 z-[-1]"></div>
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-panel mb-8 border-white/10">
+                <span class="w-2 h-2 rounded-full bg-apple-blue animate-pulse"></span>
+                <span class="text-[11px] font-bold tracking-[0.15em] uppercase text-white/80">Dành riêng cho CTUT</span>
+            </div>
+            
+            <h1 class="text-apple-gradient text-6xl md:text-[7.5rem] font-bold tracking-tighter leading-[1.05] mb-8 text-glow">
+                Thông minh.<br>Chuyên nghiệp.<br>Rất Phúc.
+            </h1>
+            
+            <p class="text-white/50 text-xl md:text-3xl max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
+                Không chỉ là quản lý. <br class="md:hidden">Đó là cách chúng ta định nghĩa lại quy trình tốt nghiệp trong kỷ nguyên số.
+            </p>
+            
+            <div class="mt-14 flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="#video" class="px-8 py-4 rounded-full bg-white text-black font-semibold text-lg hover:scale-105 transition-transform duration-300 shadow-[0_0_30px_rgba(255,255,255,0.2)]">Khám phá ngay</a>
+                <a href="#features" class="px-8 py-4 rounded-full glass-panel text-white font-semibold text-lg hover:bg-white/10 transition-all duration-300 flex items-center gap-2">
+                    Tính năng <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CINEMATIC VIDEO SECTION -->
+    <section id="video" class="py-20 px-4 md:px-10 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Container Video kiểu iPad/MacBook Glass -->
+            <div class="relative rounded-[2rem] md:rounded-[3rem] overflow-hidden glass-panel p-2 md:p-4 reveal group">
+                <div class="relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-black aspect-video w-full ring-1 ring-white/10 shadow-2xl">
+                    <iframe 
+                        src="https://drive.google.com/file/d/1mb4hbj1G26skHC4rmHGFMgt33E5wWMAP/preview" 
+                        class="absolute top-0 left-0 w-full h-full border-0 opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                        allow="autoplay; fullscreen"
+                        loading="lazy">
+                    </iframe>
+                    <!-- Subtle inner shadow overlay -->
+                    <div class="absolute inset-0 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)] pointer-events-none"></div>
+                </div>
+            </div>
+            
+            <div class="mt-20 text-center reveal">
+                <p class="text-white/40 text-sm tracking-[0.2em] uppercase font-bold mb-8">Nền tảng công nghệ dẫn đầu</p>
+                <div class="flex flex-wrap justify-center gap-10 md:gap-16 items-center opacity-60">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" alt="PHP" class="h-10 hover:scale-110 hover:opacity-100 transition-all duration-300 filter grayscale hover:grayscale-0">
+                    <div class="h-10 w-[1px] bg-white/10 hidden md:block"></div>
+                    <span class="text-3xl font-black tracking-tighter text-white hover:scale-110 hover:text-[#FF2D20] transition-all duration-300">Laravel</span>
+                    <div class="h-10 w-[1px] bg-white/10 hidden md:block"></div>
+                    <span class="text-3xl font-black tracking-tighter text-white hover:scale-110 hover:text-[#38BDF8] transition-all duration-300">Tailwind CSS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENTO GRID FEATURES -->
+    <section id="features" class="py-32 px-4 md:px-8 max-w-[1200px] mx-auto">
+        <div class="text-center mb-20 reveal">
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tighter text-apple-gradient mb-6">Sức mạnh hội tụ.</h2>
+            <p class="text-white/50 text-xl max-w-2xl mx-auto font-light">Mọi tính năng được thiết kế tỉ mỉ, đặt trong một giao diện kính mờ tuyệt đẹp.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+            
+            <!-- Ô lớn: Đồ án -->
+            <div class="md:col-span-8 glass-panel rounded-[2.5rem] p-10 md:p-14 flex flex-col justify-between min-h-[450px] reveal hover-lift relative overflow-hidden group">
+                <div class="absolute -right-20 -top-20 w-96 h-96 bg-apple-blue/20 rounded-full blur-[80px] group-hover:bg-apple-blue/30 transition-colors duration-700"></div>
+                
+                <div class="relative z-10">
+                    <span class="text-apple-blue font-bold tracking-widest text-sm uppercase">Hệ sinh thái Học thuật</span>
+                    <h3 class="text-4xl md:text-5xl font-bold mt-4 leading-[1.1] tracking-tight">
+                        Quản lý Đồ án.<br>
+                        <span class="text-white/40 font-semibold text-3xl md:text-4xl mt-3 block">Tích hợp AI & Chống đạo văn.</span>
+                    </h3>
+                </div>
+                <div class="flex flex-wrap gap-4 relative z-10 mt-10">
+                    <span class="px-5 py-2.5 glass-panel rounded-full text-sm font-semibold border border-white/10 text-white/90 shadow-lg backdrop-blur-md">Rubric Online</span>
+                    <span class="px-5 py-2.5 glass-panel rounded-full text-sm font-semibold border border-white/10 text-white/90 shadow-lg backdrop-blur-md">Auto-Matching</span>
+                </div>
+            </div>
+
+            <!-- Ô nhỏ: Magic Link -->
+            <div class="md:col-span-4 rounded-[2.5rem] p-10 flex flex-col justify-between min-h-[450px] reveal hover-lift relative overflow-hidden group" style="background: linear-gradient(135deg, rgba(41,151,255,0.15) 0%, rgba(142,68,173,0.15) 100%); backdrop-filter: blur(40px); border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <div class="relative z-10">
+                    <span class="text-white/70 font-bold tracking-widest text-sm uppercase mb-4 block">B2B Portal</span>
+                    <h3 class="text-3xl font-bold text-white tracking-tight leading-tight">
+                        Magic Link.<br>
+                        <span class="text-white/50 text-lg font-medium mt-3 block">Xác thực doanh nghiệp không cần mật khẩu.</span>
+                    </h3>
+                </div>
+                <div class="relative z-10 self-end mt-10 p-6 glass-panel rounded-full group-hover:scale-110 transition-transform duration-500">
+                    <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </div>
+            </div>
+
+            <!-- Ô nhỏ: Thực tập -->
+            <div class="md:col-span-5 glass-panel rounded-[2.5rem] p-10 min-h-[400px] flex flex-col reveal hover-lift relative overflow-hidden group">
+                <div class="mb-8 glass-panel w-16 h-16 rounded-3xl flex items-center justify-center border border-white/10 shadow-[0_0_30px_rgba(255,255,255,0.05)] group-hover:bg-white/10 transition-colors">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-3xl font-bold tracking-tight mb-4">Logbook Real-time.</h3>
+                <p class="text-white/50 text-lg leading-relaxed">Giảng viên và Doanh nghiệp theo dõi tiến độ thực tập từng phút, mọi lúc mọi nơi.</p>
+            </div>
+
+            <!-- Ô trung bình: Bảo mật -->
+            <div class="md:col-span-7 glass-panel rounded-[2.5rem] p-10 min-h-[400px] border border-white/10 reveal hover-lift relative overflow-hidden group">
+                <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-green-500/10 rounded-full blur-[80px] group-hover:bg-green-500/20 transition-colors duration-700"></div>
+                
+                <div class="flex flex-col md:flex-row justify-between h-full gap-10 relative z-10">
+                    <div class="max-w-[250px] flex flex-col justify-center">
+                        <span class="text-green-400 font-bold tracking-widest text-sm uppercase mb-4 block">Bảo mật tuyệt đối</span>
+                        <h3 class="text-4xl font-bold mb-4 tracking-tight">Tiêu chuẩn <br>An toàn.</h3>
+                        <p class="text-white/50 text-base leading-relaxed">Mọi dữ liệu sinh viên và điểm số được mã hóa và lưu trữ an toàn, đảm bảo tính minh bạch tuyệt đối.</p>
+                    </div>
+                    <div class="flex-1 glass-panel rounded-[2rem] flex items-center justify-center border border-white/5 p-8 group-hover:border-white/20 transition-colors duration-500 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-transparent to-white/5"></div>
+                        <svg class="w-full max-w-[120px] text-white/30 group-hover:text-white/60 transition-colors duration-500 relative z-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 12.3c-2.1-.5-3.8-1.9-4.7-3.8 0-1.5 3-2.3 4.7-2.3s4.7.8 4.7 2.3c-.9 1.9-2.6 3.3-4.7 3.8z"/></svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-32 px-6 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-apple-blue/20 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center reveal relative z-10">
+            <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-8">Sẵn sàng trải nghiệm?</h2>
+            <p class="text-xl text-white/50 mb-12">Tham gia hệ sinh thái Smart-Thesis ngay hôm nay.</p>
+            <a href="#" class="inline-block px-10 py-5 rounded-full bg-white text-black font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                Đăng nhập Hệ thống
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/10 glass-panel relative z-10">
+        <div class="max-w-[1024px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-white/40 text-sm font-medium">
+                &copy; 2026 Smart-Thesis. Mọi quyền được bảo lưu.
+            </div>
+            <div class="text-white/40 text-sm font-medium text-center md:text-right">
+                Thiết kế bởi <span class="text-white/80 font-bold">Nguyễn Văn Phúc</span> <br>
+                Đồ án tốt nghiệp tại <span class="text-white/80 font-bold">CTUT</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Reveal Animation
+        const observerOptions = { 
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Parallax effect for ambient orbs
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+            
+            document.getElementById('orb1').style.transform = `translate(${x * 60}px, ${y * 60}px)`;
+            document.getElementById('orb2').style.transform = `translate(${x * -80}px, ${y * -80}px)`;
+            document.getElementById('orb3').style.transform = `translate(${x * 40}px, ${y * -40}px)`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+@startuml
+title Sơ đồ Hoạt động: Quy trình Quản lý Thực tập Doanh nghiệp B2B (ACT-02: BP-02)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#F8FAFC|Doanh nghiệp (enterprise)|
+start
+:Đăng ký tài khoản đối tác B2B\n(register_enterprise.php);
+
+|#EFF6FF|Quản trị viên (admin)|
+:Thẩm định pháp nhân doanh nghiệp\n(verify_enterprises.php);
+if (Pháp nhân hợp lệ?) then (Từ chối)
+  :Từ chối hồ sơ doanh nghiệp;
+  stop
+else (Xác minh hợp lệ)
+  :Cập nhật status = active, is_verified = 1;
+endif
+
+|#F8FAFC|Doanh nghiệp (enterprise)|
+:Đăng tin & vị trí thực tập\n(enterprise_topics: pending -> approved/active);
+
+|#F1F5F9|Sinh viên (student)|
+:Ứng tuyển vị trí thực tập\n(topic_applications: pending);
+
+|#F8FAFC|Doanh nghiệp (enterprise)|
+if (Xét duyệt hồ sơ ứng viên?) then (Từ chối)
+  :Cập nhật application status = rejected;
+  stop
+else (Chấp nhận)
+  :Chấp nhận ứng viên (accepted)\nvà tạo bản ghi thực tập (enterprise_internships);
+endif
+
+|#F1F5F9|Sinh viên (student)|
+:Gửi yêu cầu cấp giấy giới thiệu\n(introduction_letters: pending);
+
+|#EFF6FF|Quản trị viên (admin)|
+:Duyệt & phát hành lô giấy giới thiệu\n(status = issued, sinh qr_token & batch_number);
+
+|#F8FAFC|Doanh nghiệp (enterprise)|
+:Quét mã QR tiếp nhận sinh viên\n(verify_qr.php / scan_qr.php);
+|#ECFDF5|Hệ thống Core & PDF|
+:Xác thực qr_token (onboarded_status = pending -> onboarded)\nvà sinh PDF Acceptance Form có mộc điện tử;
+
+|#F1F5F9|Sinh viên (student)|
+repeat
+  :Nộp nhật ký thực tập tuần B2B\n(enterprise_weekly_reports: 12 tuần);
+  |#F8FAFC|Doanh nghiệp (enterprise)|
+  :Thẩm định & xác nhận nhật ký tuần\n(enterprise_verified_status = verified);
+  note right
+    Nếu quá hạn, Cron weekly_logbook_reminder
+    gửi email nhắc nhở qua mail_queue.
+  end note
+repeat while (Chưa đủ kỳ thực tập?) is (Tiếp tục)
+->Hoàn thành thực tập tại đơn vị;
+
+|#F8FAFC|Doanh nghiệp (enterprise)|
+:Nhập điểm đánh giá thực tập\n(enterprise_evaluations) và ký xác nhận HMAC-SHA256;
+:Khóa phiếu đánh giá B2B (không cho sửa đổi);
+
+|#F1F5F9|Sinh viên (student)|
+:Nộp hồ sơ thực tập cuối kỳ\n(internship-final-submission.php);
+:Gửi đánh giá chiều ngược về doanh nghiệp\n(enterprise_reviews);
+
+|#EFF6FF|Quản trị viên (admin)|
+:Đối soát điểm doanh nghiệp với kết quả học vụ\nvà chốt hoàn thành thực tập;
+stop
+@enduml

@@ -1,0 +1,178 @@
+\textbf{Kiến trúc mô hình Use Case chuẩn hóa theo OMG UML 2.5.1.}
+Sau quá trình kiểm định toàn diện và tái phân tích theo mục tiêu tác nhân, mô hình Use Case của Smart-Thesis được chuẩn hóa thành \textbf{87 Use Case chính tắc} (gồm 85 Use Case nghiệp vụ trực tiếp và 2 Use Case bao hàm bắt buộc \texttt{UC-DDS-01}, \texttt{UC-TRU-01}), biểu diễn qua \textbf{21 sơ đồ vector đơn sắc} xuất từ \emph{Single Source of Truth} (\texttt{usecase\_model.json}) đồng bộ với PlantUML, StarUML và phông chữ tiếng Việt Noto~Sans. Trong cấu trúc xuất bản chính của báo cáo (\texttt{main.tex}), Chương~2 trình bày trực tiếp \textbf{7 sơ đồ trọng tâm} (\texttt{UC-00}, \texttt{UC-M04}, \texttt{UC-M05}, \texttt{UC-M08}, \texttt{UC-M11}, \texttt{UC-M12}, \texttt{UC-M13}) và Phụ lục~A.1 trình bày đầy đủ \textbf{14 sơ đồ bổ sung} (\texttt{UC-A01}--\texttt{UC-A06}, \texttt{UC-M01}, \texttt{UC-M02}, \texttt{UC-M03}, \texttt{UC-M06}, \texttt{UC-M07}, \texttt{UC-M09}, \texttt{UC-M10}, \texttt{UC-M14}), cùng 87 đặc tả 14 thuộc tính, ma trận truy vết 97 chức năng và bảng ánh xạ mã cũ--mới.
+
+\paragraph{1. Sơ đồ Use Case tổng quan toàn hệ thống.}
+Khác với cách gom nhóm tạo Use Case tổng hợp giả, Hình~\ref{fig:uc_00_overview} áp dụng cách biểu diễn gói phân hệ (UML Package Overview): bên trong ranh giới hệ thống là 14 phân hệ chia theo 4 tầng thẩm quyền rõ rệt; bên trái là 8 tác nhân người dùng/công khai và bên phải là 7 hệ thống/bộ lập lịch ngoài. Kiến trúc này khẳng định nguyên tắc cô lập lỗi và tính hậu kiểm: các dịch vụ AI/Vector, TSA và Blockchain EVM chỉ giao tiếp tại tầng \texttt{AI\_SUGGESTED} và \texttt{VERIFICATION\_ONLY}, hoàn toàn không can thiệp vào quyết định của tầng \texttt{SCHOOL\_AUTHORITATIVE}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/r21/usecase/UC-00_System_Overview.pdf}
+    \caption{Sơ đồ Use Case tổng quan hệ thống Smart-Thesis theo 14 phân hệ nghiệp vụ và 15 tác nhân ngoài (UC-00)}
+    \label{fig:uc_00_overview}
+\end{figure}
+
+\paragraph{2. Các góc nhìn theo tác nhân trọng yếu (Actor Views).}
+Để minh họa trọn vẹn mục tiêu sử dụng của từng nhóm người dùng trước khi đi sâu vào các phân hệ đa tác nhân, Hình~\ref{fig:uc_a01_student}, \ref{fig:uc_a02_lecturer}, \ref{fig:uc_a03_dean}, \ref{fig:uc_a04_admin_secretary} và \ref{fig:uc_a05_enterprise} trình bày không gian chức năng của Sinh viên, Giảng viên, Trưởng khoa, Giáo vụ khoa/Quản trị viên và Doanh nghiệp. Riêng góc nhìn của Quản trị kỹ thuật và Người tra cứu công khai được đặt tại Hình~\ref{fig:uc_a06_itadmin_public} (Phụ lục~A.1).
+
+\noindent\textbf{UC-A01 -- Góc nhìn tác nhân: Sinh viên.} Tổng hợp đầy đủ các mục tiêu nghiệp vụ của tác nhân Sinh viên trên 6 nhóm giai đoạn: Hồ sơ cá nhân \& tự khai báo, Đề tài \& Đăng ký (kèm mở rộng tìm kiếm ngữ nghĩa AI), Thực tập doanh nghiệp B2B, Tiến độ \& Sản phẩm (kèm mở rộng SHTT phi DRM), Hỗ trợ hướng dẫn \& Bảo vệ/\allowbreak{}Phúc khảo, và E-Profile/\allowbreak{}Chứng nhận số/\allowbreak{}NCKH TP2.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{images/r21/usecase/UC-A01_Student.pdf}
+    \caption{Sơ đồ Use Case góc nhìn tác nhân Sinh viên (UC-A01)}
+    \label{fig:uc_a01_student}
+\end{figure}
+
+\noindent\textbf{UC-A02 -- Góc nhìn tác nhân: Giảng viên.} Thể hiện đầy đủ nghiệp vụ chuyên môn của Giảng viên gồm quản lý đề tài, xét duyệt đăng ký trực tiếp, thẩm định đề cương/\allowbreak{}nhật ký tuần/\allowbreak{}sản phẩm cuối, phản hồi hỗ trợ SLA, tham gia hội đồng bảo vệ, chấm điểm đa nguồn, yêu cầu mở khóa điểm, xem E-Profile sinh viên hướng dẫn và sử dụng cảnh báo sức khỏe tiến độ AI.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{images/r21/usecase/UC-A02_Lecturer.pdf}
+    \caption{Sơ đồ Use Case góc nhìn tác nhân Giảng viên (UC-A02)}
+    \label{fig:uc_a02_lecturer}
+\end{figure}
+
+\noindent\textbf{UC-A03 -- Góc nhìn tác nhân: Trưởng khoa.} Thể hiện rõ thẩm quyền quyết định học vụ cao nhất cấp khoa (SCHOOL\_\allowbreak{}AUTHORITATIVE) của Trưởng khoa: định mức, ngoại lệ, phê duyệt đề tài, điều chuyển GVHD, xử lý ca hỗ trợ leo thang, phân công hội đồng, phê duyệt nghị quyết lịch bảo vệ (Approval Token), chốt điểm, giải quyết phúc khảo, cấp chứng nhận hoàn tất và sử dụng trọn bộ phân hệ hỗ trợ ra quyết định DDSS.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{images/r21/usecase/UC-A03_Dean.pdf}
+    \caption{Sơ đồ Use Case góc nhìn tác nhân Trưởng khoa (UC-A03)}
+    \label{fig:uc_a03_dean}
+\end{figure}
+
+\noindent\textbf{UC-A04 -- Góc nhìn tác nhân: Giáo vụ khoa và Quản trị viên.} Phân định minh bạch ranh giới quyền giữa Giáo vụ khoa (hỗ trợ hành chính cấp khoa: hồ sơ SV, điều kiện bảo vệ, lập hội đồng/\allowbreak{}lịch dự thảo, biên bản, giấy giới thiệu, xuất biểu mẫu) và Quản trị viên (điều hành toàn hệ thống: tài khoản RBAC, đợt học vụ, ERP, phân bổ Gale--Shapley, kiểm duyệt doanh nghiệp, gia hạn nộp muộn, mở khóa điểm, cấp phát chứng chỉ số và cấu hình), tách biệt hoàn toàn khỏi Quản trị kỹ thuật.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{images/r21/usecase/UC-A04_Secretary_Admin.pdf}
+    \caption{Sơ đồ Use Case góc nhìn tác nhân Giáo vụ khoa và Quản trị viên (UC-A04)}
+    \label{fig:uc_a04_admin_secretary}
+\end{figure}
+
+\noindent\textbf{UC-A05 -- Góc nhìn tác nhân: Doanh nghiệp (cổng B2B).} Bao quát toàn bộ chu kỳ hợp tác thực tập của Doanh nghiệp đối tác: tự đăng ký, quản lý hồ sơ đơn vị, đăng và quản lý vị trí thực tập, xét tuyển hồ sơ (mở rộng gợi ý ứng viên Opt-in AI Talent Hunter), tiếp nhận sinh viên qua mã QR, xác nhận nhật ký tuần và chấm điểm, ký xác nhận phiếu đánh giá thực tập.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{images/r21/usecase/UC-A05_Enterprise.pdf}
+    \caption{Sơ đồ Use Case góc nhìn tác nhân Doanh nghiệp trên cổng thực tập B2B (UC-A05)}
+    \label{fig:uc_a05_enterprise}
+\end{figure}
+
+\paragraph{3. Các phân hệ nghiệp vụ và công nghệ trọng tâm (Module Views).}
+Mười bốn phân hệ của Smart-Thesis được phân rã theo đúng ranh giới ngữ cảnh miền, bảo đảm mọi Use Case xuất hiện ở nhiều góc nhìn đều giữ nguyên mã định danh và tên gọi thống nhất. Chín phân hệ cốt lõi tạo nên bài toán quản lý khóa luận, thực tập B2B, hội đồng bảo vệ, E-Profile, AI, DDSS và Blockchain được trình bày trực tiếp từ Hình~\ref{fig:uc_m03_topics} đến Hình~\ref{fig:uc_m13_trust_blockchain}; năm phân hệ hành chính/nền còn lại (\texttt{UC-M01}, \texttt{UC-M02}, \texttt{UC-M06}, \texttt{UC-M07}, \texttt{UC-M14}) được trình bày tại Phụ lục~A.1.
+
+\noindent\textbf{UC-M03 -- Phân hệ M03: Quản lý, đề xuất và thẩm định đề tài} (Hình~\ref{fig:uc_m03_topics}). Thể hiện vòng đời đề tài từ khởi tạo của Giảng viên/\allowbreak{}Sinh viên, tra cứu danh mục (có nhánh mở rộng tìm kiếm ngữ nghĩa AI UC-AI-01), thẩm định phê duyệt cấp khoa của Trưởng khoa (mở rộng kiểm tra trùng lặp UC-TOP-05) đến quy trình xin chỉnh sửa và chuyển đổi đề tài/\allowbreak{}GVHD.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M03_Topic_Management.pdf}
+    \caption{Sơ đồ Use Case phân hệ M03: Quản lý, đề xuất, thẩm định và điều chỉnh đề tài (UC-M03)}
+    \label{fig:uc_m03_topics}
+\end{figure}
+
+\noindent\textbf{UC-M04 -- Phân hệ M04: Đăng ký nguyện vọng và phân bổ đề tài} (Hình~\ref{fig:uc_m04_registration}). Phân tách rạch ròi giữa hai luồng ghép cặp: xét duyệt trực tiếp theo hạn ngạch đề tài/\allowbreak{}giảng viên (UC-REG-02) và phân bổ tự động theo lô Gale--Shapley do Quản trị viên hoặc Bộ lập lịch Cron kích hoạt (UC-REG-04), cùng hủy đăng ký và điều chuyển người hướng dẫn.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M04_Registration_Allocation.pdf}
+    \caption{Sơ đồ Use Case phân hệ M04: Đăng ký nguyện vọng, xét duyệt trực tiếp và phân bổ Gale--Shapley (UC-M04)}
+    \label{fig:uc_m04_registration}
+\end{figure}
+
+\noindent\textbf{UC-M05 -- Phân hệ M05: Hợp tác doanh nghiệp và thực tập B2B} (Hình~\ref{fig:uc_m05_enterprise}). Trình bày đầy đủ hệ sinh thái thực tập B2B: quản lý hồ sơ đơn vị tách biệt với thẩm định pháp nhân doanh nghiệp, tin thực tập, ứng tuyển \& xét duyệt (mở rộng AI Talent Hunter UC-ENT-11), cấp phát \& xác minh giấy giới thiệu QR không PII, tiếp nhận QR, chuyển/\allowbreak{}đình chỉ đơn vị (tích hợp khảo sát rời đơn vị) và đánh giá hai chiều.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M05_Enterprise_Internship.pdf}
+    \caption{Sơ đồ Use Case phân hệ M05: Hợp tác doanh nghiệp, giấy giới thiệu QR và thực tập B2B (UC-M05)}
+    \label{fig:uc_m05_enterprise}
+\end{figure}
+
+\noindent\textbf{UC-M08 -- Phân hệ M08: Quản lý hội đồng và lập lịch bảo vệ} (Hình~\ref{fig:uc_m08_defense}). Phân định chặt chẽ thẩm quyền trong quy trình hội đồng: cô lập Quản trị kỹ thuật khỏi nghiệp vụ chuyên môn, tách rạch ròi vai trò chuẩn bị hành chính của Giáo vụ khoa/\allowbreak{}Quản trị viên (thẩm định điều kiện, lập hội đồng, xếp lịch CSP, biên bản) với thẩm quyền học vụ độc lập của Trưởng khoa (phân công thành viên có mở rộng DDSS UC-DDS-03 và ban hành Dean Approval Token).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M08_Defense_Council_Scheduling.pdf}
+    \caption{Sơ đồ Use Case phân hệ M08: Quản lý hội đồng, lập lịch CSP và phê duyệt nghị quyết bảo vệ (UC-M08)}
+    \label{fig:uc_m08_defense}
+\end{figure}
+
+\noindent\textbf{UC-M09 -- Phân hệ M09: Đánh giá, phúc khảo và hậu bảo vệ} (Hình~\ref{fig:uc_m09_evaluation}). Biểu diễn toàn bộ quy trình đánh giá học thuật từ chấm điểm đa nguồn của Giảng viên, tổng hợp/\allowbreak{}chốt khóa bảng điểm, tra cứu điểm, tách riêng gửi phúc khảo (Sinh viên) với giải quyết phúc khảo (Trưởng khoa), yêu cầu/\allowbreak{}phê duyệt mở khóa điểm, chỉnh sửa sau bảo vệ/\allowbreak{}TP3 và xác nhận hoàn tất học vụ (mở rộng kích hoạt hậu kiểm phát hành chứng chỉ số UC-TRU-02).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M09_Evaluation_PostDefense.pdf}
+    \caption{Sơ đồ Use Case phân hệ M09: Chấm điểm, chốt điểm, phúc khảo, mở khóa và hậu bảo vệ (UC-M09)}
+    \label{fig:uc_m09_evaluation}
+\end{figure}
+
+\noindent\textbf{UC-M10 -- Phân hệ M10: Hồ sơ học thuật điện tử (E-Profile)} (Hình~\ref{fig:uc_m10_eprofile}). Khẳng định bất biến kiến trúc phân tách tuyệt đối E-Profile (SCHOOL\_\allowbreak{}AUTHORITATIVE, chỉ đọc sự kiện đã chốt, phục vụ 5 vai trò học vụ và chặn it\_\allowbreak{}admin/\allowbreak{}enterprise) khỏi Hồ sơ cá nhân tự khai báo (UC-ID-04/\allowbreak{}05), đồng thời hỗ trợ chứng nhận hoàn tất và xác thực công khai không PII.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M10_Electronic_Profile.pdf}
+    \caption{Sơ đồ Use Case phân hệ M10: Hồ sơ học thuật điện tử chỉ đọc và xác thực công khai (UC-M10)}
+    \label{fig:uc_m10_eprofile}
+\end{figure}
+
+\noindent\textbf{UC-M11 -- Phân hệ M11: Trí tuệ nhân tạo học thuật (gợi ý tham khảo)} (Hình~\ref{fig:uc_m11_ai}). Mô hình hóa rõ vai trò hỗ trợ tư vấn phi thẩm quyền (AI\_\allowbreak{}SUGGESTED) của phân hệ AI: \emph{Semantic Embedding}/\emph{Hybrid Search} mở rộng cho tra cứu đề tài (UC-AI-01 $\ll$extend$\gg$ UC-TOP-01), gợi ý đề tài và thu thập phản hồi, phân tích sức khỏe tiến độ cho Giảng viên/\allowbreak{}Sinh viên, và pipeline khử PII/\emph{Text Embedding}/lập \emph{vector index} Qdrant do Quản trị kỹ thuật vận hành, kết nối cô lập lỗi tới Dịch vụ AI \& Vector ngoài.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M11_Academic_Intelligence.pdf}
+    \caption{Sơ đồ Use Case phân hệ M11: Trí tuệ nhân tạo học thuật, Hybrid Search và cảnh báo rủi ro (UC-M11)}
+    \label{fig:uc_m11_ai}
+\end{figure}
+
+\noindent\textbf{UC-M12 -- Phân hệ M12: Hệ hỗ trợ ra quyết định cấp khoa (DDSS)} (Hình~\ref{fig:uc_m12_ddss}). Áp dụng chuẩn mực quan hệ $\ll$include$\gg$ của OMG UML 2.5.1: cả 4 Use Case phân tích điều hành (phễu tiến độ \& tải hướng dẫn, tối ưu phân công hội đồng, khoảng trống kỹ năng tự khai báo, mô phỏng What-If) đều bắt buộc bao hàm khởi tạo \emph{read-only snapshot} nhất quán (UC-DDS-01) nhằm ngăn sai lệch số liệu khi đọc đồng thời.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M12_DDSS.pdf}
+    \caption{Sơ đồ Use Case phân hệ M12: Hệ hỗ trợ ra quyết định cấp khoa DDSS (UC-M12)}
+    \label{fig:uc_m12_ddss}
+\end{figure}
+
+\noindent\textbf{UC-M13 -- Phân hệ M13: Chứng nhận số, Blockchain và sở hữu trí tuệ} (Hình~\ref{fig:uc_m13_trust_blockchain}). Chuẩn hóa toàn bộ chuỗi tin cậy hậu kiểm (VERIFICATION\_\allowbreak{}ONLY, Zero-PII): phát hành chứng chỉ số (UC-TRU-02) bắt buộc $\ll$include$\gg$ chuẩn hóa RFC 8785 + ký Ed25519 (UC-TRU-01) và có thể được mở rộng bởi dấu thời gian RFC 3161 TSA (UC-TRU-04 $\ll$extend$\gg$ UC-TRU-02); gộp lô \emph{Merkle Tree} \& neo \emph{Merkle Root} trên Ethereum Sepolia do Quản trị kỹ thuật vận hành; xác thực công khai độc lập qua gói Portable Proof V1; và \emph{Copyright Ledger} SHTT phi DRM.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/r21/usecase/UC-M13_Trust_Blockchain_IP.pdf}
+    \caption{Sơ đồ Use Case phân hệ M13: Chứng nhận số Ed25519, dấu thời gian TSA, Merkle Tree, Blockchain EVM và sở hữu trí tuệ (UC-M13)}
+    \label{fig:uc_m13_trust_blockchain}
+\end{figure}
+
+\paragraph{4. Chuẩn hóa quan hệ UML 2.5.1 và đặc tả tóm lược các Use Case trọng yếu.}
+Mô hình chỉ sử dụng các quan hệ \texttt{<<include>>} và \texttt{<<extend>>} mang ý nghĩa nghiệp vụ thực chất theo OMG~UML~2.5.1, không sử dụng các liên kết máy móc tới đăng nhập, \emph{audit log} hoặc thông báo. Bảng~\ref{tab:uml-relations} liệt kê đầy đủ 14 quan hệ giữa các Use Case đạt chuẩn OMG~UML~2.5.1 kèm căn cứ nghiệp vụ và điểm mở rộng tương ứng.
+
+\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.51\textwidth}@{}}
+\caption{Danh mục 14 quan hệ UML 2.5.1 chuẩn hóa giữa các Use Case Smart-Thesis}\label{tab:uml-relations}\\
+\toprule \textbf{Loại} & \textbf{Nguồn} & \textbf{Đích} & \textbf{Điểm mở rộng / Căn cứ nghiệp vụ} \\ \midrule\endfirsthead
+\toprule \textbf{Loại} & \textbf{Nguồn} & \textbf{Đích} & \textbf{Điểm mở rộng / Căn cứ nghiệp vụ} \\ \midrule\endhead
+$\ll$include$\gg$ & \texttt{UC-DDS-02} & \texttt{UC-DDS-01} & Phân tích phễu tiến độ và tải hướng dẫn luôn bắt buộc khởi tạo \emph{read-only snapshot} DDSS cô lập nhất quán (UC-DDS-01) để bảo đảm tính toàn vẹn số liệu. \\
+$\ll$include$\gg$ & \texttt{UC-DDS-03} & \texttt{UC-DDS-01} & Tối ưu hóa phân công hội đồng DDSS luôn bắt buộc đọc dữ liệu đầu vào từ \emph{read-only snapshot} DDSS nhất quán (UC-DDS-01). \\
+$\ll$include$\gg$ & \texttt{UC-DDS-04} & \texttt{UC-DDS-01} & Phân tích khoảng trống kỹ năng tự khai báo luôn bắt buộc khởi tạo ngữ cảnh và \emph{read-only snapshot} DDSS (UC-DDS-01). \\
+$\ll$include$\gg$ & \texttt{UC-DDS-05} & \texttt{UC-DDS-01} & Mô phỏng kịch bản What-If và xuất báo cáo DDSS luôn bắt buộc chạy trên \emph{read-only snapshot} nhất quán (UC-DDS-01). \\
+$\ll$include$\gg$ & \texttt{UC-TRU-02} & \texttt{UC-TRU-01} & Mọi quy trình phát hành chứng chỉ học thuật số (UC-TRU-02) đều bắt buộc thực thi chuẩn hóa JSON chính tắc RFC 8785 (JCS) và ký số Ed25519 (UC-TRU-01). \\
+$\ll$extend$\gg$ & \texttt{UC-ID-03} & \texttt{UC-ID-01} & EP: Quên mật khẩu tại màn hình đăng nhập. Đăng nhập (UC-ID-01) hoàn toàn có ý nghĩa độc lập; khôi phục mật khẩu (UC-ID-03) chỉ mở rộng khi người dùng không nhớ mật khẩu. \\
+$\ll$extend$\gg$ & \texttt{UC-AI-01} & \texttt{UC-TOP-01} & EP: Tìm kiếm ngữ nghĩa nâng cao. Tra cứu danh mục đề tài (UC-TOP-01) hoạt động đầy đủ độc lập bằng bộ lọc/\allowbreak{}từ khóa; tìm kiếm ngữ nghĩa AI (UC-AI-01) là hành vi mở rộng tùy chọn và có hạ cấp an toàn. \\
+$\ll$extend$\gg$ & \texttt{UC-TOP-05} & \texttt{UC-TOP-04} & EP: Rà soát trùng lặp trước khi phê duyệt. Thẩm định và phê duyệt đề tài (UC-TOP-04) hoạt động độc lập; kiểm tra trùng lặp (UC-TOP-05) mở rộng hỗ trợ quyết định khi cần rà soát sâu. \\
+$\ll$extend$\gg$ & \texttt{UC-ENT-11} & \texttt{UC-ENT-04} & EP: Gợi ý ứng viên Opt-in. Xét duyệt hồ sơ thực tập (UC-ENT-04) vận hành độc lập trên đơn ứng tuyển; AI Talent Hunter (UC-ENT-11) mở rộng tìm kiếm thêm sinh viên đã Opt-in. \\
+$\ll$extend$\gg$ & \texttt{UC-TRU-06} & \texttt{UC-SUB-05} & EP: Công chứng \emph{code/document fingerprinting} SHTT. Nộp khóa luận cuối kỳ (UC-SUB-05) hoàn tất độc lập; ghi nhận \emph{fingerprint} bản quyền (UC-TRU-06) mở rộng công chứng Proof of Existence không chặn quy trình nộp bài. \\
+$\ll$extend$\gg$ & \texttt{UC-DDS-03} & \texttt{UC-DEF-03} & EP: Gợi ý tối ưu hóa thành phần hội đồng. Phân công thành viên hội đồng (UC-DEF-03) là quyết định độc lập của Trưởng khoa; DDSS (UC-DDS-03) chỉ mở rộng cung cấp phương án gợi ý tham khảo (AI\_\allowbreak{}SUGGESTED). \\
+$\ll$extend$\gg$ & \texttt{UC-TRU-04} & \texttt{UC-TRU-02} & EP: Gắn dấu thời gian độc lập RFC 3161. Phát hành chứng chỉ số với chữ ký Ed25519 (UC-TRU-02) vẫn hợp lệ độc lập; dấu thời gian RFC 3161 (UC-TRU-04) là phần mở rộng hậu kiểm không chặn cấp chứng chỉ nếu TSA gián đoạn. \\
+$\ll$extend$\gg$ & \texttt{UC-TRU-02} & \texttt{UC-EVA-09} & EP: Kích hoạt phát hành chứng chỉ hậu kiểm. Hoàn tất đánh giá học vụ (UC-EVA-09) thuộc Academic Core phải hoàn thành độc lập; phát hành chứng chỉ số (UC-TRU-02) mở rộng hậu kiểm theo nguyên tắc cô lập lỗi (Post-Fact). \\
+Chuyên biệt hóa & \texttt{UC-ID-05} & \texttt{UC-ID-04} & Quản lý kỹ năng tự khai báo và tùy chọn chia sẻ ứng viên Opt-in (UC-ID-05, dành riêng cho Sinh viên tại src/\allowbreak{}student/\allowbreak{}profile.php) là trường hợp chuyên biệt hóa của Quản lý hồ sơ cá nhân (UC-ID-04), tách biệt tuyệt đối khỏi Hồ sơ học thuật điện tử E-Profile (UC-EPR-01). \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+Bảng~\ref{tab:key-uc-summary} tóm lược 12 Use Case xương sống đại diện cho chuỗi giá trị Học vụ -- Doanh nghiệp -- AI -- DDSS -- Blockchain của Smart-Thesis; toàn bộ đặc tả chi tiết 14 thuộc tính cho cả 87 Use Case được trình bày tại Phụ lục~A.1.
+\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.38\textwidth}@{}}
+\caption{Tóm lược 12 Use Case trọng yếu đại diện cho kiến trúc Smart-Thesis}\label{tab:key-uc-summary}\\
+\toprule \textbf{Mã UC} & \textbf{Tên nghiệp vụ} & \textbf{Tác nhân chính} & \textbf{Mục tiêu cốt lõi và đầu ra chính tắc} \\ \midrule\endfirsthead
+\toprule \textbf{Mã UC} & \textbf{Tên nghiệp vụ} & \textbf{Tác nhân chính} & \textbf{Mục tiêu cốt lõi và đầu ra chính tắc} \\ \midrule\endhead
+\texttt{UC-ID-05} & Quản lý kỹ năng tự khai báo và chia sẻ ứng viên Opt-in & Sinh viên & Bảo đảm hồ sơ cá nhân sinh viên (SELF\_\allowbreak{}DECLARED tại student/\allowbreak{}profile.php) hoàn toàn tách biệt với E-Profile chính thức (INV-CORE-01), cho phép sinh viên tự quản lý kỹ năng tự khai báo và chủ động bật/\allowbreak{}tắt tùy chọn chia sẻ hồ sơ ứng viên tự nguyện (Opt-in) cho giảng viên và doanh nghiệp. \\
+\texttt{UC-REG-04} & Phân bổ đề tài tự động bằng thuật toán Gale--Shapley & Quản trị viên, Bộ lập lịch hệ thống (Cron) & Tự động ghép cặp ổn định giữa sinh viên có đơn đăng ký đang chờ (pending) với giảng viên hướng dẫn dựa trên thuật toán Gale--Shapley nhiều-một (ưu tiên GPA giảm dần rồi FIFO) trong giới hạn định mức giảng viên, kích hoạt qua POST quản trị hoặc tác vụ định kỳ. \\
+\texttt{UC-ENT-05} & Cấp phát và quản lý giấy giới thiệu thực tập (QR) & Quản trị viên, Giáo vụ khoa, Sinh viên & Quản lý vòng đời cấp phát giấy giới thiệu thực tập điện tử: sinh viên gửi đơn xin cấp trong hạn đợt thực tập, báo mất hoặc hủy đơn; Quản trị viên/\allowbreak{}Giáo vụ khoa duyệt cấp số hiệu văn bản và tạo PDF kèm mã QR ngoại tuyến cho sinh viên và doanh nghiệp tải/\allowbreak{}in. \\
+\texttt{UC-DEF-03} & Phân công và thẩm định thành viên hội đồng & Trưởng khoa & Cho phép Trưởng khoa phân công và thẩm định thành phần chuyên môn của từng hội đồng bảo vệ (Chủ tịch, Thư ký hội đồng, Phản biện, Ủy viên) bảo đảm không xung đột lợi ích với giảng viên hướng dẫn. \\
+\texttt{UC-DEF-05} & Phê duyệt nghị quyết lịch bảo vệ (Dean Approval Token) & Trưởng khoa & Đóng vai trò cổng thẩm quyền học vụ cấp Khoa để Trưởng khoa rà soát, phê duyệt nghị quyết lịch bảo vệ dự thảo (cấp mã phê duyệt nội bộ và kích hoạt công bố) hoặc từ chối lịch chưa đạt yêu cầu. \\
+\texttt{UC-EVA-02} & Tổng hợp, chốt khóa bảng điểm và kỷ luật học thuật & Trưởng khoa, Quản trị viên & Cho phép Quản trị viên/\allowbreak{}Giáo vụ khoa/\allowbreak{}Trưởng khoa xuất bảng tổng hợp điểm ra Excel, đồng thời thực thi khóa điểm chính thức (\texttt{finalizeScores}) và áp điểm kỷ luật học thuật theo chính sách \texttt{QĐ369} (\texttt{OfficialGradingPolicyQd369}) sau khi vượt qua kiểm tra điều kiện tiên quyết (\texttt{POLICY\_\allowbreak{}APPROVED}). \\
+\texttt{UC-EPR-01} & Xem và xuất bản in Hồ sơ học thuật điện tử (E-Profile) & Sinh viên, Giảng viên, Trưởng khoa, Giáo vụ khoa, Quản trị viên & Thu thập dữ liệu học vụ gốc (đăng ký, thực tập, tiến độ, nộp bài, bảo vệ, điểm đã chốt) để dựng Read Model chỉ đọc thống nhất (E-Profile), áp dụng kiểm soát phân quyền RBAC/\allowbreak{}chống IDOR trên 5 cổng vai trò, hỗ trợ chế độ bản in và xuất PDF nhật ký thực tập. \\
+\texttt{UC-AI-01} & Tìm kiếm ngữ nghĩa và \emph{Hybrid Search} đề tài (BM25--Semantic) & Sinh viên & Tìm kiếm và xếp hạng đề tài theo phương pháp lai (50\% từ vựng BM25/\allowbreak{}TF-IDF + 50\% ngữ nghĩa embedding qua \emph{vector index} Qdrant) sau khi khóa cứng tập ứng viên theo thẩm quyền vai trò, công bố minh bạch phương thức xếp hạng thực tế và ngân sách thời gian 5.000 ms. \\
+\texttt{UC-DDS-03} & Gợi ý tối ưu hóa phân công hội đồng bảo vệ (DDSS) & Trưởng khoa & Đề xuất phương án phân công 3 vai trò hội đồng (Chủ tịch, Thư ký, Phản biện) cho 1--50 hồ sơ cùng tuyến bảo vệ bằng thuật toán quay lui tối đa 10.000 bước kết hợp tối ưu cân bằng lượt tham gia và loại trừ xung đột lợi ích (COI), chỉ mang tính tham vấn (AI\_\allowbreak{}SUGGESTED). \\
+\texttt{UC-TRU-02} & Phát hành và quản trị vòng đời chứng chỉ học thuật số & Quản trị viên, Trưởng khoa & Cho phép Quản trị viên và Trưởng khoa phát hành, kích hoạt công khai hoặc thu hồi chứng chỉ học thuật số cho hồ sơ đã hoàn tất học vụ; luôn bao hàm bước chuẩn hóa RFC 8785 (JCS) và ký số Ed25519. \\
+\texttt{UC-TRU-03} & Gộp lô \emph{Merkle Tree} và neo \emph{Merkle Root} lên Blockchain EVM & Quản trị kỹ thuật & Cho phép Quản trị kỹ thuật gộp lô các mã băm chứng chỉ số thành \emph{Merkle Tree} và gửi giao dịch neo \emph{Merkle Root} (bytes32) lên \emph{Smart Contract} AcademicAnchor.sol trên mạng EVM (Ethereum Sepolia /\allowbreak{} Ganache cục bộ) theo nguyên tắc hậu kiểm Zero-PII. \\
+\texttt{UC-TRU-05} & Xuất gói Portable Proof V1 và xác thực công khai độc lập & Sinh viên, Người tra cứu công khai & Cung cấp cổng xác thực công khai không cần đăng nhập theo mã token 64 ký tự hex (ẩn ID nội bộ và PII, đặt Referrer-Policy: no-referrer) cho chứng chỉ ACTIVE, hỗ trợ tải gói Portable Proof V1 và tự xác minh SHA-256 + \emph{Merkle Tree} trực tiếp trên trình duyệt qua WebCrypto API. \\
+\bottomrule
+\end{longtable}
+\normalsize

@@ -1,0 +1,543 @@
+{
+  "schema": "https://smart-thesis.edu.vn/schemas/release-evidence-manifest-v1.json",
+  "timestamp_utc": "2026-10-30T11:28:45Z",
+  "task": "Controlled Mainline Merge Preparation & Final Release Handoff",
+  "project": "Smart-Thesis (Student Software Engineering Capstone Project)",
+  "git_provenance": {
+    "canonical_baseline_head": "7b7a12157558bcd3750e036fa0b859fa52c36665",
+    "remediation_source_head": "514e55ea22fce894a8a16da42bdd5d7d1e18e358",
+    "review_branch": "codex/smartthesis-final-release-review",
+    "direct_ancestry_verified": true,
+    "merge_base": "7b7a12157558bcd3750e036fa0b859fa52c36665",
+    "final_tested_head": "2caf560927ade97a4b2b034f5fedb6426e2f2bf9",
+    "canonical_branch": "codex/final-baseline-docforms-01",
+    "canonical_current_head": "7b7a12157558bcd3750e036fa0b859fa52c36665",
+    "tested_source_identity": "514e55ea22fce894a8a16da42bdd5d7d1e18e358",
+    "executable_code_equivalence": "VERIFIED_100_PERCENT (git diff 514e55e..HEAD -- src tests is empty)"
+  },
+  "runtime_environment": {
+    "url": "http://127.0.0.1:18086",
+    "database_target": "st_cert_grading_20261017_defense01",
+    "database_owner": "TEST_DISPOSABLE",
+    "app_env": "test",
+    "schema_fingerprint": "eebb1aacd92f10260b9568bc1d19b358ae435198219ca5400eaa0c7d43adb586",
+    "measured_db_restore_seconds": 6.44
+  },
+  "defect_closures_verified": {
+    "P0_critical": 0,
+    "P1_high": 1,
+    "P2_medium": 2,
+    "P3_low": 3,
+    "total_defects_closed": 6,
+    "defects": [
+      {
+        "id": "DEF-ACAD-ROUND-SEMESTER-SYNTHETIC",
+        "severity": "P1",
+        "status": "CLOSED",
+        "regression": "test_academic_round_integrity.php (7/7 PASS)"
+      },
+      {
+        "id": "DEF-DDSS-REGISTRY-PERMISSIONS",
+        "severity": "P2",
+        "status": "CLOSED",
+        "regression": "test_ddss_registry_permissions.php (4/4 PASS)"
+      },
+      {
+        "id": "DEF-ENT-CONTEXT-MEMBERSHIP",
+        "severity": "P2",
+        "status": "CLOSED",
+        "regression": "test_enterprise_authorization_integrity.php (5/5 PASS)"
+      },
+      {
+        "id": "DEF-FAVICON-404",
+        "severity": "P3",
+        "status": "CLOSED",
+        "regression": "HTTP HEAD 200 image/vnd.microsoft.icon"
+      },
+      {
+        "id": "DEF-A11Y-FORM-LABELS",
+        "severity": "P3",
+        "status": "CLOSED",
+        "regression": "Playwright DOM ARIA Label inspection (61/61 PASS)"
+      },
+      {
+        "id": "DEF-TABLE-OVERFLOW-MOBILE",
+        "severity": "P3",
+        "status": "CLOSED",
+        "regression": "7 Viewport multi-browser visual audit"
+      }
+    ]
+  },
+  "test_execution_audit": {
+    "mandatory_system_regression": {
+      "runner": "src/tests/run_all.php",
+      "mandatory_suites_total": 37,
+      "mandatory_passed": 37,
+      "mandatory_failed": 0,
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "optional_system_regression": {
+      "runner": "src/tests/run_all.php",
+      "optional_suites_total": 16,
+      "optional_passed": 9,
+      "optional_blocked": 2,
+      "optional_skipped": 5,
+      "exit_code": 0,
+      "status": "PASS_WITH_EXPECTED_OFFLINE_OPTIONAL"
+    },
+    "ddss_academic_test_suites": {
+      "suites_total": 10,
+      "assertions_total": 477,
+      "assertions_passed": 477,
+      "assertions_failed": 0,
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "browser_automation": {
+      "chromium_1248": {
+        "assertions": 61,
+        "passed": 61,
+        "failed": 0,
+        "page_errors": 0,
+        "screenshots": 17,
+        "status": "PASS"
+      },
+      "firefox_144_0_1": {
+        "assertions": 61,
+        "passed": 61,
+        "failed": 0,
+        "page_errors": 0,
+        "screenshots": 17,
+        "status": "PASS"
+      }
+    },
+    "core_invariants": {
+      "CORE_001_grading_authorization": {
+        "assertions": 26,
+        "passed": 26,
+        "failed": 0,
+        "status": "PASS"
+      },
+      "CORE_002_privileged_user_management": {
+        "assertions": 18,
+        "passed": 18,
+        "failed": 0,
+        "status": "PASS"
+      }
+    }
+  },
+  "reconciliation_verdicts": {
+    "dean_route": "Canonical /dean/dashboard.php verified (fictitious ddss_dashboard.php retracted); 6 active tabs confirmed",
+    "what_if_controls": "Absolute slot numeric inputs (quota-<id>-thesis, etc.) verified (fictitious percentage slider retracted)",
+    "lecturer_grading": "Identity-associated and hashed draft records verified (unsupported asymmetric digital signing claim retracted)",
+    "public_credential": "Transparent Blockchain: NOT_ANCHORED status verified (fictitious Sepolia transaction claims retracted)",
+    "enterprise_isolation": "Strict HTTP 403 enforcement on unassigned enterprise accounts verified; zero cross-tenant leakage",
+    "route_coverage": "213 executable web entry points confirmed; 46 representative primary routes audited across 238 multi-role browser passes"
+  },
+  "gate_verdicts": {
+    "academic_demo_gate": "GO",
+    "mainline_merge_gate": "READY_TO_MERGE",
+    "institutional_production_gate": "NOT IN SCOPE (SYNTHETIC PILOT ONLY)"
+  },
+  "release_documentation": [
+    {
+      "document": "docs/release/SMARTTHESIS_DEMO_RUNTIME_MATRIX.md",
+      "size_bytes": 7951,
+      "sha256": "6c0bd4d788ec04f2cd26e2c733b9a593f8b6bbdbebb286486d808b274c5fb604"
+    },
+    {
+      "document": "docs/release/SMARTTHESIS_DEMO_SCRIPT_VERIFIED.md",
+      "size_bytes": 11162,
+      "sha256": "d7ec23f8ce7647f0b79675d54e725b2c240a208055c78f548c807e63418f176f"
+    },
+    {
+      "document": "docs/release/SMARTTHESIS_FINAL_RELEASE_REVIEW.md",
+      "size_bytes": 17399,
+      "sha256": "9831e725c78b77acd66ede8e72cf9eb4e40cc30e11e1bc3d4a1399add7429ae4"
+    },
+    {
+      "document": "docs/release/SMARTTHESIS_MAINLINE_FINAL_HANDOFF.md",
+      "size_bytes": 7519,
+      "sha256": "8d5e1d690b595855a9f44228c9b1bdc8fe88887ecfa620546fdfc5662bd56ba4"
+    },
+    {
+      "document": "docs/release/SMARTTHESIS_MAINLINE_MERGE_GATE.md",
+      "size_bytes": 7380,
+      "sha256": "91197498b0190f7b62d1f343d764295fdbfdaab7ea0f359618246b9d5a94034e"
+    },
+    {
+      "document": "docs/release/SMARTTHESIS_MERGE_APPROVAL_CHECKLIST.md",
+      "size_bytes": 5449,
+      "sha256": "61a8e13c937920dcf17c6392a059973b48e2037fb6ba70809e29ae4ede1770be"
+    },
+    {
+      "document": "docs/release/SMARTTHESIS_POST_MERGE_SMOKE_PLAN.md",
+      "size_bytes": 4310,
+      "sha256": "864110cdbb5a5b6e96caf96fa3441177444b5ea46be1cf59094ecaaf57ca0155"
+    },
+    {
+      "document": "docs/release/SMARTTHESIS_ROLLBACK_PLAN.md",
+      "size_bytes": 4484,
+      "sha256": "401424a388935e12b4a5693072701c3b2fde44409c3df91f3bf85b5684bd300f"
+    }
+  ],
+  "evidence_artifacts": [
+    {
+      "file": "db_snapshot_post_remediation.sql",
+      "size_bytes": 143436,
+      "sha256": "4b708b10934d4bafefb8916d790c6026b5db5398f37b01fedb9203d42f7b7195"
+    },
+    {
+      "file": "db_snapshot_pre_remediation.sql",
+      "size_bytes": 142806,
+      "sha256": "906f1e1d2034334617a0108ba1ff8e8e7149a371786e22b8aca409574f47f244"
+    },
+    {
+      "file": "final-manifest.json",
+      "size_bytes": 19241,
+      "sha256": "710878a7124ffb2a9576068cf8fda781ebc0e47372d5fa7c6c040b85cbfa2ba3"
+    },
+    {
+      "file": "browser_academic_firefox/accessibility-contrast.json",
+      "size_bytes": 971,
+      "sha256": "736371646879a8fa29633fefbabb830dbba71dbcc9fc9e815f78d1713246971b"
+    },
+    {
+      "file": "browser_academic_firefox/accessibility-semantics.json",
+      "size_bytes": 77,
+      "sha256": "22510653bc65119933b985bcf5dc0f16cae5c9ac1d3de0b33f94cf26dc8050ee"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-api-simulation-eligibility.json",
+      "size_bytes": 4729,
+      "sha256": "eaa8e2ea855f510032da908195440c57e0eee6bc37f5a8cbbcc44f3ca47ffdf6"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-council-balanced.json",
+      "size_bytes": 3904,
+      "sha256": "be03be46124949c7c5bb4a2b7ffa603de0cbe2f4d98a45ba07950ecfcc9138c5"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-council-conflict-coi.json",
+      "size_bytes": 2821,
+      "sha256": "15e3b449465a9d6b3e82eaa4223a9f7601da6111a894dee6a3972bd1f3651d47"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-council-infeasible.json",
+      "size_bytes": 3591,
+      "sha256": "f237cc1cb1d05f70803ed0e3d14162d09db89d182f2b5715d47be9126cd5bf68"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-council-unknown-coi.json",
+      "size_bytes": 3942,
+      "sha256": "f1125ca6e82c853af21abd58999b59f2f943bcfffffb8361ec2ee86fd06afe3a"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-funnel.json",
+      "size_bytes": 7869,
+      "sha256": "46377a014bb0a4f0adefb701faf9485212d47b28fcca95ed6b44eaacfb59c9ad"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-simulation-council_structure.json",
+      "size_bytes": 8775,
+      "sha256": "19e0b977ab64e90ac96851b31480163014e114f0fd7f61b99cc07fc25b7a4b89"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-simulation-eligibility.json",
+      "size_bytes": 3899,
+      "sha256": "5a4e0b5413b0fbc73cc0b2bd1d498babfd0540686ead5b15f98a47829a4c5b90"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-simulation-quota.json",
+      "size_bytes": 30390,
+      "sha256": "2364e3b919e7f4ca46adec89bd8b7b9e1af21fe739d8b0393095829133fcfcc1"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-simulation-redistribution.json",
+      "size_bytes": 4427,
+      "sha256": "cefc29153b554eee0cdea08dfb76c855857f02582e331b45438efe8a50fdbc4b"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-skills.json",
+      "size_bytes": 4748,
+      "sha256": "76166751866f7730b7bf0bf7292f320d51975b0050384dc272c3abc55ba82975"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-workload-unknown.json",
+      "size_bytes": 41703,
+      "sha256": "a522a055f075badb4b95e66aa10f96728c032bf7849a86efde306e9d4566a17d"
+    },
+    {
+      "file": "browser_academic_firefox/canonical-workload.json",
+      "size_bytes": 41662,
+      "sha256": "e216ef82813f803539d5e77bb601b41c149065913ef554311a521bb8887f6414"
+    },
+    {
+      "file": "browser_academic_firefox/summary.json",
+      "size_bytes": 9858,
+      "sha256": "a05941aaaebb2817d2a80d9cb96a50f7744d9a6b38fe9ce2a2429e311b838ec5"
+    },
+    {
+      "file": "browser_academic_firefox/track-binding.json",
+      "size_bytes": 555,
+      "sha256": "48fb50bf855e94a3ec8c46817bd19c9bd776c70021724c65d33ff1b9fe4f1611"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-01-funnel-distinct-units.png",
+      "size_bytes": 604127,
+      "sha256": "db02aea1800675169b38e389374f6315aaace641f0f2b05f0544d63a0a3192ef"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-02-live-balance.png",
+      "size_bytes": 674770,
+      "sha256": "f4223d9ff04a07e13432eaecf9c942a070bf319ec545c2278614c255a573540a"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-03-capacity-infeasible.png",
+      "size_bytes": 662025,
+      "sha256": "f271fbe3af8a46aebce6599e2582f8e260b3c0b6a1d46ffa9fc4a20493fe3bc9"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-04-unknown-coi.png",
+      "size_bytes": 681187,
+      "sha256": "9da6402c54220b56ca58c2c1aafdb464108faba625fe9fab864770b8272dc67a"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-04b-confirmed-coi-conflict.png",
+      "size_bytes": 633564,
+      "sha256": "228b4761b14fa00b839fed0b1e36cfeeb55d9e4a061d1c9d103edd2afb075897"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-05-unknown-quota.png",
+      "size_bytes": 808324,
+      "sha256": "9025ac63c07170eb3f849115a7ae4a370395931d545aef35adf10e27f0190f33"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-06-skills.png",
+      "size_bytes": 474346,
+      "sha256": "a86b6f96693fa01b2b6907fbb5297a3e6cdf9a3b1189f86ce04dbd0e261ce5e8"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-07-simulation-eligibility.png",
+      "size_bytes": 393557,
+      "sha256": "3e3fe92586e8bc9993a7371fc7b9cf111f9a3921a5030d64c9d84f1a6845f2dd"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-08-simulation-council_structure.png",
+      "size_bytes": 535165,
+      "sha256": "2f03e303dda3a858641b3901409c0d7cc48c85a5fce6160962bec0c76e907556"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-08-simulation-quota.png",
+      "size_bytes": 651300,
+      "sha256": "f374ba50779a3c9a3c827ae1bc3bfc032dbfce4bf80bf9a5a744e068af43a605"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-08-simulation-redistribution.png",
+      "size_bytes": 521769,
+      "sha256": "e4905924d18d5a47e98d08874b2b6456591c7449aafb82f29bc11144e79a05ae"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-09-search-budget.png",
+      "size_bytes": 619252,
+      "sha256": "635de98a93b9f419ba9e51b99f93ff5305a3008a8b878f8870aeee3aab07b84e"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-10-benchmark.png",
+      "size_bytes": 679279,
+      "sha256": "7029b171f079ee14b4fa0172bd7e44b8030bf654c03c4ca6618c5238f325640c"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-11-policy-required.png",
+      "size_bytes": 256746,
+      "sha256": "f1f73393ee4e084855ea709cdd5bc632b5914954db495693f172371674045f9c"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-12-responsive-1366.png",
+      "size_bytes": 679293,
+      "sha256": "378f5e11cbfe7303398b141d0b42b1e03788ea1cf2525c3b686ae8a13c86fd3f"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-12-responsive-360.png",
+      "size_bytes": 477374,
+      "sha256": "0baaff2b7073a10788a9b7ad745b1219aa906b8d66822b3ed810694566bdbe2b"
+    },
+    {
+      "file": "browser_academic_firefox/screenshots/academic-12-responsive-768.png",
+      "size_bytes": 628061,
+      "sha256": "6de6feecd30cae986ddfd29bbe06f2e63dccef2e29d1ed2f6d0bd853dc54c3f3"
+    },
+    {
+      "file": "browser_academic_chromium/accessibility-contrast.json",
+      "size_bytes": 971,
+      "sha256": "736371646879a8fa29633fefbabb830dbba71dbcc9fc9e815f78d1713246971b"
+    },
+    {
+      "file": "browser_academic_chromium/accessibility-semantics.json",
+      "size_bytes": 77,
+      "sha256": "22510653bc65119933b985bcf5dc0f16cae5c9ac1d3de0b33f94cf26dc8050ee"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-api-simulation-eligibility.json",
+      "size_bytes": 4729,
+      "sha256": "91c97a1c3c70520944660ae9da96d1280263fc2a2327dc8cd6af3a74908ccbfd"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-council-balanced.json",
+      "size_bytes": 3904,
+      "sha256": "8e35034781f0e39477a1d619fe3db9d7285189b5dfb7450088e4af56d30fc34b"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-council-conflict-coi.json",
+      "size_bytes": 2821,
+      "sha256": "af9e0f0b5967b5e0ee849a8b322b1b17184ad7ff9deadd02793c1f5256cb9397"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-council-infeasible.json",
+      "size_bytes": 3591,
+      "sha256": "2f63b68cdaff89207a03c6d0dc651832aa2466904fe8e1bebda647d5fbba2c6a"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-council-unknown-coi.json",
+      "size_bytes": 3942,
+      "sha256": "543be0623594dfc1256932063457f15e997abb68ddd58829ba4582c0a18c76d0"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-funnel.json",
+      "size_bytes": 7869,
+      "sha256": "2573e4e79ba66b56d824f593851834f6c7a12cc14319c1731ea5435eca0c4ba8"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-simulation-council_structure.json",
+      "size_bytes": 8775,
+      "sha256": "bc0b08d7f83d89835dbee0138ab56a818cfc3c95e2923b45468d460f65885569"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-simulation-eligibility.json",
+      "size_bytes": 3899,
+      "sha256": "c1fe119d4ec271069426a919486f9f38234ad6757ecfd43649b366021b322542"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-simulation-quota.json",
+      "size_bytes": 30390,
+      "sha256": "1a37f4ffdf3af51b0d95050f55903cf1486c7338376ce7db36dbc4b75a90bb53"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-simulation-redistribution.json",
+      "size_bytes": 4427,
+      "sha256": "91c385278bae081d2570a05e454952aba85dcf9f3407e9d7b544de0c2a4ec560"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-skills.json",
+      "size_bytes": 4748,
+      "sha256": "33fcdaf109541f967a1a36cd1b71c717782bca2b679c7774690aec47bc9ca36b"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-workload-unknown.json",
+      "size_bytes": 41703,
+      "sha256": "bca6aa1317b56fdc93a351961e8917e0c37cab823cd33ad5c64b0fb6c9f82bb4"
+    },
+    {
+      "file": "browser_academic_chromium/canonical-workload.json",
+      "size_bytes": 41662,
+      "sha256": "60e40463528917c448bceb44dd518b531fd311ab613149dc12d677df2ae65c2c"
+    },
+    {
+      "file": "browser_academic_chromium/summary.json",
+      "size_bytes": 9876,
+      "sha256": "2f7d50733037577adb3bc1f52c7e0377910b9640ea48b40d9544642bc53655d4"
+    },
+    {
+      "file": "browser_academic_chromium/track-binding.json",
+      "size_bytes": 555,
+      "sha256": "48fb50bf855e94a3ec8c46817bd19c9bd776c70021724c65d33ff1b9fe4f1611"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-01-funnel-distinct-units.png",
+      "size_bytes": 508455,
+      "sha256": "5e63678dad589333a73f0bbe1f4ee83e6712f95556bd97c2af77f20c1487914e"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-02-live-balance.png",
+      "size_bytes": 559221,
+      "sha256": "bffffc96f6c4ef2db27297c39ac1a2de623ce13f47692b4dd74b9763cedb4feb"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-03-capacity-infeasible.png",
+      "size_bytes": 546028,
+      "sha256": "37fb595177d42b5e990c3a8011c4188386837c9f71940521b8ee19bfbdbc7424"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-04-unknown-coi.png",
+      "size_bytes": 563960,
+      "sha256": "5180d848a964d2d3f6f23db13e72a1aafd973942656bf609611e388be7f4dd38"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-04b-confirmed-coi-conflict.png",
+      "size_bytes": 522850,
+      "sha256": "c17e3d66425307f5d54d533983573250fd9142d7ee1652bf8779ebbec2ed5ea1"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-05-unknown-quota.png",
+      "size_bytes": 664644,
+      "sha256": "9fa84daeb058b047fed2987a027734a2ff139c5f97b35cdf243ff90d5dc02a22"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-06-skills.png",
+      "size_bytes": 396220,
+      "sha256": "1126928f497abad52c28c00803389524ee4c57b9e3d62caeda6945c75264464f"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-07-simulation-eligibility.png",
+      "size_bytes": 326148,
+      "sha256": "4ab77966370e1e86b28351e65a154eb6071bbca4eab9d3e75eb91119deca5c9a"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-08-simulation-council_structure.png",
+      "size_bytes": 442482,
+      "sha256": "2fcfd2648a406e31c5355793a5965e4cd16000b2cd956d2b62b0c1fa4bad3880"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-08-simulation-quota.png",
+      "size_bytes": 534426,
+      "sha256": "57b869f845c2e6e547df2e4103b3fb08641a0695fdf22e2f1ac8cff8922f15f2"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-08-simulation-redistribution.png",
+      "size_bytes": 429785,
+      "sha256": "11048c4887550c941a2ff19e4fa8924d8290430803d25f2b15a23bceb4f12721"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-09-search-budget.png",
+      "size_bytes": 537705,
+      "sha256": "1093306f9dbcca45d9f0d8e87ca099f0f1df5f958c150be39779ba88d690ef25"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-10-benchmark.png",
+      "size_bytes": 591050,
+      "sha256": "9eb2e08a86fcc2612b49c52eb919718d09c9764bbb1c96349dcac1ac1a7f4906"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-11-policy-required.png",
+      "size_bytes": 198212,
+      "sha256": "e33a934574a2dcd096e31363faf8c607e91c2f381c5c3a9a80ed3bbe7c9b55b8"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-12-responsive-1366.png",
+      "size_bytes": 590993,
+      "sha256": "f46bc719ea98cc18b3d4147fc3d411532eda5c255d3dfe6a396926803b842801"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-12-responsive-360.png",
+      "size_bytes": 399734,
+      "sha256": "988506378f222ad81371bce5b71a4d4fcd95acf5f7be60392e9a2318cf5f1433"
+    },
+    {
+      "file": "browser_academic_chromium/screenshots/academic-12-responsive-768.png",
+      "size_bytes": 513004,
+      "sha256": "a79d7764017f718781af7e23ab3a9dd28c480b209a954dfe64092b8912470b26"
+    }
+  ],
+  "release_status": "READY_FOR_OWNER_APPROVAL"
+}

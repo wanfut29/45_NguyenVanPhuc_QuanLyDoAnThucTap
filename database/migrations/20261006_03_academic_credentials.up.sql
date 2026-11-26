@@ -1,0 +1,28 @@
+CREATE TABLE academic_credentials (
+ id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ registration_id INT NOT NULL,
+ version INT NOT NULL DEFAULT 1,
+ status ENUM('NOT_ELIGIBLE','BUILDING','GRADUATION_CONFIRMED','ISSUED','ACTIVE') NOT NULL,
+ confirmed_by INT NULL,
+ confirmed_at DATETIME NULL,
+ issued_by INT NULL,
+ issued_at DATETIME NULL,
+ activated_by INT NULL,
+ activated_at DATETIME NULL,
+ verification_id CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ snapshot JSON NULL,
+ snapshot_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ signature JSON NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_credential_version (registration_id,version),
+ UNIQUE KEY uq_credential_public_id (verification_id),
+ KEY idx_credential_state (status,registration_id),
+ CONSTRAINT fk_credential_registration FOREIGN KEY (registration_id) REFERENCES registrations(id),
+ CONSTRAINT fk_credential_confirmed_by FOREIGN KEY (confirmed_by) REFERENCES users(id),
+ CONSTRAINT fk_credential_issued_by FOREIGN KEY (issued_by) REFERENCES users(id),
+ CONSTRAINT fk_credential_activated_by FOREIGN KEY (activated_by) REFERENCES users(id),
+ CONSTRAINT chk_credential_version CHECK (version>0),
+ CONSTRAINT chk_credential_issuance CHECK (status NOT IN ('ISSUED','ACTIVE') OR
+   (snapshot IS NOT NULL AND snapshot_hash IS NOT NULL AND signature IS NOT NULL AND issued_at IS NOT NULL AND issued_by IS NOT NULL AND confirmed_at IS NOT NULL AND confirmed_by IS NOT NULL AND verification_id IS NOT NULL)),
+ CONSTRAINT chk_credential_active CHECK (status<>'ACTIVE' OR (activated_at IS NOT NULL AND activated_by IS NOT NULL))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

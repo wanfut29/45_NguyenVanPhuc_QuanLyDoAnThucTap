@@ -1,0 +1,45 @@
+{
+    "batch_id": 106,
+    "root": "106745e326bb3b1d6dfc1f90b485840982f4338ccebd09431dd3bd1758fbcad6",
+    "record_count": 1,
+    "proofs": [
+        {
+            "leaf_hash": "106745e326bb3b1d6dfc1f90b485840982f4338ccebd09431dd3bd1758fbcad6",
+            "root_hash": "106745e326bb3b1d6dfc1f90b485840982f4338ccebd09431dd3bd1758fbcad6",
+            "leaf_index": 0,
+            "path_depth": 0,
+            "path": []
+        }
+    ],
+    "canonical_payloads": [
+        "{\"academic_fact_ref\":\"urn:smart-thesis:academic-fact:hmac-sha256:de1f804741ad2e1889e7abf600398bb4eb9016bcc082b308f0f9e7fa5e49e9d6\",\"claims\":{\"completion_status\":\"COMPLETED\",\"track\":\"ACADEMIC_CREDENTIAL\"},\"fact_type\":\"ACADEMIC_CREDENTIAL\",\"schema\":\"TR03-FINALIZED-FACT-V1\",\"source\":\"ACADEMIC_CORE\",\"subject_ref\":\"urn:smart-thesis:subject:hmac-sha256:3b49eea0cdb3a826b81826d6d1ac7c444f3da22bfd6751e5bc5fbc7574dbc89e\"}"
+    ],
+    "workload": "AUTHORITATIVE_FINALIZED_PROJECTION",
+    "finalized_gate": true,
+    "status": "VERIFIED_ON_CHAIN",
+    "evidence": {
+        "status": "VERIFIED_ON_CHAIN",
+        "network": "sepolia",
+        "chain_id": 11155111,
+        "contract_address": "0xEBb9A6CED24f1C14B07D39c6C0e6402677D188Da",
+        "wallet_address": "0xD6D7B8a98b1cF4D350f5Ee9b80282109c36C89E7",
+        "batch_id": 106,
+        "record_count": 1,
+        "merkle_root": "0x106745e326bb3b1d6dfc1f90b485840982f4338ccebd09431dd3bd1758fbcad6",
+        "read_back_root": "0x106745e326bb3b1d6dfc1f90b485840982f4338ccebd09431dd3bd1758fbcad6",
+        "root_match": true,
+        "batch_match": true,
+        "event_verified": true,
+        "tx_hash": "0x9da0b3e50ef8c782271f56ace79e364e9808e87e8f4043acf75d167c78c89f9d",
+        "block_number": 12207514,
+        "block_hash": "0x8a96cae02a5fb360f50e9dc11925ef978a04389e2ac55f3c4ed94673fa5cb439",
+        "receipt_status": 1,
+        "gas_used": "572091",
+        "effective_gas_price": "17",
+        "actual_fee_wei": "9725547",
+        "actual_fee_eth": "0.000000000009725547",
+        "block_timestamp": "2026-11-25T05:29:00.000Z",
+        "timestamp_type": "BLOCKCHAIN_TIMESTAMP",
+        "evidence_class": "MEASURED_REAL_SEPOLIA"
+    }
+}

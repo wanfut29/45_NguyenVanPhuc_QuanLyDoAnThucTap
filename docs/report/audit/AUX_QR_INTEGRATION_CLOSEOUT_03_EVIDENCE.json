@@ -1,0 +1,135 @@
+{
+  "preflight": {
+    "start": "4585d777a92fb38cdc7cc4652e0843ef842b8227",
+    "aux": "828bae370a619182e9fce79f2d2df586dd2f1824",
+    "qr": "d6ecf333daddaa53897d170b57d33f15bf1a3b97",
+    "base": "4585d777a92fb38cdc7cc4652e0843ef842b8227"
+  },
+  "verified_merge_commit": "8ae9b118009edd64b3d50e2d192842976dafa6f9",
+  "tested_tree": "3cc60d58dd2313e84bfbf07531e253d90d4cde38",
+  "tested_src_tree": "527c354daa30f07d4389b1dd32dcbd9eee2992fb",
+  "conflicts": 0,
+  "scope_paths": [
+    ".agent/templates/PRE_CODE_CHECKLIST.md",
+    "docs/report/audit/AUX_INTEGRATIONS_RESTORATION_01.md",
+    "docs/report/audit/AUX_INTEGRATIONS_RESTORATION_01_EVIDENCE.json",
+    "docs/report/audit/AUX_RESTORE_PRE_CODE_CHECKLIST.md",
+    "docs/report/audit/DOCUMENT_QR_FIX_02.md",
+    "docs/report/audit/DOCUMENT_QR_FIX_02_EVIDENCE.json",
+    "src/composer.json",
+    "src/composer.lock",
+    "src/config/google_oauth.php",
+    "src/forgot-password.php",
+    "src/includes/SimpleQR.php",
+    "src/login.php",
+    "src/modules/Identity/Application/PasswordRecoveryService.php",
+    "src/services/DocumentGeneratorService.php",
+    "src/services/DocumentService.php",
+    "src/services/DocumentVerificationReference.php",
+    "src/services/GoogleAuth.php",
+    "src/services/GoogleDriveService.php",
+    "src/services/GoogleIntegrationHttp.php",
+    "src/services/GoogleOAuthPolicy.php",
+    "src/services/LocalQRGenerator.php",
+    "src/services/MailService.php",
+    "src/services/RecaptchaService.php",
+    "src/services/SmtpService.php",
+    "src/student/completion-certificate.php",
+    "src/student/copyright-certificate.php",
+    "src/tests/fixtures/aux_runtime_fixture.php",
+    "src/tests/test_aux_integrations_restore.php",
+    "src/tests/test_aux_local_runtime.php",
+    "src/tests/test_aux_tls_contract.php",
+    "src/tests/test_document_qr.php",
+    "src/tests/test_document_qr_decode.py",
+    "src/tests/test_m73_operational_readiness.php",
+    "src/verify-letter.php"
+  ],
+  "protected_changed": [],
+  "mandatory": {
+    "passed": 37,
+    "total": 37,
+    "failed": 0,
+    "blocked": 0,
+    "skipped": 0
+  },
+  "optional": {
+    "passed": 11,
+    "total": 16,
+    "failed": 3,
+    "blocked": 2,
+    "skipped": 0
+  },
+  "source_modified_after_test": false,
+  "whitespace": "PASS_CRLF_AWARE_UNCHANGED_SOURCE",
+  "verdict": "PASS",
+  "tests": {
+    "qr_decode": [
+      3,
+      3
+    ],
+    "pdf_render": [
+      7,
+      7
+    ],
+    "aux_contract": [
+      45,
+      45
+    ],
+    "tls": [
+      3,
+      3
+    ],
+    "aux_local": [
+      27,
+      27
+    ],
+    "document_qr": [
+      79,
+      79
+    ],
+    "onboarding": [
+      7,
+      7
+    ],
+    "submission": [
+      172,
+      172
+    ],
+    "credential": [
+      33,
+      33
+    ],
+    "eprofile": [
+      19,
+      19
+    ],
+    "council": [
+      156,
+      156
+    ],
+    "tr03": [
+      12,
+      12
+    ],
+    "tr04_profile": [
+      9,
+      9
+    ],
+    "tr04_anchor": [
+      36,
+      36
+    ]
+  },
+  "risks": {
+    "credential_rotation": "REQUIRED",
+    "real_google_oauth": "NOT_CONFIGURED",
+    "real_google_drive": "NOT_CONFIGURED",
+    "smtp_external_delivery": "NOT_VERIFIED",
+    "legacy_pki_template": "UNRESOLVED"
+  },
+  "production_ready": false,
+  "schema_changed": false,
+  "operational_db_modified": false,
+  "external_requests": 0
+}

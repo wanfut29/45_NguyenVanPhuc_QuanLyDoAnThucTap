@@ -1,0 +1,64 @@
+@startuml
+title Sơ đồ Hoạt động: Quản lý Đề cương, Tiến độ Tuần & Nộp Sản phẩm (ACT-04: G06 - G08)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#F1F5F9|Sinh viên (student)|
+start
+:Kiểm tra trạng thái đăng ký (approved / in_progress)\nvà khóa giai đoạn bảo vệ (checkDefensePhaseLock);
+:Tải lên tệp đề cương (SubmitOutline)\n-> Lưu submissions (status = pending), outline_status = submitted;
+
+|#FEF3C7|AI / Quét Toàn vẹn (Advisory)|
+:Kích hoạt quét trùng lặp đề cương\n(OutlineIntegrityScan / RescanOutline - AI_SUGGESTED);
+
+|#F8FAFC|Giảng viên / Khoa (lecturer / admin)|
+:Thẩm định nội dung đề cương (ReviewOutline);
+if (Đề cương đạt yêu cầu?) then (Từ chối / Yêu cầu sửa)
+  :Cập nhật outline_status = rejected + lý do;
+  |#F1F5F9|Sinh viên (student)|
+  :Chỉnh sửa và nộp lại phiên bản đề cương mới\n(OutlineReceiptVersion);
+  detach
+else (Phê duyệt)
+  :Cập nhật outline_status = approved\nvà thiết lập start_date = CURRENT_DATE();
+endif
+
+|#ECFDF5|Hệ thống Core & Cron|
+:Khởi tạo khung báo cáo tuần (InitializeWeeklyReports)\n(15 tuần đồ án nội bộ hoặc 12 tuần B2B);
+
+|#F1F5F9|Sinh viên (student)|
+repeat
+  :Nộp báo cáo tiến độ tuần kèm minh chứng\n(SubmitWeeklyReport -> weekly_reports: pending);
+  fork
+    |#F8FAFC|Giảng viên / Mentor (lecturer / enterprise)|
+    :Đọc báo cáo, nhận xét và chuyển trạng thái\n(approved hoặc revision_required);
+  fork again
+    |#FEF3C7|Intelligence & Cron (AI_ADVISORY)|
+    :AnalyzeProjectHealth tính khoảng cách ngày trễ\nvà phát tín hiệu tham khảo (không sửa Core);
+    :Cron weekly_logbook_reminder xếp hàng email nhắc nhở;
+  end fork
+repeat while (Chưa kết thúc giai đoạn thực hiện?) is (Tuần tiếp theo)
+->Đủ điều kiện nộp cuối;
+
+|#F1F5F9|Sinh viên (student)|
+if (Còn trong hạn nộp cuối kỳ?) then (Quá hạn)
+  :Nộp đơn xin phép nộp muộn (exception_requests);
+  |#EFF6FF|Quản trị viên (admin)|
+  if (Chấp thuận ngoại lệ nộp muộn?) then (Từ chối)
+    stop
+  else (Phê duyệt)
+  endif
+else (Trong hạn)
+endif
+
+|#F1F5F9|Sinh viên (student)|
+:Tải lên báo cáo tổng kết & mã nguồn ZIP\n(SubmitFinalThesis / SubmitInternshipFinal);
+
+|#FEF3C7|Quét Mã nguồn / Đạo văn|
+:Chạy kiểm tra dấu vân tay mã & đạo văn\n(code_fingerprints, plagiarism_scans - Tham khảo);
+
+|#F8FAFC|Giảng viên (lecturer)|
+:Thẩm định và xác nhận sản phẩm cuối kỳ\n(ReviewFinalThesis -> final_submission_status = approved);
+stop
+@enduml

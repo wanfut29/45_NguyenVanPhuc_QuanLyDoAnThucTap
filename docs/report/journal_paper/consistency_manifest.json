@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "methods": [
+    {
+      "method_id": "M001",
+      "name": "EXP-TRUST-001 & EXP-TRUST-002 Merkle Batch Scaling and Four-Baseline Local Benchmark",
+      "analysis_intent": "confirmatory",
+      "protocol_status": "prespecified",
+      "outcome_ids": [
+        "O001",
+        "O002"
+      ]
+    },
+    {
+      "method_id": "M002",
+      "name": "TR04 AcademicAnchor Deployment and Read-Back Verification on Local EVM and Ethereum Sepolia",
+      "analysis_intent": "confirmatory",
+      "protocol_status": "prespecified",
+      "outcome_ids": [
+        "O003"
+      ]
+    }
+  ],
+  "numeric_facts": [
+    {
+      "fact_id": "N001",
+      "concept": "Modeled EVM gas per single anchor (N=1)",
+      "section": "Results",
+      "value": 45437,
+      "unit": "gas",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 1,
+      "analysis_set": "EXP-TRUST-001",
+      "evidence_ids": [
+        "E015",
+        "E018"
+      ]
+    },
+    {
+      "fact_id": "N002",
+      "concept": "Amortized modeled gas per record at batch N=100",
+      "section": "Results",
+      "value": 454.37,
+      "unit": "gas/record",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 100,
+      "analysis_set": "EXP-TRUST-001",
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "fact_id": "N003",
+      "concept": "Amortized modeled gas per record at batch N=250",
+      "section": "Results",
+      "value": 181.75,
+      "unit": "gas/record",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 250,
+      "analysis_set": "EXP-TRUST-001",
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "fact_id": "N004",
+      "concept": "Merkle proof size at batch N=100 (depth 7)",
+      "section": "Results",
+      "value": 224,
+      "unit": "bytes",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 100,
+      "analysis_set": "EXP-TRUST-001",
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "fact_id": "N005",
+      "concept": "Merkle proof size at batch N=250 (depth 8)",
+      "section": "Results",
+      "value": 256,
+      "unit": "bytes",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 250,
+      "analysis_set": "EXP-TRUST-001",
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "fact_id": "N006",
+      "concept": "Merkle tree assembly latency at N=100",
+      "section": "Results",
+      "value": 2.453,
+      "unit": "ms",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 100,
+      "analysis_set": "EXP-TRUST-001",
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "fact_id": "N007",
+      "concept": "Merkle proof verification latency at N=100",
+      "section": "Results",
+      "value": 0.0048,
+      "unit": "ms",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 100,
+      "analysis_set": "EXP-TRUST-001",
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "fact_id": "N008",
+      "concept": "TRUST-A centralized PKI + TSA verification latency",
+      "section": "Results",
+      "value": 80.0442,
+      "unit": "ms",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 1,
+      "analysis_set": "EXP-TRUST-002",
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "fact_id": "N009",
+      "concept": "Sepolia contract deployment actual gas used",
+      "section": "Results",
+      "value": 4699280,
+      "unit": "gas",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 1,
+      "analysis_set": "TR04_REAL_SEPOLIA",
+      "evidence_ids": [
+        "E017"
+      ]
+    },
+    {
+      "fact_id": "N010",
+      "concept": "Sepolia anchor transaction actual gas used (batch 2026100704, 3 facts)",
+      "section": "Results",
+      "value": 572127,
+      "unit": "gas",
+      "numerator": null,
+      "denominator": null,
+      "sample_size": 3,
+      "analysis_set": "TR04_REAL_SEPOLIA",
+      "evidence_ids": [
+        "E017"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "result_id": "R001",
+      "method_id": "M001",
+      "outcome_id": "O001",
+      "analysis_intent": "confirmatory",
+      "reported_sections": [
+        "Results"
+      ],
+      "sample_size": 250,
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "result_id": "R002",
+      "method_id": "M001",
+      "outcome_id": "O002",
+      "analysis_intent": "confirmatory",
+      "reported_sections": [
+        "Results"
+      ],
+      "sample_size": 100,
+      "evidence_ids": [
+        "E015"
+      ]
+    },
+    {
+      "result_id": "R003",
+      "method_id": "M002",
+      "outcome_id": "O003",
+      "analysis_intent": "confirmatory",
+      "reported_sections": [
+        "Results"
+      ],
+      "sample_size": 3,
+      "evidence_ids": [
+        "E017"
+      ]
+    }
+  ]
+}

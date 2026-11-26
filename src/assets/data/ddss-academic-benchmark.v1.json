@@ -1,0 +1,707 @@
+{
+    "artifact_version": "academic-benchmark-display-1.0.0",
+    "classification": "MEASURED_ON_SYNTHETIC_NOT_OPERATIONAL",
+    "agent_a_head": "6c0a73c9ca0aa218afee31256cb3ea60d5e4bb79",
+    "source_csv": "docs/ddss/research/DDSS_BENCHMARK_COMPARISONS.csv",
+    "source_sha256": "0c01c076a691bba4918b3212026210f08528a2f867d48a89fb5b5ced64b34b53",
+    "comparisons": [
+        {
+            "case": "small",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1729,
+            "baseline_objective": 413.0,
+            "balanced_objective": 369.0,
+            "objective_reduction": 44.0
+        },
+        {
+            "case": "small",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1729,
+            "baseline_objective": 252.0,
+            "balanced_objective": 230.0,
+            "objective_reduction": 22.0
+        },
+        {
+            "case": "small",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1730,
+            "baseline_objective": 711.0,
+            "balanced_objective": 649.0,
+            "objective_reduction": 62.0
+        },
+        {
+            "case": "small",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1730,
+            "baseline_objective": 273.0,
+            "balanced_objective": 245.0,
+            "objective_reduction": 28.0
+        },
+        {
+            "case": "small",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1731,
+            "baseline_objective": 446.0,
+            "balanced_objective": 394.0,
+            "objective_reduction": 52.0
+        },
+        {
+            "case": "small",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1731,
+            "baseline_objective": 498.0,
+            "balanced_objective": 466.0,
+            "objective_reduction": 32.0
+        },
+        {
+            "case": "medium",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1729,
+            "baseline_objective": 629.0,
+            "balanced_objective": 545.0,
+            "objective_reduction": 84.0
+        },
+        {
+            "case": "medium",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1729,
+            "baseline_objective": 335.0,
+            "balanced_objective": 291.0,
+            "objective_reduction": 44.0
+        },
+        {
+            "case": "medium",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1730,
+            "baseline_objective": 971.0,
+            "balanced_objective": 845.0,
+            "objective_reduction": 126.0
+        },
+        {
+            "case": "medium",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1730,
+            "baseline_objective": 394.0,
+            "balanced_objective": 344.0,
+            "objective_reduction": 50.0
+        },
+        {
+            "case": "medium",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1731,
+            "baseline_objective": 677.0,
+            "balanced_objective": 579.0,
+            "objective_reduction": 98.0
+        },
+        {
+            "case": "medium",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1731,
+            "baseline_objective": 594.0,
+            "balanced_objective": 522.0,
+            "objective_reduction": 72.0
+        },
+        {
+            "case": "constrained",
+            "track": "council",
+            "feasibility": "INFEASIBLE",
+            "seed": 1729,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "constrained",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1729,
+            "baseline_objective": 307.0,
+            "balanced_objective": 271.0,
+            "objective_reduction": 36.0
+        },
+        {
+            "case": "constrained",
+            "track": "council",
+            "feasibility": "INFEASIBLE",
+            "seed": 1730,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "constrained",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1730,
+            "baseline_objective": 338.0,
+            "balanced_objective": 290.0,
+            "objective_reduction": 48.0
+        },
+        {
+            "case": "constrained",
+            "track": "council",
+            "feasibility": "INFEASIBLE",
+            "seed": 1731,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "constrained",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1731,
+            "baseline_objective": 571.0,
+            "balanced_objective": 509.0,
+            "objective_reduction": 62.0
+        },
+        {
+            "case": "infeasible",
+            "track": "council",
+            "feasibility": "INFEASIBLE",
+            "seed": 1729,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "infeasible",
+            "track": "supervision",
+            "feasibility": "INFEASIBLE",
+            "seed": 1729,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "infeasible",
+            "track": "council",
+            "feasibility": "INFEASIBLE",
+            "seed": 1730,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "infeasible",
+            "track": "supervision",
+            "feasibility": "INFEASIBLE",
+            "seed": 1730,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "infeasible",
+            "track": "council",
+            "feasibility": "INFEASIBLE",
+            "seed": 1731,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "infeasible",
+            "track": "supervision",
+            "feasibility": "INFEASIBLE",
+            "seed": 1731,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "truncated",
+            "track": "council",
+            "feasibility": "UNDETERMINED",
+            "seed": 1729,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "truncated",
+            "track": "supervision",
+            "feasibility": "UNDETERMINED",
+            "seed": 1729,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "truncated",
+            "track": "council",
+            "feasibility": "UNDETERMINED",
+            "seed": 1730,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "truncated",
+            "track": "supervision",
+            "feasibility": "UNDETERMINED",
+            "seed": 1730,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "truncated",
+            "track": "council",
+            "feasibility": "UNDETERMINED",
+            "seed": 1731,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "truncated",
+            "track": "supervision",
+            "feasibility": "UNDETERMINED",
+            "seed": 1731,
+            "baseline_objective": null,
+            "balanced_objective": null,
+            "objective_reduction": null
+        },
+        {
+            "case": "large",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1729,
+            "baseline_objective": 1206.0,
+            "balanced_objective": 1160.0,
+            "objective_reduction": 46.0
+        },
+        {
+            "case": "large",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1729,
+            "baseline_objective": 527.0,
+            "balanced_objective": 463.0,
+            "objective_reduction": 64.0
+        },
+        {
+            "case": "large",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1730,
+            "baseline_objective": 1499.0,
+            "balanced_objective": 1433.0,
+            "objective_reduction": 66.0
+        },
+        {
+            "case": "large",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1730,
+            "baseline_objective": 643.0,
+            "balanced_objective": 577.0,
+            "objective_reduction": 66.0
+        },
+        {
+            "case": "large",
+            "track": "council",
+            "feasibility": "FEASIBLE",
+            "seed": 1731,
+            "baseline_objective": 1189.0,
+            "balanced_objective": 1135.0,
+            "objective_reduction": 54.0
+        },
+        {
+            "case": "large",
+            "track": "supervision",
+            "feasibility": "FEASIBLE",
+            "seed": 1731,
+            "baseline_objective": 739.0,
+            "balanced_objective": 651.0,
+            "objective_reduction": 88.0
+        }
+    ],
+    "previews": [
+        {
+            "name": "small",
+            "label": "Core synthetic: khả thi và cân bằng",
+            "dataset_hash": "afc5a08d7beddb5c7b08c64cb171627d496513bfb575bd34053c2f6902ba681b",
+            "search_limit": 10000,
+            "dto": {
+                "success": true,
+                "policy_status": "SYNTHETIC_RESEARCH_CONFIGURATION",
+                "contract_version": "1.0",
+                "kind": "council",
+                "status": "READY",
+                "advisory_only": true,
+                "snapshot": {
+                    "id": "1398d9311513331bc4cc6163c5c4513cb298901d2c942fc10a24ffeb68de3342",
+                    "faculty_id": 1,
+                    "round_id": 1,
+                    "as_of": "2026-10-30T12:00:00+07:00",
+                    "source_ref": "SYNTHETIC_DDSS_BENCHMARK_V1",
+                    "data_class": "VERIFIED_SYNTHETIC",
+                    "freshness": "SNAPSHOT"
+                },
+                "data": {
+                    "recommendations": [
+                        {
+                            "registration_id": 1,
+                            "assignments": {
+                                "chair": 205,
+                                "reviewer": 203,
+                                "secretary": 204
+                            }
+                        },
+                        {
+                            "registration_id": 2,
+                            "assignments": {
+                                "chair": 205,
+                                "reviewer": 204,
+                                "secretary": 203
+                            }
+                        }
+                    ],
+                    "feasible": true,
+                    "violations": [],
+                    "balance_evaluation": {
+                        "enabled": true,
+                        "objective": "MIN_SUM_SQUARED_EXISTING_PLUS_PROPOSED_COUNCIL_COUNTS",
+                        "load_unit": "council",
+                        "baseline": {
+                            "count": 5,
+                            "total": 35,
+                            "mean": 7,
+                            "population_variance": 33.599999999999994,
+                            "sum_squared_load": 413,
+                            "maximum": 14,
+                            "minimum": 1
+                        },
+                        "proposed": {
+                            "count": 5,
+                            "total": 35,
+                            "mean": 7,
+                            "population_variance": 24.799999999999997,
+                            "sum_squared_load": 369,
+                            "maximum": 14,
+                            "minimum": 2
+                        },
+                        "moves": 2,
+                        "evaluated_moves": 72,
+                        "local_search_complete": true,
+                        "optimality": "GLOBAL_NOT_PROVEN",
+                        "expertise_similarity": "NOT_CONFIGURED",
+                        "scheduling": "NOT_CONFIGURED"
+                    },
+                    "search_complete": true,
+                    "searched_nodes": 6,
+                    "policy_ref": "SYNTHETIC_ENGINEERING_POLICY_NOT_REGULATION",
+                    "explanation": "Reviewed role eligibility, supervisor exclusions, unique members and additional capacities; optional bounded strict-improvement balancing of existing plus proposed council counts, not a global optimality guarantee.",
+                    "algorithm_version": "1.1.0",
+                    "hard_constraints": [
+                        "REVIEWED_ROLE_ELIGIBILITY",
+                        "ACTIVE_CANDIDATE",
+                        "EXACT_RANK",
+                        "CONFIGURED_SUPERVISOR_EXCLUSION",
+                        "UNIQUE_MEMBER",
+                        "SHARED_ADDITIONAL_CAPACITY"
+                    ],
+                    "soft_constraints": [
+                        {
+                            "criterion": "BALANCE_ADDITIONAL_ASSIGNMENTS",
+                            "method": "CANDIDATE_ORDER",
+                            "optimality": "NOT_PROVEN"
+                        },
+                        {
+                            "criterion": "BALANCE_EXISTING_PLUS_ADDITIONAL_COUNCIL_COUNTS",
+                            "method": "BOUNDED_SINGLE_MOVE_DESCENT",
+                            "optimality": "GLOBAL_NOT_PROVEN"
+                        }
+                    ],
+                    "policy_provenance": null,
+                    "relationship_checks": {
+                        "1": "CLEAR",
+                        "2": "CLEAR"
+                    },
+                    "coi_status": "CONFIGURED_CHECKS_PASSED",
+                    "assurance_scope": "CONFIGURED_RULES_ONLY_NOT_COI_FREE_CERTIFICATION"
+                },
+                "warnings": []
+            }
+        },
+        {
+            "name": "constrained",
+            "label": "Core synthetic: bất khả thi do sức chứa",
+            "dataset_hash": "1c73a3063176cb4295d7192c00b46fbaabd6f4a6fcc71471f27e2531794cfb27",
+            "search_limit": 10000,
+            "dto": {
+                "success": true,
+                "policy_status": "SYNTHETIC_RESEARCH_CONFIGURATION",
+                "contract_version": "1.0",
+                "kind": "council",
+                "status": "INFEASIBLE",
+                "advisory_only": true,
+                "snapshot": {
+                    "id": "151d71956fade10444e1f24cd770b99c705dba3e61ed26023960f08a84d9d218",
+                    "faculty_id": 1,
+                    "round_id": 1,
+                    "as_of": "2026-10-30T12:00:00+07:00",
+                    "source_ref": "SYNTHETIC_DDSS_BENCHMARK_V1",
+                    "data_class": "VERIFIED_SYNTHETIC",
+                    "freshness": "SNAPSHOT"
+                },
+                "data": {
+                    "recommendations": [],
+                    "feasible": false,
+                    "violations": [
+                        {
+                            "code": "SHARED_CAPACITY_DEFICIT",
+                            "requested_slots": 24,
+                            "available_slots": 20
+                        },
+                        {
+                            "code": "ROLE_CAPACITY_DEFICIT",
+                            "role": "chair",
+                            "requested_slots": 8,
+                            "available_slots": 4
+                        }
+                    ],
+                    "search_complete": true,
+                    "policy_ref": "SYNTHETIC_ENGINEERING_POLICY_NOT_REGULATION",
+                    "algorithm_version": "1.1.0",
+                    "hard_constraints": [
+                        "REVIEWED_ROLE_ELIGIBILITY",
+                        "ACTIVE_CANDIDATE",
+                        "EXACT_RANK",
+                        "CONFIGURED_SUPERVISOR_EXCLUSION",
+                        "UNIQUE_MEMBER",
+                        "SHARED_ADDITIONAL_CAPACITY"
+                    ],
+                    "soft_constraints": [
+                        {
+                            "criterion": "BALANCE_ADDITIONAL_ASSIGNMENTS",
+                            "method": "CANDIDATE_ORDER",
+                            "optimality": "NOT_PROVEN"
+                        },
+                        {
+                            "criterion": "BALANCE_EXISTING_PLUS_ADDITIONAL_COUNCIL_COUNTS",
+                            "method": "BOUNDED_SINGLE_MOVE_DESCENT",
+                            "optimality": "GLOBAL_NOT_PROVEN"
+                        }
+                    ],
+                    "policy_provenance": null,
+                    "relationship_checks": {
+                        "1": "CLEAR",
+                        "2": "CLEAR",
+                        "3": "CLEAR",
+                        "4": "CLEAR",
+                        "5": "CLEAR",
+                        "6": "CLEAR",
+                        "7": "CLEAR",
+                        "8": "CLEAR"
+                    },
+                    "coi_status": "CONFIGURED_CHECKS_PASSED",
+                    "assurance_scope": "CONFIGURED_RULES_ONLY_NOT_COI_FREE_CERTIFICATION"
+                },
+                "warnings": []
+            }
+        },
+        {
+            "name": "truncated",
+            "label": "Core synthetic: chưa xác định do ngân sách",
+            "dataset_hash": "a1effc122d46df4c03f23f5a8ef945661a456cc91e009fe51e73663c70a2c46e",
+            "search_limit": 1,
+            "dto": {
+                "success": true,
+                "policy_status": "SYNTHETIC_RESEARCH_CONFIGURATION",
+                "contract_version": "1.0",
+                "kind": "council",
+                "status": "PARTIAL",
+                "advisory_only": true,
+                "snapshot": {
+                    "id": "e9b8bd5f6610a2af8bee97ff3b95b3cd976cf81f7801fb02fa541b9e4fb6bb37",
+                    "faculty_id": 1,
+                    "round_id": 1,
+                    "as_of": "2026-10-30T12:00:00+07:00",
+                    "source_ref": "SYNTHETIC_DDSS_BENCHMARK_V1",
+                    "data_class": "VERIFIED_SYNTHETIC",
+                    "freshness": "SNAPSHOT"
+                },
+                "data": {
+                    "recommendations": [],
+                    "feasible": null,
+                    "violations": [
+                        {
+                            "code": "SEARCH_LIMIT_REACHED"
+                        }
+                    ],
+                    "balance_evaluation": null,
+                    "search_complete": false,
+                    "searched_nodes": 2,
+                    "policy_ref": "SYNTHETIC_ENGINEERING_POLICY_NOT_REGULATION",
+                    "explanation": "Reviewed role eligibility, supervisor exclusions, unique members and additional capacities; optional bounded strict-improvement balancing of existing plus proposed council counts, not a global optimality guarantee.",
+                    "algorithm_version": "1.1.0",
+                    "hard_constraints": [
+                        "REVIEWED_ROLE_ELIGIBILITY",
+                        "ACTIVE_CANDIDATE",
+                        "EXACT_RANK",
+                        "CONFIGURED_SUPERVISOR_EXCLUSION",
+                        "UNIQUE_MEMBER",
+                        "SHARED_ADDITIONAL_CAPACITY"
+                    ],
+                    "soft_constraints": [
+                        {
+                            "criterion": "BALANCE_ADDITIONAL_ASSIGNMENTS",
+                            "method": "CANDIDATE_ORDER",
+                            "optimality": "NOT_PROVEN"
+                        },
+                        {
+                            "criterion": "BALANCE_EXISTING_PLUS_ADDITIONAL_COUNCIL_COUNTS",
+                            "method": "BOUNDED_SINGLE_MOVE_DESCENT",
+                            "optimality": "GLOBAL_NOT_PROVEN"
+                        }
+                    ],
+                    "policy_provenance": null,
+                    "relationship_checks": {
+                        "1": "CLEAR",
+                        "2": "CLEAR",
+                        "3": "CLEAR",
+                        "4": "CLEAR",
+                        "5": "CLEAR",
+                        "6": "CLEAR",
+                        "7": "CLEAR",
+                        "8": "CLEAR",
+                        "9": "CLEAR",
+                        "10": "CLEAR",
+                        "11": "CLEAR",
+                        "12": "CLEAR"
+                    },
+                    "coi_status": "CONFIGURED_CHECKS_PASSED",
+                    "assurance_scope": "CONFIGURED_RULES_ONLY_NOT_COI_FREE_CERTIFICATION"
+                },
+                "warnings": []
+            }
+        },
+        {
+            "name": "unknown_coi",
+            "label": "Core synthetic: COI chưa xác minh",
+            "dataset_hash": "9052a67edbd1c262b78bedec7b1fc2099d3238143b2b32e46e007f4bd6caa28f",
+            "search_limit": 10000,
+            "dto": {
+                "success": true,
+                "policy_status": "SYNTHETIC_RESEARCH_CONFIGURATION",
+                "contract_version": "1.0",
+                "kind": "council",
+                "status": "PARTIAL",
+                "advisory_only": true,
+                "snapshot": {
+                    "id": "1398d9311513331bc4cc6163c5c4513cb298901d2c942fc10a24ffeb68de3342",
+                    "faculty_id": 1,
+                    "round_id": 1,
+                    "as_of": "2026-10-30T12:00:00+07:00",
+                    "source_ref": "SYNTHETIC_DDSS_BENCHMARK_V1",
+                    "data_class": "VERIFIED_SYNTHETIC",
+                    "freshness": "SNAPSHOT"
+                },
+                "data": {
+                    "recommendations": [
+                        {
+                            "registration_id": 1,
+                            "assignments": {
+                                "chair": 205,
+                                "reviewer": 203,
+                                "secretary": 204
+                            }
+                        },
+                        {
+                            "registration_id": 2,
+                            "assignments": {
+                                "chair": 205,
+                                "reviewer": 204,
+                                "secretary": 203
+                            }
+                        }
+                    ],
+                    "feasible": true,
+                    "violations": [],
+                    "balance_evaluation": {
+                        "enabled": true,
+                        "objective": "MIN_SUM_SQUARED_EXISTING_PLUS_PROPOSED_COUNCIL_COUNTS",
+                        "load_unit": "council",
+                        "baseline": {
+                            "count": 5,
+                            "total": 35,
+                            "mean": 7,
+                            "population_variance": 33.599999999999994,
+                            "sum_squared_load": 413,
+                            "maximum": 14,
+                            "minimum": 1
+                        },
+                        "proposed": {
+                            "count": 5,
+                            "total": 35,
+                            "mean": 7,
+                            "population_variance": 24.799999999999997,
+                            "sum_squared_load": 369,
+                            "maximum": 14,
+                            "minimum": 2
+                        },
+                        "moves": 2,
+                        "evaluated_moves": 72,
+                        "local_search_complete": true,
+                        "optimality": "GLOBAL_NOT_PROVEN",
+                        "expertise_similarity": "NOT_CONFIGURED",
+                        "scheduling": "NOT_CONFIGURED"
+                    },
+                    "search_complete": true,
+                    "searched_nodes": 6,
+                    "policy_ref": "SYNTHETIC_ENGINEERING_POLICY_NOT_REGULATION",
+                    "explanation": "Reviewed role eligibility, supervisor exclusions, unique members and additional capacities; optional bounded strict-improvement balancing of existing plus proposed council counts, not a global optimality guarantee.",
+                    "algorithm_version": "1.1.0",
+                    "hard_constraints": [
+                        "REVIEWED_ROLE_ELIGIBILITY",
+                        "ACTIVE_CANDIDATE",
+                        "EXACT_RANK",
+                        "CONFIGURED_SUPERVISOR_EXCLUSION",
+                        "UNIQUE_MEMBER",
+                        "SHARED_ADDITIONAL_CAPACITY"
+                    ],
+                    "soft_constraints": [
+                        {
+                            "criterion": "BALANCE_ADDITIONAL_ASSIGNMENTS",
+                            "method": "CANDIDATE_ORDER",
+                            "optimality": "NOT_PROVEN"
+                        },
+                        {
+                            "criterion": "BALANCE_EXISTING_PLUS_ADDITIONAL_COUNCIL_COUNTS",
+                            "method": "BOUNDED_SINGLE_MOVE_DESCENT",
+                            "optimality": "GLOBAL_NOT_PROVEN"
+                        }
+                    ],
+                    "policy_provenance": null,
+                    "relationship_checks": {
+                        "1": "NOT_VERIFIABLE",
+                        "2": "NOT_VERIFIABLE"
+                    },
+                    "coi_status": "NOT_VERIFIABLE",
+                    "assurance_scope": "CONFIGURED_RULES_ONLY_NOT_COI_FREE_CERTIFICATION"
+                },
+                "warnings": [
+                    "COI_RELATION_NOT_VERIFIABLE"
+                ]
+            }
+        }
+    ],
+    "preview_fixture_sha256": "781b2f7479360be193ce17a6b19e5832522b8079f8980930c3d55f524c7b6e6b",
+    "preview_engine_sha256": "623395917d8dd6c83ddf562f65bff20116e8ea3844c59b4040f312e88a0c52c6",
+    "preview_generator_sha256": "7d0a147bf09a6724f56aea2d991e1ffcdaa75d99af9b04aaa0bdec2f31e4c319"
+}

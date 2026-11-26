@@ -1,0 +1,2700 @@
+/* ==========================================================================
+   SMART-THESIS: ELECTRONIC ACADEMIC PROFILE (V3 ACADEMIC CV DESIGN SYSTEM)
+   A4-Inspired Executive CV Sheet · System Primary Indigo (#4f46e5 / #2563eb)
+   High-Legibility Vietnamese Typography (Plus Jakarta Sans + Inter)
+   ========================================================================== */
+
+:root {
+    --ep-desk-bg: #f8f9fb;
+    --ep-sheet-bg: #ffffff;
+    --ep-surface-subtle: #f1f4f9;
+    --ep-surface-indigo: #f8f9fb;
+    --ep-border: #e2e8f0;
+    --ep-border-soft: #eef2f6;
+    --ep-border-strong: #cbd5e1;
+    --ep-text-heading: #0f172a;
+    --ep-text-body: #1e293b;
+    --ep-text-secondary: #475569;
+    --ep-text-label: #475569;
+    --ep-text-muted: #64748b;
+    --ep-primary: #1d4ed8;
+    --ep-primary-hover: #1e40af;
+    --ep-primary-blue: #1d4ed8;
+    --ep-primary-tint: #eff6ff;
+    --ep-primary-border: #bfdbfe;
+    --ep-sheet-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --ep-font-headline: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --ep-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --ep-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+html.dark,
+.dark {
+    --ep-desk-bg: #0f1117;
+    --ep-sheet-bg: #151922;
+    --ep-surface-subtle: #11151d;
+    --ep-surface-indigo: #1a202c;
+    --ep-border: #262e3d;
+    --ep-border-soft: #1f2633;
+    --ep-border-strong: #374151;
+    --ep-text-heading: #f1f5f9;
+    --ep-text-body: #cbd5e1;
+    --ep-text-secondary: #94a3b8;
+    --ep-text-label: #94a3b8;
+    --ep-text-muted: #64748b;
+    --ep-primary: #60a5fa;
+    --ep-primary-hover: #3b82f6;
+    --ep-primary-blue: #60a5fa;
+    --ep-primary-tint: rgba(29, 78, 216, 0.16);
+    --ep-primary-border: rgba(96, 165, 250, 0.32);
+    --ep-sheet-shadow: none;
+}
+
+/* Contextual actor hooks preserved for contract compatibility */
+.ep-context-student { --ep-actor-accent: #1d4ed8; }
+.ep-context-lecturer { --ep-actor-accent: #1d4ed8; }
+.ep-context-dean { --ep-actor-accent: #1d4ed8; }
+.ep-context-secretary { --ep-actor-accent: #1d4ed8; }
+.ep-context-admin { --ep-actor-accent: #334155; }
+
+/* ==========================================================================
+   1. DESK BACKDROP, UNIFIED CV DOCUMENT SHEET & STAFF TOP BAR
+   ========================================================================== */
+
+.ep-shell-canvas {
+    position: relative;
+    overflow-x: clip;
+    background-color: var(--ep-desk-bg);
+}
+
+html.dark .ep-shell-canvas,
+.dark .ep-shell-canvas {
+    background-color: var(--ep-desk-bg);
+}
+
+/* Base .ep-page (also supports standalone verify-e-profile.php) */
+.ep-page {
+    box-sizing: border-box;
+    width: min(980px, calc(100% - 24px));
+    max-width: 980px;
+    margin: 24px auto 48px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+    color: var(--ep-text-body);
+    font-family: var(--ep-font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ep-page *,
+.ep-page *::before,
+.ep-page *::after {
+    box-sizing: border-box;
+}
+
+/* Unified Executive Academic Dossier Sheet (1380px on Web, A4 on Print) */
+.ep-page.ep-portfolio {
+    width: min(1380px, calc(100% - 28px));
+    max-width: 1380px;
+    padding: 0;
+    background: var(--ep-sheet-bg);
+    border: 1px solid var(--ep-border);
+    border-radius: 16px;
+    box-shadow: var(--ep-sheet-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Signature 3px Solid Institutional Top Bar */
+.ep-page.ep-portfolio::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: var(--ep-primary);
+    flex-shrink: 0;
+}
+
+.ep-page.ep-portfolio > .ep-card,
+.ep-page.ep-portfolio > .ep-portfolio-section,
+.ep-page.ep-portfolio > .ep-portfolio-vault,
+.ep-page.ep-portfolio > .ep-portfolio-capstone {
+    margin-bottom: 0;
+}
+
+/* Staff top bar (lecturer / dean / secretary / admin e-profile.php) */
+.ep-internal-nav {
+    box-sizing: border-box;
+    width: min(980px, calc(100% - 24px));
+    margin: 16px auto 0;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: var(--ep-sheet-bg);
+    border: 1px solid var(--ep-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-family: var(--ep-font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ep-text-secondary);
+}
+
+/* Institutional Read-Only Banner flush at top of CV sheet for staff viewers */
+.ep-portfolio-context-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 11px 32px;
+    background: #eff6ff;
+    border-bottom: 1px solid #dbeafe;
+    color: #1e40af;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+html.dark .ep-portfolio-context-banner,
+.dark .ep-portfolio-context-banner {
+    background: rgba(29, 78, 216, 0.16);
+    border-bottom-color: var(--ep-border);
+    color: #bfdbfe;
+}
+
+.ep-portfolio-context-banner strong {
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+html.dark .ep-portfolio-context-banner strong,
+.dark .ep-portfolio-context-banner strong {
+    color: #eff6ff;
+}
+
+/* Standalone heading (used in verify-e-profile.php) */
+.ep-heading {
+    padding: 8px 0 16px;
+}
+
+.ep-heading h1 {
+    font-family: var(--ep-font-headline);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 4px 0 6px;
+    color: var(--ep-text-heading);
+}
+
+.ep-eyebrow {
+    font-family: var(--ep-font-sans);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ep-primary);
+    margin: 0 0 2px;
+}
+
+.ep-heading p:last-child {
+    font-size: 14.5px;
+    color: var(--ep-text-label);
+    margin: 0;
+}
+
+/* ==========================================================================
+   2. CV HEADER BAND (.ep-portfolio-hero)
+   Flush inside CV Sheet · Soft Indigo Tint · 60px Squircle · 28px Jakarta Name
+   ========================================================================== */
+
+.ep-portfolio-hero {
+    background: var(--ep-sheet-bg);
+    border: 0;
+    border-bottom: 1px solid var(--ep-border);
+    border-radius: 0;
+    padding: 24px 32px 20px;
+    color: var(--ep-text-heading);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 24px;
+    flex-wrap: wrap;
+}
+
+html.dark .ep-portfolio-hero,
+.dark .ep-portfolio-hero {
+    background: var(--ep-sheet-bg);
+    border-bottom-color: var(--ep-border);
+}
+
+.ep-portfolio-hero-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+    align-items: stretch;
+    gap: 20px 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ep-portfolio-hero-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    min-width: 0;
+}
+
+.ep-portfolio-avatar,
+html.dark .ep-portfolio-avatar,
+.dark .ep-portfolio-avatar {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: none;
+    font-family: var(--ep-font-headline);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+html.dark .ep-portfolio-avatar,
+.dark .ep-portfolio-avatar {
+    background: #1d2330;
+    border-color: var(--ep-border);
+    box-shadow: none;
+}
+
+.ep-portfolio-identity {
+    flex: 1 1 260px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ep-portfolio-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.ep-portfolio-hero h1,
+.ep-portfolio-name {
+    font-family: var(--ep-font-headline);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ep-text-heading);
+    margin: 0;
+    word-break: break-word;
+}
+
+.ep-portfolio-subtitle {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ep-text-label);
+    margin: 0;
+}
+
+/* CV Identity Line: MSSV · Lớp · Khoa · Chuyên ngành */
+.ep-portfolio-meta-row,
+.ep-portfolio-hero p.ep-portfolio-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin: 2px 0 0;
+    font-family: var(--ep-font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color: var(--ep-text-secondary);
+}
+
+.ep-portfolio-meta-row strong {
+    color: var(--ep-primary);
+    font-weight: 600;
+}
+
+html.dark .ep-portfolio-meta-row strong,
+.dark .ep-portfolio-meta-row strong {
+    color: var(--ep-primary);
+}
+
+.ep-portfolio-meta-item,
+.ep-portfolio-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--ep-text-secondary);
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.ep-portfolio-meta-chip + .ep-portfolio-meta-chip::before {
+    content: '·';
+    margin-right: 6px;
+    color: #94a3b8;
+}
+
+.ep-portfolio-meta-sep {
+    color: #94a3b8;
+    user-select: none;
+}
+
+.ep-portfolio-hero-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+/* High-Legibility Vietnamese Status & Track Pills (12.5px, 0 letter-spacing, natural case) */
+.ep-portfolio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: var(--ep-font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.4;
+    background: #f1f4f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+html.dark .ep-portfolio-pill,
+.dark .ep-portfolio-pill {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+.ep-portfolio-pill .material-symbols-outlined {
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* Active / Verified / On-Chain Pills: Crisp Emerald */
+.ep-portfolio-pill--active,
+.ep-portfolio-pill--issued,
+.ep-portfolio-pill--confirmed,
+.ep-portfolio-pill--onchain {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+html.dark .ep-portfolio-pill--active,
+.dark .ep-portfolio-pill--active,
+html.dark .ep-portfolio-pill--issued,
+.dark .ep-portfolio-pill--issued,
+html.dark .ep-portfolio-pill--confirmed,
+.dark .ep-portfolio-pill--confirmed,
+html.dark .ep-portfolio-pill--onchain,
+.dark .ep-portfolio-pill--onchain {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+/* Path Pill: CTUT Cobalt Tint */
+.ep-portfolio-pill--path {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+html.dark .ep-portfolio-pill--path,
+.dark .ep-portfolio-pill--path {
+    background: rgba(29, 78, 216, 0.18);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+/* Building / In-Progress Pill */
+.ep-portfolio-pill--building,
+.ep-portfolio-pill--warning {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+html.dark .ep-portfolio-pill--building,
+.dark .ep-portfolio-pill--building,
+html.dark .ep-portfolio-pill--warning,
+.dark .ep-portfolio-pill--warning {
+    background: rgba(29, 78, 216, 0.18);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+/* Revoked Pill */
+.ep-portfolio-pill--revoked {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3;
+}
+
+html.dark .ep-portfolio-pill--revoked,
+.dark .ep-portfolio-pill--revoked {
+    background: rgba(244, 63, 94, 0.16);
+    color: #fda4af;
+    border-color: rgba(251, 113, 133, 0.35);
+}
+
+/* CV Header Action Buttons (CTUT Academic Cobalt #1d4ed8 + Clean Outline) */
+.ep-portfolio-hero-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+    flex: 0 0 auto;
+}
+
+.ep-portfolio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-family: var(--ep-font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+}
+
+html.dark .ep-portfolio-btn,
+.dark .ep-portfolio-btn,
+html.dark .ep-portfolio-btn--glass,
+.dark .ep-portfolio-btn--glass,
+html.dark .ep-portfolio-btn--outline,
+.dark .ep-portfolio-btn--outline {
+    background: #1d2330;
+    color: #e2e8f0;
+    border-color: #262e3d;
+}
+
+.ep-portfolio-btn .material-symbols-outlined {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.ep-portfolio-btn:hover,
+.ep-portfolio-btn--glass:hover,
+.ep-portfolio-btn--outline:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+html.dark .ep-portfolio-btn:hover,
+.dark .ep-portfolio-btn:hover,
+html.dark .ep-portfolio-btn--glass:hover,
+.dark .ep-portfolio-btn--glass:hover,
+html.dark .ep-portfolio-btn--outline:hover,
+.dark .ep-portfolio-btn--outline:hover {
+    background: #262e3d;
+    border-color: #60a5fa;
+    color: #f1f5f9;
+}
+
+.ep-portfolio-btn--primary,
+html.dark .ep-portfolio-btn--primary,
+.dark .ep-portfolio-btn--primary {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.ep-portfolio-btn--primary:hover,
+html.dark .ep-portfolio-btn--primary:hover,
+.dark .ep-portfolio-btn--primary:hover {
+    background: #1e40af !important;
+    border-color: #1e40af !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================================================
+   3. CV HIGHLIGHTS RIBBON (.ep-portfolio-metrics)
+   Flush 4-Column Summary Band Below Header · Vertical Dividers · #1d4ed8 Figures
+   ========================================================================== */
+
+.ep-portfolio-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    min-width: 0;
+    background: #f8f9fb;
+    border-bottom: 1px solid var(--ep-border);
+    padding: 16px 32px;
+}
+
+html.dark .ep-portfolio-metrics,
+.dark .ep-portfolio-metrics {
+    background: #1d2330;
+    border-bottom-color: var(--ep-border);
+}
+
+.ep-portfolio-metric-card,
+.ep-portfolio-metric-card--highlight {
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 2px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3px;
+    box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+    .ep-portfolio-metric-card + .ep-portfolio-metric-card {
+        border-left: 1px solid var(--ep-border);
+        padding-left: 20px;
+    }
+}
+
+.ep-portfolio-metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.ep-portfolio-metric-icon {
+    color: var(--ep-primary);
+    display: inline-flex;
+    align-items: center;
+}
+
+.ep-portfolio-metric-dl {
+    margin: 0;
+    min-width: 0;
+}
+
+.ep-portfolio-metric-dl .ep-field {
+    border-bottom: none;
+    padding: 0;
+    gap: 2px;
+}
+
+/* Natural Vietnamese case, 13px legible label, zero uppercase cramping */
+.ep-portfolio-metric-dl dt {
+    font-family: var(--ep-font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ep-text-label);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Popping 22px Plus Jakarta Sans 600 #1d4ed8 CV Highlights */
+.ep-portfolio-metric-dl dd {
+    font-family: var(--ep-font-headline);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ep-primary);
+    margin: 2px 0 0;
+    word-break: break-word;
+}
+
+html.dark .ep-portfolio-metric-dl dd,
+.dark .ep-portfolio-metric-dl dd {
+    color: var(--ep-primary);
+}
+
+.ep-portfolio-metric-dl dd[data-raw-value="Chưa có dữ liệu"],
+.ep-portfolio-metric-dl dd[data-raw-value="Ngoài phạm vi hiển thị"],
+.ep-portfolio-metric-dl dd[data-raw-value="NOT_AVAILABLE"],
+.ep-portfolio-metric-dl dd[data-raw-value="UNKNOWN"] {
+    font-family: var(--ep-font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ep-text-muted);
+}
+
+/* Keep provenance whisper-quiet inside the CV highlights ribbon */
+.ep-portfolio-metric-dl .ep-provenance {
+    display: none;
+}
+
+.ep-portfolio-metric-note {
+    font-family: var(--ep-font-sans);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ep-text-muted);
+    margin: 1px 0 0;
+}
+
+/* ==========================================================================
+   4. 2-COLUMN CV BODY (.ep-portfolio-body-grid)
+   Main CV Column (1.65fr) + Bordered CV Sidebar Column (1fr)
+   ========================================================================== */
+
+.ep-portfolio-body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    gap: 32px;
+    padding: 28px 32px;
+    align-items: start;
+    min-width: 0;
+}
+
+.ep-portfolio-main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.ep-portfolio-side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+@media (min-width: 1024px) {
+    .ep-portfolio-side-col {
+        border-left: 1px solid var(--ep-border);
+        padding-left: 28px;
+    }
+}
+
+/* Inside the CV Sheet, sections flow naturally with clean horizontal dividers instead of boxy outer borders */
+.ep-portfolio-body-grid .ep-card,
+.ep-portfolio-body-grid .ep-portfolio-capstone,
+.ep-portfolio-body-grid .ep-portfolio-vault {
+    border: 0;
+    border-bottom: 1px solid var(--ep-border-soft);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 0 24px;
+    margin: 0;
+}
+
+.ep-portfolio-main-col > :last-child,
+.ep-portfolio-side-col > :last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Legacy 2-column grid support */
+.ep-portfolio-bento-grid,
+.ep-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    min-width: 0;
+}
+
+/* ==========================================================================
+   5. CV SECTION HEADINGS & CAPSTONE EXPERIENCE SHOWCASE
+   ========================================================================== */
+
+.ep-portfolio-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ep-portfolio-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+}
+
+.ep-portfolio-kicker {
+    font-family: var(--ep-font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ep-primary);
+    margin: 0 0 2px;
+}
+
+/* Signature CV Section Heading: 17px Plus Jakarta Sans 600 + 3px #1d4ed8 Left Accent Bar */
+.ep-portfolio-section-title,
+.ep-portfolio .ep-card > h2:not(.ep-portfolio-capstone-title),
+.ep-portfolio .ep-portfolio-section-head > h2 {
+    font-family: var(--ep-font-headline);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ep-text-heading);
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid #1d4ed8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+html.dark .ep-portfolio-section-title,
+.dark .ep-portfolio-section-title,
+html.dark .ep-portfolio .ep-card > h2:not(.ep-portfolio-capstone-title),
+.dark .ep-portfolio .ep-card > h2:not(.ep-portfolio-capstone-title),
+html.dark .ep-portfolio .ep-portfolio-section-head > h2,
+.dark .ep-portfolio .ep-portfolio-section-head > h2 {
+    border-left-color: #60a5fa;
+}
+
+.ep-portfolio .ep-card > h2:not(.ep-portfolio-capstone-title) {
+    margin-bottom: 14px;
+}
+
+.ep-portfolio-capstone,
+.ep-portfolio-capstone--thesis,
+.ep-portfolio-capstone--internship,
+.ep-portfolio-capstone--building {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.ep-portfolio-capstone-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+}
+
+.ep-portfolio-track-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: var(--ep-font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+html.dark .ep-portfolio-track-badge,
+.dark .ep-portfolio-track-badge {
+    background: rgba(29, 78, 216, 0.18);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+/* CTUT Cobalt Official Score Badge */
+.ep-portfolio-score-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+html.dark .ep-portfolio-score-badge,
+.dark .ep-portfolio-score-badge {
+    background: rgba(29, 78, 216, 0.2);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.38);
+}
+
+.ep-portfolio-score-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1d4ed8;
+}
+
+html.dark .ep-portfolio-score-label,
+.dark .ep-portfolio-score-label {
+    color: #93c5fd;
+}
+
+.ep-portfolio-score-value {
+    font-family: var(--ep-font-headline);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+}
+
+html.dark .ep-portfolio-score-value,
+.dark .ep-portfolio-score-value {
+    color: #f1f5f9;
+}
+
+/* Project / Capstone Title: 18px Plus Jakarta Sans 600, effortless Vietnamese line-height */
+.ep-portfolio-capstone-title,
+.ep-portfolio .ep-card > h2.ep-portfolio-capstone-title {
+    font-family: var(--ep-font-headline);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+    color: var(--ep-text-heading);
+    margin: 0;
+    padding: 14px 16px;
+    background: var(--ep-surface-indigo);
+    border: 1px solid var(--ep-border);
+    border-left: 3px solid #1d4ed8;
+    border-radius: 8px;
+    word-break: break-word;
+}
+
+html.dark .ep-portfolio-capstone-title,
+.dark .ep-portfolio-capstone-title,
+html.dark .ep-portfolio .ep-card > h2.ep-portfolio-capstone-title,
+.dark .ep-portfolio .ep-card > h2.ep-portfolio-capstone-title {
+    color: #f1f5f9;
+    background: var(--ep-surface-indigo);
+    border-color: var(--ep-border);
+    border-left-color: #60a5fa;
+}
+
+/* Clean 2-Column CV Project Metadata Grid */
+.ep-portfolio-capstone-meta,
+.ep-portfolio-capstone-meta > dl:only-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    margin: 0;
+    padding: 14px 16px;
+    background: var(--ep-surface-subtle);
+    border: 1px solid var(--ep-border);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.ep-portfolio-capstone-meta > dl:only-child {
+    grid-column: 1 / -1;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.ep-portfolio-capstone-meta .ep-field {
+    border-bottom: 0;
+    padding: 4px 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ep-portfolio-capstone-meta .ep-field .ep-provenance {
+    display: none;
+}
+
+/* Capstone Deliverables (Milestones, Weekly Progress & Reviewed Submissions) */
+.ep-portfolio-deliverables {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 4px;
+    min-width: 0;
+}
+
+.ep-portfolio-deliverable-col,
+.ep-portfolio-subcard {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ep-portfolio-subheading {
+    font-family: var(--ep-font-headline);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: var(--ep-text-heading);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ep-portfolio-milestone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.ep-portfolio-milestone-card {
+    position: relative;
+    background: var(--ep-surface-subtle);
+    border: 1px solid var(--ep-border);
+    border-left: 3px solid #1d4ed8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-width: 0;
+}
+
+html.dark .ep-portfolio-milestone-card,
+.dark .ep-portfolio-milestone-card {
+    border-left-color: #60a5fa;
+}
+
+.ep-portfolio-milestone-card dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.ep-portfolio-milestone-card .ep-field {
+    border-bottom: none;
+    padding: 0;
+}
+
+.ep-portfolio-week-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0;
+}
+
+.ep-portfolio-week-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: var(--ep-font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+html.dark .ep-portfolio-week-chip,
+.dark .ep-portfolio-week-chip {
+    background: rgba(29, 78, 216, 0.18);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+.ep-portfolio-week-chip--pending {
+    background: var(--ep-surface-subtle);
+    color: var(--ep-text-label);
+    border-color: var(--ep-border-strong);
+}
+
+.ep-portfolio-doc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--ep-surface-subtle);
+    border: 1px solid var(--ep-border);
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color: var(--ep-text-body);
+}
+
+.ep-portfolio-doc-item strong {
+    color: var(--ep-text-heading);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   6. STANDARD CARDS, HIGH-LEGIBILITY FIELDS & PROVENANCE BADGES
+   ========================================================================== */
+
+.ep-card {
+    min-width: 0;
+    border: 1px solid var(--ep-border);
+    border-radius: 12px;
+    background: var(--ep-sheet-bg);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ep-card h2 {
+    font-family: var(--ep-font-headline);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    margin: 0 0 12px;
+    color: var(--ep-text-heading);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ep-card h3 {
+    font-family: var(--ep-font-headline);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    margin: 10px 0 6px;
+    color: var(--ep-text-heading);
+}
+
+.ep-card p {
+    font-family: var(--ep-font-sans);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 5px 0;
+    color: var(--ep-text-body);
+}
+
+.ep-card strong {
+    color: var(--ep-text-heading);
+    font-weight: 600;
+}
+
+.ep-card dl {
+    margin: 0;
+}
+
+.ep-field {
+    border-bottom: 1px solid var(--ep-border-soft);
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ep-field:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Natural Vietnamese Case: 13.5px legible label, zero uppercase cramping */
+.ep-field dt {
+    font-family: var(--ep-font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.45;
+    color: var(--ep-text-label);
+    margin: 0;
+}
+
+/* Crisp 15px Body Value (#1e293b) */
+.ep-field dd {
+    font-family: var(--ep-font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    margin: 1px 0 2px;
+    color: var(--ep-text-body);
+    word-break: break-word;
+}
+
+/* Provenance Pills: 12px Inter 500, 0 letter-spacing, CTUT Cobalt / Sky / Slate */
+.ep-provenance {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    font-family: var(--ep-font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.4;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #f1f4f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+html.dark .ep-provenance,
+.dark .ep-provenance {
+    background: #1d2330;
+    color: #e2e8f0;
+    border-color: #262e3d;
+}
+
+.ep-provenance[data-provenance*="SCHOOL_AUTHORITATIVE"] {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+html.dark .ep-provenance[data-provenance*="SCHOOL_AUTHORITATIVE"],
+.dark .ep-provenance[data-provenance*="SCHOOL_AUTHORITATIVE"] {
+    background: rgba(29, 78, 216, 0.18);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+.ep-provenance[data-provenance*="EVIDENCE_BACKED"] {
+    background: #f0f9ff;
+    color: #0369a1;
+    border-color: #bae6fd;
+}
+
+html.dark .ep-provenance[data-provenance*="EVIDENCE_BACKED"],
+.dark .ep-provenance[data-provenance*="EVIDENCE_BACKED"] {
+    background: rgba(14, 165, 233, 0.2);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.38);
+}
+
+.ep-provenance[data-provenance*="VERIFICATION_ONLY"],
+.ep-provenance[data-provenance*="SELF_DECLARED"],
+.ep-provenance[data-provenance*="STUDENT_PROVIDED"],
+.ep-provenance[data-provenance*="AI_SUGGESTED"] {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+html.dark .ep-provenance[data-provenance*="VERIFICATION_ONLY"],
+.dark .ep-provenance[data-provenance*="VERIFICATION_ONLY"],
+html.dark .ep-provenance[data-provenance*="SELF_DECLARED"],
+.dark .ep-provenance[data-provenance*="SELF_DECLARED"],
+html.dark .ep-provenance[data-provenance*="STUDENT_PROVIDED"],
+.dark .ep-provenance[data-provenance*="STUDENT_PROVIDED"],
+html.dark .ep-provenance[data-provenance*="AI_SUGGESTED"],
+.dark .ep-provenance[data-provenance*="AI_SUGGESTED"] {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* ==========================================================================
+   7. CV SIDEBAR: CREDENTIALS & SEPOLIA BLOCKCHAIN CALLOUT (.ep-portfolio-vault)
+   ========================================================================== */
+
+.ep-portfolio-vault {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ep-portfolio-credential-card {
+    border: 1px solid var(--ep-border);
+    border-radius: 12px;
+    background: var(--ep-surface-subtle);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+[data-lifecycle] {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0;
+    background: #f1f4f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+html.dark [data-lifecycle],
+.dark [data-lifecycle] {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+[data-lifecycle="ACTIVE"],
+[data-lifecycle="ISSUED"],
+[data-lifecycle="GRADUATION_CONFIRMED"] {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+html.dark [data-lifecycle="ACTIVE"],
+.dark [data-lifecycle="ACTIVE"],
+html.dark [data-lifecycle="ISSUED"],
+.dark [data-lifecycle="ISSUED"],
+html.dark [data-lifecycle="GRADUATION_CONFIRMED"],
+.dark [data-lifecycle="GRADUATION_CONFIRMED"] {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.38);
+}
+
+[data-lifecycle="REVOKED"] {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3;
+}
+
+html.dark [data-lifecycle="REVOKED"],
+.dark [data-lifecycle="REVOKED"] {
+    background: rgba(244, 63, 94, 0.16);
+    color: #fda4af;
+    border-color: rgba(251, 113, 133, 0.35);
+}
+
+.ep-portfolio-chain-status,
+[data-credential-chain] {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ep-text-heading);
+    margin: 2px 0;
+    line-height: 1.5;
+}
+
+/* Soft Cobalt-Tinted Callout Box for On-Chain Proof */
+.ep-portfolio-onchain-box {
+    background: #f8f9fb;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--ep-text-body);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+html.dark .ep-portfolio-onchain-box,
+.dark .ep-portfolio-onchain-box {
+    background: #0f1117;
+    border-color: var(--ep-border);
+    color: #e2e8f0;
+}
+
+.ep-portfolio-onchain-box p {
+    color: var(--ep-text-secondary);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.55;
+}
+
+.ep-portfolio-onchain-box strong {
+    color: var(--ep-text-heading);
+    font-weight: 600;
+}
+
+.ep-portfolio-onchain-box a {
+    color: #1d4ed8;
+    font-family: var(--ep-font-mono);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+}
+
+html.dark .ep-portfolio-onchain-box a,
+.dark .ep-portfolio-onchain-box a {
+    color: #60a5fa;
+}
+
+.ep-portfolio-onchain-box a:hover {
+    color: #1e40af;
+}
+
+.ep-portfolio-onchain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 6px 10px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+    min-width: 0;
+}
+
+html.dark .ep-portfolio-onchain-grid,
+.dark .ep-portfolio-onchain-grid {
+    border-top-color: var(--ep-border);
+}
+
+.ep-portfolio-hash {
+    display: inline-block;
+    max-width: 100%;
+    font-family: var(--ep-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+}
+
+html.dark .ep-portfolio-hash,
+.dark .ep-portfolio-hash {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+.ep-portfolio-evidence-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ep-portfolio-evidence-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: var(--ep-surface-subtle);
+    border: 1px solid var(--ep-border);
+    font-size: 13.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ep-text-body);
+}
+
+/* ==========================================================================
+   8. CV TIMELINE (INDIGO DOTS), ADMIN DIAGNOSTICS & CV FOOTER BAR
+   ========================================================================== */
+
+.ep-timeline {
+    list-style: none;
+    padding-left: 0;
+    margin: 10px 0 0;
+    position: relative;
+}
+
+.ep-timeline::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    width: 2px;
+    background: #dbeafe;
+}
+
+html.dark .ep-timeline::before,
+.dark .ep-timeline::before {
+    background: #1e3a8a;
+}
+
+.ep-timeline li {
+    position: relative;
+    padding: 0 0 14px 26px;
+    min-width: 0;
+}
+
+.ep-timeline li:last-child {
+    padding-bottom: 0;
+}
+
+.ep-timeline li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1d4ed8;
+    border: 2px solid var(--ep-sheet-bg);
+    box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+html.dark .ep-timeline li::before,
+.dark .ep-timeline li::before {
+    background: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+
+.ep-timeline li strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ep-text-heading);
+    display: block;
+    line-height: 1.45;
+}
+
+.ep-timeline li p {
+    font-size: 13.5px;
+    color: var(--ep-text-label);
+    margin: 2px 0 0;
+    line-height: 1.5;
+}
+
+.ep-timeline time {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #1d4ed8;
+}
+
+html.dark .ep-timeline time,
+.dark .ep-timeline time {
+    color: #60a5fa;
+}
+
+/* Admin Diagnostic Callout */
+.ep-portfolio-body-grid .ep-admin-diag,
+.ep-admin-diag {
+    border: 1px dashed var(--ep-border-strong);
+    border-radius: 12px;
+    background: var(--ep-surface-subtle);
+    padding: 14px 16px;
+}
+
+.ep-page.ep-portfolio > .ep-admin-diag {
+    margin: 0 32px 24px;
+}
+
+/* Flush CV Sheet Footer Bar (Screen Only) */
+.ep-actions,
+.ep-portfolio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 16px 32px;
+    border-top: 1px solid var(--ep-border);
+    background: #f8f9fb;
+}
+
+html.dark .ep-actions,
+.dark .ep-actions,
+html.dark .ep-portfolio-actions,
+.dark .ep-portfolio-actions {
+    background: #1d2330;
+    border-top-color: var(--ep-border);
+}
+
+.ep-actions a,
+.ep-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: var(--ep-sheet-bg);
+    color: var(--ep-text-secondary);
+    font-family: var(--ep-font-sans);
+    font-weight: 600;
+    font-size: 13.5px;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ep-actions a .material-symbols-outlined,
+.ep-button .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--ep-primary);
+}
+
+.ep-actions a:first-child {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+}
+
+.ep-actions a:first-child .material-symbols-outlined {
+    color: #ffffff;
+}
+
+.ep-actions a:hover,
+.ep-button:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+html.dark .ep-actions a:hover,
+.dark .ep-actions a:hover,
+html.dark .ep-button:hover,
+.dark .ep-button:hover {
+    background: #262e3d;
+    border-color: #60a5fa;
+    color: #f1f5f9;
+}
+
+.ep-actions a:first-child:hover,
+html.dark .ep-actions a:first-child:hover,
+.dark .ep-actions a:first-child:hover {
+    background: #1e40af;
+    border-color: #1e40af;
+    color: #ffffff;
+}
+
+.ep-actions a:focus-visible,
+.ep-button:focus-visible,
+.ep-portfolio-btn:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+/* Public Proof Verifier Textarea */
+.ep-proof-input {
+    width: 100%;
+    min-height: 10rem;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--ep-border);
+    border-radius: 8px;
+    font-family: var(--ep-font-mono);
+    font-size: 13px;
+    background: var(--ep-sheet-bg);
+    color: var(--ep-text-body);
+}
+
+.ep-proof-input:focus {
+    outline: 2px solid #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE BREAKPOINTS (1024px TABLET & 375px ZERO-OVERFLOW MOBILE)
+   ========================================================================== */
+
+@media (max-width: 1023.98px) {
+    .ep-portfolio-body-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .ep-portfolio-side-col {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 1px solid var(--ep-border);
+        padding-top: 24px;
+    }
+
+    .ep-portfolio-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (pointer: coarse), (max-width: 767.98px) {
+    .ep-portfolio-btn,
+    .ep-actions a,
+    .ep-button {
+        height: auto;
+        min-height: 44px;
+        padding: 9px 14px;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 767px) {
+    .ep-page {
+        width: calc(100% - 16px);
+        margin: 12px auto 32px;
+        padding: 16px;
+    }
+
+    .ep-page.ep-portfolio {
+        padding: 0;
+        border-radius: 14px;
+    }
+
+    .ep-internal-nav {
+        width: calc(100% - 16px);
+        padding: 10px 14px;
+    }
+
+    .ep-portfolio-context-banner {
+        padding: 10px 16px;
+    }
+
+    .ep-portfolio-hero {
+        padding: 20px 16px 18px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ep-portfolio-hero-main,
+    .ep-portfolio-hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .ep-portfolio-hero h1,
+    .ep-portfolio-name {
+        font-size: 24px;
+    }
+
+    .ep-portfolio-identity {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .ep-portfolio-hero-toolbar {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ep-portfolio-hero-toolbar .ep-portfolio-btn {
+        width: 100%;
+    }
+
+    .ep-portfolio-metrics {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .ep-portfolio-metric-card + .ep-portfolio-metric-card {
+        border-top: 1px solid var(--ep-border);
+        padding-top: 12px;
+    }
+
+    .ep-portfolio-body-grid {
+        padding: 20px 16px;
+        gap: 22px;
+    }
+
+    .ep-portfolio-bento-grid,
+    .ep-grid,
+    .ep-portfolio-capstone-meta,
+    .ep-portfolio-capstone-meta > dl:only-child,
+    .ep-portfolio-milestone-card dl,
+    .ep-portfolio-onchain-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ep-page.ep-portfolio > .ep-admin-diag {
+        margin: 0 16px 18px;
+    }
+
+    .ep-actions,
+    .ep-portfolio-actions {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .ep-actions a,
+    .ep-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   10. PRINT CV DOSSIER MODE (.ep-portfolio--print & @media print)
+   ========================================================================== */
+
+.ep-portfolio--print {
+    margin: 20px auto 36px;
+}
+
+/* Hide raw Material Symbols text ligatures on e-profile-print.php where Google icon font is absent */
+.ep-portfolio--print .material-symbols-outlined {
+    display: none !important;
+}
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    html,
+    html.dark,
+    body,
+    html.dark body,
+    html:not(.dark) body,
+    .ep-shell-canvas {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        color-scheme: light !important;
+        transition: none !important;
+    }
+
+    nav,
+    footer,
+    .apple-floating-nav,
+    .ep-internal-nav,
+    .ep-actions,
+    .ep-portfolio-actions,
+    .ep-portfolio-hero-toolbar,
+    #themeToggle,
+    .student-mobile-nav,
+    .material-symbols-outlined {
+        display: none !important;
+    }
+
+    .ep-page,
+    .ep-page.ep-portfolio,
+    .ep-portfolio--print {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+    }
+
+    .ep-portfolio-hero {
+        background: #f8faff !important;
+        padding: 18px 22px !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+    }
+
+    .ep-portfolio-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        padding: 12px 22px !important;
+        background: #f8fafc !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+    }
+
+    .ep-portfolio-body-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr) !important;
+        padding: 18px 22px !important;
+        gap: 22px !important;
+    }
+
+    .ep-portfolio-side-col {
+        border-left: 1px solid #cbd5e1 !important;
+        padding-left: 18px !important;
+        border-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    .ep-portfolio-credential-card,
+    .ep-portfolio-milestone-card,
+    .ep-portfolio-onchain-box,
+    .ep-portfolio-capstone-meta {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    .ep-view-tabs,
+    .ep-credit-progress,
+    .ep-score-breakdown,
+    .ep-lineage-summary {
+        display: none !important;
+    }
+
+    .ep-trust-seal-card {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+    }
+
+    .ep-trust-seal-eyebrow,
+    .ep-trust-seal-desc,
+    .ep-trust-seal-scope {
+        color: #334155 !important;
+    }
+
+    .ep-trust-seal-title {
+        color: #0f172a !important;
+    }
+
+    .ep-lineage-rail,
+    .ep-lineage-track::before {
+        display: none !important;
+    }
+
+    .ep-lineage-item {
+        padding-left: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   11. E-PROFILE V4 EXTENSIONS: TRUST SEAL, 0MS VIEW TABS, LINEAGE & SCORE BAR
+   ========================================================================== */
+
+/* Institutional Dark Trust Seal Card (#0f172a) */
+.ep-trust-seal-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+    min-width: 0;
+}
+
+.ep-trust-seal-card--verified {
+    background: #0f172a;
+    border-color: rgba(52, 211, 153, 0.45);
+}
+
+.ep-trust-seal-card--critical {
+    background: #1c1017;
+    border-color: rgba(251, 113, 133, 0.55);
+}
+
+.ep-trust-seal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ep-trust-seal-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #94a3b8;
+}
+
+.ep-trust-seal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ep-trust-seal-card--verified .ep-trust-seal-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: #a7f3d0;
+    border-color: rgba(52, 211, 153, 0.45);
+}
+
+.ep-trust-seal-card--critical .ep-trust-seal-badge {
+    background: rgba(244, 63, 94, 0.24);
+    color: #fecdd3;
+    border-color: rgba(251, 113, 133, 0.5);
+}
+
+.ep-trust-seal-badge .material-symbols-outlined {
+    font-size: 15px;
+}
+
+.ep-trust-seal-title {
+    font-family: var(--ep-font-headline);
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #ffffff;
+    margin: 0;
+}
+
+.ep-trust-seal-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.ep-trust-seal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ep-trust-seal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ep-trust-seal-chip .material-symbols-outlined {
+    font-size: 14px;
+    color: #93c5fd;
+}
+
+.ep-trust-seal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+}
+
+.ep-trust-seal-scope {
+    color: #94a3b8;
+}
+
+.ep-trust-seal-jump {
+    color: #93c5fd;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ep-trust-seal-jump:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Credit Progress Bar inside Metrics Ribbon */
+.ep-credit-progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin: 4px 0 2px;
+}
+
+html.dark .ep-credit-progress,
+.dark .ep-credit-progress {
+    background: #243247;
+}
+
+.ep-credit-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background: #1d4ed8;
+}
+
+/* 0ms Zero-Reload View Switcher Tabs */
+.ep-view-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+    background: var(--ep-sheet-bg);
+    border-bottom: 1px solid var(--ep-border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.ep-view-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--ep-border);
+    background: var(--ep-surface-subtle);
+    color: var(--ep-text-secondary);
+    font-family: var(--ep-font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ep-view-tab-btn .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.ep-view-tab-btn:hover {
+    background: var(--ep-primary-tint);
+    border-color: var(--ep-primary-border);
+    color: var(--ep-primary);
+}
+
+.ep-view-tab-btn.is-active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+html.dark .ep-view-tab-btn.is-active,
+.dark .ep-view-tab-btn.is-active {
+    background: #1d4ed8;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.ep-view-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: rgba(29, 78, 216, 0.12);
+    color: #1d4ed8;
+}
+
+html.dark .ep-view-tab-count,
+.dark .ep-view-tab-count {
+    background: rgba(96, 165, 250, 0.22);
+    color: #dbeafe;
+}
+
+.ep-view-tab-btn.is-active .ep-view-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+/* Tab View Filtering Rules (Zero-Reload 0ms) */
+.ep-portfolio[data-ep-view="all"] .ep-courses-empty {
+    display: none;
+}
+
+.ep-portfolio[data-ep-view="capstone"] [data-ep-section="courses"],
+.ep-portfolio[data-ep-view="capstone"] [data-ep-section="journey"] {
+    display: none;
+}
+
+.ep-portfolio[data-ep-view="courses"] [data-ep-section="capstone"],
+.ep-portfolio[data-ep-view="courses"] [data-ep-section="journey"],
+.ep-portfolio[data-ep-view="courses"] .ep-portfolio-side-col {
+    display: none;
+}
+
+.ep-portfolio[data-ep-view="courses"] .ep-portfolio-body-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ep-portfolio[data-ep-view="journey"] [data-ep-section="capstone"],
+.ep-portfolio[data-ep-view="journey"] [data-ep-section="courses"] {
+    display: none;
+}
+
+/* Building Roadmap Steps (Anti-Fake-Zero Progress Roadmap) */
+.ep-building-roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ep-building-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ep-building-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--ep-surface-subtle);
+    border: 1px solid var(--ep-border);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ep-text-label);
+}
+
+.ep-building-step.is-done {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.ep-building-step.is-current {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+html.dark .ep-building-step.is-done,
+.dark .ep-building-step.is-done {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #6ee7b7;
+}
+
+html.dark .ep-building-step.is-current,
+.dark .ep-building-step.is-current {
+    background: rgba(29, 78, 216, 0.2);
+    border-color: rgba(96, 165, 250, 0.4);
+    color: #93c5fd;
+}
+
+.ep-building-step-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    background: #cbd5e1;
+    color: #0f172a;
+    flex-shrink: 0;
+}
+
+.ep-building-step.is-done .ep-building-step-dot {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.ep-building-step.is-current .ep-building-step-dot {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.ep-empty-note {
+    color: var(--ep-text-label);
+    font-size: 13.5px;
+}
+
+/* Lineage Summary Strip + Connected Vertical Track */
+.ep-lineage-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--ep-surface-indigo);
+    border: 1px solid var(--ep-primary-border);
+}
+
+.ep-lineage-summary-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--ep-sheet-bg);
+    border: 1px solid var(--ep-border);
+    font-size: 12.5px;
+    color: var(--ep-text-heading);
+    font-variant-numeric: tabular-nums;
+}
+
+.ep-lineage-summary-node strong {
+    color: var(--ep-primary);
+    font-weight: 600;
+}
+
+.ep-lineage-summary-node--target {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+.ep-lineage-summary-node--target strong,
+.ep-lineage-summary-node--target span {
+    color: #ffffff;
+}
+
+.ep-lineage-summary-edge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--ep-primary);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.ep-lineage-summary-edge em {
+    font-style: normal;
+}
+
+.ep-lineage-summary-edge .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.ep-lineage-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ep-lineage-track::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 18px;
+    bottom: 18px;
+    width: 2px;
+    background: #bfdbfe;
+}
+
+html.dark .ep-lineage-track::before,
+.dark .ep-lineage-track::before {
+    background: #1e3a8a;
+}
+
+.ep-lineage-item {
+    position: relative;
+    padding-left: 32px;
+    min-width: 0;
+}
+
+.ep-lineage-rail {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ep-lineage-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: #1d4ed8;
+    border: 2px solid var(--ep-sheet-bg);
+    box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+.ep-lineage-item--inherited .ep-lineage-dot {
+    background: #15803d;
+    box-shadow: 0 0 0 2px #86efac;
+}
+
+.ep-lineage-card {
+    padding: 16px 18px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-radius: 12px !important;
+}
+
+.ep-lineage-bridge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    font-size: 12.5px;
+    font-weight: 500;
+    width: fit-content;
+    max-width: 100%;
+}
+
+html.dark .ep-lineage-bridge,
+.dark .ep-lineage-bridge {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+.ep-lineage-bridge .material-symbols-outlined {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+/* Visual Team Base + Individual Adjustment Score Breakdown */
+.ep-score-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--ep-sheet-bg);
+    border: 1px solid var(--ep-border);
+}
+
+.ep-score-formula {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ep-score-term {
+    color: var(--ep-text-secondary);
+}
+
+.ep-score-op {
+    color: var(--ep-text-muted);
+    font-weight: 600;
+}
+
+.ep-score-delta {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ep-score-delta.is-positive {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.ep-score-delta.is-neutral {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.ep-score-delta.is-negative {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+html.dark .ep-score-delta.is-positive,
+.dark .ep-score-delta.is-positive {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.4);
+}
+
+html.dark .ep-score-delta.is-neutral,
+.dark .ep-score-delta.is-neutral {
+    background: rgba(29, 78, 216, 0.2);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.4);
+}
+
+html.dark .ep-score-delta.is-negative,
+.dark .ep-score-delta.is-negative {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+    border-color: rgba(251, 191, 36, 0.4);
+}
+
+.ep-score-final {
+    color: var(--ep-primary);
+    font-weight: 600;
+}
+
+.ep-score-bar-track {
+    position: relative;
+    height: 8px;
+    border-radius: 9999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+html.dark .ep-score-bar-track,
+.dark .ep-score-bar-track {
+    background: #243247;
+}
+
+.ep-score-bar-base {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: #1d4ed8;
+    border-radius: 9999px 0 0 9999px;
+}
+
+.ep-score-bar-bonus {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: #10b981;
+    border-radius: 0 9999px 9999px 0;
+}
+
+.ep-score-bar-final-warn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: #f59e0b;
+    border-radius: 9999px;
+}
+
+/* Technical Whole-Profile Merkle Disclosure Box */
+.ep-vault-scope-box {
+    border: 1px dashed var(--ep-border-strong);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--ep-surface-subtle);
+    min-width: 0;
+}
+
+.ep-vault-scope-box summary {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ep-text-secondary);
+    cursor: pointer;
+    list-style: none;
+}
+
+.ep-vault-scope-box summary:focus-visible {
+    outline: 2px solid var(--ep-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.ep-vault-scope-box dl {
+    margin-top: 8px;
+}
+
+.ep-vault-scope-note {
+    font-size: 12.5px !important;
+    color: var(--ep-text-muted) !important;
+    margin-top: 8px !important;
+}
+
+.ep-vault-scope-box--verified {
+    border-style: solid;
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+    padding: 12px 14px;
+}
+
+html.dark .ep-vault-scope-box--verified,
+.dark .ep-vault-scope-box--verified {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+.ep-vault-scope-box--verified summary {
+    color: #047857;
+}
+
+html.dark .ep-vault-scope-box--verified summary,
+.dark .ep-vault-scope-box--verified summary {
+    color: #6ee7b7;
+}
+
+.ep-vault-scope-box--tampered {
+    border-style: solid;
+    border-color: #fecdd3;
+    background: #fff1f2;
+    padding: 12px 14px;
+}
+
+html.dark .ep-vault-scope-box--tampered,
+.dark .ep-vault-scope-box--tampered {
+    background: rgba(244, 63, 94, 0.14);
+    border-color: rgba(251, 113, 133, 0.4);
+}
+
+.ep-vault-scope-box--tampered summary {
+    color: #be123c;
+}
+
+html.dark .ep-vault-scope-box--tampered summary,
+.dark .ep-vault-scope-box--tampered summary {
+    color: #fda4af;
+}
+
+.ep-profile-merkle-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.ep-profile-merkle-proof {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--ep-sheet-bg);
+    border: 1px solid #a7f3d0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+html.dark .ep-profile-merkle-proof,
+.dark .ep-profile-merkle-proof {
+    background: #0f1117;
+    border-color: rgba(52, 211, 153, 0.3);
+}
+
+.ep-profile-merkle-proof p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ep-text-secondary);
+}
+
+.ep-profile-merkle-proof a {
+    color: #1d4ed8;
+    font-family: var(--ep-font-mono);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+}
+
+html.dark .ep-profile-merkle-proof a,
+.dark .ep-profile-merkle-proof a {
+    color: #60a5fa;
+}
+
+@media print {
+    .ep-vault-scope-box--verified,
+    .ep-vault-scope-box--tampered,
+    .ep-profile-merkle-proof {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    .ep-vault-scope-box--verified summary,
+    .ep-vault-scope-box--tampered summary {
+        color: #0f172a !important;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .ep-portfolio-hero-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ep-building-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .ep-view-tabs {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px 14px;
+    }
+
+    .ep-view-tab-btn {
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+
+    .ep-building-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ep-lineage-track::before,
+    .ep-lineage-rail {
+        display: none;
+    }
+
+    .ep-lineage-item {
+        padding-left: 0;
+    }
+}

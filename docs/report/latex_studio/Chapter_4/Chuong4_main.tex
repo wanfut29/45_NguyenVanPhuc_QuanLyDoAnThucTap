@@ -1,0 +1,80 @@
+\chapter{Kết luận và đề xuất}\label{chap4_intro}
+
+Đề tài Đồ án~3 \emph{\enquote{Ứng dụng Trí tuệ Nhân tạo và công nghệ Blockchain trong quản lý, xác thực đồ án và thực tập đại học}} đã hoàn thành việc phân tích, thiết kế, xây dựng và kiểm chứng kỹ thuật hệ thống Smart-Thesis.
+Hệ thống phục vụ đồng thời ba luồng nghiệp vụ liên thông -- đồ án học phần tín chỉ đa học kỳ (Đồ án~1, 2, 3, Chuyên ngành), thực tập doanh nghiệp và khóa luận/đồ án tốt nghiệp -- theo định hướng quản lý đa khoa, đa học kỳ và đa đợt học vụ.
+
+\section{Kết luận}\label{sec:chap4_conclusion}
+
+Đối chiếu mục tiêu đề ra ở Lời mở đầu với thiết kế tại Chương~\ref{chap2_intro} và kết quả vận hành, kiểm chứng tại Chương~\ref{chap3_intro}, đề tài đạt được ba nhóm kết quả chính trong phạm vi đã xây dựng.
+
+\textbf{Thứ nhất,} hệ thống số hóa khép kín ba luồng nghiệp vụ học vụ liên thông gồm đồ án học phần tín chỉ đa học kỳ, thực tập doanh nghiệp B2B và khóa luận tốt nghiệp.
+Kiến trúc phần mềm được tổ chức theo mô hình \emph{Modular Monolith} gồm 14 phân hệ trên lược đồ cơ sở dữ liệu mở rộng 62 bảng, 619 cột và 121 khóa ngoại.
+Mọi thao tác học vụ đều được kiểm soát phân quyền RBAC kết hợp giao dịch \emph{ACID} và khóa hàng \texttt{FOR UPDATE}.
+Cụ thể, hệ thống bao quát từ mở đợt theo \texttt{round\_\allowbreak{}id}, đăng ký đề tài, công bố vị trí B2B và cấp giấy giới thiệu QR đến theo dõi tiến độ, nộp sản phẩm cuối kỳ (tự động khóa nộp lại sau hoàn tất) và chốt bảng điểm.
+Hệ thống tách bạch rạch ròi ba tầng dữ liệu gồm dữ liệu học vụ chính thức (\texttt{SCHOOL\_\allowbreak{}AUTHORITATIVE}), hồ sơ cá nhân sinh viên tự khai báo (\texttt{SELF\_\allowbreak{}DECLARED}) và \emph{Hồ sơ học thuật điện tử} chỉ đọc (\emph{E-Profile}).
+
+Về chính sách đánh giá, phân hệ tốt nghiệp áp dụng công thức \texttt{CT1}/\texttt{CT2} theo Quyết định \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN}, song hành chính sách chấm đồ án học phần tín chỉ (\texttt{SUPERVISOR\_\allowbreak{}ONLY} và \texttt{DUAL\_\allowbreak{}EXAMINER} với điều chỉnh cá nhân trong biên $[-3{,}00;\; +3{,}00]$ cho nhóm 1--4 sinh viên).
+Hệ thống hỗ trợ bàn giao phiếu thực tập 13 tiêu chí \texttt{BM~2.6.a/b} có chữ ký số \texttt{Ed25519} kèm dấu thời gian \texttt{RFC~3161~TSA}, tách giảng viên hướng dẫn khỏi hội đồng bảo vệ và kiểm tra tương đồng \emph{Winnowing} có phân tách nhóm cùng tuyến kế thừa đa học kỳ.
+Quá trình chuyển đổi tập hồ sơ lịch sử đã khử định danh ghi nhận nhất quán 363 đăng ký của 301 mã sinh viên trên 13 đợt học vụ.
+Trong số đó, 245 hồ sơ hoàn tất (214 đồ án và 31 thực tập) được bảo toàn nguyên vẹn kết quả gốc, còn 118 hồ sơ chưa đủ điều kiện chốt tiếp tục ở trạng thái chờ hoặc cách ly xác minh.
+
+\textbf{Thứ hai,} thành phần trí tuệ nhân tạo hỗ trợ tìm kiếm, gợi ý và điều hành cấp khoa được tích hợp đúng ranh giới tham khảo phi thẩm quyền.
+Chức năng gợi ý ứng viên thực tập \emph{AI Talent Hunter} chỉ truy vấn nhóm sinh viên chủ động bật tùy chọn chia sẻ hồ sơ (\emph{B2B opt-in}), mã hóa kỹ năng bằng mô hình đa ngôn ngữ \texttt{intfloat/\allowbreak{}multilingual-\allowbreak{}e5-\allowbreak{}small} (384 chiều) qua dịch vụ nhúng ngữ nghĩa cục bộ và lưu vector JSON trong MySQL.
+Khi lọc ứng viên, hệ thống tính độ tương đồng cosine kết hợp trọng số tin cậy doanh nghiệp (\texttt{trustWeight}) và tự hạ cấp sang so khớp từ khóa bất đối xứng (\texttt{BM25\_\allowbreak{}LEXICAL\_\allowbreak{}FALLBACK}) khi thiếu vector.
+Đối với bài toán tìm kiếm đề tài học thuật của sinh viên, \emph{Vector Database} Qdrant phối hợp cùng cơ chế tự hạ cấp minh bạch về thuật toán \emph{Lexical Search} \texttt{Okapi BM25} nội bộ khi API đám mây hoặc dịch vụ vector gián đoạn, bảo đảm quy trình đăng ký không bị tắc nghẽn.
+Ở khâu hỗ trợ thẩm định đề tài, nội dung được khử thông tin định danh (PII) trước khi gọi Google Gemini API và đi qua bộ lọc tất định \texttt{cleanOutputText}, luôn hiển thị tách biệt bên cạnh nút phê duyệt của con người.
+Song song, phân hệ Hỗ trợ ra quyết định cấp khoa (\texttt{M12~DDSS}) vận hành trên ảnh chụp chỉ đọc nhất quán (\texttt{ADVISORY\_\allowbreak{}ONLY}), hỗ trợ trưởng khoa theo dõi phễu 6 chặng, cân đối tải hướng dẫn, giám sát rủi ro lớp học phần tín chỉ và thử nghiệm xếp hội đồng không xung đột.
+
+\textbf{Thứ ba,} cơ chế phát hành và xác minh chứng nhận học thuật hậu kiểm bảo đảm tính minh bạch mà không làm lộ thông tin cá nhân.
+Sau khi hồ sơ tốt nghiệp hoặc thực tập hoàn tất, dữ liệu chứng nhận được khử định danh, ẩn danh hóa một chiều bằng \texttt{HMAC-SHA-256} và chuẩn hóa cấu trúc JSON theo \texttt{RFC~8785} trước khi ký số tổ chức bằng thuật toán \texttt{Ed25519} (tương thích mô hình \texttt{W3C Verifiable Credentials v2.0} / \texttt{eddsa-jcs-2022}).
+Các chứng nhận hợp lệ được gom lô thành \emph{Merkle Tree} để ghi duy nhất \emph{Merkle Root} 32~byte lên \emph{Smart Contract} \texttt{AcademicAnchor.sol} trên mạng thử nghiệm Ethereum Sepolia.
+Toàn bộ 245 chứng nhận hoàn tất từ tập dữ liệu lịch sử đã đóng thành 51 lô (\texttt{\#201}--\texttt{\#251}) xác nhận ghi neo thành công trên hợp đồng \texttt{0xEBb9A6CED24f1C14B07D\allowbreak{}39c6C0e6402677D188Da}.
+
+Hệ thống phân tách rạch ròi ba cổng tra cứu công khai không chứa PII theo từng loại văn bản và chứng thư:
+(i) cổng xác thực chứng nhận học thuật kiểm chứng tách biệt hiệu lực do nhà trường công bố (\texttt{ACTIVE} hoặc \texttt{REVOKED}), chữ ký số \texttt{Ed25519} và nhánh \emph{Merkle} qua \texttt{WebCrypto} trực tiếp tại trình duyệt cho gói \texttt{Portable Proof V1};
+(ii) cổng xác thực ảnh chụp toàn vẹn \emph{E-Profile} kiểm tra nhánh \emph{MerkleProof} 4 lá có muối ngẫu nhiên kèm chữ ký \texttt{Ed25519} đối chiếu Ethereum Sepolia, đồng thời nêu rõ không thay thế chứng thư \texttt{Portable Proof V1}; và
+(iii) cổng tra cứu giấy giới thiệu thực tập kiểm tra trạng thái phát hành qua mã công khai 64 ký tự hex tách biệt hoàn toàn với mã tiếp nhận QR 32 ký tự hex (\texttt{Blockchain: NOT\_\allowbreak{}APPLICABLE}).
+Song hành, kết quả đồ án học phần tín chỉ được bảo chứng tính toàn vẹn theo thời điểm bằng \texttt{RFC~3161~TSA} miễn phí \texttt{gas} trên \emph{E-Profile} đa học kỳ mà không tạo giao dịch Sepolia.
+Ngoài ra, phân hệ văn bản học vụ ký số đạt trọn vẹn 154 văn bản hội đồng và đợt học vụ đã ký khóa \texttt{Ed25519}.
+
+Các kết quả thực nghiệm và kiểm thử tự động tổng hợp tại Phụ lục~\ref{app:a6_empirical} xác nhận tính đúng đắn kỹ thuật của phần mềm trong phạm vi đối chứng.
+Các bằng chứng chính bao gồm 55/55 bộ kiểm thử hồi quy tự động đạt 100\%, kiểm định toàn vẹn kho tệp băm \texttt{SHA-256} và kiểm chứng 51 lô neo trên Ethereum Sepolia.
+Báo cáo giới hạn kết luận trong phạm vi sản phẩm và các tình huống vận hành đã kiểm chứng, chưa suy diễn thành hiệu quả tuyển dụng hay chất lượng học tập ngoài thực tế khi chưa có số liệu khảo sát sử dụng thực địa.
+
+\section{Kiến nghị}\label{sec:chap4_recommendations}
+
+Từ ba hạn chế thực tế đã phân tích tại Mục~\ref{subsec:chap3_cons} và nhu cầu triển khai diện rộng ở quy mô khoa, trường, đề tài đề xuất ba nhóm kiến nghị thực thi tương ứng như tổng hợp tại Bảng~\ref{tab:ch4-recommendations}.
+
+\subsection{Về vận hành quy trình học vụ tại các đơn vị đào tạo}
+
+Giáo vụ và các đơn vị đào tạo cần tổ chức rà soát đối chiếu sổ gốc đối với 118 hồ sơ lịch sử còn thiếu điểm hoặc sai lệch bản lưu trữ trước khi cho phép phát hành chứng nhận hàng loạt.
+Trước khi nhân rộng đa khoa theo \texttt{round\_id}, Khoa Công nghệ Thông tin nên tổ chức thí điểm vận hành xuyên suốt một học kỳ chính thức nhằm chuẩn hóa đầu mối quét mã QR tiếp nhận sinh viên và ký xác nhận phiếu đánh giá \texttt{BM~2.6.a/b} với doanh nghiệp đối tác.
+Song song, đơn vị quản trị đào tạo cần thiết lập kết nối đồng bộ danh sách sinh viên ghi danh các lớp đồ án học phần tín chỉ trực tiếp từ hệ thống quản lý đào tạo của trường.
+
+\subsection{Về đánh giá thực địa và chuẩn hóa dữ liệu gợi ý AI}
+
+Để kiểm chứng khách quan chất lượng xếp hạng ngữ nghĩa tiếng Việt của \texttt{multilingual-\allowbreak{}e5-\allowbreak{}small} và \texttt{Okapi BM25}, nhóm phát triển và khoa cần triển khai chiến dịch gán nhãn đồng thuận từ giảng viên và doanh nghiệp.
+Hoạt động này giúp khắc phục tình trạng hiện chưa có bộ nhãn đồng thuận từ chuyên gia để đo các chỉ số xếp hạng thực địa như \texttt{nDCG@5} và \texttt{MRR}.
+Bên cạnh danh sách kỹ năng sinh viên tự khai báo (\texttt{SELF\_\allowbreak{}DECLARED}), hệ thống nên bổ sung trọng số tham khảo từ kết quả học phần hoặc minh chứng sản phẩm đã được duyệt trong quá trình học tập, đồng thời duy trì dịch vụ \emph{local embedding} \texttt{E5} thường trực để giảm phụ thuộc hạn mức API ngoài.
+
+\subsection{Về quản trị khóa mật mã và vận hành chứng nhận Blockchain}
+
+Khi chuyển từ giai đoạn thử nghiệm trên Ethereum Sepolia sang vận hành chính thức cấp trường, cần đưa khóa ký \texttt{Ed25519} tổ chức từ mức ứng dụng phần mềm vào thiết bị hoặc dịch vụ quản lý khóa chuyên dụng (\emph{HSM/KMS}) kèm quy trình xoay vòng khóa định kỳ.
+Song song, đơn vị quản trị hạ tầng nên chuyển cấu hình bộ điều hợp \texttt{MultiNetwork\allowbreak{}EvmAdapter} sang mạng đích ổn định hoặc giải pháp Layer-2 có chi phí hợp lý theo lịch đóng lô định kỳ.
+Quá trình vận hành cần phối hợp chặt chẽ cơ chế thu hồi (\texttt{REVOKED}), cấp thay thế (\texttt{SUPERSEDED}) và đối soát danh sách trạng thái (\texttt{Bitstring\allowbreak{}Status\allowbreak{}List}) với sổ quyết định học vụ.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}@{}}
+\caption[Tổng hợp kiến nghị triển khai hệ thống Smart-Thesis]{Tổng hợp kiến nghị triển khai gắn với giới hạn thực tế của hệ thống Smart-Thesis}\label{tab:ch4-recommendations}\\
+\toprule
+\textbf{Nhóm kiến nghị} & \textbf{Xuất phát từ giới hạn} & \textbf{Nội dung đề xuất cụ thể} & \textbf{Đơn vị phối hợp} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Nhóm kiến nghị} & \textbf{Xuất phát từ giới hạn} & \textbf{Nội dung đề xuất cụ thể} & \textbf{Đơn vị phối hợp} \\
+\midrule\endhead
+Vận hành học vụ & Còn 118 hồ sơ thiếu điểm/lệch bản lưu trữ; cần quy trình liên thông trường -- DN và đồng bộ ghi danh tín chỉ. & Đối chiếu sổ gốc 118 hồ sơ tồn đọng; chuẩn hóa quét QR tiếp nhận và ký \texttt{BM~2.6.a/b}; đồng bộ API ghi danh lớp học phần tín chỉ từ cổng đào tạo và thí điểm 1 học kỳ trước khi mở rộng toàn trường. & Giáo vụ, Khoa CNTT, Doanh nghiệp B2B \\
+Đánh giá thực địa \& AI & Chưa có bộ nhãn đồng thuận từ chuyên gia; đầu vào dựa kỹ năng tự khai (\texttt{SELF\_\allowbreak{}DECLARED}). & Tổ chức thu thập nhãn đồng thuận từ giảng viên và doanh nghiệp để đo \texttt{nDCG@5}, \texttt{MRR}; bổ sung minh chứng học phần đã duyệt; duy trì dịch vụ \texttt{E5} cục bộ thường trực. & Nhóm AI, Giảng viên, Doanh nghiệp \\
+Mật mã \& Blockchain & Khóa \texttt{Ed25519} ở mức ứng dụng; mới ghi neo thử nghiệm trên Ethereum Sepolia. & Bảo vệ khóa bằng \emph{HSM/KMS} và xoay vòng định kỳ; cấu hình \texttt{Multi\allowbreak{}Network\allowbreak{}Evm\allowbreak{}Adapter} sang mạng ổn định; kiểm soát \texttt{REVOKED}, \texttt{Bitstring\allowbreak{}Status\allowbreak{}List}. & Hạ tầng CNTT, Phòng Đào tạo, Trường ĐH \\
+\bottomrule
+\end{longtable}
+
+Bảng~\ref{tab:ch4-recommendations} gắn trực tiếp từng kiến nghị vận hành, đánh giá AI và bảo mật Blockchain với đúng hạn chế còn tồn tại và đầu mối phối hợp tương ứng. Việc triển khai tuần tự theo lộ trình từ rà soát hồ sơ lịch sử, thí điểm một học kỳ cấp khoa đến gán nhãn thực địa và chuẩn hóa hạ tầng khóa mật mã sẽ tạo cơ sở tin cậy để đưa Smart-Thesis vào sử dụng chính thức lâu dài.

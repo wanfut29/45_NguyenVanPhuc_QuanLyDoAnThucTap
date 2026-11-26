@@ -1,0 +1,106 @@
+@startuml
+title Sơ đồ Tuần tự: Phát hành Chứng nhận, Dấu thời gian TSA, Cây Merkle & Neo Sepolia (SEQ-07: G16)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Trưởng khoa /\nQuản trị viên" as Admin
+control "CompleteProjectEvaluation /\nPostFinalizationTrustAdapter" as CoreHook
+control "TrustBridge &\nFinalizeTrustIssuanceService" as TrustSvc
+entity "SqlFinalizedAcademicFactReader\n(Read-Only Core)" as FactReader
+control "IssueCredential\n(RFC 8785 + Ed25519)" as IssueUC
+control "TimestampCredential &\nOpenSslRfc3161Provider" as TsaUC
+entity "SqlTsaRecordRepository\n(tsa_records)" as TsaRepo
+collections "FreeTSA Server\n(RFC 3161)" as FreeTSA
+control "CLI: anchor_finalized.php\n& AnchorFinalizedFacts" as CLIWorker
+control "MerkleBatchService &\nFileAnchorEvidenceRepo" as MerkleSvc
+control "SepoliaBlockchainAdapter\n& NodeSepoliaClient" as ChainAdapter
+collections "AcademicAnchor.sol\n(Ethereum Sepolia)" as Sepolia
+
+== Pha A: Phát hành Chứng nhận Ký số & Dấu thời gian RFC 3161 (Post-Fact) ==
+Admin -> CoreHook : CompleteProjectEvaluation::execute(registrationId)
+activate CoreHook
+CoreHook -> CoreHook : Commit Core DB (registrations.status = 'completed')
+CoreHook -> TrustSvc : TrustBridge::finalizeTrustIssuance(registrationId)
+activate TrustSvc
+
+TrustSvc -> TsaRepo : acquireLock(registrationId, 10)
+activate TsaRepo
+TsaRepo --> TrustSvc : locked
+deactivate TsaRepo
+
+TrustSvc -> IssueUC : issue('THESIS_COMPLETION', regId, issuedAt)
+activate IssueUC
+IssueUC -> FactReader : findEligibleFact(type, regId)
+activate FactReader
+FactReader --> IssueUC : FinalizedAcademicFact / null
+deactivate FactReader
+
+alt Sự kiện chưa chốt tại Core
+  IssueUC --> TrustSvc : {success: false, status: 'NOT_ELIGIBLE_FOR_ISSUANCE'}
+else Sự kiện đã chốt
+  IssueUC -> IssueUC : Rfc8785Canonicalizer::canonicalize(payload)\n& tính payload_hash = SHA-256
+  IssueUC -> IssueUC : ConfiguredEd25519CredentialSigner::sign(SIGNATURE_CONTEXT + JCS)
+  IssueUC --> TrustSvc : {success: true, status: 'ISSUED', credential}
+end
+deactivate IssueUC
+
+opt Chứng nhận ISSUED -> Đóng dấu thời gian RFC 3161
+  TrustSvc -> TsaUC : execute(signedCredential, TARGET_VERSION='V1')
+  activate TsaUC
+  TsaUC -> TsaUC : computeDigest(target) & sinh nonce 64-bit\nproc_open('openssl ts -query -digest ...')
+  TsaUC -> FreeTSA : HTTP POST application/timestamp-query (max 32 KiB)
+  activate FreeTSA
+  alt TSA phản hồi hợp lệ
+    FreeTSA --> TsaUC : TimeStampResp (.tsr)
+    TsaUC -> TsaUC : openssl ts -verify (CAfile = trustAnchorsFile) & kiểm nonce
+    TsaUC --> TrustSvc : {success: true, trust_state: 'VERIFIED', evidence}
+  else Lỗi kết nối / Timeout TSA
+    FreeTSA --> TrustSvc : Exception / Timeout (được cô lập)
+    TsaUC --> TrustSvc : {success: false, status: 'UNAVAILABLE'}
+  end
+  deactivate FreeTSA
+  deactivate TsaUC
+  TrustSvc -> TsaRepo : save(registrationId, fileHash, signature, tokenData)
+end
+TrustSvc --> CoreHook : IssuanceResult (không bao giờ rollback Core)
+deactivate TrustSvc
+deactivate CoreHook
+
+== Pha B: Gom lô Cây Merkle & Neo gốc lên Ethereum Sepolia (CLI Worker) ==
+Admin -> CLIWorker : php scripts/trust/anchor_finalized.php --batch-id=B --credential-ids=...
+activate CLIWorker
+CLIWorker -> CLIWorker : Kiểm tra PHP_SAPI === 'cli' (ngăn gọi qua Web HTTP)
+CLIWorker -> FactReader : findEligibleFact(ACADEMIC_CREDENTIAL, ref) [1..5 records]
+activate FactReader
+FactReader --> CLIWorker : FinalizedAcademicFact[]
+deactivate FactReader
+
+CLIWorker -> MerkleSvc : buildFinalizedFacts(facts)
+activate MerkleSvc
+MerkleSvc -> MerkleSvc : Chuẩn hóa TR03-FINALIZED-FACT-V1 (Zero-PII) theo RFC 8785\nSắp xếp SORT_STRING & dựng MerkleTree (ODD-DUPLICATE-NO-PREFIX)
+MerkleSvc -> MerkleSvc : FileAnchorEvidenceRepository::saveBatch(status='LOCAL_ONLY')
+MerkleSvc --> CLIWorker : {root, proofs, canonical_payloads}
+deactivate MerkleSvc
+
+CLIWorker -> ChainAdapter : anchorRoot(root, batchId, recordCount)
+activate ChainAdapter
+ChainAdapter -> Sepolia : anchorRoot(bytes32 root, batchId, recordCount) [Zero-PII]
+activate Sepolia
+alt Giao dịch xác nhận trên Sepolia (chain_id = 11155111)
+  Sepolia --> ChainAdapter : Receipt (status=1, tx_hash, block_number, gas_used)
+  ChainAdapter -> MerkleSvc : Cập nhật batch status = 'VERIFIED_ON_CHAIN' + evidence
+  ChainAdapter --> CLIWorker : AnchorRecord
+else Lỗi RPC / Hết Gas / Pending
+  Sepolia --> ChainAdapter : Error
+  ChainAdapter -> MerkleSvc : Giữ status = 'ANCHOR_FAILED' / 'LOCAL_ONLY'
+  ChainAdapter --> CLIWorker : Throw isolated exception
+end
+deactivate Sepolia
+deactivate ChainAdapter
+CLIWorker --> Admin : JSON output (tx_hash, proofs / fallback error)
+deactivate CLIWorker
+@enduml

@@ -1,0 +1,63 @@
+{
+    "benchmark_date": "2026-09-12 15:08:20",
+    "faculty_cohort": 25,
+    "student_proposals": 12,
+    "top_k": 3,
+    "results": {
+        "EXP-AI-101": {
+            "name": "Semantic Only (Unconstrained Baseline)",
+            "overload_rate": 0.3056,
+            "ineligible_rate": 0.5,
+            "feasible_rate": 0.3333,
+            "mean_top3_semantic": 0.2541,
+            "evidence_per_rec": 0,
+            "latency_p50_ms": 3.703,
+            "latency_p95_ms": 4.166,
+            "top1_preservation_rate": 1
+        },
+        "EXP-AI-102": {
+            "name": "Semantic + Quota Cap",
+            "overload_rate": 0,
+            "ineligible_rate": 0.5833,
+            "feasible_rate": 0.4167,
+            "mean_top3_semantic": 0.2194,
+            "evidence_per_rec": 0,
+            "latency_p50_ms": 3.344,
+            "latency_p95_ms": 4.422,
+            "top1_preservation_rate": 0.6667
+        },
+        "EXP-AI-103": {
+            "name": "Semantic + Department Eligibility",
+            "overload_rate": 0.3333,
+            "ineligible_rate": 0,
+            "feasible_rate": 0.6667,
+            "mean_top3_semantic": 0.211,
+            "evidence_per_rec": 0,
+            "latency_p50_ms": 0.982,
+            "latency_p95_ms": 1.085,
+            "top1_preservation_rate": 1
+        },
+        "EXP-AI-104": {
+            "name": "Full Operational Constraints",
+            "overload_rate": 0,
+            "ineligible_rate": 0,
+            "feasible_rate": 1,
+            "mean_top3_semantic": 0.1566,
+            "evidence_per_rec": 0,
+            "latency_p50_ms": 0.964,
+            "latency_p95_ms": 1.124,
+            "top1_preservation_rate": 0.6667
+        },
+        "EXP-AI-105": {
+            "name": "Full Constraints + Grounded Evidence",
+            "overload_rate": 0,
+            "ineligible_rate": 0,
+            "feasible_rate": 1,
+            "mean_top3_semantic": 0.1566,
+            "evidence_per_rec": 4,
+            "latency_p50_ms": 0.993,
+            "latency_p95_ms": 1.229,
+            "top1_preservation_rate": 0.6667
+        }
+    }
+}

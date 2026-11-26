@@ -1,0 +1,272 @@
+\section{Sơ đồ Activity các quy trình nghiệp vụ cốt lõi (WF01--WF07)}\label{app:a2_workflow}
+Bảy sơ đồ Activity chuẩn OMG~UML~2.5.1 dưới đây mô tả luồng tác nhân, điều kiện kiểm tra, nhánh xử lý thành công/ngoại lệ và điểm xác nhận trạng thái trong giao dịch (không dùng ký pháp BPMN), được biên vẽ bằng phông chữ Noto~Sans thuần tiếng Việt đồng bộ với mã nguồn thực thi.
+Danh mục tham chiếu: Hình~\ref{fig:wf01-academic-setup}, Hình~\ref{fig:wf02-topic-lifecycle}, Hình~\ref{fig:wf03-registration-allocation}, Hình~\ref{fig:wf04-progress-submission}, Hình~\ref{fig:wf05-defense-scheduling}, Hình~\ref{fig:wf06-evaluation-appeal}, Hình~\ref{fig:wf07-enterprise-internship}.
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/workflow/WF01_Academic_Setup.pdf}
+\caption{Sơ đồ Activity quy trình thiết lập học vụ, đợt đăng ký và định mức (WF01)}
+\label{fig:wf01-academic-setup}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/workflow/WF02_Topic_Lifecycle.pdf}
+\caption{Sơ đồ Activity quy trình đề xuất, thẩm định và điều chỉnh đề tài (WF02)}
+\label{fig:wf02-topic-lifecycle}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/workflow/WF03_Registration_Allocation.pdf}
+\caption{Sơ đồ Activity quy trình đăng ký nguyện vọng và phân bổ đề tài (WF03)}
+\label{fig:wf03-registration-allocation}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/workflow/WF04_Progress_Submission.pdf}
+\caption{Sơ đồ Activity quy trình theo dõi tiến độ và nộp sản phẩm học thuật (WF04)}
+\label{fig:wf04-progress-submission}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/workflow/WF05_Defense_Scheduling.pdf}
+\caption{Sơ đồ Activity quy trình thành lập hội đồng và lập lịch bảo vệ (WF05)}
+\label{fig:wf05-defense-scheduling}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/workflow/WF06_Evaluation_Appeal.pdf}
+\caption{Sơ đồ Activity quy trình đánh giá, chốt điểm và giải quyết phúc khảo (WF06)}
+\label{fig:wf06-evaluation-appeal}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/workflow/WF07_Enterprise_Internship.pdf}
+\caption{Sơ đồ Activity quy trình hợp tác và quản lý thực tập doanh nghiệp (WF07)}
+\label{fig:wf07-enterprise-internship}
+\end{figure}
+\end{landscape}
+\clearpage
+\section{Sơ đồ Class chi tiết các phân hệ được xác minh từ mã nguồn (CL01--CL13)}\label{app:a3_class}
+Các sơ đồ Class dưới đây được trích chọn và kiểm chứng tự động từ cơ sở mã nguồn hiện gồm 467 khai báo \texttt{class}/\texttt{interface}/\texttt{enum} trên 479 tệp PHP trong 12 mô-đun của \texttt{src/modules/} (bao gồm 17 lớp \texttt{*Bridge}) cùng 8 lớp điều khiển/dịch vụ cổng Doanh nghiệp kế thừa, gồm 127 phần tử đại diện trên tổng số 14 sơ đồ Class vector Noto~Sans (đồng bộ cùng mô hình StarUML \texttt{SmartThesis\_Final\_Classes.mdj}; các lớp mở rộng cho Đồ án học phần tín chỉ được đối chiếu bổ sung tại Bảng~\ref{tab:ch2-traceability} ở Chương~\ref{chap2_intro}). Sơ đồ tổng quan \texttt{CL00} được trình bày trực tiếp tại Chương~\ref{chap2_intro} (Hình~\ref{fig:ch2-cl-domain}); 13 sơ đồ chi tiết (\texttt{CL01}--\texttt{CL13}) được trình bày dưới đây.
+Danh mục tham chiếu: Hình~\ref{fig:cl01-identity}, Hình~\ref{fig:cl02-academic}, Hình~\ref{fig:cl03-topics}, Hình~\ref{fig:cl04-registration}, Hình~\ref{fig:cl05-submission}, Hình~\ref{fig:cl06-defense}, Hình~\ref{fig:cl07-evaluation}, Hình~\ref{fig:cl08-enterprise-b2b}, Hình~\ref{fig:cl09-profile}, Hình~\ref{fig:cl10-intelligence}, Hình~\ref{fig:cl11-ddss}, Hình~\ref{fig:cl12-trust}, Hình~\ref{fig:cl13-supervision-support}.
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL01_Identity.pdf}
+\caption{Sơ đồ Class phân hệ Định danh, xác thực và phân quyền RBAC (CL01)}
+\label{fig:cl01-identity}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL02_Academic.pdf}
+\caption{Sơ đồ Class phân hệ Quản lý học vụ, đợt đăng ký và định mức (CL02)}
+\label{fig:cl02-academic}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL03_Topics.pdf}
+\caption{Sơ đồ Class phân hệ Quản lý, thẩm định và điều chỉnh đề tài (CL03)}
+\label{fig:cl03-topics}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL04_Registration.pdf}
+\caption[Sơ đồ Class phân hệ Đăng ký và phân bổ Gale--Shapley (CL04)]{Sơ đồ Class phân hệ Đăng ký nguyện vọng, xét duyệt trực tiếp và phân bổ Gale--Shapley (CL04)}
+\label{fig:cl04-registration}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL05_Submission.pdf}
+\caption{Sơ đồ Class phân hệ Đề cương, nhật ký tiến độ và nộp sản phẩm cuối kỳ (CL05)}
+\label{fig:cl05-submission}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL06_Defense.pdf}
+\caption{Sơ đồ Class phân hệ Hội đồng, lập lịch CSP và phê duyệt nghị quyết bảo vệ (CL06)}
+\label{fig:cl06-defense}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL07_Evaluation.pdf}
+\caption{Sơ đồ Class phân hệ Chấm điểm, chốt khóa bảng điểm và giải quyết phúc khảo (CL07)}
+\label{fig:cl07-evaluation}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL08_Enterprise_B2B.pdf}
+\caption[Sơ đồ Class phân hệ Thực tập doanh nghiệp B2B (CL08)]{Sơ đồ Class phân hệ Thực tập doanh nghiệp B2B -- ánh xạ các lớp điều khiển và dịch vụ kế thừa (CL08)}
+\label{fig:cl08-enterprise-b2b}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL09_Profile.pdf}
+\caption{Sơ đồ Class phân hệ Hồ sơ học thuật điện tử chỉ đọc và vòng đời chứng nhận (CL09)}
+\label{fig:cl09-profile}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL10_Intelligence.pdf}
+\caption[Sơ đồ Class Trí tuệ nhân tạo học thuật và Hybrid Search (CL10)]{Sơ đồ Class phân hệ Trí tuệ nhân tạo học thuật, Hybrid Search BM25--Semantic và sức khỏe tiến độ (CL10)}
+\label{fig:cl10-intelligence}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL11_Ddss.pdf}
+\caption[Sơ đồ Class Hỗ trợ ra quyết định cấp khoa DDSS (CL11)]{Sơ đồ Class phân hệ Hỗ trợ ra quyết định cấp khoa DDSS, mô phỏng What-If và tối ưu hội đồng (CL11)}
+\label{fig:cl11-ddss}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL12_Trust.pdf}
+\caption[Sơ đồ Class Tin cậy, chữ ký số và EVM Sepolia (CL12)]{Sơ đồ Class phân hệ Tin cậy, chứng nhận số Ed25519, chuẩn hóa RFC~8785, dấu thời gian TSA, \emph{Merkle Tree} và EVM Sepolia (CL12)}
+\label{fig:cl12-trust}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/r21/class/CL13_SupervisionSupport.pdf}
+\caption{Sơ đồ Class phân hệ Hỗ trợ hướng dẫn sinh viên, cam kết SLA và điều phối leo thang (CL13)}
+\label{fig:cl13-supervision-support}
+\end{figure}
+\end{landscape}
+\clearpage
+\section{Sơ đồ ERD đa mức và chi tiết phân hệ (ERD-01, ERD-02, DB01--DB07)}\label{app:a4_erd}
+Sơ đồ ERD mức khái niệm tổng quan (\texttt{ERD-00}, Hình~\ref{fig:ch2-erd-overview}) đã được trình bày trực tiếp tại Chương~\ref{chap2_intro} (Mục~\ref{sec:chap2_analysis_design}). Phụ lục này trình bày đầy đủ chín sơ đồ còn lại gồm hai góc nhìn toàn cục (\texttt{ERD-01} mức logic và \texttt{ERD-02} tổng quan vật lý rút gọn nhấn mạnh các quan hệ PK/FK/UQ trên 57 bảng lõi) và bảy sơ đồ phân hệ vật lý chi tiết (\texttt{DB01}--\texttt{DB07}), hoàn thiện trọn bộ 10 sơ đồ ERD vector phông chữ Noto~Sans cho lõi 57 bảng (đồng bộ 1:1 với mô hình \texttt{SmartThesis\_Final\_ERD.mdj}: 57 bảng cơ sở, 545 cột, 100 ràng buộc FOREIGN KEY vật lý, 98 liên kết thực thể, 0 bảng rời rạc). Phần mở rộng cộng thêm 5 bảng cho Đồ án học phần tín chỉ (\texttt{DB08}, nâng tổng thể lên 62 bảng cơ sở, 619 cột và 121 ràng buộc FOREIGN KEY vật lý) được trình bày tại Hình~\ref{fig:ch2-erd-ccp} ở Chương~\ref{chap2_intro}, còn định nghĩa đầy đủ toàn bộ 62 bảng và 619 cột được đặc tả chi tiết tại Phụ lục~\ref{app:a5_dictionary}. Toàn bộ 10 sơ đồ được bố trí bằng thuật toán định tuyến vuông góc tránh vật cản (\emph{Obstacle-Aware Orthogonal Routing}) và vượt qua kiểm định hình học tự động với 12/12 chỉ số lỗi bằng 0.
+Danh mục tham chiếu: Hình~\ref{fig:ch2-erd-overview}, Hình~\ref{fig:erd01-logical}, Hình~\ref{fig:erd02-physical}, Hình~\ref{fig:db01-identity-academic}, Hình~\ref{fig:db02-topics-registration}, Hình~\ref{fig:db03-submission}, Hình~\ref{fig:db04-defense-evaluation}, Hình~\ref{fig:db05-enterprise}, Hình~\ref{fig:db06-trust-security}, Hình~\ref{fig:db07-operations-ai}.
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/ERD-01_Global_Logical_Model.pdf}
+\caption[Sơ đồ ERD mức logic toàn cục 57 bảng (ERD-01)]{Sơ đồ ERD mức logic toàn cục gồm 57 bảng cơ sở và 98 liên kết khóa ngoại (ERD-01)}
+\label{fig:erd01-logical}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/ERD-02_Full_Physical_Model.pdf}
+\caption[Sơ đồ ERD tổng quan vật lý rút gọn 57 bảng lõi (ERD-02)]{Sơ đồ ERD tổng quan vật lý rút gọn nhấn mạnh các quan hệ PK/FK/UQ trên 57 bảng lõi; định nghĩa đầy đủ 62 bảng và 619 cột trình bày chi tiết tại Phụ lục~\ref{app:a5_dictionary} (ERD-02)}
+\label{fig:erd02-physical}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB01_Identity_Academic.pdf}
+\caption[Sơ đồ ERD phân hệ Định danh và Học vụ (DB01)]{Sơ đồ ERD vật lý phân hệ Định danh và Học vụ gồm 9 bảng cơ sở và 1 bảng tham chiếu (DB01)}
+\label{fig:db01-identity-academic}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB02_Topics_Registration.pdf}
+\caption[Sơ đồ ERD phân hệ Đề tài và Đăng ký (DB02)]{Sơ đồ ERD vật lý phân hệ Đề tài và Đăng ký gồm 8 bảng cơ sở và 3 bảng tham chiếu (DB02)}
+\label{fig:db02-topics-registration}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB03_Submission.pdf}
+\caption[Sơ đồ ERD phân hệ Tiến độ và Nộp bài (DB03)]{Sơ đồ ERD vật lý phân hệ Tiến độ và Nộp bài gồm 5 bảng cơ sở và 4 bảng tham chiếu (DB03)}
+\label{fig:db03-submission}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB04_Defense_Evaluation.pdf}
+\caption[Sơ đồ ERD phân hệ Bảo vệ và Đánh giá (DB04)]{Sơ đồ ERD vật lý phân hệ Bảo vệ và Đánh giá gồm 11 bảng cơ sở và 3 bảng tham chiếu (DB04)}
+\label{fig:db04-defense-evaluation}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB05_Enterprise.pdf}
+\caption[Sơ đồ ERD phân hệ Thực tập Doanh nghiệp (DB05)]{Sơ đồ ERD vật lý phân hệ Thực tập Doanh nghiệp gồm 9 bảng cơ sở và 3 bảng tham chiếu (DB05)}
+\label{fig:db05-enterprise}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB06_Trust_Security.pdf}
+\caption[Sơ đồ ERD phân hệ Tin cậy và Pháp lý số (DB06)]{Sơ đồ ERD vật lý phân hệ Tin cậy và Pháp lý số gồm 7 bảng cơ sở và 4 bảng tham chiếu (DB06)}
+\label{fig:db06-trust-security}
+\end{figure}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{images/r21/erd/DB07_Operations_AI.pdf}
+\caption[Sơ đồ ERD phân hệ Vận hành và Trí tuệ AI (DB07)]{Sơ đồ ERD vật lý phân hệ Vận hành và Trí tuệ Học thuật AI gồm 8 bảng cơ sở và 5 bảng tham chiếu (DB07)}
+\label{fig:db07-operations-ai}
+\end{figure}
+\end{landscape}

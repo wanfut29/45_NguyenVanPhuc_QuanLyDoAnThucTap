@@ -1,0 +1,14 @@
+\chapter*{Tóm tắt}
+
+Quản lý đồ án và thực tập tại trường đại học đòi hỏi sự phối hợp xuyên suốt giữa nhà trường, giảng viên, sinh viên và doanh nghiệp từ khâu giao nhận đề tài đến khi khóa sổ điểm.
+Đề tài Đồ án~3 xây dựng hệ thống Smart-Thesis nhằm số hóa tập trung theo học chế tín chỉ ở quy mô đa khoa, đa đợt học vụ và hỗ trợ xác thực kết quả học thuật sau ban hành.
+
+Hệ thống mô hình hóa liên thông ba luồng nghiệp vụ -- gồm đồ án môn học theo học chế tín chỉ đa học kỳ (Đồ án~1, 2, 3, Chuyên ngành), khóa luận/đồ án tốt nghiệp và thực tập doanh nghiệp -- trên kiến trúc \emph{Modular Monolith} với lược đồ cơ sở dữ liệu chuẩn hóa gồm 62~bảng, 619~cột và 121~khóa ngoại.
+Ở luồng đồ án môn học tín chỉ, sinh viên có thể đăng ký song song nhiều lớp độc lập điều kiện tốt nghiệp, lập nhóm 1--4 thành viên, kế thừa đề tài liên kỳ, chấm điểm phân hóa 1--2 giảng viên và đóng dấu thời gian \texttt{RFC~3161~TSA}.
+Ở hai luồng cuối khóa, hệ thống điều phối trọn chu trình từ đăng ký đề tài hoặc tiếp nhận doanh nghiệp qua mã QR, theo dõi đề cương -- nhật ký tuần, chấm hội đồng hoặc phiếu 13 tiêu chí của doanh nghiệp, đến ký số \texttt{Ed25519} và neo lô \emph{Merkle Tree} không chứa dữ liệu định danh cá nhân (Zero-PII) lên mạng thử nghiệm Ethereum Sepolia.
+Trí tuệ nhân tạo (AI) và phân hệ Hỗ trợ ra quyết định cấp khoa (DDSS) chỉ cung cấp gợi ý tìm kiếm, ghép cặp và giám sát rủi ro trên bản chụp chỉ đọc, giữ nguyên quyền xét duyệt cho con người.
+
+Kết quả kiểm chứng trên 363 hồ sơ lịch sử khử định danh (245 chứng nhận được neo trong 51 lô Sepolia), môi trường đối chứng tín chỉ đa học kỳ và 55 bộ kiểm thử tự động xác nhận tính toàn vẹn nghiệp vụ, bảo mật phân quyền và khả năng tự tra cứu công khai trên \emph{Hồ sơ học thuật điện tử (E-Profile)}.
+Đồng thời, báo cáo ghi nhận rõ phạm vi triển khai dừng ở mạng thử nghiệm Sepolia và trạng thái chưa thu thập bộ dữ liệu gán nhãn đồng thuận từ chuyên gia cho đánh giá xếp hạng ngữ nghĩa sâu.
+
+\noindent\textbf{Từ khóa:} chuyển đổi số học vụ; đồ án học phần tín chỉ; đồ án tốt nghiệp; thực tập đại học; trí tuệ nhân tạo; Blockchain.

@@ -1,0 +1,67 @@
+{
+  "task": "DOCUMENT_QR_FIX_02",
+  "base": "828bae370a619182e9fce79f2d2df586dd2f1824",
+  "canonical_start": "4585d777a92fb38cdc7cc4652e0843ef842b8227",
+  "verdict": "PASS",
+  "tests": {
+    "document_qr": [
+      79,
+      79
+    ],
+    "qr_decode": [
+      3,
+      3
+    ],
+    "pdf_render": [
+      7,
+      7
+    ],
+    "mandatory_suites": [
+      37,
+      37
+    ],
+    "submission": [
+      172,
+      172
+    ],
+    "credential": [
+      33,
+      33
+    ],
+    "e_profile": [
+      19,
+      19
+    ],
+    "council_documents": [
+      68,
+      68
+    ],
+    "council_complete": [
+      88,
+      88
+    ],
+    "aux_local": [
+      27,
+      27
+    ]
+  },
+  "tested_source_sha256": {
+    "src/composer.json": "adb43126b5e11420ba0958390fba77bb884bd2f2b52df7f4530d94a354e42128",
+    "src/composer.lock": "610ff624b0016d30fca1887a764c0a6fa74fea64da19daed5db1490ce605a159",
+    "src/includes/SimpleQR.php": "5467623630482e82227f478ef83da8f6442aa816dea2726e662d9e7937a77af9",
+    "src/services/DocumentGeneratorService.php": "a11d333f72e23a5b68a0c47113b9153134c4906499a04bd395609ba74f3096c2",
+    "src/services/LocalQRGenerator.php": "ec7ff4c0fe99735dba7e82b391e0fad846d8db366bcc1ae8511cd8904cff2994",
+    "src/services/DocumentVerificationReference.php": "954d1b3b480067edc9485bbfdb1fc2201acedffe00685263198dfac3f2ec581f",
+    "src/student/completion-certificate.php": "7a1eae29afe7509f575957bacf744bd286a4493240692952892557996ed6e469",
+    "src/student/copyright-certificate.php": "664724f6798e264a9a1d0b725ffa821722e01317e1b859897a91dc2de2811a74",
+    "src/tests/test_aux_local_runtime.php": "0349d31565f6b03840472565b2f6b63c2422b76a478cfbace54e9fdb80abcfb3",
+    "src/tests/test_document_qr.php": "d8e068c69dcbb1cf8c751e1647cadb76ba6a3e80a9afe735eddfd3c000fe5f4a",
+    "src/tests/test_document_qr_decode.py": "23083a8cebd061956bd0b3b749ae1f32e096d8ec57d9df3fc8752b59f885203a",
+    "src/verify-letter.php": "6fc52d6eb0c6502ce2fca7c52a605e7544f03a1714e5295547992249a75b0715"
+  },
+  "schema_changed": false,
+  "operational_db_modified": false,
+  "external_application_requests": 0,
+  "merge": false,
+  "push": false
+}

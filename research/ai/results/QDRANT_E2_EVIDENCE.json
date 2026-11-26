@@ -1,0 +1,18 @@
+{
+    "experiment_id": "EXP-AI-QDRANT-E2",
+    "execution_mode": "LOCAL_INTEGRATED_E2",
+    "endpoint": "http://qdrant:6333",
+    "qdrant_version": "1.19.1",
+    "qdrant_commit": "6ab21cac18ebb6f4ae29102c7f8f5cc11affd5de",
+    "image_tag": "qdrant/qdrant:v1.19.1",
+    "image_digest": "sha256:12364fe851b9f17356fc88189fc06d1b521262e04659ec7345975b00c9246a10",
+    "timestamp": "2026-11-26T14:37:49+00:00",
+    "fallback_default": "none",
+    "indexed_points": 50,
+    "index_latency_p50_ms": 4.978,
+    "index_latency_p95_ms": 6.973,
+    "query_count": 30,
+    "query_latency_p50_ms": 1.561,
+    "query_latency_p95_ms": 2.353,
+    "safe_claim": "Real local Qdrant container executed in Docker (v1.19.1); indexed 50 points with P50 query latency of 1.561 ms. Default fallback policy is 'none' with degraded telemetry."
+}

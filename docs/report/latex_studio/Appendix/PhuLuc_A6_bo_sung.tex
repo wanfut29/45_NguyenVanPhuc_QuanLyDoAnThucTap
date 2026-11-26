@@ -1,0 +1,198 @@
+\section{Số liệu thực nghiệm và đối chứng kiểm thử hệ thống}\label{app:a6_empirical}
+
+Phụ lục này lưu trữ đầy đủ các bảng số liệu đo đạc thực nghiệm, phân loại tầng bằng chứng (\texttt{MEASURED}, \texttt{DERIVED}, \texttt{SYNTHETIC}, \texttt{NOT\_\allowbreak{}MEASURED}) và hai ảnh chụp minh họa phân hệ Hỗ trợ ra quyết định cấp khoa (\texttt{M12 DDSS}) được tách gọn từ Chương~\ref{chap3_intro} nhằm giữ mạch trình bày theo hành trình người dùng trong nội dung chính.
+
+\subsection{Kiểm toán chuyển đổi hồ sơ lịch sử và đối soát bản lưu trữ}\label{app:a6_cohort}
+
+Quá trình chuyển đổi và chuẩn hóa tập hồ sơ học vụ lịch sử đa khóa (năm học 2022--2023 đến 2025--2026) nạp \emph{idempotent} vào cơ sở dữ liệu lịch sử đã khử định danh ghi nhận hai mốc: mốc chuyển đổi tự động ban đầu đạt 359 đăng ký, 239 hồ sơ hoàn tất và 49 lô neo Sepolia (\texttt{\#201}--\texttt{\#249}); sau khi đối chiếu bổ sung bản lưu trữ để khôi phục 4 hồ sơ thực tập \texttt{TTTN~2024--2025} bị gán nhầm khóa và xác nhận 2 hồ sơ khóa luận \texttt{DATN~2024--2025}, tổng số cập nhật thành 363 đăng ký, 245 hồ sơ hoàn tất và 51 lô neo (\texttt{\#201}--\texttt{\#251}). Các số liệu kiểm toán cụ thể trình bày tại Bảng~\ref{tab:app-a6-cohort-audit}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.42\textwidth}@{}}
+\caption[Kiểm toán chuyển đổi dữ liệu lịch sử đã khử định danh]{Kết quả kiểm toán chuyển đổi và kiểm định toàn vẹn trên bộ dữ liệu lịch sử đã khử định danh (\texttt{MEASURED})}\label{tab:app-a6-cohort-audit}\\
+\toprule
+\textbf{Hạng mục đối soát} & \textbf{Số lượng quan sát} & \textbf{Kết quả kiểm chứng và quy tắc cách ly} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Hạng mục đối soát} & \textbf{Số lượng quan sát} & \textbf{Kết quả kiểm chứng và quy tắc cách ly} \\
+\midrule\endhead
+Thực thể người dùng \& đợt học vụ & \texttt{213} tài khoản, \texttt{13} đợt học vụ, \texttt{11} doanh nghiệp & Gồm \texttt{204} SV, \texttt{5} GV, \texttt{4} vai trò quản trị; \texttt{12} đợt \texttt{closed} + \texttt{1} đợt \texttt{open}; \texttt{8} pháp nhân DN xác minh qua hồ sơ đối chiếu và \texttt{3} DN nền. \\
+Đề tài, vị trí \& tổng hợp đăng ký & \texttt{204} đề tài (\texttt{206} lần mở), \texttt{26} tin DN, \texttt{363} đăng ký & \texttt{0} bản ghi mồ côi khóa ngoại trên 57 bảng lõi; \texttt{0} bản ghi trùng lặp khi chạy lại nạp \emph{idempotent}. \\
+Phân tách hồ sơ hoàn tất vs đang chờ & \texttt{245} \texttt{completed/\allowbreak{}finalized} và \texttt{118} \texttt{in\_progress/\allowbreak{}pending} & \texttt{245} hoàn tất (\texttt{214} đồ án + \texttt{31} thực tập) giữ nguyên điểm nguồn $\ge 5{,}00$ và cấp \texttt{245/245} chứng nhận \texttt{ACTIVE}; \texttt{118} hồ sơ chưa chốt bị chặn cấp chứng nhận. \\
+Kiểm băm \texttt{SHA-256} kho tệp minh chứng & \texttt{256} bài nộp, \texttt{11} GGT QR, \texttt{11} phiếu \texttt{BM~2.6.a} & Khớp đủ \texttt{256/256} bài nộp (\texttt{179} tệp gốc + \texttt{173} tệp xác nhận bổ sung), \texttt{11/11} GGT và \texttt{11/11} \texttt{BM~2.6.a} (\texttt{0} tệp hỏng, \texttt{0} sai lệch băm). \\
+Kiểm toán trường bổ sung \& cách ly ngoại lệ & \texttt{1.240} dòng \texttt{audit\_logs}; các hồ sơ thiếu điểm/xung đột & Ghi vết đầy đủ trường hành chính bổ sung vào \texttt{audit\_logs}; cách ly các hồ sơ xung đột thông tin và \texttt{6} báo cáo \texttt{TTTN 2023--2024} thiếu điểm chờ xác minh sổ gốc. \\
+\bottomrule
+\end{longtable}
+
+Bảng~\ref{tab:app-a6-cohort-audit} cho thấy toàn bộ 245 hồ sơ đủ điều kiện đều giữ nguyên vẹn khóa ngoại và mã băm SHA-256 minh chứng, trong khi 118 hồ sơ chưa chốt bị giữ lại chờ xác minh bổ sung chứ không tự động cấp chứng nhận.
+
+\subsection{Thực nghiệm phân bổ Gale--Shapley, ACID transaction và truy hồi AI}\label{app:a6_alloc_ai}
+
+Bảng~\ref{tab:app-a6-core-alloc} tổng hợp kết quả mô phỏng thuật toán phân bổ đăng ký cùng các thử nghiệm \emph{ACID transaction} và \emph{row-level locking} SQL/HTTP. Bảng~\ref{tab:app-a6-ai} báo cáo các phép đo độ trễ của dịch vụ \emph{local embedding} \texttt{multilingual-\allowbreak{}e5-\allowbreak{}small} (384 chiều), \emph{Vector Database} Qdrant, kết nối trực tiếp Google Gemini API kèm bộ lọc tất định \texttt{AiService::\allowbreak{}cleanOutputText} cùng trạng thái hiện chưa thu thập bộ nhãn đồng thuận từ chuyên gia.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}@{}}
+\caption{Kết quả thực nghiệm thuật toán phân bổ, cô lập đợt học vụ và an toàn đồng thời}\label{tab:app-a6-core-alloc}\\
+\toprule
+\textbf{Kịch bản / Bộ kiểm thử} & \textbf{Tầng bằng chứng} & \textbf{Quy mô đo đạc} & \textbf{Kết quả định lượng quan sát} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Kịch bản / Bộ kiểm thử} & \textbf{Tầng bằng chứng} & \textbf{Quy mô đo đạc} & \textbf{Kết quả định lượng quan sát} \\
+\midrule\endhead
+Đối chứng \texttt{FCFS} vs \texttt{Greedy} vs \texttt{Gale--Shapley} (\texttt{EXP-\allowbreak{}ALLOC}) & \texttt{SYNTHETIC} & \texttt{60} SV, \texttt{15} GV, tổng hạn mức \texttt{72} & \texttt{FCFS}: \texttt{66} \emph{blocking pair} (\texttt{0,093~ms}); \texttt{Greedy}: \texttt{9} \emph{blocking pair} (\texttt{0,203~ms}); \texttt{Gale--Shapley}: \texttt{0} \emph{blocking pair} (\texttt{0,105~ms}, hạng SV trung bình \texttt{2,35}, vượt hạn mức \texttt{0}). \\
+Kiểm thử thuộc tính phân bổ (\texttt{ALLOCATION\_\allowbreak{}PROPERTY\_\allowbreak{}TESTS}) & \texttt{SYNTHETIC} & \texttt{50} thị trường ngẫu nhiên (\texttt{20--60} SV, \texttt{5--15} GV) & \texttt{50/50} thị trường có \texttt{0} \emph{blocking pair}, \texttt{0} gán trùng sinh viên và \texttt{0} vi phạm chỉ tiêu (bỏ qua ràng buộc cặp đặc biệt). \\
+Cô lập định mức GV theo đợt (\texttt{TC-\allowbreak{}ACA-\allowbreak{}02-\allowbreak{}02} \& \texttt{round\_\allowbreak{}integrity}) & \texttt{MEASURED} (Live DB/HTTP) & \texttt{1} GV dạy song song 2 đợt (\texttt{R284=1}, \texttt{R285=2}; tổng \texttt{=5}) & Hạn mức toàn cục giữ nguyên \texttt{5}; Đợt~A nhận \texttt{1/1} và chặn SV thứ~2; Đợt~B nhận \texttt{2/2} và chặn SV thứ~3; bộ toàn vẹn đợt đạt \texttt{7/7 PASS}. \\
+Khóa suất thực tập B2B cuối (\texttt{TC-\allowbreak{}ENT-\allowbreak{}04-\allowbreak{}B01}) & \texttt{MEASURED} (SQL/HTTP) & 2 đơn ứng tuyển tranh 1 suất cuối (\texttt{max\_slots=1}) & \emph{Row-level locking} \texttt{enterprise\_\allowbreak{}topics FOR UPDATE}: đơn~1 tiếp nhận \texttt{1/1}, đơn~2 bị chặn bằng mã lỗi \texttt{ENTERPRISE\_\allowbreak{}TOPIC\_\allowbreak{}SLOTS\_\allowbreak{}FULL}. \\
+Hàng đợi thư hẹn giờ đồng thời qua Mailpit (\texttt{TC-\allowbreak{}OPS-\allowbreak{}05-\allowbreak{}02}) & \texttt{MEASURED} (Live DB + SMTP) & 5 thư gửi ngay + 5 thư hẹn trễ \texttt{+4~s} chạy song song worker & Trước mốc giao đủ \texttt{5/5} thư ngay và \texttt{0/5} thư rò rỉ sớm; sau mốc giao đủ \texttt{5/5} thư hẹn giờ khớp đồng bộ ($\Delta t = 0\text{~s}$). \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}
+\caption[Thực nghiệm các nhánh AI (E5, Qdrant, Google Gemini và BM25)]{Kết quả thực nghiệm các nhánh AI (E5 cục bộ, Qdrant, Google Gemini, làm sạch đầu ra và BM25)}\label{tab:app-a6-ai}\\
+\toprule
+\textbf{Thành phần / Kịch bản đo} & \textbf{Tầng bằng chứng} & \textbf{Quy mô \& Cấu hình} & \textbf{Kết quả định lượng \& Hành vi hệ thống} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Thành phần / Kịch bản đo} & \textbf{Tầng bằng chứng} & \textbf{Quy mô \& Cấu hình} & \textbf{Kết quả định lượng \& Hành vi hệ thống} \\
+\midrule\endhead
+\emph{Local embedding} \texttt{multilingual-\allowbreak{}e5-small} (\texttt{AI\_\allowbreak{}EMB\_\allowbreak{}01} \& đồng bộ CSDL lịch sử) & \texttt{MEASURED} & 384 chiều qua HTTP PHP; đồng bộ tập hồ sơ lịch sử khử định danh & PHP đo độ trễ \texttt{20,243~ms}, chuẩn L2 = \texttt{1,000000064}; \texttt{204/204} đề tài đồ án + \texttt{26/26} tin DN đồng bộ vector (\texttt{0 NULL}); tắt dịch vụ trả \texttt{UNAVAILABLE}. \\
+\emph{Vector Database} Qdrant cục bộ (\texttt{QDRANT\_\allowbreak{}E2\_\allowbreak{}EVIDENCE}) & \texttt{MEASURED} (Docker E2, $R=1$ đợt đo) & \texttt{qdrant/\allowbreak{}qdrant:v1.19.1}, \texttt{50} điểm, \texttt{30} truy vấn & Đánh chỉ mục \texttt{P50 = 4,978~ms}, \texttt{P95 = 6,973~ms}; truy vấn gần nhất \texttt{P50 = 1,561~ms}, \texttt{P95 = 2,353~ms} (\texttt{2026-11-26}). \\
+Google Gemini API gốc, làm sạch đầu ra \& hạ cấp \texttt{BM25} & \texttt{MEASURED} (Real API \& Unit) & \texttt{models/\allowbreak{}gemini-\allowbreak{}embedding-\allowbreak{}2} (768d), \texttt{gemini-\allowbreak{}3.1-\allowbreak{}flash-lite}, bộ lọc \texttt{cleanOutputText} & Bật chính sách trả \texttt{HTTP~200} (bài phân tích \texttt{1.319} ký tự) và tự đóng \texttt{HTTP~403} khi tắt; chạm hạn mức \texttt{HTTP~429} (\texttt{1.532,71~ms} / \texttt{1.586,32~ms}) hạ về \texttt{BM25}; kiểm định làm sạch Markdown/HTML/ký tự điều khiển đạt \texttt{5/5 PASS}. \\
+Kiểm soát quyền truy hồi \& sức khỏe đồ án (\texttt{AI02}--\texttt{AI04}) & \texttt{MEASURED} & Bộ kiểm thử hồi quy AI & \texttt{test\_ai02} (\texttt{20/20 PASS}, \texttt{0} rò rỉ PII); \texttt{test\_ai03} (\texttt{25/25 PASS}); \texttt{test\_ai04\_\allowbreak{}project\_\allowbreak{}health} (\texttt{34/34 PASS}, chặn chẩn đoán tâm lý). \\
+Gợi ý GVHD có ràng buộc (\texttt{EXP-\allowbreak{}AI-\allowbreak{}101..105}) & \texttt{SYNTHETIC} ($R=1$) & \texttt{25} GV, \texttt{4} bộ môn, \texttt{12} đề xuất (\texttt{Top-3}) & Thuần ngữ nghĩa quá tải \texttt{30,56\%} và lệch bộ môn \texttt{50,00\%}; bổ sung đủ ràng buộc đưa cả hai vi phạm về \texttt{0}, khả thi \texttt{12/12}, \texttt{P95 = 1,229~ms}. \\
+Đường cơ sở \texttt{TF-IDF} (\texttt{EXP-\allowbreak{}AI-\allowbreak{}001..005}) \& Chi phí ước lượng & \texttt{SYNTHETIC} / \texttt{DERIVED} ($R=1$) & \texttt{30} đề tài / \texttt{10} truy vấn (\texttt{001..005}); \texttt{100} truy vấn (\texttt{Telemetry}) & \texttt{EXP-AI-001} (\texttt{TF-IDF}) đạt \texttt{P@5 = 0,4200}, \texttt{R@5 = 0,7750}, \texttt{nDCG@5 = 0,8413}, \texttt{MRR = 1,0000}; các biến thể \emph{dense} mô phỏng tất định \texttt{EXP-AI-002..005} đạt \texttt{P@5 = 0,0800}, \texttt{R@5 = 0,1417--0,1500}, \texttt{MRR = 0,1283--0,2333} (chưa gọi trọng số API thực); chi phí ước lượng \texttt{0,0436--0,0508~USD} / \texttt{10.000} lượt (thực chi = \texttt{0}). \\
+Bộ nhãn đồng thuận chuyên gia thực địa & \texttt{NOT\_\allowbreak{}MEASURED} & Kế hoạch \texttt{500} tài liệu, \texttt{100} truy vấn, \texttt{3} chuyên gia & Hiện chưa thu thập bộ nhãn đồng thuận từ chuyên gia; chưa kết luận độ chính xác xếp hạng ngữ nghĩa ngoài thực tế. \\
+\bottomrule
+\end{longtable}
+
+Các số liệu tại Bảng~\ref{tab:app-a6-core-alloc} và Bảng~\ref{tab:app-a6-ai} tách bạch phần giao dịch đồng thời cùng độ trễ dịch vụ \emph{Embedding} đã đo được (\texttt{MEASURED}) khỏi kết quả trên kịch bản tổng hợp (\texttt{SYNTHETIC}) và hạng mục gán nhãn đồng thuận chuyên gia còn để mở. Lưu ý rằng các phép đo độ trễ đơn pha như \texttt{AI\_\allowbreak{}EMB\_\allowbreak{}01}, \texttt{EXP-\allowbreak{}ALLOC}, \texttt{EXP-AI-001..005} và \texttt{QDRANT\_\allowbreak{}E2\_\allowbreak{}EVIDENCE} thực hiện với $R = 1$ chu kỳ tổng hợp trên tập hữu hạn (không tính khoảng tin cậy đa hạt giống như ở \texttt{DDSS} với $R = 7$ hoặc \emph{Merkle} với $R = 100$).
+
+\subsection{Minh họa và hiệu năng phân hệ hỗ trợ ra quyết định cấp khoa (\texttt{M12~DDSS})}\label{app:a6_ddss}
+
+Hình~\ref{fig:app-a6-ddss-overview} và Hình~\ref{fig:app-a6-ddss-tabs} ghi lại giao diện trung tâm điều hành cấp khoa trên cơ sở dữ liệu đối chứng tích hợp hoạt động trên \emph{read-only snapshot} nhất quán (\texttt{ADVISORY\_\allowbreak{}ONLY}), gồm bốn thẻ chỉ số tổng quan, thanh 6 thẻ chuyển đổi tức thì (\emph{1. Tiến độ 6 bước}, \emph{2. Tải GV \& Hội đồng}, \emph{3. Kỹ năng \& Đề tài}, \emph{4. Mô phỏng kịch bản}, \emph{5. Xuất báo cáo}, \emph{6. Đối sánh}), khối tham vấn vấn đề điều hành và bảng giám sát rủi ro các lớp đồ án học phần tín chỉ tách biệt khỏi phễu 6 cổng tốt nghiệp.
+Bảng~\ref{tab:app-a6-ddss-scaling} và Bảng~\ref{tab:app-a6-ddss-optimizer} báo cáo độ trễ tính toán thuần trong bộ nhớ (\emph{in-memory synthetic projection}, vượt qua ngưỡng đọc SQL $< 5{.}000$ dòng của bản vận hành) trên môi trường PHP~8.3 (Linux \texttt{x86\_64}, giới hạn 256~MiB, mức đỉnh 40,0~MiB) đối với tập mô phỏng tới giới hạn 5.000 hồ sơ và 36 kịch bản đối chứng qua ba hạt giống \texttt{1729}, \texttt{1730}, \texttt{1731}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{images/a6/a6_ddss_01_overview.png}
+\caption{Trung tâm Điều hành Học vụ DDSS của Trưởng khoa với nhãn phạm vi tham mưu, bộ lọc học vụ và bốn thẻ tổng quan}\label{fig:app-a6-ddss-overview}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{images/a6/a6_ddss_02_report_tabs.png}
+\caption[Thanh 6 thẻ không tải lại trang của DDSS, khối tham vấn điều hành và giám sát lớp đồ án học phần]{Thanh 6 thẻ không tải lại trang của DDSS (\texttt{1. Tiến độ 6 bước} -- \texttt{6. Đối sánh}), khối tham vấn điều hành và bảng giám sát rủi ro lớp đồ án học phần (\texttt{ADVISORY\_\allowbreak{}ONLY})}\label{fig:app-a6-ddss-tabs}
+\end{figure}
+
+Hai ảnh chụp trên Hình~\ref{fig:app-a6-ddss-overview} và Hình~\ref{fig:app-a6-ddss-tabs} xác nhận giao diện điều hành DDSS giữ nguyên nhãn phạm vi tham mưu chỉ đọc, không suy diễn số~0 giả khi thiếu dấu thời gian hoặc chưa có nguồn dữ liệu tốt nghiệp, đồng thời hiển thị đầy đủ bảng giám sát rủi ro các lớp đồ án học phần tín chỉ từ \texttt{CourseSectionRiskPolicy}. Để đánh giá khả năng đáp ứng khi số lượng hồ sơ trong bản chiếu bộ nhớ tăng lên ngưỡng 5.000 dòng, Bảng~\ref{tab:app-a6-ddss-scaling} và Bảng~\ref{tab:app-a6-ddss-optimizer} tổng hợp thời gian xử lý và kết quả cân bằng tải tương ứng.
+
+\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}@{}}
+\caption[Độ trễ trung vị và tứ phân vị của 3 bộ tính toán DDSS theo quy mô]{Độ trễ trung vị và khoảng tứ phân vị \texttt{[Q1; Q3]} của 3 bộ tính toán DDSS theo quy mô \emph{snapshot} ($R = 7$ lần lặp đo / quy mô, \texttt{SYNTHETIC})}\label{tab:app-a6-ddss-scaling}\\
+\toprule
+\textbf{Quy mô ($N$)} & \textbf{\texttt{FunnelCalculator} (ms)} & \textbf{\texttt{WorkloadCalculator} (ms)} & \textbf{\texttt{SkillGapCalculator} (ms) \& Kiểm tra} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Quy mô ($N$)} & \textbf{\texttt{FunnelCalculator} (ms)} & \textbf{\texttt{WorkloadCalculator} (ms)} & \textbf{\texttt{SkillGapCalculator} (ms) \& Kiểm tra} \\
+\midrule\endhead
+\texttt{200} hồ sơ & \texttt{0,579} \texttt{[0,511; 0,581]} & \texttt{0,103} \texttt{[0,099; 0,122]} & \texttt{1,080} \texttt{[0,944; 1,395]} (khớp \texttt{ground\_truth}) \\
+\texttt{1.000} hồ sơ & \texttt{2,645} \texttt{[2,633; 2,782]} & \texttt{0,208} \texttt{[0,203; 0,233]} & \texttt{5,657} \texttt{[5,299; 6,097]} (khớp \texttt{ground\_truth}) \\
+\texttt{5.000} hồ sơ & \texttt{15,567} \texttt{[15,321; 18,329]} & \texttt{0,769} \texttt{[0,696; 0,830]} & \texttt{29,692} \texttt{[28,361; 36,200]} (chạm trần đọc 5.000) \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}@{}}
+\caption[Đối chứng 36 kịch bản của \texttt{CouncilOptimizer v1.1.0} và tích hợp DDSS]{Kết quả đối chứng 36 kịch bản cặp của \texttt{CouncilOptimizer v1.1.0} (\texttt{SYNTHETIC}) và kiểm thử tích hợp DDSS}\label{tab:app-a6-ddss-optimizer}\\
+\toprule
+\textbf{Cấu hình kịch bản / Luồng} & \textbf{Số ca \& Khả thi} & \textbf{Hàm mục tiêu $J$ (Nền $\to$ Cân bằng)} & \textbf{Phương sai / Cực đại mẫu tiêu biểu} & \textbf{Trung vị thời gian \& Kiểm tra} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Cấu hình kịch bản / Luồng} & \textbf{Số ca \& Khả thi} & \textbf{Hàm mục tiêu $J$ (Nền $\to$ Cân bằng)} & \textbf{Phương sai / Cực đại mẫu tiêu biểu} & \textbf{Trung vị thời gian \& Kiểm tra} \\
+\midrule\endhead
+\texttt{small} (2 yêu cầu, 5 ứng viên; 2 luồng) & \texttt{6/6 FEASIBLE} (3 hội đồng + 3 hướng dẫn) & Hội đồng: $413 \to 369$ (1729), $711 \to 649$ (1730), $446 \to 394$ (1731) & Phương sai (1729): $33{,}60 \to 24{,}80$ (hội đồng); $23{,}36 \to 18{,}96$ (hướng dẫn) & \texttt{0,021--0,044~ms} (\texttt{0,021~ms} ở luồng hướng dẫn 1730); khớp vét cạn \texttt{oracle\_gap = 0} (\texttt{3/3}) \\
+\texttt{medium} (12 yêu cầu, 12 ứng viên; 2 luồng) & \texttt{6/6 FEASIBLE} & Hội đồng: $629 \to 545$ (1729), $971 \to 845$ (1730), $677 \to 579$ (1731) & Cực đại lượt (1730): $21 \to 18$; phương sai (1731): $19{,}41 \to 11{,}24$ & \texttt{0,155--0,497~ms}; giảm $J$ ở \texttt{6/6} kịch bản \\
+\texttt{constrained} (8 yêu cầu, 6 ứng viên; 2 luồng) & \texttt{3/3 INFEASIBLE} (council), \texttt{3/3 FEASIBLE} (sup.) & Hướng dẫn: $307 \to 271$ (1729), $338 \to 290$ (1730), $571 \to 509$ (1731) & Cực đại (1730): $15 \to 13$; hội đồng trả chẩn đoán nghẽn 0 vi phạm & \texttt{0,025--0,059~ms}; \texttt{0} gợi ý vi phạm khi vô nghiệm \\
+\texttt{infeasible} \& \texttt{truncated} (vô nghiệm hoặc giới hạn \texttt{search\_\allowbreak{}limit = 1}) & \texttt{6 INFEASIBLE}, \texttt{6 UNDETERMINED} & Không trả phương án bộ phận sai lệch (\texttt{unassigned = 6} hoặc \texttt{12}) & \texttt{truncated} dừng an toàn ở \texttt{search\_\allowbreak{}limit = 1} (\texttt{searched\_\allowbreak{}nodes = 2}, thay cho trần \texttt{10.000} nút thường) & \texttt{0,011--0,198~ms}; chặn vượt giới hạn tìm kiếm \\
+\texttt{large} (40 yêu cầu, 32 ứng viên, 103--121 ĐK) & \texttt{6/6 FEASIBLE} & Hội đồng: $1{.}206 \to 1{.}160$ (1729), $1{.}499 \to 1{.}433$ (1730), $1{.}189 \to 1{.}135$ (1731) & Hướng dẫn (1731): $739 \to 651$, phương sai $12{,}33 \to 9{,}58$, cực đại $18 \to 16$ & \texttt{1,955--5,226~ms}; \texttt{0} vi phạm ràng buộc cứng trên \texttt{36/36} kịch bản \\
+Tổng hợp \& Kiểm thử đơn vị, API, giao diện DDSS & Tổng: \texttt{21/36 FEASIBLE}, \texttt{9 INFEASIBLE}, \texttt{6 UNDETERMINED} & Giảm nghiêm ngặt $J$ ở \texttt{9/9} ca hội đồng và \texttt{12/12} ca hướng dẫn khả thi (\texttt{0} hồi quy) & Chạy kèm \texttt{18} hồ sơ kiểm \texttt{ground\_truth} cho phễu và tải giảng viên & Domain \texttt{93}, Core \texttt{73}, Quy chế \texttt{97}, SQL \texttt{34}, Hợp đồng \texttt{30}, HTTP \texttt{68}, UI \texttt{16}, Hạn chế \texttt{23/23 PASS} \\
+\bottomrule
+\end{longtable}
+
+Kết quả ở Bảng~\ref{tab:app-a6-ddss-scaling} và Bảng~\ref{tab:app-a6-ddss-optimizer} cho thấy cả ba bộ tính toán DDSS đều xử lý dưới 30~ms ngay tại ngưỡng trần 5.000 dòng và \texttt{CouncilOptimizer} giảm chặt hàm mục tiêu $J$ trên toàn bộ các ca khả thi mà không vi phạm ràng buộc cứng.
+
+\subsection{Hiệu năng \emph{Merkle Tree}, tiêu thụ gas trên Ethereum Sepolia và ma trận kiểm thử}\label{app:a6_trust_qa}
+
+Bảng~\ref{tab:app-a6-merkle} trình bày thời gian dựng cây, tạo nhánh chứng minh và xác minh chữ ký/nhánh trên 100 chu kỳ lặp kỹ thuật tuần tự (\emph{technical replicates}) sau 10 lần làm nóng trên CLI PHP~8.3 (Linux \texttt{x86\_64}; sử dụng trung vị \texttt{P50} và \texttt{P95} để khử nhiễu cấp phát bộ nhớ lần đầu), kèm kết quả 7 bài thử chống giả mạo \texttt{EXP-\allowbreak{}TRUST-\allowbreak{}T01..T07}. Bảng~\ref{tab:app-a6-gas} đối chiếu tiêu thụ \texttt{gas} từ mô hình lý thuyết, mạng cục bộ \texttt{Ganache} đến các giao dịch thực tế trên mạng công khai Ethereum Sepolia. Cuối cùng, Bảng~\ref{tab:app-a6-qa} tổng hợp kết quả kiểm thử tự động toàn hệ thống.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\centering\arraybackslash}p{.10\textwidth}>{\centering\arraybackslash}p{.15\textwidth}>{\centering\arraybackslash}p{.15\textwidth}>{\centering\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}@{}}
+\caption[Hiệu năng CPU \emph{Merkle Tree} và kiểm thử mật mã chống giả mạo]{Phân phối hiệu năng CPU \emph{Merkle Tree} (100 lần lặp đo) và kiểm thử mật mã chống giả mạo}\label{tab:app-a6-merkle}\\
+\toprule
+\textbf{Cỡ lô ($N$)} & \textbf{Độ sâu cây} & \textbf{Dựng cây \texttt{P50 / P95} (ms)} & \textbf{Sinh nhánh \texttt{P50 / P95} (ms)} & \textbf{Xác minh \texttt{P50 / P95} (ms)} & \textbf{Kích thước chứng minh (B) \& Đối chứng} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Cỡ lô ($N$)} & \textbf{Độ sâu cây} & \textbf{Dựng cây \texttt{P50 / P95} (ms)} & \textbf{Sinh nhánh \texttt{P50 / P95} (ms)} & \textbf{Xác minh \texttt{P50 / P95} (ms)} & \textbf{Kích thước chứng minh (B) \& Đối chứng} \\
+\midrule\endhead
+\texttt{1} & \texttt{0} & \texttt{0,0002 / 0,0006} & \texttt{0,0002 / 0,0004} & \texttt{0,0001 / 0,0003} & \texttt{0} (\texttt{0} \emph{sibling hash}) \\
+\texttt{10} & \texttt{4} & \texttt{0,0056 / 0,0100} & \texttt{0,0010 / 0,0022} & \texttt{0,0016 / 0,0029} & \texttt{128} (\texttt{4} \emph{sibling hash} 32~B) \\
+\texttt{25} & \texttt{5} & \texttt{0,0111 / 0,0196} & \texttt{0,0009 / 0,0028} & \texttt{0,0018 / 0,0027} & \texttt{160} (\texttt{5} \emph{sibling hash} 32~B) \\
+\texttt{50} & \texttt{6} & \texttt{0,0225 / 0,0235} & \texttt{0,0012 / 0,0016} & \texttt{0,0022 / 0,0026} & \texttt{192} (\texttt{6} \emph{sibling hash} 32~B) \\
+\texttt{100} & \texttt{7} & \texttt{0,0441 / 0,2022} & \texttt{0,0014 / 0,0050} & \texttt{0,0026 / 0,0041} & \texttt{224} (\texttt{7} \emph{sibling hash} 32~B) \\
+\texttt{250} & \texttt{8} & \texttt{0,1810 / 0,3863} & \texttt{0,0035 / 0,0077} & \texttt{0,0048 / 0,0059} & \texttt{256}; \texttt{RFC~8785} \texttt{11/11} vector chuẩn (\texttt{18/18} tổng hợp) \\
+\midrule
+\multicolumn{6}{@{}>{\raggedright\arraybackslash}p{.92\textwidth}@{}}{%
+Kiểm thử toàn vẹn \& chống giả mạo: \texttt{EXP-\allowbreak{}TRUST-\allowbreak{}T01..T07} đạt 7/7 PASS (\texttt{0} trường hợp chấp nhận sai khi sửa 1 byte tải trọng, sửa điểm \texttt{8,75} $\to$ \texttt{9,50}, giả khóa ký, lật bit \emph{sibling hash} trong \emph{Merkle Proof}, hoặc kiểm chứng trạng thái \texttt{REVOKED} / \texttt{SUPERSEDED}); các bộ \texttt{test\_\allowbreak{}tr01} (\texttt{33/33}), \texttt{test\_\allowbreak{}tr02} (\texttt{39/39}) và \texttt{test\_\allowbreak{}phase4\_\allowbreak{}trust\_\allowbreak{}interoperability} (\texttt{11/11}) đều đạt \texttt{EXIT=0}.} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.165\textwidth}>{\raggedright\arraybackslash}p{.145\textwidth}>{\centering\arraybackslash}p{.14\textwidth}>{\raggedleft\arraybackslash}p{.135\textwidth}>{\raggedleft\arraybackslash}p{.135\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}@{}}
+\caption[Tiêu thụ \texttt{gas} phân tầng từ lý thuyết, Ganache đến Ethereum Sepolia]{Đối chiếu tiêu thụ \texttt{gas} phân tách rõ các tầng bằng chứng từ ước lượng tĩnh, mạng Ganache cục bộ đến Ethereum Sepolia}\label{tab:app-a6-gas}\\
+\toprule
+\textbf{Môi trường / Đợt giao dịch} & \textbf{Tầng bằng chứng} & \textbf{Cỡ lô ($N$)} & \textbf{Tổng gas} & \textbf{TB / bản ghi} & \textbf{Ghi chú hợp đồng \& Kết quả} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Môi trường / Đợt giao dịch} & \textbf{Tầng bằng chứng} & \textbf{Cỡ lô ($N$)} & \textbf{Tổng gas} & \textbf{TB / bản ghi} & \textbf{Ghi chú hợp đồng \& Kết quả} \\
+\midrule\endhead
+Mô hình opcode lý thuyết (\texttt{EXP-\allowbreak{}TRUST}) & \texttt{STATIC\_\allowbreak{}ESTIMATE} & $N=1 \to N=100$ & \texttt{45.437} & \texttt{45.437,00} $\to$ \texttt{454,37} & Giảm \texttt{99,0\%} ở $N=100$ (chưa tính phí cơ sở giao dịch EVM 21.000 và lưu kho). \\
+Mạng EVM cục bộ \texttt{Ganache} (\texttt{solc} \texttt{0.8.37}) & \texttt{SIMULATED /\allowbreak{} LOCAL\_\allowbreak{}EVM} & Triển khai; $N=1$; $N=50$ & \texttt{604.966}; \texttt{115.898} & \texttt{115.898,00} $\to$ \texttt{2.317,96} & \texttt{0xc89ce4...\allowbreak{}d550}; chứng minh phí hàm \texttt{anchorRoot} cố định $O(1)$ theo cỡ lô; hoàn tác khi trùng gốc. \\
+Sepolia Đợt đối chứng (\texttt{0xEBb9...\allowbreak{}88Da}) & \texttt{MEASURED} (Testnet) & Lô \texttt{\#104} ($N=2$, \texttt{\#27} \& \texttt{\#28}) & -- & -- & Khối \texttt{12194268} (\texttt{status=1}); xác minh \texttt{HTTP~200} + \texttt{CHAIN\_\allowbreak{}ANCHOR\_\allowbreak{}VERIFIED} trên 2 cổng công khai. \\
+Sepolia Đợt dữ liệu lịch sử (\texttt{0xEBb9...\allowbreak{}88Da}) & \texttt{MEASURED} (Real Cohort) & \texttt{51} lô (\texttt{\#201..251}, $N=1..5$) & \texttt{29.176.605} (\texttt{245} bản ghi) & \texttt{119.088,18} & Khối \texttt{12194644--\allowbreak{}12195285}; tổng phí $5{,}23 \times 10^{-10}$~ETH; \texttt{51/51} lô \texttt{VERIFIED\_\allowbreak{}ON\_\allowbreak{}CHAIN}, \texttt{0} rò rỉ PII. \\
+\bottomrule
+\end{longtable}
+
+Trên Bảng~\ref{tab:app-a6-gas}, mức tiêu thụ mỗi giao dịch trên mạng Sepolia thực tế (\texttt{\textasciitilde 572.090~gas/lô}, trung bình 51 lô dữ liệu lịch sử) cao hơn bản thử nghiệm tối giản trên \texttt{Ganache} (\texttt{115.898~gas/lô}, giảm \texttt{98,00\%} tại $N=50$) do hợp đồng triển khai trên Sepolia lưu trữ cấu trúc biên nhận mở rộng và phát sự kiện đối soát đầy đủ. Với 245 chứng nhận lịch sử chia theo 13 đợt học vụ thành 51 lô cỡ nhỏ ($\bar{N} = 245/51 \approx 4{,}80$ bản ghi/lô), chi phí bình quân thực tế giảm từ \texttt{\textasciitilde 572.090~gas} xuống còn \texttt{119.088,18~gas/bản ghi} (tiết kiệm \texttt{\textasciitilde 79,2\%} so với neo đơn lẻ trên cùng hợp đồng Sepolia).
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.26\textwidth}>{\raggedright\arraybackslash}p{.39\textwidth}@{}}
+\caption[Kiểm thử hồi quy, giao diện đa khung nhìn và ma trận truy vết]{Tổng hợp kiểm thử hồi quy tự động, tương thích giao diện và ma trận truy vết kiểm chứng}\label{tab:app-a6-qa}\\
+\toprule
+\textbf{Đơn vị / Hạng mục kiểm chứng} & \textbf{Phạm vi đo lường} & \textbf{Kết quả đạt được} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Đơn vị / Hạng mục kiểm chứng} & \textbf{Phạm vi đo lường} & \textbf{Kết quả đạt được} \\
+\midrule\endhead
+Bộ điều phối chính \texttt{tests/\allowbreak{}run\_all.php} & \texttt{55} bộ kiểm thử (\texttt{39} bắt buộc + \texttt{16} tùy chọn) & Trên môi trường đối chứng độc lập đạt trọn vẹn \texttt{39/39 MANDATORY PASS} và \texttt{16/16 OPTIONAL PASS} (\texttt{55/55 PASS}, \texttt{exit\_code = 0}), bao gồm các bộ kết nối AI (\texttt{5/5}), sẵn sàng vận hành (\texttt{28/28}) và hiệu năng triển khai (\texttt{18/18}). \\
+Bộ kiểm thử chuyên biệt & \texttt{28} bộ kiểm thử hồi quy nâng cao & \texttt{28/28 PASS} (\texttt{EXIT=0}); kiểm chứng cô lập phạm vi khoa cho văn bản học vụ đạt \texttt{107/107 PASS}. \\
+Kiểm thử E2E trình duyệt (\texttt{Playwright}) & Chức năng đa vai trò + bố cục ở 3 khung nhìn & \texttt{36/36} ca chức năng đạt và \texttt{55/55} kiểm tra bố cục đạt (\texttt{1440x900}, \texttt{1280x800}, \texttt{390x844}; \texttt{44/44} ảnh đồng nhất \texttt{16:10}). \\
+Ma trận truy vết kiểm chứng chức năng & Toàn bộ \texttt{528} ca đối chiếu yêu cầu nghiệp vụ & Hoàn tất \texttt{528/528 PASS}, \texttt{0 FAIL}, \texttt{0 BLOCKED} trên lược đồ cơ sở dữ liệu chuẩn hóa. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Thực nghiệm mở rộng Đồ án Học phần Tín chỉ Đa Học kỳ}\label{subsec:app_a6_ccp}
+
+Bảng~\ref{tab:app-a6-ccp-qa} tổng hợp các chỉ số kiểm định đo được cho phân hệ đồ án học phần tín chỉ đa học kỳ trên lược đồ mở rộng 62 bảng và cơ sở dữ liệu đối chứng tích hợp.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\centering\arraybackslash}p{.14\textwidth}@{}}
+\caption[Kết quả kiểm thử mở rộng Đồ án Học phần Tín chỉ]{Kết quả kiểm thử và đối chiếu toàn vẹn mở rộng Đồ án Học phần Tín chỉ Đa Học kỳ trên cơ sở dữ liệu đối chứng tích hợp}\label{tab:app-a6-ccp-qa}\\
+\toprule
+\textbf{Hạng mục kiểm định} & \textbf{Công cụ / Bộ kiểm thử} & \textbf{Số liệu đo trực tiếp} & \textbf{Loại} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Hạng mục kiểm định} & \textbf{Công cụ / Bộ kiểm thử} & \textbf{Số liệu đo trực tiếp} & \textbf{Loại} \\
+\midrule\endhead
+Mở rộng lược đồ CSDL 62 bảng & Lược đồ vật lý mở rộng 5 bảng tín chỉ & \texttt{62} bảng cơ sở, \texttt{619} cột, \texttt{121} khóa ngoại vật lý (\texttt{+5} bảng, \texttt{+74} cột, \texttt{+21} FK so với lõi 57 bảng), bảo toàn nguyên vẹn toàn bộ bảng tốt nghiệp hiện hữu. & \texttt{MEASURED} \\
+Dữ liệu đối chứng đồ án học phần đa học kỳ & Tập dữ liệu đối chứng \emph{idempotent} 3 học kỳ & \texttt{4} học phần, \texttt{4} lớp học phần, \texttt{19} lượt ghi danh, \texttt{4} nhóm, \texttt{16} bản ghi \texttt{RFC~3161~TSA} đồ án học phần; toàn bộ chứng nhận tốt nghiệp đối chứng nguyên vẹn và \texttt{0} giao dịch Sepolia phát sinh cho đồ án học phần. & \texttt{SYNTHETIC} \\
+Kiểm thử chuyên biệt đồ án tín chỉ & \texttt{tests/\allowbreak{}test\_\allowbreak{}credit\_\allowbreak{}course\_\allowbreak{}projects.php} & \texttt{39/39 PASS} (\texttt{exit = 0}): tiên quyết, nhóm 1--4 SV, kế thừa \texttt{parent\_\allowbreak{}registration\_id}, \texttt{require\_\allowbreak{}outline}, \texttt{DUAL\_\allowbreak{}EXAMINER}, Winnowing tách nhóm/\emph{lineage}, \texttt{RFC~3161~TSA}. & \texttt{MEASURED} \\
+Kiểm thử quy trình văn bản học vụ ký số & \texttt{tests/\allowbreak{}test\_\allowbreak{}academic\_\allowbreak{}document\_\allowbreak{}workflow.php} & \texttt{36/36 PASS} (\texttt{exit = 0}): khóa vòng đời \texttt{BM11}/\texttt{BM25}, chữ ký \texttt{Ed25519} chống sửa PDF, khóa lịch sử \texttt{audit}, kiểm chứng đủ \texttt{154/154} văn bản hội đồng/\allowbreak{}đợt đã ký trên cơ sở dữ liệu đối chứng. & \texttt{MEASURED} \\
+Bộ kiểm thử hồi quy tổng thể hệ thống & \texttt{tests/\allowbreak{}run\_\allowbreak{}all.php} & \texttt{55/55 PASS} (\texttt{39/39 MANDATORY}, \texttt{16/16 OPTIONAL}, \texttt{exit = 0}). & \texttt{MEASURED} \\
+Kiểm thử E-Profile, CSRF, XSS \& chống giả mạo & Bộ kiểm thử E-Profile, bảo mật ứng dụng và xác minh \emph{on-chain} & \texttt{25/25 PASS} và \texttt{38/38 PASS} (\emph{E-Profile Executive Dossier} 5 vai trò), \texttt{36/36 PASS} (CSRF), \texttt{42/42 PASS} (XSS), \texttt{20/20} chứng nhận đối chứng hợp lệ (\texttt{TAMPERED = 0}) và \texttt{11/11 PASS} kiểm tra Sepolia cùng véc-tơ giả mạo. & \texttt{MEASURED} \\
+Kiểm thử E2E trình duyệt đa không gian & Playwright \texttt{credit-\allowbreak{}course-\allowbreak{}projects.\allowbreak{}spec.\allowbreak{}mjs} & \texttt{28/28 PASS} toàn bộ luồng đồ án học phần tín chỉ, chuyển đổi 5 không gian làm việc và kiểm tra giao diện Sáng/Tối đa khung nhìn (\texttt{0} lỗi console). & \texttt{MEASURED} \\
+Hiệu quả sử dụng / khảo sát chuyên gia thực địa & Đánh giá thực địa (chưa triển khai) & Chưa thu thập bộ nhãn đồng thuận từ chuyên gia và doanh nghiệp để suy diễn hiệu quả tuyển dụng thực tế. & \texttt{NOT\_\allowbreak{}MEASURED} \\
+\bottomrule
+\end{longtable}
+
+Tổng hợp kết quả từ Bảng~\ref{tab:app-a6-merkle} đến Bảng~\ref{tab:app-a6-ccp-qa} hoàn tất bằng chứng thực nghiệm và kiểm thử kỹ thuật đối ứng cho toàn bộ nội dung phân tích tại Chương~\ref{chap3_intro} và Chương~\ref{chap4_intro}.

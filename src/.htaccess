@@ -1,0 +1,19 @@
+Options -Indexes
+
+RewriteEngine On
+RewriteRule (^|/)tests(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(?:config|database|scripts|scratch|dev_tools|tests|vendor|api_mock)(?:/|$) - [F,L,NC]
+
+<FilesMatch "(?i)(?:^\.env|^composer\.(?:json|lock)$|\.log$|\.sql$|\.bak$|\.backup$|\.dump$|\.key$|\.pem$|\.p12$|\.pfx$|~$)">
+    Require all denied
+</FilesMatch>
+
+ServerSignature Off
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

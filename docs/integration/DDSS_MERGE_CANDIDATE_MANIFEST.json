@@ -1,0 +1,763 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at_utc": "2026-10-30T09:52:59Z",
+  "integration_metadata": {
+    "candidate_head_commit": "0c463ac1f37e92a824b9d9cbd979e84112a7484f",
+    "candidate_tree_sha": "406f189725c6401e8637449396f3c770303867c6",
+    "canonical_mainline_baseline": "7b7a12157558bcd3750e036fa0b859fa52c36665",
+    "ddss_joint_acceptance_source": "3f34674bc3bf7bdd9767daf92349944c979a5270",
+    "parents": [
+      "7b7a12157558bcd3750e036fa0b859fa52c36665",
+      "3f34674bc3bf7bdd9767daf92349944c979a5270"
+    ],
+    "branch": "codex/smartthesis-ddss-mainline-candidate",
+    "merge_strategy": "no-ff-allow-unrelated-histories"
+  },
+  "cryptographic_fingerprints": {
+    "database_schema_canon_v2_sha256": "51bdf6ca22d651dcc3e4b78971f11c7fae9986bb0eb0c5c45585f9bc2ff75841",
+    "academic_content_digest_sha256": "b0d42cba80f45156a06041ecf3bc5b699caeb172a39287c8d9be70b4be935b80",
+    "academic_benchmark_artifact_sha256": "2283ea0e59eed6f32e2b7e192eb6a6d6830501a349c25da38c64448281350616",
+    "database_tables_count": 57,
+    "database_foreign_keys_count": 76
+  },
+  "verification_metrics": {
+    "ddss_php_suites": {
+      "total_suites": 10,
+      "total_assertions": 477,
+      "passed": 477,
+      "failed": 0
+    },
+    "benchmark_evaluation": {
+      "paired_comparisons": 36,
+      "artifact_exact_byte_match": true
+    },
+    "browser_playwright_e2e": {
+      "chromium_compatibility": "24/24 PASS",
+      "chromium_academic": "61/61 PASS",
+      "firefox_compatibility": "24/24 PASS",
+      "firefox_academic": "61/61 PASS",
+      "total_browser_assertions": 170,
+      "failed": 0
+    },
+    "mandatory_system_regression": {
+      "runner_script": "tests/run_all.php",
+      "mandatory_suites_total": 37,
+      "mandatory_suites_passed": 37,
+      "mandatory_suites_failed": 0,
+      "optional_suites_total": 16,
+      "optional_suites_passed": 9,
+      "runner_exit_code": 0
+    },
+    "security_gates": {
+      "CORE-001_grading_authorization": "VERIFIED_PASS",
+      "CORE-002_user_management": "VERIFIED_PASS",
+      "DDSS-SEC-01_faculty_registry": "VERIFIED_PASS",
+      "DDSS-SEC-02_ecdsa_jcs_profile": "VERIFIED_PASS"
+    }
+  },
+  "files_count": 117,
+  "files": [
+    {
+      "path": ".agent/core/business-invariants/SKILL.md",
+      "action": "KEEP",
+      "size_bytes": 4096,
+      "sha256": "9db8cb387dfda2369967687f0fee7e6a18389bbec45521f61368acdb593e4b50"
+    },
+    {
+      "path": ".agent/templates/PRE_CODE_CHECKLIST.md",
+      "action": "KEEP",
+      "size_bytes": 29488,
+      "sha256": "95cfc31416f62f06a618f0b6fd46e03da60f66057edd6a68f183f5b2f47de94b"
+    },
+    {
+      "path": ".gitignore",
+      "action": "KEEP",
+      "size_bytes": 394,
+      "sha256": "8be4298f2d21f51de2dcbdbe168d9cf2cde78fdcd11f5e08840788d8f9edeb6e"
+    },
+    {
+      "path": "docs/ddss/algorithms/DDSS_ALGORITHM_SPECIFICATION.md",
+      "action": "KEEP",
+      "size_bytes": 9558,
+      "sha256": "592610ebb9ba958c7ba5ee04744d99b7980bb1ad747d69a37d291f700d9752a6"
+    },
+    {
+      "path": "docs/ddss/contracts/v1.md",
+      "action": "KEEP",
+      "size_bytes": 15940,
+      "sha256": "60a62b85ef74999d0c77ef3a3a75d88af95549a2d0ab77e327a6b18c00823357"
+    },
+    {
+      "path": "docs/ddss/demo/DDSS_ACADEMIC_UI_EVIDENCE.md",
+      "action": "KEEP",
+      "size_bytes": 2098,
+      "sha256": "037a16a68eb49d1280f673f01b87049e3d08330badd332680bbb17ac59e0ddcf"
+    },
+    {
+      "path": "docs/ddss/demo/DDSS_DEMO_DATASET.md",
+      "action": "KEEP",
+      "size_bytes": 2833,
+      "sha256": "458d26ee3e3f68abb0705a7a6f8aa3160abb01a588ac397b74fc695c17bd002f"
+    },
+    {
+      "path": "docs/ddss/demo/DDSS_DEMO_GUIDE.md",
+      "action": "KEEP",
+      "size_bytes": 5625,
+      "sha256": "10bae9af87f6466a6e4da8c00adc892cd7c5155302d69434cd6f89448926db64"
+    },
+    {
+      "path": "docs/ddss/demo/DDSS_DEMO_SCENARIOS.md",
+      "action": "KEEP",
+      "size_bytes": 2680,
+      "sha256": "fd802bd236808cd838b7c3897dcef1a492e8e107e08b64059db28548dff1803f"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/01-funnel-desktop.png",
+      "action": "KEEP",
+      "size_bytes": 269132,
+      "sha256": "beb4619d87f913558087ef22eedb452c0df6aba4899e494fd3f445ac83afbc7e"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/02-workload-council.png",
+      "action": "KEEP",
+      "size_bytes": 340558,
+      "sha256": "55a539a1b3007c870733d69564356d123a276394c3f95b1bbd930ba4f878b53e"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/03-skills.png",
+      "action": "KEEP",
+      "size_bytes": 260693,
+      "sha256": "0a5032897f7d2ddaaceb6723d0211781d1f1e91be7b703d5780503b2a247aeb6"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/04-simulation.png",
+      "action": "KEEP",
+      "size_bytes": 301346,
+      "sha256": "e0b89e70ab3f2d5fe8bddf0e08baee75cbab3782d0573ae95e09e47a1a197fdc"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/05-export.png",
+      "action": "KEEP",
+      "size_bytes": 286095,
+      "sha256": "ad4e5ccef5d2ed74265151f466f1978fc232ce52931574dad484dec399828493"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/06-policy-required.png",
+      "action": "KEEP",
+      "size_bytes": 188390,
+      "sha256": "6ebb15eddb7baacddf767b40cc4a088f8901f7e82b05a91954a1bff7f1845864"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/07-responsive-1366.png",
+      "action": "KEEP",
+      "size_bytes": 269326,
+      "sha256": "fc3f0b9a7025eb24bbe6ec3e89b15f15b0f3b10a55f8aaaa10de20d62811b827"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/07-responsive-360.png",
+      "action": "KEEP",
+      "size_bytes": 192385,
+      "sha256": "d36c96f482c3f33417e644d9320ab56a4d848486563f15685d86ae1fb957d8d7"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/07-responsive-768.png",
+      "action": "KEEP",
+      "size_bytes": 255624,
+      "sha256": "3439595f22f9331659068fe4b80f4437010fc47703d7c807b245ad1eaf0c76d4"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/08-versioned-policy-unknown-quota.png",
+      "action": "KEEP",
+      "size_bytes": 303498,
+      "sha256": "8039f57bc47d2158040aaf9b1020be450631c4c9d65d5d12ac7bf8f988e8bc8b"
+    },
+    {
+      "path": "docs/ddss/demo/screenshots/README.md",
+      "action": "KEEP",
+      "size_bytes": 396,
+      "sha256": "71eb5a0bab5ff7972fb0284df25c6960702b0641269746426a98e761c91f8189"
+    },
+    {
+      "path": "docs/ddss/integration/ACADEMIC_AGENT_A_HANDOFF.md",
+      "action": "KEEP",
+      "size_bytes": 11099,
+      "sha256": "d0ba6d9040d21866f6ebae4375a8f588b9b96092a1c8dd1b2313345165702045"
+    },
+    {
+      "path": "docs/ddss/integration/ACADEMIC_AGENT_B_HANDOFF.md",
+      "action": "KEEP",
+      "size_bytes": 5642,
+      "sha256": "99acbd8ee5daf9ce8a54ee4ddc31e2a53a3f79e326d8b9904bc871aa0f5529ce"
+    },
+    {
+      "path": "docs/ddss/integration/ACADEMIC_INTERFACE_CLOSURE.md",
+      "action": "KEEP",
+      "size_bytes": 8418,
+      "sha256": "30f8a46af68cba1c80d71695c20a0a206c2583d4f754453979e2eb0936838ea4"
+    },
+    {
+      "path": "docs/ddss/integration/ACCEPTANCE_REPORT.md",
+      "action": "KEEP",
+      "size_bytes": 11710,
+      "sha256": "8b7fe371ce46c5c1329544e3edfb7bfa9b50ff1cb2458c8fa134781ffad09fa9"
+    },
+    {
+      "path": "docs/ddss/integration/DDSS_RC1_1_ACCEPTANCE.md",
+      "action": "KEEP",
+      "size_bytes": 21881,
+      "sha256": "1f5b8698aa5cd3d2203aabc7f7b24487b76ca97a1a36d0ed40ba009216346a61"
+    },
+    {
+      "path": "docs/ddss/integration/DDSS_RC1_ACCEPTANCE.md",
+      "action": "KEEP",
+      "size_bytes": 11419,
+      "sha256": "337211f4e1df499b0bffe47c28e273f9bab7b465b04be198f32f5d13c843aa78"
+    },
+    {
+      "path": "docs/ddss/integration/PRE_CODE_CHECKLIST.md",
+      "action": "KEEP",
+      "size_bytes": 2265,
+      "sha256": "32cdb10ffc9bdd29350082e0818c7ef0dd8f521cb3e0952ebe149c38798b6cbe"
+    },
+    {
+      "path": "docs/ddss/integration/RC1_1_PRE_CODE_CHECKLIST.md",
+      "action": "KEEP",
+      "size_bytes": 1725,
+      "sha256": "4944c1fffbc35805fa4b94ef6404550088e99d6e78987504e88fb44f743a932d"
+    },
+    {
+      "path": "docs/ddss/integration/RC1_REGULATORY_RECONCILIATION.md",
+      "action": "KEEP",
+      "size_bytes": 15697,
+      "sha256": "0714670fb95b4153e3a3cf6f5862c5d3f6dd50975028e43ca28f8eb31dcc4c01"
+    },
+    {
+      "path": "docs/ddss/integration/RC1_SECURITY_EVIDENCE.md",
+      "action": "KEEP",
+      "size_bytes": 18975,
+      "sha256": "5e80debac63adc70b0a648ac4a9bcb9a667ba796855149ebd5e4b660d660d293"
+    },
+    {
+      "path": "docs/ddss/policies/INTERFACE_CHANGE_REQUESTS_RC1_A.md",
+      "action": "KEEP",
+      "size_bytes": 3287,
+      "sha256": "6408967e7e1023929cfca316a693611383f01e6e6119df65d22a2ac22e111f7e"
+    },
+    {
+      "path": "docs/ddss/policies/POLICY_APPROVAL_PROVENANCE_MATRIX.md",
+      "action": "KEEP",
+      "size_bytes": 4863,
+      "sha256": "5d01cb7f1824caed47c66fb662ff59a76dc27a1a1b661919fdb7f7ea76b78197"
+    },
+    {
+      "path": "docs/ddss/policies/QUOTA_PRECEDENCE_REVIEW.md",
+      "action": "KEEP",
+      "size_bytes": 2775,
+      "sha256": "0664b6487c57c70cb03e8bd0d91984480ec7a6d5ab725b318bf07398e986f7eb"
+    },
+    {
+      "path": "docs/ddss/policies/REGULATORY_SOURCE_MATRIX.md",
+      "action": "KEEP",
+      "size_bytes": 6707,
+      "sha256": "815bbf5410e298772650e979dfb5c768d4e57e41b85d3958e93afb70026c9d83"
+    },
+    {
+      "path": "docs/ddss/policies/policy_schema.json",
+      "action": "KEEP",
+      "size_bytes": 4595,
+      "sha256": "075daabcbb318d10d67595a9c9dd1170d58db22fc5db7a6467c26e24d91f90e4"
+    },
+    {
+      "path": "docs/ddss/policies/policy_v1.1.0_official.json",
+      "action": "KEEP",
+      "size_bytes": 4104,
+      "sha256": "39dcad6280232ca0a142b3cb12edf9c9859c6a7e0a28c29c730c95553cf7c1f9"
+    },
+    {
+      "path": "docs/ddss/policies/proposal_v1.1.0_rc1.json",
+      "action": "KEEP",
+      "size_bytes": 4014,
+      "sha256": "c4d667589cf06f51d95c2e3ccfb938f1d3d1811b4142347122ae2c8e047dbe53"
+    },
+    {
+      "path": "docs/ddss/research/DDSS_BENCHMARK_COMPARISONS.csv",
+      "action": "KEEP",
+      "size_bytes": 8275,
+      "sha256": "0c01c076a691bba4918b3212026210f08528a2f867d48a89fb5b5ced64b34b53"
+    },
+    {
+      "path": "docs/ddss/research/DDSS_BENCHMARK_METADATA.json",
+      "action": "KEEP",
+      "size_bytes": 2700,
+      "sha256": "46a51759f49231fe0623faa3bf0cdaf3e119f1e676531ef3dfff297185da952d"
+    },
+    {
+      "path": "docs/ddss/research/DDSS_CALCULATOR_SCALING.csv",
+      "action": "KEEP",
+      "size_bytes": 1104,
+      "sha256": "38c9f3dc7cf208c1e71db275074e164850085c189300ea5c4168d7e9716a58fa"
+    },
+    {
+      "path": "docs/ddss/research/DDSS_EXPERIMENT_RESULTS.md",
+      "action": "KEEP",
+      "size_bytes": 4360,
+      "sha256": "366fd69aa92d6d5015731a098f4d21c0dd193084bbd0dc4e3a1f5d7dd25cf6ab"
+    },
+    {
+      "path": "docs/ddss/research/DDSS_FEATURE_AUDIT.md",
+      "action": "KEEP",
+      "size_bytes": 3907,
+      "sha256": "86071981a73801753367923d081b08b962fe5147921b19699fa7aa2e9f5f08db"
+    },
+    {
+      "path": "docs/ddss/research/DDSS_LIMITATIONS.md",
+      "action": "KEEP",
+      "size_bytes": 4327,
+      "sha256": "5f79eed07a950de0082d5752a98ca8c5fb45c9c1169ea332b45e461a3bccb707"
+    },
+    {
+      "path": "docs/ddss/research/DDSS_RESEARCH_EVALUATION.md",
+      "action": "KEEP",
+      "size_bytes": 7713,
+      "sha256": "0104fc550a5b5e5e742ea3efb8e0f99d198208ceb777f432e25f5c0ad6cb4558"
+    },
+    {
+      "path": "docs/ddss/security/FACULTY_REGISTRY_SECURITY_SPEC.md",
+      "action": "KEEP",
+      "size_bytes": 4706,
+      "sha256": "74795aa71d2e4345b36b0879ab04c1de85a27414d71dbb58138b1aeb5f8e15a3"
+    },
+    {
+      "path": "docs/ddss/user_manual/DDSS_EXECUTIVE_MANUAL.md",
+      "action": "KEEP",
+      "size_bytes": 3212,
+      "sha256": "9fa29cd95a308cf13873838760019ea126db345373fcc266f5c0e552b89d1358"
+    },
+    {
+      "path": "docs/governance/SUBMISSION_REQUIREMENTS.md",
+      "action": "KEEP",
+      "size_bytes": 1696,
+      "sha256": "608627d4ecf9030d7c694c40e4e7dcd0599b96fd413eba0394bfc0d6ddd9de36"
+    },
+    {
+      "path": "docs/governance/THESIS_REQUIREMENTS.md",
+      "action": "KEEP",
+      "size_bytes": 2590,
+      "sha256": "89696b3547c54caea6c2363872bd561dbe7222711adcb63ed627278c615329a5"
+    },
+    {
+      "path": "docs/planning/SMART_THESIS_MASTER_COMPLETION_PLAN.md",
+      "action": "KEEP",
+      "size_bytes": 45634,
+      "sha256": "ef2951b7238828a303180f5c12afec650121e4276223f5199d1c83f722ee7c26"
+    },
+    {
+      "path": "docs/system/SMART_THESIS_CORE_SYSTEM_BASELINE.md",
+      "action": "KEEP",
+      "size_bytes": 38647,
+      "sha256": "81edf7a3c3cb618b6ea9e58976ca26b97c37fe0081f87006675b5bf8d06e8fb2"
+    },
+    {
+      "path": "docs/user_manual/DDSS_EXECUTIVE_MANUAL.md",
+      "action": "KEEP",
+      "size_bytes": 2008,
+      "sha256": "30606a68e4ff20dc6dc38fb1a0994d655770b5a8d5336085382516e198b222f9"
+    },
+    {
+      "path": "src/admin/announcements.php",
+      "action": "KEEP",
+      "size_bytes": 14142,
+      "sha256": "721946de806321df7573596ab8b6b2eaae71904c9295b2cf71e3f9c63e7254fa"
+    },
+    {
+      "path": "src/api/dean/ddss_contexts.php",
+      "action": "KEEP",
+      "size_bytes": 206,
+      "sha256": "9620683a0212516f552a112f0c70a93bc073ffd6c5253e5c942befe352e5254d"
+    },
+    {
+      "path": "src/api/dean/ddss_council.php",
+      "action": "KEEP",
+      "size_bytes": 205,
+      "sha256": "80ec9e6fe6c5d15ad8d885fc433e253c27ab54d1978032504b40e20c54082499"
+    },
+    {
+      "path": "src/api/dean/ddss_export.php",
+      "action": "KEEP",
+      "size_bytes": 204,
+      "sha256": "2a2a65b084f35e81d357354faddaabafe31c1a7d3ddf51e516adfa082713368e"
+    },
+    {
+      "path": "src/api/dean/ddss_funnel.php",
+      "action": "KEEP",
+      "size_bytes": 204,
+      "sha256": "200463d4754588b2b224b56aa55d308735f8cf7103cbb940bad8991f8f27b2b3"
+    },
+    {
+      "path": "src/api/dean/ddss_simulate.php",
+      "action": "KEEP",
+      "size_bytes": 206,
+      "sha256": "44a75478c166826b97ad9f51c78579cebd8d3c50bf20474462d3a9697246c7a0"
+    },
+    {
+      "path": "src/api/dean/ddss_skill_gap.php",
+      "action": "KEEP",
+      "size_bytes": 207,
+      "sha256": "337326a3b9506139c25351eee83e64c0f82a8e73827825c88a712e1c3f7da2d5"
+    },
+    {
+      "path": "src/api/dean/ddss_workload.php",
+      "action": "KEEP",
+      "size_bytes": 206,
+      "sha256": "7cbd6f8fdccb189f35ce9f653b92a041ddbf07cd15ab146ca8fd383b245256fd"
+    },
+    {
+      "path": "src/assets/data/ddss-academic-benchmark.v1.json",
+      "action": "KEEP",
+      "size_bytes": 27357,
+      "sha256": "83622e9abc188fc6301b9ec184461a717c8106221e37b3144d9d172a59d969ca"
+    },
+    {
+      "path": "src/assets/js/ddss-dashboard.js",
+      "action": "KEEP",
+      "size_bytes": 37056,
+      "sha256": "82317fe30b9823ce04c8e4667b9e62a285e9fb9a07de4fd50a2bb9bf82db06b0"
+    },
+    {
+      "path": "src/dean/dashboard.php",
+      "action": "KEEP",
+      "size_bytes": 24505,
+      "sha256": "2b964555fe746e03ba9f548a936d021045b1aa2241c3e535b98cb2f49ac0e049"
+    },
+    {
+      "path": "src/includes/sidebar.php",
+      "action": "KEEP",
+      "size_bytes": 62636,
+      "sha256": "3a852223a333f5ba1320eb3d6c7c99365af8e54c0a94aa6523721f6f382413e0"
+    },
+    {
+      "path": "src/modules/Ddss/Application/DdssService.php",
+      "action": "KEEP",
+      "size_bytes": 4656,
+      "sha256": "ded3d717ad86ab578a1833c3005dd573ec264e5ad743f06dcf4eabd39ef129a7"
+    },
+    {
+      "path": "src/modules/Ddss/Application/ExecuteVersionedPolicy.php",
+      "action": "KEEP",
+      "size_bytes": 5009,
+      "sha256": "123132ec3cd05cc6d444e613c4393743fbec624cdb377edf97fde092c7f7b39e"
+    },
+    {
+      "path": "src/modules/Ddss/Application/ResolveWorkloadPolicy.php",
+      "action": "KEEP",
+      "size_bytes": 2367,
+      "sha256": "1adc4b465bcd8cbe3b22dc6e3c50f91c2f0c84c8803a9ad0cb9a4a6556aad5ab"
+    },
+    {
+      "path": "src/modules/Ddss/Application/ResultDto.php",
+      "action": "KEEP",
+      "size_bytes": 618,
+      "sha256": "4dcfcd3a02d0e55ed144c96bff3b32ea24f30bb83164d1fd158a081637243de5"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/AcademicEligibilityPolicy.php",
+      "action": "KEEP",
+      "size_bytes": 3095,
+      "sha256": "dac6fe18b3d59ada1e7337e4eff2bcfd8087232d98257aeab6fd2707490fd716"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/AssignmentMetrics.php",
+      "action": "KEEP",
+      "size_bytes": 798,
+      "sha256": "9b6ad526413048a29d923a99b1d6c583312c04c73b2af73f1afe2ead980968db"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/CouncilOptimizer.php",
+      "action": "KEEP",
+      "size_bytes": 9138,
+      "sha256": "623395917d8dd6c83ddf562f65bff20116e8ea3844c59b4040f312e88a0c52c6"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/CouncilPolicy.php",
+      "action": "KEEP",
+      "size_bytes": 3853,
+      "sha256": "2cec261640d3e7cfe34a46270a084cdf91628c31737858f53128f8fcb70e29fc"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/DdssException.php",
+      "action": "KEEP",
+      "size_bytes": 233,
+      "sha256": "8991070a3c9015e333bb8bd9115f919496cda981ee483367c638d6e5be3c170f"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/FunnelCalculator.php",
+      "action": "KEEP",
+      "size_bytes": 7702,
+      "sha256": "ac875891b225ee1cf39a7fdf5e9135a1eca1c7376a4c5b3a7816dd2a1ed99095"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/Input.php",
+      "action": "KEEP",
+      "size_bytes": 1551,
+      "sha256": "68192f1826ec31f068d7cb695886c8ff6be10f206cd77cfabe95cac9bcc0a51d"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/QuotaPrecedenceResolver.php",
+      "action": "KEEP",
+      "size_bytes": 5755,
+      "sha256": "9bf780ab2a58af4e1ad63e25c90f9e0710dffe6060b59e4b7f43067c245c5b58"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/ReviewedSkillMap.php",
+      "action": "KEEP",
+      "size_bytes": 1813,
+      "sha256": "a348bab905f9f834597f8930ceedd25f2b6e06f9aba7e47dbbf3047fa1509bcb"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/ScopeGrant.php",
+      "action": "KEEP",
+      "size_bytes": 903,
+      "sha256": "5f3b569dffe6a566ef7dcc2f7bbfd9acb06e3a11439aee2bd3cdfa4953c9b329"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/ScopeProvider.php",
+      "action": "KEEP",
+      "size_bytes": 183,
+      "sha256": "11de075906996be5f3ce5fe549a55ff164a1e3a90711a5395f7eafd01e970328"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/SimulationRequest.php",
+      "action": "KEEP",
+      "size_bytes": 1204,
+      "sha256": "6c3265c44ef23c8f79ff4d12a05b1b361137ad66e95d177c18b2832f9e669761"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/SkillGapCalculator.php",
+      "action": "KEEP",
+      "size_bytes": 4414,
+      "sha256": "f229da6a565d199158b91229cb7329f25f34031da80709649a9da4891bc3c125"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/Snapshot.php",
+      "action": "KEEP",
+      "size_bytes": 934,
+      "sha256": "5ee47cb1ce12058abb95abb0fbea04795bb0b7d65a7a2b8a0b3d0c9d723da370"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/SnapshotRepository.php",
+      "action": "KEEP",
+      "size_bytes": 213,
+      "sha256": "9ff20b73844b3648df017555dff81171a26b42b58112d37513bdaf18eb975483"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/TrustProofPort.php",
+      "action": "KEEP",
+      "size_bytes": 157,
+      "sha256": "4d5a9fe961ac30e2e22f489466ea79a0175f09197d636ae7a96f0d3983b8705f"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/VersionedAcademicPolicy.php",
+      "action": "KEEP",
+      "size_bytes": 5222,
+      "sha256": "cac11b1a65be79b56842a877f345c9d67de2968be32b14b40ddcd544ee132884"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/WarningPolicy.php",
+      "action": "KEEP",
+      "size_bytes": 1126,
+      "sha256": "62414db7305af1e72e90aaf0cadb08f0ef626948a70f0bd86560633b1ba176da"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/WhatIfSimulator.php",
+      "action": "KEEP",
+      "size_bytes": 8633,
+      "sha256": "9041520b5b1f2349eaf082b9b9f1c4f622423711353aeeb8f7df702e1ad3faeb"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/WorkloadCalculator.php",
+      "action": "KEEP",
+      "size_bytes": 3939,
+      "sha256": "eb71116c0ad1ad75dc42e7250af02b0227f4453e84fb4253dfcdec41ab005649"
+    },
+    {
+      "path": "src/modules/Ddss/Domain/WorkloadPolicy.php",
+      "action": "KEEP",
+      "size_bytes": 1309,
+      "sha256": "83f3682f444a2bf3c87b93d5fc6310bf4df5382500767303be0d472f09faeac1"
+    },
+    {
+      "path": "src/modules/Ddss/Infrastructure/ExistingTrustProofAdapter.php",
+      "action": "KEEP",
+      "size_bytes": 793,
+      "sha256": "3266c08dea9a0a7f6f1caec016446e4b798d5ba0c9f847301a4c770a43125d70"
+    },
+    {
+      "path": "src/modules/Ddss/Infrastructure/JsonScopeProvider.php",
+      "action": "KEEP",
+      "size_bytes": 8704,
+      "sha256": "a5b52a28e2d391328bc3a6ce67949e39cd18b4e7c639c4569a80eb438cc428ae"
+    },
+    {
+      "path": "src/modules/Ddss/Infrastructure/SqlSnapshotRepository.php",
+      "action": "KEEP",
+      "size_bytes": 5589,
+      "sha256": "8946ba8aa08c766a6e3a5c162c4f8794d2590c972bbb5785b096dc7751f5d262"
+    },
+    {
+      "path": "src/modules/Ddss/Presentation/DdssPresentationBridge.php",
+      "action": "KEEP",
+      "size_bytes": 7447,
+      "sha256": "df206bb02c9dd2c30a2816d957c0908ecb9f751bfcdeb19a07d37f5bf42f6f00"
+    },
+    {
+      "path": "src/modules/Ddss/Presentation/Fixture/DdssFixtureAdapter.php",
+      "action": "KEEP",
+      "size_bytes": 18174,
+      "sha256": "bba4aaaf07d2336246d4d668a0bc75066348dfdc8e1b522168a9b84f2817b0d6"
+    },
+    {
+      "path": "src/modules/Ddss/Presentation/Http/DdssEndpoint.php",
+      "action": "KEEP",
+      "size_bytes": 5468,
+      "sha256": "1b056bd771fb3cc1dfcea47fa1ff8dabb08ae27fdaa3dad02ca98adc9683199e"
+    },
+    {
+      "path": "src/modules/Ddss/Presentation/Reader/DdssReadOnlySqlReader.php",
+      "action": "KEEP",
+      "size_bytes": 320,
+      "sha256": "6e680ae645c1c7d4853b3f8df05be7693aa278193fed5350f476bb538ee7d999"
+    },
+    {
+      "path": "src/storage/outlines/.gitkeep",
+      "action": "KEEP",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/tests/benchmark_ddss_academic.php",
+      "action": "KEEP",
+      "size_bytes": 10851,
+      "sha256": "f395cfceb142c8b6439f008ecbd8bc1d68758c66c98d46daed87736c584fb42f"
+    },
+    {
+      "path": "src/tests/build_ddss_academic_artifact.php",
+      "action": "KEEP",
+      "size_bytes": 2712,
+      "sha256": "7d0a147bf09a6724f56aea2d991e1ffcdaa75d99af9b04aaa0bdec2f31e4c319"
+    },
+    {
+      "path": "src/tests/ddss_academic_demo.php",
+      "action": "KEEP",
+      "size_bytes": 1060,
+      "sha256": "64e273251bf3365a1ae5015df3bc4b260dee3d6fa3615305c9505e672b6b2287"
+    },
+    {
+      "path": "src/tests/fixtures/ddss_academic_demo.php",
+      "action": "KEEP",
+      "size_bytes": 5770,
+      "sha256": "1142e80440b2b06d60eb69888ebc0c67e005ee13c7c403eea7d56440c0f11a14"
+    },
+    {
+      "path": "src/tests/fixtures/ddss_benchmark_fixture.php",
+      "action": "KEEP",
+      "size_bytes": 7407,
+      "sha256": "781b2f7479360be193ce17a6b19e5832522b8079f8980930c3d55f524c7b6e6b"
+    },
+    {
+      "path": "src/tests/fixtures/ddss_content_digest.php",
+      "action": "KEEP",
+      "size_bytes": 633,
+      "sha256": "228a020757be29e7ebeeaafcb20a94a14fc5e2e87a9a1fc4d417ba34194bccc9"
+    },
+    {
+      "path": "src/tests/fixtures/ddss_fixture.php",
+      "action": "KEEP",
+      "size_bytes": 2602,
+      "sha256": "535847410b9359cc5deb853f597a2fff07bd9328cc3e30fc0a46d429496e8376"
+    },
+    {
+      "path": "src/tests/fixtures/ddss_mysql_seed.sql",
+      "action": "KEEP",
+      "size_bytes": 2352,
+      "sha256": "9fe6c617e9e65bdf155e2d6ece70468e805310198794c19930a40925630cc604"
+    },
+    {
+      "path": "src/tests/fixtures/ddss_versioned_policy.php",
+      "action": "KEEP",
+      "size_bytes": 1872,
+      "sha256": "9b96035e42a099418ba040ef81ff8df36f38b739c645aed1dffbfe39de01ea6e"
+    },
+    {
+      "path": "src/tests/test_ddss_academic_application.php",
+      "action": "KEEP",
+      "size_bytes": 6097,
+      "sha256": "a3560d860d08c3f7d238d07131b10c203905f33da84c3878e40f1b2a89d5b6c9"
+    },
+    {
+      "path": "src/tests/test_ddss_academic_intelligence.php",
+      "action": "KEEP",
+      "size_bytes": 11283,
+      "sha256": "149ee3e98b10cf1f2038a891c49ebbf9b3a8cbfabeaec371d7327fde8056b5ac"
+    },
+    {
+      "path": "src/tests/test_ddss_academic_presentation.php",
+      "action": "KEEP",
+      "size_bytes": 6375,
+      "sha256": "7bdee6c721158e731797f0f8599adab2ec902b0d799a8aa928cc2eff4f143c07"
+    },
+    {
+      "path": "src/tests/test_ddss_api_contract.php",
+      "action": "KEEP",
+      "size_bytes": 6799,
+      "sha256": "b54fda48644002a096d0386cd6fd1de54e13f899b9722cfcc244bf70dc3ffb3a"
+    },
+    {
+      "path": "src/tests/test_ddss_core.php",
+      "action": "KEEP",
+      "size_bytes": 11402,
+      "sha256": "37ed153bfaabed36f7209d8f4b40ced282dbefb9f40dfffc851cc9d9f0183888"
+    },
+    {
+      "path": "src/tests/test_ddss_http_integration.php",
+      "action": "KEEP",
+      "size_bytes": 12963,
+      "sha256": "4226a15d971b62ced80e902fb4abf23f50cb74700959c50677ca5a57aa443c2e"
+    },
+    {
+      "path": "src/tests/test_ddss_rc11_integration.php",
+      "action": "KEEP",
+      "size_bytes": 8884,
+      "sha256": "71a43f41e480212dc91bc39e35c8705a741322883dc5851b24ae6ea48665bd30"
+    },
+    {
+      "path": "src/tests/test_ddss_regulatory_policy.php",
+      "action": "KEEP",
+      "size_bytes": 22075,
+      "sha256": "aa9322ac6e2219e205e6d4654d05f8c67bcd467e6806e58b1b35013893d68d85"
+    },
+    {
+      "path": "src/tests/test_ddss_repository.php",
+      "action": "KEEP",
+      "size_bytes": 5502,
+      "sha256": "6bc9123fa663c3d297205c9353f2b3875cce8d649ca436164f56d64fcb5f40fb"
+    },
+    {
+      "path": "src/tests/test_ddss_ui.php",
+      "action": "KEEP",
+      "size_bytes": 4162,
+      "sha256": "cdb4a85740638a5578f40d6e0d62fb7342f197125bf2245c93afc6b9fc1ad1b9"
+    },
+    {
+      "path": "tests/ui/ddss-academic.spec.mjs",
+      "action": "KEEP",
+      "size_bytes": 17388,
+      "sha256": "d29010cedef7091dc0e96a29525c1c04fc0f748b4e3e66833917370bb5a8d89c"
+    },
+    {
+      "path": "tests/ui/ddss-integration.spec.mjs",
+      "action": "KEEP",
+      "size_bytes": 10859,
+      "sha256": "72cf7c8117febbaa20068a177daac27d2bbd5fdbc116c637238a7bea2f3dc55e"
+    }
+  ]
+}

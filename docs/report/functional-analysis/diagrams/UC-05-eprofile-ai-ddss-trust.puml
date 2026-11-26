@@ -1,0 +1,116 @@
+@startuml
+title Sơ đồ Use Case Chi tiết: Nhóm G13 - G16 (E-Profile, AI Intelligence, DDSS & Trust/Blockchain)
+!pragma layout smetana
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam usecase<<SCHOOL_AUTHORITATIVE>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam usecase<<AI_SUGGESTED>> {
+  BackgroundColor #FEF3C7
+  BorderColor #B45309
+}
+skinparam usecase<<VERIFICATION_ONLY>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+actor "Sinh viên\n(student)" as Student
+actor "Giảng viên\n(lecturer)" as Lecturer
+actor "Trưởng khoa\n(dean)" as Dean
+actor "Thư ký khoa\n(secretary)" as Secretary
+actor "Quản trị viên\n(admin)" as Admin
+actor "Quản trị kỹ thuật\n(it_admin)" as ITAdmin
+actor "Người tra cứu công khai\n(Public Verifier)" as PublicVerifier
+actor "Hệ thống & Dịch vụ ngoài\n(Gemini / Qdrant / E5 / TSA / Sepolia)" as External
+
+rectangle "Phân hệ G13 - G16 (Kiểm soát 3 Bất biến Kiến trúc)" {
+  package "G13: Hồ sơ Học thuật Điện tử <<SCHOOL_AUTHORITATIVE>>" {
+    usecase "FN-G13-01: Tổng hợp mô hình đọc\nE-Profile theo phạm vi quyền" <<SCHOOL_AUTHORITATIVE>> as UC_G13_01
+    usecase "FN-G13-02: Tra cứu & in ấn\nE-Profile đa vai trò" <<SCHOOL_AUTHORITATIVE>> as UC_G13_02
+    usecase "FN-G13-03: Xác thực công khai\nE-Profile theo token" <<SCHOOL_AUTHORITATIVE>> as UC_G13_03
+    usecase "FN-G13-04: Quản trị ranh giới Profile cá nhân\nvs E-Profile & chia sẻ Opt-in" <<SCHOOL_AUTHORITATIVE>> as UC_G13_04
+  }
+
+  package "G14: Trí tuệ nhân tạo <<AI_SUGGESTED>>" {
+    usecase "FN-G14-01: Khử PII, tạo Embedding\n& lập chỉ mục kho Qdrant" <<AI_SUGGESTED>> as UC_G14_01
+    usecase "FN-G14-02: Tìm kiếm ngữ nghĩa &\ntruy hồi lai BM25/Vector" <<AI_SUGGESTED>> as UC_G14_02
+    usecase "FN-G14-03: Gợi ý đề tài, phân tích\nphù hợp & khuyến nghị GVHD" <<AI_SUGGESTED>> as UC_G14_03
+    usecase "FN-G14-04: Phân tích sức khỏe tiến độ\n& rủi ro học thuật tất định" <<AI_SUGGESTED>> as UC_G14_04
+    usecase "FN-G14-05: Thu thập phản hồi &\nghi telemetry hiệu năng AI" <<AI_SUGGESTED>> as UC_G14_05
+  }
+
+  package "G15: Hệ hỗ trợ ra quyết định DDSS <<AI_SUGGESTED>>" {
+    usecase "FN-G15-01: Khởi tạo ngữ cảnh & đọc\nSnapshot cô lập (REPEATABLE READ)" <<AI_SUGGESTED>> as UC_G15_01
+    usecase "FN-G15-02: Phân tích phễu tiến độ\n& cảnh báo trễ hạn sớm" <<AI_SUGGESTED>> as UC_G15_02
+    usecase "FN-G15-03: Phân tích tải hướng dẫn &\nchính sách định mức phiên bản" <<AI_SUGGESTED>> as UC_G15_03
+    usecase "FN-G15-04: Tối ưu phân công hội đồng\n(CouncilOptimizer)" <<AI_SUGGESTED>> as UC_G15_04
+    usecase "FN-G15-05: Phân tích khoảng trống\nkỹ năng tự khai báo" <<AI_SUGGESTED>> as UC_G15_05
+    usecase "FN-G15-06: Mô phỏng kịch bản What-If\n& xuất dữ liệu DDSS" <<AI_SUGGESTED>> as UC_G15_06
+  }
+
+  package "G16: Xác thực & Blockchain <<VERIFICATION_ONLY>>" {
+    usecase "FN-G16-01: Chuẩn hóa RFC 8785 (JCS)\n& ký số Ed25519 / RSA" <<VERIFICATION_ONLY>> as UC_G16_01
+    usecase "FN-G16-02: Cấp & xác minh dấu\nthời gian RFC 3161 TSA" <<VERIFICATION_ONLY>> as UC_G16_02
+    usecase "FN-G16-03: Phát hành & quản trị\nvòng đời chứng chỉ học thuật" <<VERIFICATION_ONLY>> as UC_G16_03
+    usecase "FN-G16-04: Gộp lô cây Merkle &\nneo gốc EVM / Ethereum Sepolia" <<VERIFICATION_ONLY>> as UC_G16_04
+    usecase "FN-G16-05: Xuất gói Portable Proof V1\n& kiểm chứng công khai WebCrypto" <<VERIFICATION_ONLY>> as UC_G16_05
+    usecase "FN-G16-06: Sổ cái bản quyền SHTT\n(Phi DRM)" <<VERIFICATION_ONLY>> as UC_G16_06
+  }
+}
+
+' G13
+Student --> UC_G13_02
+Student --> UC_G13_04
+Lecturer --> UC_G13_02
+Dean --> UC_G13_02
+Secretary --> UC_G13_02
+Admin --> UC_G13_02
+PublicVerifier --> UC_G13_03
+UC_G13_02 ..> UC_G13_01 : <<include>>
+UC_G13_03 ..> UC_G13_01 : <<include>>
+
+' G14
+Admin --> UC_G14_01
+ITAdmin --> UC_G14_01
+Student --> UC_G14_02
+Student --> UC_G14_03
+Student --> UC_G14_05
+Lecturer --> UC_G14_03
+Lecturer --> UC_G14_04
+UC_G14_02 --> External : Gemini / Qdrant / E5
+UC_G14_01 --> External
+
+' G15
+Dean --> UC_G15_02
+Dean --> UC_G15_03
+Dean --> UC_G15_04
+Dean --> UC_G15_05
+Dean --> UC_G15_06
+UC_G15_02 ..> UC_G15_01 : <<include>>
+UC_G15_03 ..> UC_G15_01 : <<include>>
+UC_G15_04 ..> UC_G15_01 : <<include>>
+UC_G15_05 ..> UC_G15_01 : <<include>>
+UC_G15_06 ..> UC_G15_01 : <<include>>
+
+' G16
+Admin --> UC_G16_03
+Dean --> UC_G16_03
+Secretary --> UC_G16_03
+ITAdmin --> UC_G16_04
+Student --> UC_G16_05
+Student --> UC_G16_06
+PublicVerifier --> UC_G16_05
+UC_G16_03 ..> UC_G16_01 : <<include>>
+UC_G16_03 ..> UC_G16_02 : <<extend>>
+UC_G16_04 ..> UC_G16_03 : <<extend>>
+UC_G16_02 --> External : FreeTSA / OpenSSL
+UC_G16_04 --> External : Ethereum Sepolia (Zero-PII)
+@enduml

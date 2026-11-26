@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Times New Roman, serif">
+  <rect width="900" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <!-- Root -->
+  <rect x="310" y="25" width="280" height="52" rx="6" fill="#0f172a" stroke="#0f172a"/>
+  <text x="450" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Merkle Root (32 byte) -&gt; Neo On-Chain</text>
+  <text x="450" y="67" text-anchor="middle" font-size="12" fill="#cbd5e1">SHA-256(H_01 || H_23)</text>
+
+  <!-- Level 1 -->
+  <rect x="145" y="130" width="230" height="46" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="260" y="150" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Nút trung gian H_01</text>
+  <text x="260" y="168" text-anchor="middle" font-size="11.5" fill="#475569">SHA-256(L0 || L1)</text>
+
+  <rect x="525" y="130" width="230" height="46" rx="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="640" y="150" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Nút anh em H_23 (Proof[1])</text>
+  <text x="640" y="168" text-anchor="middle" font-size="11.5" fill="#334155">SHA-256(L2 || L3)</text>
+
+  <line x1="260" y1="130" x2="395" y2="77" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <line x1="640" y1="130" x2="505" y2="77" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+  <!-- Leaves -->
+  <rect x="40" y="235" width="180" height="52" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="130" y="257" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Lá L0 (Mục tiêu kiểm tra)</text>
+  <text x="130" y="276" text-anchor="middle" font-size="11.5" fill="#334155">SHA-256(RFC8785(HS_1))</text>
+
+  <rect x="245" y="235" width="180" height="52" rx="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="335" y="257" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Lá L1 (Proof[0])</text>
+  <text x="335" y="276" text-anchor="middle" font-size="11.5" fill="#334155">SHA-256(RFC8785(HS_2))</text>
+
+  <rect x="475" y="235" width="180" height="52" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="565" y="257" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Lá L2</text>
+  <text x="565" y="276" text-anchor="middle" font-size="11.5" fill="#64748b">SHA-256(RFC8785(HS_3))</text>
+
+  <rect x="680" y="235" width="180" height="52" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="770" y="257" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Lá L3</text>
+  <text x="770" y="276" text-anchor="middle" font-size="11.5" fill="#64748b">SHA-256(RFC8785(HS_4))</text>
+
+  <line x1="130" y1="235" x2="225" y2="176" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <line x1="335" y1="235" x2="295" y2="176" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <line x1="565" y1="235" x2="605" y2="176" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <line x1="770" y1="235" x2="675" y2="176" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr2)"/>
+
+  <!-- Source payloads -->
+  <rect x="40" y="325" width="180" height="44" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="130" y="344" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hồ sơ 1 (JSON + Ed25519)</text>
+  <text x="130" y="361" text-anchor="middle" font-size="11" fill="#475569">0 PII (Mã hóa mù MSSV)</text>
+  <line x1="130" y1="325" x2="130" y2="287" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Legend Box -->
+  <rect x="245" y="325" width="615" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="265" y="348" font-size="13" font-weight="bold" fill="#0f172a">Cơ chế kiểm chứng bao hàm (Inclusion Proof) cho Hồ sơ 1:</text>
+  <text x="265" y="370" font-size="12.5" fill="#334155">1. Người kiểm tra nhận Hồ sơ 1 + Mảng bằng chứng [L1, H_23] (kích thước 2 x 32 = 64 byte).</text>
+  <text x="265" y="390" font-size="12.5" fill="#334155">2. Tính lại L0 -&gt; H_01 = SHA-256(L0 || L1) -&gt; Root' = SHA-256(H_01 || H_23).</text>
+  <text x="265" y="408" font-size="12.5" fill="#334155">3. So sánh Root' == Merkle Root trên chuỗi khối. Độ phức tạp xác minh: O(log2 N).</text>
+</svg>

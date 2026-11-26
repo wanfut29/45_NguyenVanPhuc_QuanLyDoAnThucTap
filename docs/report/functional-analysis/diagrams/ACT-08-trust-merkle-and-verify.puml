@@ -1,0 +1,50 @@
+@startuml
+title Sơ đồ Hoạt động: Cấp Chứng nhận Hậu kiểm, TSA, Cây Merkle, Sepolia & Kiểm chứng (ACT-08: BP-08)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#EFF6FF|Hệ thống Core / Quản trị viên (Trigger Post-Fact)|
+start
+:Xác nhận hoàn tất học vụ (CompleteProjectEvaluation)\nhoặc kích hoạt vòng đời chứng nhận (admin/academic-credentials.php);
+
+|#ECFDF5|Trust Issuance & RFC 3161 TSA|
+:Đọc sự kiện đã chốt qua cổng chỉ đọc\n(SqlFinalizedAcademicFactReader::findEligibleFact);
+if (Sự kiện học vụ đã chốt & đủ điều kiện?) then (Chưa chốt)
+  :Trả về NOT_ELIGIBLE_FOR_ISSUANCE\n(Không ghi ngược vào Core);
+  stop
+else (Đã chốt)
+endif
+
+:Tạo pseudonym sinh viên ẩn danh HMAC-SHA256\nvà dựng payload chuẩn hóa RFC 8785 (JCS);
+:Tính payload_hash = SHA-256(canonicalPayload)\nvà ký số Ed25519 (ConfiguredEd25519CredentialSigner);
+:Xin dấu thời gian RFC 3161 (TimestampCredential -> OpenSslRfc3161Provider);
+if (Máy chủ TSA phản hồi hợp lệ <= 32 KiB & khớp nonce?) then (Thành công)
+  :Xác thực chứng thư TSA (openssl ts -verify)\nvà lưu tsa_records (status = VERIFIED);
+else (Lỗi mạng / Timeout TSA)
+  :Cô lập lỗi TSA -> Lưu chứng nhận ký Ed25519\nở trạng thái timestamp UNAVAILABLE (không rollback Core);
+endif
+
+|#F8FAFC|CLI Worker (anchor_finalized.php) & Merkle|
+:Thực thi tác vụ CLI AnchorFinalizedFacts\n(kiểm tra PHP_SAPI === 'cli', batch 1..5 bản ghi);
+:Dựng payload TR03-FINALIZED-FACT-V1 (Zero-PII),\nchuẩn hóa RFC 8785 & sắp xếp khóa SORT_STRING;
+:Dựng cây nhị phân MerkleTree\n(SHA-256-BINARY-ODD-DUPLICATE-NO-PREFIX);
+:Lưu bằng chứng cục bộ (status = LOCAL_ONLY)\nvào FileAnchorEvidenceRepository;
+:Gọi SepoliaBlockchainAdapter::anchorRoot()\ngửi root 32-byte tới AcademicAnchor.sol (Ethereum Sepolia);
+if (Giao dịch Sepolia xác nhận receipt_status = 1?) then (Thành công)
+  :Lưu evidence VERIFIED_ON_CHAIN (tx_hash, block_number);
+else (Lỗi RPC / Thiếu gas)
+  :Giữ bằng chứng LOCAL_MERKLE_ONLY\n(không ảnh hưởng kết quả học vụ Core);
+endif
+
+|#F1F5F9|Public Verifier (verify-academic-credential.php)|
+:Người dùng công khai truy cập liên kết kèm public token;
+:Hệ thống kiểm tra chữ ký Ed25519, TSA, Merkle Proof\nvà đối chiếu gốc trên hợp đồng Sepolia;
+if (Yêu cầu tải gói bằng chứng di động?) then (Có ?download=proof)
+  :Xuất JSON SmartThesis-Portable-Proof-V1 (Zero-PII);
+  :Trình duyệt tự tính lại SHA-256 qua WebCrypto API\nđể đối chiếu độc lập với leaf_hash và root_hash;
+else (Xem trực tiếp)
+endif
+stop
+@enduml

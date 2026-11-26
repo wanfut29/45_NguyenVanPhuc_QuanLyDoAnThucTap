@@ -1,0 +1,298 @@
+\chapter{Tổng quan lý thuyết và cơ sở nghiên cứu}\label{chap1_intro}
+
+Trong đào tạo đại học theo học chế tín chỉ, đồ án học phần đa học kỳ (Đồ án~1, 2, 3, Chuyên ngành), đồ án/khóa luận tốt nghiệp và thực tập doanh nghiệp đòi hỏi sự phối hợp liên tục giữa nhà trường, giảng viên, nhóm sinh viên và doanh nghiệp đối tác qua nhiều giai đoạn học vụ.
+Khi vận hành ở quy mô toàn trường với nhiều khoa, ngành, học phần tiên quyết và đợt học vụ song song, hệ thống quản lý vừa cần theo dõi chặt chẽ thẩm quyền xét duyệt hồ sơ và làm việc nhóm 1--4 thành viên, vừa cần hỗ trợ tìm kiếm, ghép nối dữ liệu và xác minh kết quả học thuật theo đúng cấp độ hiệu lực sau khi ban hành.
+Chương này trình bày tình hình nghiên cứu trong hai hướng chính gồm trí tuệ nhân tạo (\emph{Artificial Intelligence} -- AI) hỗ trợ quyết định và công nghệ \emph{Blockchain} xác thực chứng nhận, qua đó xác lập mô hình giải pháp và cơ sở lý thuyết trực tiếp phục vụ cho hệ thống Smart-Thesis.
+
+\section{Tình hình nghiên cứu}\label{sec:chap1_related}
+
+\subsection{Thực trạng quản lý đồ án, thực tập đại học và yêu cầu xác thực học thuật}
+
+Khác với các môn thi tập trung cuối kỳ, mỗi hồ sơ đồ án hoặc thực tập là một quá trình xử lý kéo dài nhiều tuần qua nhiều vai trò khác nhau: sinh viên, giảng viên hướng dẫn, giảng viên phản biện, giáo vụ khoa, trưởng đơn vị đào tạo, hội đồng bảo vệ và doanh nghiệp tiếp nhận (đối tác \emph{Business-to-Business} -- B2B).
+Nếu ba quy trình học phần đồ án tín chỉ, khóa luận tốt nghiệp và thực tập doanh nghiệp vẫn vận hành rời rạc trên bảng tính, thư điện tử và kho tệp phân tán, công tác quản lý cấp trường dễ phát sinh năm điểm nghẽn thường gặp \cite{grech2017blockchain,alammary2019}.
+Thứ nhất, giáo vụ khoa khó tổng hợp trạng thái hồ sơ đang dừng ở bước nào khi có điều chỉnh đề tài, gia hạn tiến độ hoặc thay đổi người hướng dẫn.
+Thứ hai, nhiều khoa và đợt học vụ dùng chung khung quy trình nhưng lại có danh mục đề tài, định mức giảng viên và mốc thời gian riêng, nên rất dễ nhầm lẫn dữ liệu nếu thiếu phân tách phạm vi theo đơn vị và đợt.
+Thứ ba, khi nhiều tác nhân cùng thao tác trên một chỉ tiêu cuối (chẳng hạn duyệt đơn đăng ký vào đề tài sắp hết chỗ hoặc nhập điểm hội đồng), việc thiếu \emph{ACID transaction} và \emph{row-level locking} dễ dẫn đến \emph{race condition} gây sai lệch chỉ tiêu hoặc ghi đè kết quả.
+Thứ tư, sau khi kết thúc học phần, sinh viên và đơn vị tuyển dụng thiếu kênh đối chiếu nhanh tính xác thực của chứng nhận hoặc giấy xác nhận mà không phải liên hệ thủ công về phòng đào tạo \cite{grech2017blockchain}.
+Thứ năm, theo quy chế đào tạo tín chỉ \cite{moet2021tt08}, trước khi đủ điều kiện thực hiện khóa luận tốt nghiệp, sinh viên phải hoàn thành chuỗi \emph{đồ án học phần} qua nhiều học kỳ (như Đồ án~1 $\to$ Đồ án~2 $\to$ Đồ án~3 và Đồ án Chuyên ngành) theo hình thức cá nhân hoặc nhóm 1--4 thành viên, thậm chí học song song nhiều lớp học phần trong cùng một kỳ và kế thừa mã nguồn từ học kỳ trước. Các công cụ quản lý truyền thống chưa tách được ràng buộc học phần tiên quyết, tính trùng lặp mã nguồn giữa các thành viên cùng nhóm hay dự án kế thừa của chính sinh viên qua các kỳ, cũng như chưa phân tầng rạch ròi giữa xác thực dấu thời gian \texttt{RFC~3161~TSA} cho đồ án môn học với phát hành \emph{W3C Verifiable Credential} / neo \emph{Blockchain} cho chứng nhận tốt nghiệp.
+
+Bảng~\ref{tab:ch1-handoff} tóm tắt các khâu dễ phát sinh chuyển giao qua nhiều vai trò, dữ liệu tạo lập, người chịu trách nhiệm và nhu cầu tra cứu lại trong ba luồng quản lý đồ án học phần tín chỉ, khóa luận tốt nghiệp và thực tập đại học.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}@{}}
+\caption[Các khâu chuyển giao hồ sơ trong quản lý đồ án và thực tập]{Các khâu chuyển giao hồ sơ, dữ liệu tạo lập và điểm cần tra cứu lại trong quản lý đồ án và thực tập}\label{tab:ch1-handoff}\\
+\toprule
+\textbf{Khâu nghiệp vụ} & \textbf{Dữ liệu tạo lập} & \textbf{Vai trò phụ trách} & \textbf{Điểm cần kiểm soát / tra cứu} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Khâu nghiệp vụ} & \textbf{Dữ liệu tạo lập} & \textbf{Vai trò phụ trách} & \textbf{Điểm cần kiểm soát / tra cứu} \\
+\midrule\endhead
+Mở đợt, học phần \& ghi danh tín chỉ & Niên khóa, đợt, danh mục học phần tiên quyết, lớp học phần, hạn mức & Quản trị viên, Giáo vụ, Trưởng khoa & Tách khoa/đợt; kiểm tra hoàn thành môn tiên quyết; cho phép đăng ký song song nhiều lớp học phần độc lập điều kiện KLTN. \\
+Lập nhóm 1--4 SV \& kế thừa liên kỳ & Nhóm dự án, mã mời 8 ký tự, liên kết đề tài tiền thân (\emph{lineage}) & Sinh viên (Nhóm trưởng), Giảng viên & Chỉ nhóm trưởng chốt đề tài và tiêu hao đúng 1~slot nhóm; bảo toàn ngữ cảnh đa không gian. \\
+Đề xuất, duyệt đề tài và vị trí thực tập & Tiêu đề, mô tả, kỹ năng yêu cầu, số chỗ nhận tối đa & Giảng viên, Doanh nghiệp B2B, Trưởng khoa & Chỉ công bố mục đã duyệt cho sinh viên thuộc đúng phạm vi. \\
+Đăng ký, phân bổ và tiếp nhận & Nguyện vọng, đơn đăng ký, trạng thái tiếp nhận đối tác & Sinh viên, Giảng viên, Doanh nghiệp B2B & Ngăn vượt chỉ tiêu khi duyệt đồng thời; lưu lý do hủy hoặc điều phối. \\
+Theo dõi đề cương, nhật ký và nộp bài & Đề cương, nhật ký tuần, báo cáo cuối, phiếu đánh giá & Sinh viên, Giảng viên, Doanh nghiệp B2B & Phân biệt bản nháp với bản đã duyệt; theo dõi mốc trễ hạn. \\
+Bảo vệ, chấm điểm và công bố & Lịch hội đồng, điểm thành phần, đơn phúc khảo & Hội đồng, Thư ký, Giáo vụ, Trưởng khoa & Khóa sửa điểm sau khi chốt; bảo lưu lịch sử điều chỉnh khi phúc khảo. \\
+Cấp chứng nhận và xác minh & Hồ sơ học thuật điện tử (E-Profile), chứng nhận, mã xác minh & Nhà trường, Sinh viên, Bên thứ ba & Phân biệt hồ sơ tự khai với kết quả đã chốt; kiểm tra hiệu lực công khai. \\
+\bottomrule
+\end{longtable}
+
+\noindent\textbf{Ví dụ minh họa bài toán phối hợp và xác thực.}
+Giả sử một đề tài đồ án chỉ còn đúng một suất cuối nhưng hai sinh viên cùng đăng ký; nếu hệ thống không kiểm tra lại số chỗ đã duyệt bên trong \emph{ACID transaction} kèm \emph{row-level locking}, tình trạng \emph{race condition} khi duyệt đồng thời có thể làm vượt hạn mức cho phép.
+Tương tự, khi sinh viên mang chứng nhận hoàn thành thực tập đi nộp hồ sơ tuyển dụng, doanh nghiệp chỉ cần biết chứng nhận đó đúng do nhà trường ban hành và hiện vẫn còn hiệu lực hay đã bị thu hồi, thay vì phải xem toàn bộ bảng điểm chi tiết.
+
+Bên cạnh bài toán vận hành, việc đưa dữ liệu học vụ lên nền tảng số còn chịu ràng buộc pháp lý và chuẩn mực đạo đức.
+Nghị định số~13/2023/NĐ-CP của Chính phủ Việt Nam về bảo vệ dữ liệu cá nhân \cite{nd13_2023} và Quy định Bảo vệ Dữ liệu Chung châu Âu (\emph{General Data Protection Regulation} -- GDPR) \cite{eu2016gdpr} đều yêu cầu hạn chế tối đa việc phát tán \emph{Personally Identifiable Information} (PII).
+Vì thế, việc đưa trực tiếp họ tên, mã số sinh viên hay điểm số chi tiết lên \emph{public ledger} không thể xóa sửa sẽ tạo ra rủi ro lộ lọt quyền riêng tư kéo dài \cite{zyskind2015decentralizing}.
+Ở chiều AI, khung hướng dẫn của UNESCO về ứng dụng AI trong giáo dục \cite{unesco2024cft} nhấn mạnh công cụ AI chỉ nên hỗ trợ con người ra quyết định, giữ quyền kiểm soát và trách nhiệm giải trình ở giảng viên và nhà trường.
+
+Thực tế khảo sát tài liệu quy chế tại Trường Đại học Kỹ thuật -- Công nghệ Cần Thơ cũng cho thấy một điểm cần lưu ý trong thiết kế: giữa các văn bản dự thảo và quyết định được trích xuất tại đơn vị (chẳng hạn bản thảo trích xuất quy chế~339 và các quy định đào tạo~336/345/369) tồn tại sự khác biệt về mã văn bản dẫn chiếu và ngưỡng áp dụng theo khóa học.
+Vì vậy, thay vì gán cứng ngưỡng điểm hay định mức hướng dẫn trong mã chương trình, hệ thống học vụ cần tham số hóa các điều kiện này theo đợt và chính sách được phê duyệt, đồng thời giữ ranh giới rõ giữa gợi ý hỗ trợ và quyết định chính thức của nhà trường.
+
+\subsection{Nghiên cứu về Trí tuệ nhân tạo, truy hồi thông tin và hỗ trợ quyết định học thuật}
+
+Trong hệ thống quản lý đồ án và thực tập, các bài toán cần đến hỗ trợ tính toán tập trung vào ba nhóm: tìm kiếm và gợi ý đề tài hoặc ứng viên theo nội dung văn bản, đối chiếu mức độ tương đồng tài liệu, và phân bổ nguồn lực hướng dẫn theo ràng buộc.
+
+Nhóm phương pháp \emph{Lexical Search} kinh điển gồm mô hình \emph{Vector Space Model} TF--IDF và hàm xếp hạng xác suất Okapi BM25 \cite{manning2008ir}.
+Các mô hình này biểu diễn văn bản theo tần suất từ vựng có chuẩn hóa độ dài tài liệu, cho tốc độ phản hồi nhanh, kết quả ổn định và dễ giải thích thông qua những từ khóa khớp trực tiếp.
+Tuy nhiên, với văn bản học thuật tiếng Việt hoặc mô tả kỹ năng thực tập, \emph{Lexical Search} thuần túy dễ bỏ sót kết quả khi người tìm và tác giả dùng từ đồng nghĩa hoặc cách diễn đạt khác nhau (ví dụ ``xây dựng web bán hàng'' và ``hệ thống thương mại điện tử'').
+
+Để xử lý sự chênh lệch về mặt diễn đạt, các mô hình \emph{Sentence Embedding} dựa trên kiến trúc \emph{Transformer} như Sentence-BERT \cite{reimers2019sentence} và dòng mô hình đa ngôn ngữ Multilingual E5 \cite{wang2024multilinguale5} ánh xạ câu hoặc đoạn mô tả ngắn vào \emph{dense vector space} cố định chiều, giúp đo độ gần nghĩa bằng góc cosine giữa hai vector.
+Với tiếng Việt, mô hình PhoBERT \cite{nguyen2020phobert} chứng minh hiệu quả của bước tách từ tiếng Việt kết hợp \emph{Byte-Pair Encoding} (BPE) trong các tác vụ xử lý ngôn ngữ tự nhiên.
+Cần lưu ý rằng các kết quả chuẩn của PhoBERT hay Sentence-BERT được đánh giá trên tập dữ liệu phân tích ngôn ngữ hoặc tương đồng câu tổng quát, chưa phản ánh trực tiếp độ chính xác trên dữ liệu đề tài đồ án tiếng Việt của một trường cụ thể nếu chưa có tập kiểm thử do giảng viên gán nhãn.
+Khi mở rộng kho đề tài và hồ sơ, \emph{Vector Database} như Qdrant \cite{qdrant2026hybrid} hỗ trợ chỉ mục \emph{Approximate Nearest Neighbor} (ANN) kết hợp lọc điều kiện siêu dữ liệu (\emph{metadata filtering} theo khoa, đợt học vụ hoặc trạng thái duyệt); trong Smart-Thesis, Qdrant phục vụ truy vấn tương đồng \emph{single-vector cosine} trên tập ứng viên đã lọc sẵn theo ngữ cảnh đợt/khoa và sau đó hợp nhất tuyến tính với \emph{Lexical Search} tại tầng ứng dụng PHP.
+
+Bên cạnh bài toán truy hồi, kỹ thuật \emph{document fingerprinting} Winnowing của Schleimer và cộng sự \cite{schleimer2003winnowing} cho phép trích chọn đại diện mã băm cục bộ trên \emph{sliding window} để rà soát đoạn trùng lặp trong mã nguồn hoặc báo cáo nộp về.
+Khi mở rộng sang đồ án học phần làm việc nhóm và kế thừa qua nhiều học kỳ, bộ quét Winnowing cần loại trừ thành viên cùng nhóm khỏi tập đối chiếu và tách biệt \emph{tỷ lệ trùng khớp với nhóm ngoài} (\texttt{peer\_\allowbreak{}similarity\_\allowbreak{}score}) khỏi \emph{tỷ lệ kế thừa hợp lệ từ đề tài tiền thân} (\texttt{self\_\allowbreak{}lineage\_\allowbreak{}overlap\_\allowbreak{}score}).
+Điểm quan trọng về mặt học thuật là chỉ số trùng khớp do máy tính trả về chỉ là \emph{điểm tương đồng văn bản} mang tính cảnh báo tham khảo, không đồng nghĩa với kết luận đạo văn nếu chưa có sự xem xét ngữ cảnh của giảng viên.
+Ngoài ra, một số nghiên cứu gần đây kết hợp \emph{Large Language Models} (LLM) \cite{brown2020gpt3} và \emph{Retrieval-Augmented Generation} (RAG) \cite{lewis2020rag} để tóm tắt tài liệu học tập \cite{baidoo2023education}; nhưng do nguy cơ \emph{hallucination}, phụ thuộc \emph{quota} dịch vụ ngoài và rủi ro rò rỉ PII khi gửi văn bản qua \texttt{API} bên ngoài \cite{baidoo2023education,unesco2024cft}, bài toán trong Smart-Thesis ưu tiên tập trung vào hai tác vụ kiểm soát được: tìm kiếm đề tài trong phạm vi được phép xem và so khớp kỹ năng sinh viên với yêu cầu vị trí thực tập ở những hồ sơ đã đồng ý chia sẻ.
+
+Đối với bài toán hỗ trợ ra quyết định và ghép nối \cite{turban2011dss,ricci2015recommender,aggarwal2016recommender}, thuật toán \emph{Deferred Acceptance} của Gale và Shapley \cite{gale1962college} cung cấp nền tảng toán học để phân bổ sinh viên theo thứ tự nguyện vọng vào giảng viên hoặc đề tài mà không phát sinh \emph{blocking pair} trái với thứ tự ưu tiên đã công bố.
+Khi áp dụng vào thực tế học vụ, mô hình này cần bổ sung cơ chế khóa chỉ tiêu theo đợt và giữ quyền phê duyệt cuối cùng cho hội đồng điều phối.
+
+Bảng~\ref{tab:ch1-ai-methods} tổng hợp các hướng tiếp cận AI nêu trên, điểm có thể áp dụng cho Smart-Thesis và giới hạn cần kiểm soát khi vận hành với dữ liệu sinh viên.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}@{}}
+\caption[Tổng hợp các hướng tiếp cận tìm kiếm và hỗ trợ quyết định]{Tổng hợp các hướng tiếp cận tìm kiếm, biểu diễn văn bản và hỗ trợ quyết định học vụ}\label{tab:ch1-ai-methods}\\
+\toprule
+\textbf{Cách tiếp cận} & \textbf{Điểm áp dụng cho Smart-Thesis} & \textbf{Giới hạn khi dùng dữ liệu học vụ} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Cách tiếp cận} & \textbf{Điểm áp dụng cho Smart-Thesis} & \textbf{Giới hạn khi dùng dữ liệu học vụ} \\
+\midrule\endhead
+\emph{Lexical Search} (TF--IDF, Okapi BM25) \cite{manning2008ir} & Làm tầng tìm kiếm nền ổn định, chạy nội bộ khi tìm đề tài và làm phương án dự phòng khi dịch vụ vector gián đoạn. & Phụ thuộc khớp từ chính xác; điểm số giảm khi tên đề tài hoặc kỹ năng dùng từ đồng nghĩa. \\
+\emph{Semantic Embedding} đa ngôn ngữ (Sentence-BERT, E5, PhoBERT) \cite{reimers2019sentence,wang2024multilinguale5,nguyen2020phobert} & Biểu diễn mô tả vị trí thực tập và kỹ năng sinh viên thành \emph{dense vector} để xếp hạng độ phù hợp trong gợi ý ứng viên. & Hiệu quả trên văn bản chuyên ngành tiếng Việt phụ thuộc chất lượng dữ liệu mô tả và cần tập nhãn kiểm chứng. \\
+\emph{Hybrid Search} trên \emph{Vector Database} (Qdrant \cite{qdrant2026hybrid}) & Tham chiếu cơ chế \emph{Hybrid Search} với lọc siêu dữ liệu trước và hợp nhất \emph{Lexical}/\emph{Semantic}; trong Smart-Thesis, Qdrant phục vụ truy vấn \emph{single-vector cosine} trên tập đã lọc quyền truy cập ở tầng ứng dụng PHP. & Cần đồng bộ nhất quán giữa bảng quan hệ và \emph{vector index} khi đề tài chỉnh sửa hoặc khóa sổ. \\
+\emph{Code/Document Fingerprinting} (Winnowing theo nhóm \& kế thừa) \cite{schleimer2003winnowing} & Loại trừ cùng nhóm và tách riêng phần kế thừa từ đồ án kỳ trước (\texttt{self\_\allowbreak{}lineage\_\allowbreak{}overlap\_\allowbreak{}score}) khỏi cảnh báo sao chép nhóm ngoài (\texttt{peer\_\allowbreak{}similarity\_\allowbreak{}score}). & Chỉ cho biết mức độ giống chuỗi, không thể thay thế đánh giá chuyên môn về đạo văn hay trích dẫn hợp lệ. \\
+Hệ hỗ trợ quyết định và ghép cặp Gale--Shapley \cite{turban2011dss,gale1962college} & Tạo danh sách đề xuất phân bổ nguyện vọng và kiểm tra chỉ tiêu hướng dẫn theo thứ tự ưu tiên rõ ràng. & Cần xác nhận từ trưởng đơn vị và giáo vụ đối với các trường hợp ngoại lệ ngoài dữ liệu chuẩn. \\
+\bottomrule
+\end{longtable}
+
+Tổng hợp từ Bảng~\ref{tab:ch1-ai-methods} cho thấy không có một thuật toán AI đơn lẻ nào thay thế được kiểm soát phạm vi và thẩm quyền học vụ: \texttt{Okapi~BM25} bảo đảm tốc độ và tính ổn định ở tầng \emph{Lexical}, \emph{Semantic Embedding} (truy vấn \emph{single-vector cosine} qua Qdrant hoặc \emph{embedding} cục bộ) cải thiện khả năng khớp theo ý nghĩa trên tập ứng viên đã lọc quyền truy cập trước khi hợp nhất điểm tại tầng ứng dụng, còn Winnowing và Gale--Shapley đều chỉ dừng ở mức gợi ý cảnh báo hoặc đề xuất phân bổ chờ người có trách nhiệm phê duyệt.
+
+\subsection{Nghiên cứu về Blockchain và các hệ thống xác thực văn bằng, học thuật số}
+
+Trên trục nghiên cứu về xác thực học thuật, công nghệ Blockchain -- khởi nguồn từ \emph{distributed ledger} dạng khối liên kết băm mật mã của Nakamoto \cite{nakamoto2008bitcoin} và mở rộng sang \emph{Smart Contract} trên \emph{Ethereum Virtual Machine} (EVM) của Wood \cite{wood2014ethereum} -- được nhiều công trình nghiên cứu áp dụng để tăng tính minh bạch và chống chỉnh sửa sau phát hành đối với văn bằng, chứng chỉ \cite{grech2017blockchain,alammary2019,salah2019blockchain}.
+Tổng quan của Alammary và cộng sự \cite{alammary2019} ghi nhận ưu điểm nổi bật của Blockchain là cho phép bên thứ ba tự đối chiếu bằng chứng mà không phụ thuộc duy nhất vào máy chủ nội bộ của nơi cấp, song đồng thời nêu rõ ba trở ngại lớn: chi phí giao dịch khi dữ liệu lớn, khả năng mở rộng khi số lượng hồ sơ tăng nhanh và nguy cơ vi phạm quyền riêng tư nếu lưu trực tiếp dữ liệu người học lên \emph{immutable ledger}.
+
+Thực tế triển khai trên thế giới xuất hiện nhiều phương án kiến trúc khác nhau.
+Ở cấp hạ tầng công châu Âu, EBSI (\emph{European Blockchain Services Infrastructure}) \cite{ebsi2024} hướng tới chuẩn W3C Verifiable Credentials~2.0 \cite{w3c2025vc} dựa trên sổ đăng ký định danh phân tán giữa các cơ sở giáo dục được ủy quyền.
+Hệ thống EduCTX \cite{turkanovic2018eductx} sử dụng nền tảng Blockchain riêng (ARK) với cơ chế đa chữ ký giữa cơ sở đào tạo và sinh viên để ghi nhận chứng chỉ tín chỉ, đòi hỏi vận hành hạ tầng nút mạng riêng.
+Trong khi đó, BlockMEDC \cite{fartitchou2024blockmedc} kết hợp \emph{Smart Contract} Ethereum với lưu trữ phân tán IPFS để xác thực văn bằng tại Morocco, giúp phân tán minh chứng nhưng chi phí giao dịch tăng tỷ lệ thuận với số lượng chứng chỉ nếu phát hành từng bản ghi riêng lẻ và cần kiểm soát chặt dữ liệu đưa lên hệ thống tệp công khai.
+Ngược lại, hệ thống mã nguồn mở OpenCerts \cite{opencerts2023} do Singapore phát triển chọn cách tách hồ sơ chi tiết ở \emph{off-chain}: dữ liệu chứng chỉ được giữ dưới dạng tệp tài liệu phía trường và người học, còn nhiều bản ghi được gom vào một \emph{Merkle Tree} \cite{merkle1988digital} để chỉ gửi một \emph{Merkle Root} 32~byte lên \emph{Smart Contract} Ethereum.
+
+Bảng~\ref{tab:ch1-blockchain-systems} so sánh các phương án tiêu biểu theo dữ liệu công khai, cơ chế kiểm chứng và khả năng đối chiếu sau phát hành, qua đó làm rõ căn cứ cho lựa chọn thiết kế của Smart-Thesis.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}@{}}
+\caption{So sánh các phương án xác thực chứng nhận học thuật số}\label{tab:ch1-blockchain-systems}\\
+\toprule
+\textbf{Hệ thống / Mô hình} & \textbf{Dữ liệu công khai} & \textbf{Cơ chế kiểm chứng} & \textbf{Đối chiếu và hiệu lực sau phát hành} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Hệ thống / Mô hình} & \textbf{Dữ liệu công khai} & \textbf{Cơ chế kiểm chứng} & \textbf{Đối chiếu và hiệu lực sau phát hành} \\
+\midrule\endhead
+EBSI / W3C VC~2.0 \cite{ebsi2024,w3c2025vc} & Tài liệu chứng nhận dạng JSON-LD; danh mục định danh cơ quan cấp trên sổ đăng ký. & Kiểm tra chữ ký nhà phát hành qua khóa công khai gắn định danh phân tán (DID). & Hỗ trợ danh sách trạng thái thu hồi chuẩn hóa khi đồng bộ hạ tầng liên trường. \\
+EduCTX \cite{turkanovic2018eductx} & Giao dịch ghi nhận tín chỉ trên ledger của mạng Blockchain giáo dục riêng. & Đối chiếu giao dịch đa chữ ký giữa cơ sở đào tạo và địa chỉ ví sinh viên. & Cần vận hành nút mạng riêng; chưa áp dụng gom lô \emph{Merkle Tree} để chia sẻ phí neo. \\
+BlockMEDC \cite{fartitchou2024blockmedc} & \emph{Smart Contract} trên Ethereum và tham chiếu lưu trữ phân tán IPFS. & Kiểm tra tệp băm và siêu dữ liệu đối chiếu với bản ghi trên \emph{Smart Contract}. & Chi phí giao dịch tăng theo từng hồ sơ đơn lẻ; cần kiểm soát quyền riêng tư trên IPFS. \\
+OpenCerts \cite{opencerts2023,merkle1988digital} & Chỉ lưu \emph{Merkle Root} 32~byte trên Ethereum; nội dung tệp ở \emph{off-chain}. & Người kiểm tra đối chiếu mã băm tài liệu cùng \emph{Merkle Proof} với \emph{Merkle Root} \emph{on-chain}. & Tối ưu phí giao dịch theo lô; trạng thái thu hồi đối chiếu qua danh sách của đơn vị cấp. \\
+Định hướng Smart-Thesis & Chỉ ghi \emph{Merkle Root}, mã lô và số bản ghi lên mạng thử nghiệm Sepolia (Zero-PII). & Kết hợp chữ ký số, chuẩn hóa JSON RFC~8785, \emph{Merkle Proof} và tra cứu cổng công khai. & Hiệu lực \texttt{ACTIVE}/\texttt{REVOKED} do nhà trường quyết định, đối chiếu cùng bằng chứng neo \emph{on-chain}. \\
+\bottomrule
+\end{longtable}
+
+Từ đối chiếu trên, hướng phù hợp với hệ thống quản lý đồ án và thực tập đại học là giữ toàn bộ hồ sơ học vụ, quy trình xét duyệt và PII trong cơ sở dữ liệu quan hệ của nhà trường, chỉ tạo cam kết băm gom theo lô bằng \emph{Merkle Tree} sau khi kết quả đã chốt và cung cấp cổng tra cứu công khai để bên thứ ba đối chiếu độc lập.
+
+\section{Mô hình nghiên cứu/giải pháp}\label{sec:chap1_model}
+
+\subsection{Bất biến thẩm quyền, kiến trúc Modular Monolith và an toàn giao dịch quan hệ}
+
+Để AI và Blockchain bổ trợ cho quản lý học vụ mà không làm sai lệch quy chế đào tạo, kiến trúc của Smart-Thesis được xây dựng xoay quanh bốn nguyên tắc phân tách ranh giới:
+\begin{enumerate}
+    \item \emph{Quyết định học vụ thuộc thẩm quyền nhà trường:} Mọi thao tác làm thay đổi trạng thái hồ sơ -- như mở đợt, duyệt đề tài, phân công hướng dẫn, xác nhận bảo vệ, chốt điểm và cấp chứng nhận -- chỉ do tài khoản có thẩm quyền (giảng viên, giáo vụ, trưởng khoa, hội đồng hoặc đại diện doanh nghiệp trong phạm vi được giao) thực hiện qua các điểm xử lý nghiệp vụ đã phân quyền.
+    \item \emph{AI chỉ đóng vai trò tư vấn và gợi ý:} Kết quả từ bộ máy tìm kiếm hoặc so khớp kỹ năng luôn được đánh dấu nguồn gốc phương pháp (như \texttt{SEMANTIC\_\allowbreak{}EMBEDDING\_\allowbreak{}COSINE} hay \texttt{BM25\_\allowbreak{}LEXICAL\_\allowbreak{}FALLBACK}), không có quyền tự động duyệt đăng ký, loại sinh viên hoặc chấm điểm.
+    \item \emph{Blockchain chỉ thực hiện xác minh hậu kiểm:} Việc chuẩn hóa dữ liệu, ký số, lập \emph{Merkle Tree} và ghi neo \emph{on-chain} chỉ diễn ra sau khi hồ sơ đã được duyệt chốt chính thức. \emph{Distributed ledger} đóng vai trò lưu bằng chứng đối chiếu, không thay thế \emph{Single Source of Truth} (SSOT) nghiệp vụ.
+    \item \emph{Tách biệt Hồ sơ cá nhân và Hồ sơ học thuật điện tử (E-Profile):} Sinh viên được tự cập nhật thông tin liên hệ và kỹ năng tự khai báo trong Hồ sơ cá nhân; trong khi đó, \emph{E-Profile} chỉ hiển thị ở chế độ chỉ đọc các mốc kết quả đã được hội đồng và nhà trường xác nhận.
+\end{enumerate}
+
+Về tổ chức phần mềm, thay vì tách thành nhiều \emph{Microservices} rời rạc gây khó đồng bộ giao dịch giữa các bước học vụ liên hoàn, đề tài chọn kiến trúc Modular Monolith \cite{fowler2015monolith} kết hợp \emph{Domain-Driven Design} (DDD) \cite{evans2015ddd} và mô hình kiến trúc phần mềm C4 \cite{brown2020c4}.
+Các phân hệ nghiệp vụ được đóng gói thành 12 \emph{Bounded Context} trong \texttt{src/modules/} cùng nhóm xử lý B2B doanh nghiệp, tách riêng tầng \emph{Domain} chứa thực thể và quy tắc nghiệp vụ khỏi tầng \emph{Application} điều phối \emph{Use Case} và tầng \emph{Infrastructure} kết nối MySQL, dịch vụ AI hay mạng EVM.
+Cấu trúc đa khoa và đa đợt được tổ chức thống nhất qua các thực thể năm học, học kỳ, khoa/bộ môn và đợt đăng ký, bảo đảm mỗi vai trò chỉ thao tác trên đúng tập hồ sơ thuộc phạm vi phụ trách.
+
+Ở tầng lưu trữ, cơ sở dữ liệu quan hệ MySQL/InnoDB duy trì ràng buộc khóa ngoại giữa đợt học vụ, đề tài, đăng ký, nhật ký thực tập, hội đồng, bảng điểm và chứng nhận.
+Với các thao tác dễ xảy ra \emph{race condition} như duyệt đơn đăng ký cuối cùng hoặc chốt điểm bảo vệ, hệ thống dùng \emph{ACID transaction} mức cô lập \texttt{REPEATABLE READ} kết hợp \emph{row-level locking} \texttt{SELECT ... FOR UPDATE} trên bản ghi đề tài và định mức giảng viên trước khi cập nhật trạng thái \cite{mysql84transactions}.
+Song song đó, bề mặt web áp dụng \emph{Role-Based Access Control} (RBAC), kiểm tra quyền sở hữu tài nguyên chống truy cập chéo đối tượng (IDOR), \emph{CSRF token} đối chiếu hằng thời gian theo hướng dẫn OWASP \cite{owaspsession,owaspcsrf}, mã hóa ký tự đầu ra (\emph{HTML escaping}) chống XSS và sinh mã QR trực tiếp tại máy chủ nội bộ để không gửi đường dẫn xác minh ra dịch vụ bên thứ ba.
+
+\subsection{Cơ sở lý thuyết Trí tuệ nhân tạo ứng dụng trong quản lý học thuật}\label{subsec:chap1_ai_theory}
+
+Lớp AI trong Smart-Thesis kết hợp \emph{Lexical Search}, biểu diễn \emph{Semantic Embedding} và ghép cặp theo ràng buộc nhằm phục vụ tìm kiếm đề tài và gợi ý ứng viên thực tập.
+
+\subsubsection{Lexical Search xác suất (TF--IDF và Okapi BM25)}
+Với tập ứng viên đề tài hoặc hồ sơ $\mathcal{D}$ đã lọc theo quyền truy cập và đợt học vụ của người dùng, phương pháp Okapi BM25 \cite{manning2008ir} tính độ liên quan giữa truy vấn $q$ và tài liệu $d \in \mathcal{D}$ theo công thức:
+\begin{equation}
+\operatorname{BM25}(q, d) = \sum_{t \in q} \operatorname{IDF}(t) \cdot \frac{\operatorname{tf}(t, d) \cdot (k_1 + 1)}{\operatorname{tf}(t, d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\operatorname{avgdl}}\right)} \cdot w_{\text{title}}(t, d),
+\end{equation}
+trong đó $\operatorname{IDF}(t) \ge 0{,}1$ là trọng số nghịch đảo tần suất tài liệu của \emph{token} $t$ (tách gồm \emph{unigram} và \emph{bigram}), $\operatorname{tf}(t,d)$ là số lần xuất hiện của $t$ trong $d$, $w_{\text{title}}(t, d) = 1{,}5$ nếu $t$ xuất hiện trong tiêu đề đề tài và bằng $1{,}0$ trong trường hợp còn lại, $|d|$ là độ dài văn bản theo số từ, $\operatorname{avgdl}$ là độ dài trung bình của tập tài liệu, còn $k_1 = 1{,}2$ và $b = 0{,}75$ là cặp tham số điều chỉnh độ bão hòa tần suất và độ dài văn bản.
+Trong \texttt{Bm25TopicSearchIndex}, điểm thô $s(q,d) = \operatorname{BM25}(q,d)$ được đưa qua hàm nén bão hòa $\hat{s}_{\text{BM25}}(q,d) = \frac{s(q,d)}{s(q,d) + 2{,}0} \in (0;\; 1]$ trước khi xếp hạng.
+Trong Smart-Thesis, BM25 vừa chạy độc lập cho \emph{Lexical Search} tất định, vừa làm tầng dự phòng tự động cho chế độ kết hợp \texttt{HYBRID\_\allowbreak{}REAL} khi dịch vụ \emph{Semantic Embedding} ngoại tuyến hoặc khi vượt ngân sách truy vấn (\texttt{BUDGET\_\allowbreak{}EXHAUSTED} / \texttt{RATE\_\allowbreak{}LIMITED}); trong khi đó, chế độ thuần ngữ nghĩa \texttt{SEMANTIC\_\allowbreak{}REAL} chỉ chuyển về \texttt{LEXICAL\_BM25} khi chạm trần ngân sách/tần suất và trả về trạng thái bất khả dụng \texttt{UNAVAILABLE} nếu lỗi kết nối, thiếu khóa hoặc sai khác không gian vector Google Gemini.
+
+\subsubsection{Semantic Embedding Multilingual E5 và độ tương đồng cosine}
+Khi cần bắt ngữ nghĩa vượt ra ngoài từ khóa trùng khớp trực tiếp, mô hình \texttt{intfloat/multilingual-e5-small} \cite{wang2024multilinguale5} ánh xạ văn bản đã khử PII thành \emph{dense vector} $m = 384$ chiều (bên cạnh cổng mở rộng tới mô hình \emph{embedding} 768 chiều \cite{google2026gemini_emb}).
+Sau khi chuẩn hóa độ dài đơn vị, độ tương đồng giữa vector đề tài/vị trí $\mathbf{u}$ và vector kỹ năng sinh viên hoặc đề tài ứng viên $\mathbf{v}$ được tính bằng \emph{cosine similarity}:
+\begin{equation}
+s_{\text{cos}}(\mathbf{u}, \mathbf{v}) = \frac{\sum_{j=1}^{m} u_j v_j}{\sqrt{\sum_{j=1}^{m} u_j^2} \cdot \sqrt{\sum_{j=1}^{m} v_j^2}}.
+\end{equation}
+Trong tài liệu hệ vector như Qdrant \cite{qdrant2026hybrid}, các danh sách xếp hạng có thể kết hợp bằng \emph{Reciprocal Rank Fusion} $\operatorname{RRF}(d) = \sum_{r \in \mathcal{R}} \frac{1}{k + r(d)}$ ($k = 60$). Tuy nhiên, ở mã nguồn hiện hành (\texttt{RetrieveRelevantTopics}), Smart-Thesis chỉ dùng Qdrant như một bộ truy vấn \emph{single-vector cosine} (\emph{ANN}), còn bước hợp nhất kết hợp (\texttt{HYBRID\_\allowbreak{}REAL}) được thực hiện tường minh trong PHP bằng chuẩn hóa \emph{min--max} theo từng truy vấn cho riêng nhánh từ khóa ($\tilde{s}_{\text{lex}}$) và nhánh ngữ nghĩa ($\tilde{s}_{\text{sem}}$) rồi lấy tổ hợp tuyến tính có trọng số:
+\begin{equation}
+S_{\text{hybrid}}(q, d) = 0{,}5\,\tilde{s}_{\text{lex}}(q, d) + 0{,}5\,\tilde{s}_{\text{sem}}(q, d).
+\end{equation}
+
+\subsubsection{Định nghĩa điểm phù hợp theo từng chức năng gợi ý}
+Trong Smart-Thesis, điểm phù hợp không dùng một công thức chung mà được tách rõ theo đúng ngữ cảnh chức năng:
+\begin{enumerate}
+    \item \textbf{So khớp ứng viên thực tập (\texttt{AI Talent Hunter}):} Hệ thống chỉ xét nhóm sinh viên đã bật đồng ý chia sẻ hồ sơ với doanh nghiệp (\emph{opt-in}). Độ tương đồng $s_{\text{sim}}$ giữa vector kỹ năng/chuyên môn 384 chiều của sinh viên và vector mô tả vị trí thực tập (lưu trong MySQL) được tính bằng \emph{cosine} trên E5-384; nếu thiếu vector, nhánh dự phòng chuyển sang tỷ lệ phủ từ khóa kỹ năng $\min\!\left(1;\; \frac{|T_{\text{topic}} \cap T_{\text{student}}|}{\max(1, |T_{\text{topic}}|)}\right)$. Sau đó, hệ thống nhân với trọng số uy tín $w_{\text{trust}} = \min\!\left(1{,}5;\; \max\!\left(0{,}5;\; \frac{\mathrm{trust\_score}}{5{,}0}\right)\right)$ (với $\mathrm{trust\_score}$ là điểm đánh giá uy tín của doanh nghiệp tiếp nhận) và quy đổi về thang phần trăm tham khảo:
+    \begin{equation}
+    S_{\text{match}} = \min\Bigl(100,\; 100 \cdot s_{\text{sim}} \cdot w_{\text{trust}}\Bigr).
+    \end{equation}
+    Doanh nghiệp dùng giá trị $S_{\text{match}}$ kết hợp xem trực tiếp danh sách kỹ năng để cân nhắc gửi lời mời, chứ hệ thống không tự động gán sinh viên vào vị trí.
+    \item \textbf{Gợi ý đề tài đồ án cho sinh viên (\texttt{RecommendTopicsForStudent}):} Sau khi kiểm tra quyền truy cập và điều kiện đăng ký học vụ, ứng viên đề tài được sắp xếp tham khảo theo công thức heuristic thiết kế:
+    \begin{equation}
+    S_{\text{topic}} = 0{,}50 \cdot s_{\text{ret}} + 0{,}35 \cdot s_{\text{skill}} + 0{,}15 \cdot s_{\text{exp}},
+    \end{equation}
+    với $s_{\text{ret}}$ là điểm liên quan truy hồi từ truy vấn, $s_{\text{skill}}$ là tỷ lệ trùng khớp nhóm kỹ năng tự khai báo và $s_{\text{exp}}$ là mức độ gần về lĩnh vực chuyên môn quan tâm. Công thức này được gắn nhãn là \emph{heuristic thiết kế} để minh bạch rằng đây chưa phải trọng số hiệu chỉnh thống kê trên tập nhãn thực nghiệm.
+\end{enumerate}
+Ngoài ra, trong phân bổ nguyện vọng theo lô, bài toán ghép cặp ổn định Gale--Shapley \cite{gale1962college} bảo đảm không xuất hiện \emph{blocking pair} $(s, l)$ (cặp sinh viên $s$ và giảng viên $l$ cùng ưu tiên lẫn nhau hơn kết quả hiện tại) vi phạm hạn ngạch $q_l$ của giảng viên $l$, còn thuật toán Winnowing \cite{schleimer2003winnowing} hỗ trợ quét tương đồng bề mặt văn bản nộp làm căn cứ tham chiếu cho người chấm.
+
+\subsection{Cơ sở lý thuyết công nghệ Blockchain}
+
+Blockchain là \emph{distributed ledger} lưu trữ lịch sử giao dịch theo từng khối nối tiếp nhau qua mã băm mật mã \cite{nakamoto2008bitcoin}.
+Do mã băm phần đầu khối sau phụ thuộc trực tiếp vào mã băm phần đầu khối trước, việc chỉnh sửa dữ liệu cũ sẽ phá vỡ tính liên kết toàn vẹn của \emph{hash chain} trừ phi kiểm soát được cơ chế đồng thuận của mạng.
+Trên nền tảng \emph{Smart Contract} EVM \cite{wood2014ethereum}, các mạng thử nghiệm công khai như Ethereum Sepolia (\texttt{Chain ID 11155111}, đồng thuận \emph{Proof of Stake}) cho phép kiểm chứng thực tế việc triển khai và gọi hàm ghi nhận cam kết từ hợp đồng \texttt{AcademicAnchor.sol}.
+
+Vì mọi thao tác ghi dữ liệu lâu dài lên EVM đều tiêu tốn phí gas, hệ thống áp dụng cấu trúc kết hợp hàm băm SHA-256 (chuẩn FIPS~180-4 \cite{nist2015sha}) với \emph{Merkle Tree} \cite{merkle1988digital}.
+Một lô gồm $N$ chứng nhận đã chốt $\{P_1, \dots, P_N\}$ được băm thành $N$ nút lá $h_i = \operatorname{SHA256}(P_i) \in \{0,1\}^{256}$.
+Các nút ở mỗi tầng $k$ lần lượt ghép cặp (nếu số nút lẻ thì nhân bản nút cuối một lần) để tính nút cha ở tầng $k+1$:
+\begin{equation}
+h_j^{(k+1)} = \operatorname{SHA256}\Bigl(h_{2j-1}^{(k)} \;\parallel\; h_{2j}^{(k)}\Bigr), \qquad j = 1, \dots, \left\lceil \frac{|L^{(k)}|}{2} \right\rceil,
+\end{equation}
+trong đó $|L^{(k)}|$ là số nút băm ở tầng $k$ và ký hiệu $\parallel$ biểu thị phép nối chuỗi byte hai mã băm 256~bit, cho đến khi thu được một \emph{Merkle Root} duy nhất $R$ kích thước 32~byte ở đỉnh cây. Trong cài đặt hiện hành (\texttt{MerkleTree}), hàm dựng cây ghép nối trực tiếp cặp mã băm 32~byte mà chưa dùng tiền tố phân tách miền (\emph{domain-separation prefix} \texttt{0x00}/\texttt{0x01} theo RFC~6962); rủi ro nhầm lẫn giữa nút lá và nút trung gian được giảm thiểu nhờ đối chiếu cố định \texttt{recordCount} ghi nhận trên \emph{Smart Contract} và kiểm tra cấu trúc chữ ký \texttt{Ed25519} tại mỗi lá.
+
+\emph{Smart Contract} \texttt{AcademicAnchor.sol} chỉ cung cấp hàm \texttt{anchorRoot(\allowbreak{}merkleRoot,\allowbreak{} batchId,\allowbreak{} recordCount)} giới hạn quyền gọi qua cơ chế kiểm tra chủ sở hữu (\texttt{onlyOwner}), lưu duy nhất \emph{Merkle Root} 32~byte và phát sự kiện nhật ký mà không ghi bất kỳ PII nào lên \emph{on-chain}.
+Khi cần kiểm tra một chứng nhận cụ thể $P_i$, bên kiểm chứng lấy bản ghi và \emph{Merkle Proof} $\pi_i$ gồm $\lceil \log_2 N \rceil$ \emph{sibling hash} dọc theo đường đi từ lá lên đỉnh, tự băm tuần tự để dựng lại gốc $\hat{R}$ và đối chiếu xem $\hat{R}$ có trùng khớp với \emph{Merkle Root} $R$ đã ghi neo trong \emph{Smart Contract} trên Ethereum Sepolia hay không.
+
+\subsection{Cơ sở lý thuyết về xác thực học thuật và mật mã hậu kiểm}
+
+Để một người ngoài nhà trường (như doanh nghiệp tuyển dụng) tự kiểm chứng được chứng nhận, kiến trúc hậu kiểm cần tách biệt rõ vai trò của từng thành phần thay vì gọi chung là ``xác thực bằng Blockchain''.
+Quá trình chuẩn bị bằng chứng gồm các bước nối tiếp nhau:
+\begin{itemize}
+    \item \textbf{Chuẩn hóa JSON (RFC~8785) và hàm băm SHA-256:} Dữ liệu chứng nhận sau khi chốt được sắp xếp khóa và loại bỏ sai khác định dạng khoảng trắng theo chuẩn \emph{JSON Canonicalization Scheme} \cite{rundgren2020jcs}, đồng thời thay mã định danh trực tiếp bằng mã ẩn danh hóa một chiều bằng HMAC-SHA-256 trước khi tính mã băm lá $h_i$. Bước này bảo đảm hai hệ thống khác nhau đọc cùng gói dữ liệu sẽ luôn tính ra cùng một giá trị băm.
+    \item \textbf{Chữ ký số của đơn vị phát hành (Ed25519 / RSA):} Nhà trường dùng khóa bí mật để ký trên mã băm dữ liệu theo chuẩn RFC~8032 \cite{josefsson2017eddsa}, giúp xác nhận nguồn gốc phát hành hợp lệ và phát hiện mọi sửa đổi trái phép dù gói chứng nhận được kiểm tra ngoài máy chủ trường.
+    \item \textbf{Dấu thời gian phát hành (Timestamp / RFC~3161 TSA):} Ghi nhận mốc thời gian tồn tại của bản ghi theo chuẩn RFC~3161 \cite{adams2001internet} hoặc dấu thời gian khối khi neo gốc, bổ trợ thêm căn cứ về thời điểm ban hành chứng nhận.
+    \item \textbf{Trạng thái hiệu lực và trạng thái ghi neo:} Bằng chứng ghi \emph{on-chain} chỉ chứng minh bản ghi từng tồn tại nguyên vẹn trong lô phát hành $R$; còn bản thân chứng nhận hiện tại có còn được công nhận hay đã bị thu hồi phụ thuộc vào quyết định của nhà trường trên sổ trạng thái (\texttt{ACTIVE} hoặc \texttt{REVOKED}).
+\end{itemize}
+
+Bảng~\ref{tab:ch1-public-verify} mô tả thông tin hiển thị công khai trên cổng xác minh chứng nhận của Smart-Thesis và tách rõ tầng kiểm chứng nào diễn ra ở trình duyệt, ở \emph{Smart Contract} hay ở bản ghi hiệu lực của nhà trường.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.37\textwidth}@{}}
+\caption[Thông tin hiển thị công khai và phân lớp kiểm chứng]{Thông tin hiển thị công khai và phân lớp kiểm chứng trên cổng xác minh chứng nhận}\label{tab:ch1-public-verify}\\
+\toprule
+\textbf{Nhóm thông tin} & \textbf{Nội dung hiển thị công khai} & \textbf{Cách thức và giới hạn kiểm chứng} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Nhóm thông tin} & \textbf{Nội dung hiển thị công khai} & \textbf{Cách thức và giới hạn kiểm chứng} \\
+\midrule\endhead
+Thông tin hiệu lực tổ chức & Trạng thái bản ghi (\texttt{ACTIVE} hoặc \texttt{REVOKED}), luồng đào tạo, phiên bản chứng nhận và thời điểm phát hành; lý do thu hồi nếu bị hủy. & Đối chiếu trực tiếp từ bản ghi học vụ chính thức của trường; trạng thái \texttt{REVOKED} làm mất giá trị xác thực kể cả khi trước đó đã được ghi neo. \\
+Bằng chứng \emph{on-chain} (Zero-PII) & Trạng thái neo (\texttt{CHAIN\_\allowbreak{}ANCHOR\_\allowbreak{}VERIFIED}), mã giao dịch Sepolia, \emph{Merkle Root}, số khối và thời điểm khối. & Bên ngoài có thể tra cứu trực tiếp trên Ethereum Sepolia để kiểm tra \emph{Merkle Root} $R$ và sự kiện giao dịch mà không thấy PII sinh viên. \\
+Gói bằng chứng di động (\texttt{Portable Proof} / \texttt{VC}) & Tập tải trọng JSON đã ẩn danh hóa một chiều bằng HMAC-SHA-256 (không chứa họ tên, MSSV, điểm chi tiết), \emph{Merkle Proof} và nút kiểm tra SHA-256 trên trình duyệt. & Trình duyệt tự băm tải trọng qua WebCrypto API để đối chiếu \emph{Merkle Root} $\hat{R}$; việc kiểm tra chữ ký phát hành hoặc đối soát mạng Sepolia cần khóa công khai của trường và kết nối RPC. \\
+\bottomrule
+\end{longtable}
+
+Cách phân lớp như Bảng~\ref{tab:ch1-public-verify} bảo đảm bên kiểm chứng kiểm tra được trọn vẹn ba câu hỏi độc lập -- nội dung không bị sửa, đúng do nhà trường ký phát hành và chứng nhận hiện còn hiệu lực hay đã thu hồi -- mà không phải công khai bảng điểm hay thông tin cá nhân của sinh viên.
+
+\subsection{Mô hình kết hợp AI và Blockchain trong kiến trúc Smart-Thesis}
+
+Tổng hợp từ các phân tích trên, mô hình tổng thể của Smart-Thesis đặt hệ thống quản lý học vụ và cơ sở dữ liệu quan hệ tại trung tâm, còn AI và Blockchain giữ vai trò hai lớp vệ tinh tách biệt ở đầu vào lựa chọn và đầu ra hậu kiểm như minh họa tại Hình~\ref{fig:ch1-ai-blockchain-model}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex, line width=0.8pt,
+    hdr/.style={align=center, font={\fontsize{9.5pt}{11.5pt}\selectfont\bfseries}, anchor=north},
+    bdy/.style={align=left, font={\fontsize{8.5pt}{10.8pt}\selectfont}, anchor=north},
+    albl/.style={align=center, font={\fontsize{7.8pt}{9.2pt}\selectfont}}
+]
+    % AI Block (Left)
+    \draw[fill=blue!4, draw=blue!55!black, rounded corners=6pt] (0,0.95) rectangle (5.00,6.40);
+    \node[hdr, text width=4.6cm] at (2.50,6.18) {Lớp Trí tuệ Nhân tạo\\(\texttt{AI\_ADVISORY})};
+    \draw[draw=blue!30] (0.30,5.15) -- (4.70,5.15);
+    \node[bdy, text width=4.4cm] at (2.50,4.92) {
+        -- Tìm đề tài (BM25 / E5)\\[2pt]
+        -- Gợi ý ứng viên thực tập\\
+        \quad (E5 Cosine, hồ sơ \emph{opt-in})\\[2pt]
+        -- Lọc quyền trước khi tìm\\[3pt]
+        \textbf{Không tự duyệt, chấm điểm}
+    };
+
+    % Core Block (Center - wider 6.0cm so bullets stay single-line)
+    \draw[fill=gray!6, draw=black!80, line width=1.1pt, rounded corners=6pt] (6.30,0.75) rectangle (12.30,6.65);
+    \node[hdr, text width=5.6cm] at (9.30,6.42) {Hệ thống Học vụ Trung tâm\\(\texttt{SCHOOL\_AUTHORITATIVE})};
+    \draw[draw=black!35] (6.60,5.38) -- (12.00,5.38);
+    \node[bdy, text width=5.4cm] at (9.30,5.12) {
+        -- Modular Monolith (PHP) + MySQL\\[2pt]
+        -- 3 luồng: ĐA học phần, KLTN \& TT\\[2pt]
+        -- Lớp HP tín chỉ, nhóm 1--4 SV\\[2pt]
+        -- RBAC, khóa \texttt{FOR UPDATE}\\[3pt]
+        \textbf{Con người xét duyệt \& chốt điểm}
+    };
+
+    % Blockchain Block (Right)
+    \draw[fill=green!4, draw=green!45!black, rounded corners=6pt] (13.60,0.95) rectangle (18.60,6.40);
+    \node[hdr, text width=4.6cm] at (16.10,6.18) {Lớp Xác minh Hậu kiểm\\(\texttt{POST\_FACT})};
+    \draw[draw=green!30] (13.90,5.15) -- (18.30,5.15);
+    \node[bdy, text width=4.4cm] at (16.10,4.92) {
+        -- \texttt{RFC 3161 TSA} (Đồ án HP)\\[2pt]
+        -- Ed25519 + JCS + \emph{Merkle Tree}\\[2pt]
+        -- Sepolia cho KLTN/TT tốt nghiệp\\[2pt]
+        -- E-Profile đa kỳ (0~PII công khai)\\[3pt]
+        \textbf{Không thay SSOT nghiệp vụ}
+    };
+
+    % Failure Independence Footer
+    \draw[fill=yellow!8, draw=orange!60!black, dashed, rounded corners=4pt] (1.80,-0.65) rectangle (16.80,0.28);
+    \node[align=center, text width=14.4cm, font={\fontsize{8.5pt}{10.5pt}\selectfont}] at (9.30,-0.185) {
+        \textbf{Độc lập sự cố:} Gián đoạn AI hoặc RPC Blockchain không làm nghẽn giao dịch học vụ tại lõi
+    };
+
+    % Arrows
+    \draw[->, blue!60!black] (6.30,4.35) -- (5.00,4.35) node[midway, above=2pt, albl] {Dữ liệu\\được phép};
+    \draw[->, blue!60!black] (5.00,2.70) -- (6.30,2.70) node[midway, below=2pt, albl] {Gợi ý\\lựa chọn};
+    \draw[->, green!50!black] (12.30,3.55) -- (13.60,3.55) node[midway, above=2pt, albl] {Đã chốt\\kết quả};
+\end{tikzpicture}%
+}
+\caption[Mô hình kết hợp học vụ trung tâm, AI và Blockchain]{Mô hình kết hợp giữa Hệ thống học vụ trung tâm, Trí tuệ nhân tạo và Blockchain trong Smart-Thesis}\label{fig:ch1-ai-blockchain-model}
+\end{figure}
+
+Mô hình vận hành theo ba bước nối tiếp và bảo đảm độc lập sự cố giữa các lớp:
+\begin{enumerate}
+    \item \textbf{Pha chuẩn bị và lựa chọn (Tiền quyết định):} Hệ thống học vụ chỉ chuyển các dữ liệu được phép truy cập (đề tài thuộc đợt đang mở được khử PII khi gọi \emph{Embedding API} ngoài, hoặc danh sách kỹ năng tự khai báo phi định danh của sinh viên đã bật chia sẻ \emph{opt-in} khi chạy mô hình \texttt{E5} nội bộ) sang lớp AI để xếp hạng tham khảo. Người học, giảng viên và doanh nghiệp trực tiếp xem danh sách gợi ý cùng lý do hiển thị rồi mới gửi đăng ký hoặc lời mời.
+    \item \textbf{Pha xét duyệt và khóa sổ (Thẩm quyền nhà trường):} Mọi chuyển đổi trạng thái hợp lệ từ duyệt đề tài, phân công hướng dẫn, nghiệm thu tiến độ đến tổng hợp điểm bảo vệ và kết quả thực tập đều thực hiện qua \emph{ACID transaction} kèm \emph{row-level locking} tại MySQL/InnoDB. Khi bộ máy AI hoặc mạng Blockchain tạm gián đoạn, quy trình đào tạo tại lõi vẫn hoạt động bình thường nhờ tầng dự phòng \emph{Lexical Search} và cơ chế xếp hàng ghi neo sau.
+    \item \textbf{Pha phát hành và tra cứu (Hậu kiểm):} Sau khi kết quả học vụ đã được chốt và phát hành lên \emph{E-Profile} cùng chứng nhận hoàn thành, lớp hậu kiểm mới chuẩn hóa dữ liệu theo RFC~8785, ký số, gom lô \emph{Merkle Tree} để neo \emph{Merkle Root} 32~byte lên \emph{Smart Contract} \texttt{AcademicAnchor.sol} trên Ethereum Sepolia. Nhờ giữ PII ở \emph{off-chain} và chỉ neo cam kết mật mã tối giản \emph{on-chain}, kiến trúc vừa đáp ứng yêu cầu kiểm chứng công khai của bên thứ ba, vừa bảo vệ quyền riêng tư theo Nghị định~13/2023/NĐ-CP \cite{nd13_2023}.
+\end{enumerate}
+Cách phân vai này giải quyết trực tiếp mục tiêu tổng quát của đề tài và làm căn cứ cho phương pháp chuyển đổi số, thiết kế dữ liệu cùng quy trình thực nghiệm trình bày ở Chương~\ref{chap2_intro}.

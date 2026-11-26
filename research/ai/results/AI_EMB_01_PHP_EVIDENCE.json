@@ -1,0 +1,36 @@
+{
+    "schema_version": "AI-EMB-01-PHP-EVIDENCE-V1",
+    "generated_at": "2026-10-03T12:14:35+00:00",
+    "evidence_class": "MEASURED",
+    "tests": [
+        {
+            "id": "E11",
+            "name": "PHP adapter accepts real pinned local inference with truthful provenance",
+            "passed": true,
+            "detail": {
+                "endpoint": "http:\/\/127.0.0.1:8000\/embed",
+                "latency_ms": 20.243,
+                "dimension": 384,
+                "l2_norm": 1.0000000641593934,
+                "model": "intfloat\/multilingual-e5-small",
+                "model_revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+                "manifest_sha256": "f42861d50ad2ebd9923532e941e9498dd1b8b1d3510db4f6fef2219dbaa60b72"
+            }
+        },
+        {
+            "id": "E12",
+            "name": "Unavailable local provider fails closed without pseudo-vector",
+            "passed": true,
+            "detail": {
+                "returned_vector": false,
+                "evidence_class": "UNAVAILABLE",
+                "fallback_mode": "NONE"
+            }
+        }
+    ],
+    "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+    }
+}

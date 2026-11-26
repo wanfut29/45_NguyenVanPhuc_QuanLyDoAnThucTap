@@ -1,0 +1,102 @@
+@startuml
+title Sơ đồ Use Case Chi tiết: Nhóm G17 - G20 (Thông báo, Thống kê, Vận hành & Bổ sung)
+!pragma layout smetana
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+actor "Người dùng xác thực\n(7 Vai trò nội bộ)" as AuthUser
+actor "Sinh viên\n(student)" as Student
+actor "Giảng viên\n(lecturer)" as Lecturer
+actor "Trưởng khoa\n(dean)" as Dean
+actor "Thư ký khoa\n(secretary)" as Secretary
+actor "Quản trị viên\n(admin)" as Admin
+actor "Quản trị kỹ thuật\n(it_admin)" as ITAdmin
+actor "Doanh nghiệp\n(enterprise)" as Enterprise
+actor "Người tra cứu công khai\n(Public)" as PublicUser
+actor "Hệ thống nền & Dịch vụ ngoài\n(Cron / SMTP / ERP Sim)" as External
+
+Student -|> AuthUser
+Lecturer -|> AuthUser
+Dean -|> AuthUser
+Secretary -|> AuthUser
+Admin -|> AuthUser
+ITAdmin -|> AuthUser
+Enterprise -|> AuthUser
+
+rectangle "Phân hệ G17 - G20" {
+  package "G17: Thông báo & Nhắc nhở" {
+    usecase "FN-G17-01: Trung tâm thông báo\ntrong ứng dụng & đồng bộ" as UC_G17_01
+    usecase "FN-G17-02: Phát hành thông báo\nchung toàn khoa / đợt" as UC_G17_02
+    usecase "FN-G17-03: Hàng đợi email bất đồng bộ\n& gửi SMTP" as UC_G17_03
+    usecase "FN-G17-04: Nhắc nhở hạn mốc học vụ\n& báo cáo tuần định kỳ" as UC_G17_04
+  }
+
+  package "G18: Thống kê & Báo cáo" {
+    usecase "FN-G18-01: Bảng điều khiển tổng quan\ntheo vai trò & tự làm mới" as UC_G18_01
+    usecase "FN-G18-02: Phân tích chỉ số học vụ KPI\n& tỷ lệ hoàn thành" as UC_G18_02
+    usecase "FN-G18-03: Trung tâm xuất báo cáo\nExcel / CSV / Hồ sơ" as UC_G18_03
+    usecase "FN-G18-04: Xuất biểu mẫu quy chế BM22\n& nén hàng loạt ZIP/PDF" as UC_G18_04
+  }
+
+  package "G19: Quản trị & Vận hành" {
+    usecase "FN-G19-01: Quản trị cấu hình hệ thống\n& biến môi trường" as UC_G19_01
+    usecase "FN-G19-02: Tra cứu nhật ký kiểm toán\n& nhật ký két bảo mật" as UC_G19_02
+    usecase "FN-G19-03: Chẩn đoán toàn vẹn CSDL\n& dữ liệu mồ côi" as UC_G19_03
+    usecase "FN-G19-04: Giám sát sức khỏe hệ thống\n(Health Check)" as UC_G19_04
+    usecase "FN-G19-05: Sao lưu, khôi phục CSDL CLI\n& bảo vệ thao tác phá hủy" as UC_G19_05
+  }
+
+  package "G20: Chức năng Bổ sung phát hiện" {
+    usecase "FN-G20-01: Quản lý thành tích\nnghiên cứu khoa học SV" as UC_G20_01
+    usecase "FN-G20-02: Lưu trữ phỏng vấn /\nlý do rời đơn vị thực tập" as UC_G20_02
+    usecase "FN-G20-03: Cổng thông tin công khai\n& giới thiệu hệ thống" as UC_G20_03
+    usecase "FN-G20-04: Tìm kiếm toàn cục đa thực thể\n& điều hướng SPA" as UC_G20_04
+    usecase "FN-G20-05: Công cụ nền dev, mô phỏng ERP,\nseed & benchmark nội bộ" as UC_G20_05
+  }
+}
+
+' G17
+AuthUser --> UC_G17_01
+Admin --> UC_G17_02
+Dean --> UC_G17_02
+External --> UC_G17_03 : Cron process_mail_queue.php
+External --> UC_G17_04 : Cron weekly_logbook_reminder.php
+UC_G17_03 --> External : SMTP Server
+
+' G18
+AuthUser --> UC_G18_01
+Admin --> UC_G18_02
+Dean --> UC_G18_02
+Admin --> UC_G18_03
+Secretary --> UC_G18_03
+Admin --> UC_G18_04
+Secretary --> UC_G18_04
+
+' G19
+Admin --> UC_G19_01
+ITAdmin --> UC_G19_01
+Admin --> UC_G19_02
+ITAdmin --> UC_G19_02
+Admin --> UC_G19_03
+ITAdmin --> UC_G19_03
+ITAdmin --> UC_G19_04
+ITAdmin --> UC_G19_05
+
+' G20
+Student --> UC_G20_01
+Student --> UC_G20_02
+PublicUser --> UC_G20_03
+AuthUser --> UC_G20_04
+ITAdmin --> UC_G20_05
+External --> UC_G20_05 : ERP Simulator / Benchmark
+@enduml

@@ -1,0 +1,4 @@
+query_id,doc_id,annotator_id,relevance
+contract-query,d1,SYNTHETIC,0
+contract-query,d2,SYNTHETIC,0
+contract-query,unauthorized,SYNTHETIC,0

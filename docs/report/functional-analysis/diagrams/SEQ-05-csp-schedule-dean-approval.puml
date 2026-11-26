@@ -1,0 +1,94 @@
+@startuml
+title Sơ đồ Tuần tự: Lập lịch Bảo vệ CSP & Phê duyệt Token Trưởng khoa (SEQ-05: G10)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Quản trị viên\n(admin)" as Admin
+actor "Trưởng khoa\n(dean)" as Dean
+boundary "api/defense/auto_schedule.php" as AutoAPI
+boundary "dean/manage_schedules.php" as DeanUI
+control "DefenseBridge" as Bridge
+control "BatchAutoSchedule &\nPersistScheduledDefenses" as BatchUC
+control "CspSchedulePlanner\n(Domain CSP)" as Planner
+control "ApproveDefenseResolution\n& ApprovalTokenGen" as ApproveUC
+database "MySQL\n(defenses / councils)" as DB
+control "DefenseService\n(Thông báo)" as Notif
+
+== Pha 1: Lập lịch Bảo vệ Tự động CSP dưới Khóa Tương tranh ==
+Admin -> AutoAPI : POST /api/defense/auto_schedule.php\n{registration_ids, lecturer_ids, room_ids, config, X-CSRF-TOKEN}
+activate AutoAPI
+AutoAPI -> AutoAPI : Kiểm tra hasRole(['dean','secretary','it_admin','admin']) & CsrfManager
+AutoAPI -> Bridge : batchAutoSchedule(actorId, roles, config)
+activate Bridge
+Bridge -> BatchUC : execute(actorId, roles, config)
+activate BatchUC
+
+BatchUC -> DB : acquireLock(DEFENSE_SCHEDULE_LOCK, 15s)
+activate DB
+DB --> BatchUC : lockAcquired (true / false)
+deactivate DB
+
+alt Không chiếm được khóa
+  BatchUC --> Bridge : Result::failure("Hệ thống đang bận")
+  Bridge --> AutoAPI : Failure
+  AutoAPI --> Admin : HTTP 400 Error
+else Đã chiếm khóa toàn cục
+  BatchUC -> Planner : autoSchedule(regIds, lecturerIds, rooms, config)
+  activate Planner
+  Planner -> Planner : Chia ca 45 phút (Sáng 07:30-10:30, Chiều 13:30-16:30)\nBatch <= 4 SV, loại trừ GVHD, kiểm tra >= 3 TV khác GVHD
+  Planner --> BatchUC : scheduledItems[] + unscheduled[]
+  deactivate Planner
+
+  BatchUC -> DB : BEGIN TRANSACTION -> INSERT defenses\n(status='scheduled', dean_approval_status='pending') + COMMIT
+  activate DB
+  DB --> BatchUC : Persisted count
+  deactivate DB
+
+  BatchUC -> DB : releaseLock(DEFENSE_SCHEDULE_LOCK)
+  BatchUC --> Bridge : Result::success(scheduled_count, total_evaluated)
+  Bridge --> AutoAPI : Success
+  AutoAPI --> Admin : JSON {status: "success", scheduled_count}
+end
+deactivate BatchUC
+deactivate Bridge
+deactivate AutoAPI
+
+== Pha 2: Trưởng khoa Thẩm định & Ban hành Approval Token (INV-DEF-05) ==
+Dean -> DeanUI : POST /dean/manage_schedules.php {defense_id, action='approve', csrf_token}
+activate DeanUI
+DeanUI -> DeanUI : checkRole('dean') & CsrfManager::validateToken()
+DeanUI -> Bridge : approveDefenseResolution(defense_id, deanId, ['dean'], 'approve')
+activate Bridge
+Bridge -> ApproveUC : execute(defense_id, deanId, roles, 'approve')
+activate ApproveUC
+
+ApproveUC -> ApproveUC : Kiểm tra bắt buộc role == 'dean'
+ApproveUC -> DB : begin() -> findSessionById(defense_id)
+activate DB
+DB --> ApproveUC : DefenseSession
+deactivate DB
+
+ApproveUC -> ApproveUC : generateDeanApprovalToken(defenseId, deanId)\n(Type D Opaque Approval Token)
+ApproveUC -> DB : saveSession -> UPDATE defenses SET\ndean_approval_status='approved', dean_signature_token=?, approved_at=NOW()
+activate DB
+DB --> ApproveUC : COMMIT
+deactivate DB
+
+opt Gửi thông báo đa kênh (Cô lập ngoại lệ)
+  ApproveUC -> Notif : DefenseService::sendNotifications(defense_id)
+  activate Notif
+  Notif --> ApproveUC : Queued / Logged (try-catch cô lập)
+  deactivate Notif
+end
+
+ApproveUC --> Bridge : Result::success(dean_approval_status='approved', dean_signature_token)
+deactivate ApproveUC
+Bridge --> DeanUI : Success
+deactivate Bridge
+DeanUI --> Dean : Hiển thị thông báo "Đã phê duyệt lịch hội đồng"
+deactivate DeanUI
+@enduml

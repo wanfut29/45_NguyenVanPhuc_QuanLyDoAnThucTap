@@ -1,0 +1,276 @@
+{
+  "schema_version": "ST-SDAE-V1.1",
+  "canonical_ddl_path": "database/schema_canon_v3.sql",
+  "canonical_ddl_sha256": "b65cc65032d0098b3fddb80802ea25997b3a9868ce109273bd170016bc38fd24",
+  "schema_metrics": {
+    "base_tables": 57,
+    "columns": 545,
+    "foreign_keys": 100,
+    "views": 0
+  },
+  "determinism": {
+    "seed": 20261006,
+    "as_of": "2026-10-06",
+    "as_of_utc": "2026-10-06T00:00:00Z",
+    "sql_timestamp_epoch": 1791244800,
+    "zip_dos_mtime": [
+      2026,
+      10,
+      6,
+      0,
+      0,
+      0
+    ]
+  },
+  "paths": {
+    "evidence_root": "/home/wann/Projects/Smart-Thesis-Data-Ecosystem-Evidence",
+    "private_dir": "/home/wann/Projects/Smart-Thesis-Data-Ecosystem-Evidence/private",
+    "secrets_path": "/home/wann/Projects/Smart-Thesis-Data-Ecosystem-Evidence/private/secrets.json",
+    "root_cnf_path": "/home/wann/Projects/Smart-Thesis-Data-Ecosystem-Evidence/private/root.cnf",
+    "twin_storage_host": "/home/wann/Projects/Smart-Thesis-Faculty-Digital-Twin/private/storage",
+    "twin_storage_container": "/twin-storage",
+    "uploads_host": "/home/wann/Projects/Smart-Thesis/src/uploads",
+    "uploads_container": "/var/www/src/uploads"
+  },
+  "containers": {
+    "web": "st-twin-web-20261102",
+    "db": "st-twin-db-20261102",
+    "db_host_internal": "st-twin-mysql",
+    "active_demo_db": "st_cert_faculty_twin_demo_20261102",
+    "forbidden_db": "smart_thesis"
+  },
+  "tier_classification": {
+    "tier_a_tables_full_lifecycle": [
+      "ai_feedbacks",
+      "announcements",
+      "cancel_requests",
+      "council_assignments",
+      "council_members",
+      "councils",
+      "defense_councils",
+      "defense_schedules",
+      "document_templates",
+      "documents",
+      "enterprise_reviews",
+      "enterprise_topics",
+      "enterprises",
+      "exception_requests",
+      "exit_interviews",
+      "grade_appeals",
+      "preferences",
+      "research_achievements",
+      "reviews",
+      "skills",
+      "system_settings",
+      "thesis_milestones",
+      "topic_change_requests",
+      "topic_transfer_requests",
+      "user_skills"
+    ],
+    "tier_b_tables_full_lifecycle": [
+      "academic_assessment_records",
+      "academic_credentials",
+      "audit_logs",
+      "code_fingerprints",
+      "defense_council_members",
+      "defenses",
+      "enterprise_evaluations",
+      "enterprise_internships",
+      "enterprise_memberships",
+      "enterprise_weekly_reports",
+      "grades",
+      "introduction_letters",
+      "notifications",
+      "registration_rounds",
+      "registrations",
+      "submissions",
+      "topic_applications",
+      "topic_offerings",
+      "topics",
+      "users",
+      "weekly_reports"
+    ],
+    "fixed_tier_c_tables": [
+      "ai_suggestions",
+      "background_jobs",
+      "copyright_ledger",
+      "document_signatures",
+      "internship_placements",
+      "jobs",
+      "mail_queue",
+      "password_resets",
+      "plagiarism_scans",
+      "security_vault_logs",
+      "tsa_records"
+    ],
+    "policy_gated_tier_c_tables": [
+      "academic_credentials",
+      "code_fingerprints",
+      "council_assignments",
+      "defense_council_members",
+      "defense_schedules",
+      "defenses",
+      "grade_appeals",
+      "grades",
+      "reviews",
+      "submissions"
+    ],
+    "tier_c_justifications": {
+      "ai_suggestions": "Advisory runtime cache table; populated only on live AI suggestion invocation (non-authoritative).",
+      "background_jobs": "Transient async worker queue; empty at deterministic snapshot rest state.",
+      "copyright_ledger": "Post-fact IP anchoring ledger; reserved for on-demand blockchain notarization tests.",
+      "document_signatures": "Detached PKI signature store; post-defense signatures verified via academic_credentials Ed25519.",
+      "internship_placements": "Legacy placement mapping table superseded by enterprise_internships canonical workflow.",
+      "jobs": "Framework queue table; must remain empty in deterministic at-rest snapshot.",
+      "mail_queue": "Outbound SMTP queue; zero queued emails permitted in offline synthetic E3 runs.",
+      "password_resets": "Ephemeral auth token table; empty at rest for security compliance.",
+      "plagiarism_scans": "External plagiarism engine webhook log; omitted in offline deterministic E3 profile.",
+      "security_vault_logs": "Hardware/HSM vault access audit log; unexercised in offline synthetic runs.",
+      "tsa_records": "External RFC 3161 TSA receipt table; TSA tokens are embedded directly in academic_credentials.rfc3161_timestamp_token.",
+      "academic_credentials": "Policy-Gated Tier C in strict_policy mode (as_of=2026-10-06 precedes post-defense credential issuance).",
+      "code_fingerprints": "Policy-Gated Tier C in strict_policy mode (populated upon final source code repository submission).",
+      "council_assignments": "Policy-Gated Tier C in strict_policy mode (populated when defense councils are assigned).",
+      "defense_council_members": "Policy-Gated Tier C in strict_policy mode (populated when defense councils are convened).",
+      "defense_schedules": "Policy-Gated Tier C in strict_policy mode (populated when defense sessions are scheduled).",
+      "defenses": "Policy-Gated Tier C in strict_policy mode (populated during formal thesis defense execution).",
+      "grade_appeals": "Policy-Gated Tier C in strict_policy mode (populated only after official grades are published).",
+      "grades": "Policy-Gated Tier C in strict_policy mode (populated upon council grading finalization).",
+      "reviews": "Policy-Gated Tier C in strict_policy mode (populated during pre-defense reviewer evaluation).",
+      "submissions": "Policy-Gated Tier C in strict_policy mode (populated during final thesis package submission)."
+    }
+  },
+  "profiles": {
+    "LITE": {
+      "name": "LITE",
+      "description": "Fast CI & E3 Dual-Run Determinism Certification Profile (100 users, 200 PDFs, 24 ZIPs, 1 TAR.GZ)",
+      "seed": 20261006,
+      "as_of": "2026-10-06",
+      "as_of_utc": "2026-10-06T00:00:00Z",
+      "users_total": 100,
+      "users_breakdown": {
+        "students": 80,
+        "students_by_cohort": {
+          "K47": 20,
+          "K48": 25,
+          "K49": 25,
+          "K50": 10
+        },
+        "lecturers": 10,
+        "staff": 5,
+        "enterprises": 5
+      },
+      "entities": {
+        "enterprises": 5,
+        "enterprise_topics": 10,
+        "enterprise_internships": 12,
+        "topics": 45,
+        "topic_offerings": 45,
+        "registration_rounds": 3,
+        "topic_applications": 65,
+        "registrations": 48,
+        "councils": 4,
+        "defense_councils": 4
+      },
+      "artifacts": {
+        "pdfs_total": 200,
+        "pdfs_breakdown": {
+          "weekly_checkpoint_pdfs": 100,
+          "outline_pdfs": 40,
+          "milestone_final_pdfs": 40,
+          "supporting_pdfs": 20
+        },
+        "zips_total": 24,
+        "tar_gz_total": 1,
+        "avatars_total": 100
+      }
+    },
+    "STANDARD": {
+      "name": "STANDARD",
+      "description": "Full-Faculty Live Demo & UI Showcase Profile (1,570 users, 500 topics, 650 registrations, 2,500 PDFs, 320 ZIPs, 2 TAR.GZ)",
+      "seed": 20261006,
+      "as_of": "2026-10-06",
+      "as_of_utc": "2026-10-06T00:00:00Z",
+      "users_total": 1570,
+      "users_breakdown": {
+        "students": 1450,
+        "students_by_cohort": {
+          "K47": 350,
+          "K48": 450,
+          "K49": 450,
+          "K50": 200
+        },
+        "lecturers": 60,
+        "staff": 20,
+        "enterprises": 40
+      },
+      "entities": {
+        "enterprises": 25,
+        "enterprise_topics": 40,
+        "enterprise_internships": 120,
+        "topics": 500,
+        "topic_offerings": 500,
+        "registration_rounds": 3,
+        "topic_applications": 950,
+        "registrations": 650,
+        "councils": 20,
+        "defense_councils": 20
+      },
+      "artifacts": {
+        "pdfs_total": 2500,
+        "pdfs_breakdown": {
+          "weekly_checkpoint_pdfs": 1230,
+          "outline_pdfs": 670,
+          "milestone_final_pdfs": 500,
+          "supporting_pdfs": 100
+        },
+        "zips_total": 320,
+        "tar_gz_total": 2,
+        "avatars_total": 1570
+      }
+    },
+    "FULL": {
+      "name": "FULL",
+      "description": "4-Cohort Longitudinal Stress & Scale Benchmark Profile (2,909 users, 900 topics, 1,198 registrations, 7,848 PDFs, 924 ZIPs, 3 TAR.GZ)",
+      "seed": 20261006,
+      "as_of": "2026-10-06",
+      "as_of_utc": "2026-10-06T00:00:00Z",
+      "users_total": 2909,
+      "users_breakdown": {
+        "students": 2800,
+        "students_by_cohort": {
+          "K47": 700,
+          "K48": 800,
+          "K49": 800,
+          "K50": 500
+        },
+        "lecturers": 70,
+        "staff": 4,
+        "enterprises": 35
+      },
+      "entities": {
+        "enterprises": 35,
+        "enterprise_topics": 70,
+        "enterprise_internships": 240,
+        "topics": 900,
+        "topic_offerings": 900,
+        "registration_rounds": 3,
+        "topic_applications": 1800,
+        "registrations": 1198,
+        "councils": 36,
+        "defense_councils": 36
+      },
+      "artifacts": {
+        "pdfs_total": 7848,
+        "pdfs_breakdown": {
+          "weekly_checkpoint_pdfs": 3407,
+          "outline_pdfs": 1483,
+          "milestone_final_pdfs": 2708,
+          "supporting_pdfs": 250
+        },
+        "zips_total": 924,
+        "tar_gz_total": 3,
+        "avatars_total": 2909
+      }
+    }
+  }
+}

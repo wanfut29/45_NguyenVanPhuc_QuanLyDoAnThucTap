@@ -1,0 +1,41 @@
+{
+    "benchmark_date": "2026-09-12 15:10:07",
+    "students_count": 60,
+    "faculty_count": 15,
+    "total_capacity": 72,
+    "results": {
+        "EXP-ALLOC-001": {
+            "name": "First-Come First-Served (FCFS)",
+            "matched_students": 60,
+            "unassigned_rate": 0,
+            "quota_violations": 0,
+            "blocking_pairs": 66,
+            "avg_student_rank": 2.35,
+            "top1_rate": 0.25,
+            "top2_rate": 0.5667,
+            "latency_ms": 0.093
+        },
+        "EXP-ALLOC-002": {
+            "name": "Greedy Mutual Utility Maximizer",
+            "matched_students": 60,
+            "unassigned_rate": 0,
+            "quota_violations": 0,
+            "blocking_pairs": 9,
+            "avg_student_rank": 2.383,
+            "top1_rate": 0.2667,
+            "top2_rate": 0.5667,
+            "latency_ms": 0.203
+        },
+        "EXP-ALLOC-003": {
+            "name": "Constraint-Aware Gale-Shapley (CAGS)",
+            "matched_students": 60,
+            "unassigned_rate": 0,
+            "quota_violations": 0,
+            "blocking_pairs": 0,
+            "avg_student_rank": 2.35,
+            "top1_rate": 0.25,
+            "top2_rate": 0.5667,
+            "latency_ms": 0.105
+        }
+    }
+}

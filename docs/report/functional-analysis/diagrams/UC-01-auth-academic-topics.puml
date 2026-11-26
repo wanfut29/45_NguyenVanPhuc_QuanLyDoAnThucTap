@@ -1,0 +1,110 @@
+@startuml
+title Sơ đồ Use Case Chi tiết: Nhóm G01 - G03 (Xác thực, Học vụ & Đề tài)
+!pragma layout smetana
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+actor "Người dùng xác thực\n(Authenticated User)" as AuthUser
+actor "Sinh viên\n(student)" as Student
+actor "Giảng viên\n(lecturer)" as Lecturer
+actor "Trưởng khoa\n(dean)" as Dean
+actor "Thư ký khoa\n(secretary)" as Secretary
+actor "Quản trị viên\n(admin)" as Admin
+actor "Quản trị kỹ thuật\n(it_admin)" as ITAdmin
+actor "Doanh nghiệp\n(enterprise)" as Enterprise
+actor "Hệ thống ngoài\n(ERP / Google SSO / reCAPTCHA / SMTP / AI)" as External
+
+Student -|> AuthUser
+Lecturer -|> AuthUser
+Dean -|> AuthUser
+Secretary -|> AuthUser
+Admin -|> AuthUser
+ITAdmin -|> AuthUser
+Enterprise -|> AuthUser
+
+rectangle "Phân hệ G01 - G03 <<SCHOOL_AUTHORITATIVE>>" {
+  package "G01: Xác thực & Tài khoản" {
+    usecase "FN-G01-01: Đăng nhập nội bộ &\nquản lý phiên (300s status check)" as UC_G01_01
+    usecase "FN-G01-02: Đăng nhập & tự đăng ký\ntài khoản doanh nghiệp" as UC_G01_02
+    usecase "FN-G01-03: Đăng nhập Google SSO\n& xác thực reCAPTCHA" as UC_G01_03
+    usecase "FN-G01-04: Khôi phục & đặt lại\nmật khẩu qua token email" as UC_G01_04
+    usecase "FN-G01-05: Quản trị tài khoản\nngười dùng & phân quyền RBAC" as UC_G01_05
+    usecase "FN-G01-06: Quản lý hồ sơ cá nhân\n& đổi mật khẩu (SELF_DECLARED)" as UC_G01_06
+  }
+
+  package "G02: Quản lý Học vụ" {
+    usecase "FN-G02-01: Thiết lập đợt đăng ký,\nhọc kỳ & mốc thời gian" as UC_G02_01
+    usecase "FN-G02-02: Quản lý hồ sơ SV &\nkiểm tra điều kiện học lực" as UC_G02_02
+    usecase "FN-G02-03: Quản lý giảng viên &\nđịnh mức hướng dẫn (Quota)" as UC_G02_03
+    usecase "FN-G02-04: Xử lý yêu cầu\nngoại lệ học vụ" as UC_G02_04
+    usecase "FN-G02-05: Quản lý tài liệu,\nbiểu mẫu & trình soạn thảo" as UC_G02_05
+    usecase "FN-G02-06: Đồng bộ dữ liệu\nđào tạo từ ERP (M2M)" as UC_G02_06
+  }
+
+  package "G03: Quản lý Đề tài" {
+    usecase "FN-G03-01: Tạo, sửa, xóa đề tài\n& mở đợt đề tài" as UC_G03_01
+    usecase "FN-G03-02: Sinh viên đề xuất\nđề tài mới" as UC_G03_02
+    usecase "FN-G03-03: Tìm kiếm, lọc &\nxem danh mục đề tài" as UC_G03_03
+    usecase "FN-G03-04: Thẩm định & phê duyệt /\ntừ chối đề tài hàng loạt" as UC_G03_04
+    usecase "FN-G03-05: Kiểm tra trùng lặp &\nphân tích chất lượng đề tài" as UC_G03_05
+    usecase "FN-G03-06: Yêu cầu & duyệt đổi\nđề tài / chuyển GVHD" as UC_G03_06
+  }
+}
+
+' G01
+AuthUser --> UC_G01_01
+AuthUser --> UC_G01_04
+AuthUser --> UC_G01_06
+Enterprise --> UC_G01_02
+Admin --> UC_G01_05
+ITAdmin --> UC_G01_05
+UC_G01_03 .> UC_G01_01 : <<extend>>
+UC_G01_03 --> External
+UC_G01_04 --> External
+
+' G02
+Admin --> UC_G02_01
+Admin --> UC_G02_02
+Admin --> UC_G02_03
+Admin --> UC_G02_05
+Admin --> UC_G02_06
+Secretary --> UC_G02_02
+Secretary --> UC_G02_05
+Dean --> UC_G02_03
+Dean --> UC_G02_04
+Student --> UC_G02_04
+UC_G02_06 --> External
+
+' G03
+Lecturer --> UC_G03_01
+Admin --> UC_G03_01
+Student --> UC_G03_02
+Student --> UC_G03_03
+Student --> UC_G03_06
+Lecturer --> UC_G03_06
+Dean --> UC_G03_04
+Admin --> UC_G03_04
+Admin --> UC_G03_05
+Dean --> UC_G03_05
+
+UC_G03_04 ..> UC_G03_05 : <<include>>
+UC_G03_02 ..> UC_G02_02 : <<include>>\nKiểm tra điều kiện SV
+UC_G03_01 ..> UC_G02_03 : <<include>>\nKiểm tra quota GV
+
+note bottom of UC_G01_06
+  Ranh giới bất biến INV-CORE-01:
+  student/profile.php là hồ sơ cá nhân tự khai báo (SELF_DECLARED),
+  tách biệt với student/e-profile.php (G13).
+  Lưu ý mã nguồn thực tế: student/profile.php hiện đang gọi nhầm ProfileBridge.
+end note
+@enduml

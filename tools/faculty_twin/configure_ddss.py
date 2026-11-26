@@ -1,0 +1,8 @@
+from runtime import *
+import json,os
+s=guard();inv=php('query',{'sql':'SELECT id FROM registrations WHERE round_id=1 ORDER BY id'});regs=[int(x['id'])for x in inv];tops=[int(x['id'])for x in php('query',{'sql':'SELECT id FROM topics ORDER BY id'})];lect=[int(x['id'])for x in php('query',{'sql':"SELECT id FROM users WHERE role='lecturer' ORDER BY id"})]
+out=WORK/'ddss';out.mkdir(exist_ok=True);assert call(['docker','exec','-u','0',s['web'],'chown','1000:33','/twin/ddss']).returncode==0;out.chmod(0o750)
+grants=[dict(actor_id=a,faculty_id=1,round_id=1,registration_ids=regs,topic_ids=tops,lecturer_ids=lect,source_ref='LOCAL-FACULTY-TWIN-ENGINEERING-GRANT-V1',data_class='VERIFIED_SYNTHETIC')for a in [2,3,4]]
+p=out/'scope.json';p.write_text(json.dumps({'version':1,'grants':grants}));assert call(['docker','exec','-u','0',s['web'],'chown','1000:33','/twin/ddss/scope.json']).returncode==0;p.chmod(0o640)
+env=WORK/'private/app.env';lines=[x for x in env.read_text().splitlines()if not x.startswith(('DDSS_REGISTRY_PATH=','DDSS_REGISTRY_ALLOW_GROUP_READ='))];env.write_text('\n'.join(lines+['DDSS_REGISTRY_PATH=/twin/ddss/scope.json','DDSS_REGISTRY_ALLOW_GROUP_READ=1'])+'\n');env.chmod(0o600)
+(WORK/'QA_EVIDENCE'/s['database']/'ddss_runtime_configuration.json').write_text(json.dumps({'database':s['database'],'grant_count':3,'registered_ids':len(regs),'topic_ids':len(tops),'lecturer_ids':len(lect),'source_ref':'LOCAL-FACULTY-TWIN-ENGINEERING-GRANT-V1','classification':'VERIFIED_SYNTHETIC; explicitly not institutional authority','path_outside_webroot':True,'permissions':'directory0750/file0640; group33 read explicitly enabled; provenance private remains0700'},indent=2));print('DDSS local grants configured; requires activate.py after current CLI phase completes')

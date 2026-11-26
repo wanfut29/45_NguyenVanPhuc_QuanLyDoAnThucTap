@@ -1,0 +1,10 @@
+{
+  "dataset_version": "runner-contract-authz-1",
+  "source_classification": "SYNTHETIC",
+  "hashes": {
+    "corpus.jsonl": "10530cdd01720ea8b986475d70cc3c6d9aeac70675ca0fa65d35857020cf2a4b",
+    "queries.jsonl": "09b706b436c2bd07f03ed025a897bdcf50717afa17df46c27693415898563f6a",
+    "qrels.csv": "572e0826bde67ac2c8761a20a6b85eaad2882448a1289129d9985e0429824fa5",
+    "authorization_snapshot.json": "eb6576234d30446534dc2796b4cbd88f744aa6d33c7d8f483cbe6c9aefba8f5d"
+  }
+}

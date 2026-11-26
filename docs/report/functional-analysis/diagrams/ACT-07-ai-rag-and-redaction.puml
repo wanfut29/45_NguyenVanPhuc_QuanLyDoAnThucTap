@@ -1,0 +1,67 @@
+@startuml
+title Sơ đồ Hoạt động: Truy hồi Đề tài Lai Lexical-Semantic & Khử Định danh AI (ACT-07: G14)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#F1F5F9|Sinh viên (student)|
+start
+:Nhập truy vấn tìm kiếm hoặc yêu cầu gợi ý đề tài\n(tối đa 2.000 ký tự, chọn chế độ: LEXICAL / SEMANTIC / HYBRID);
+
+|#F8FAFC|StudentTopicIntelligence & Auth|
+:Kiểm tra xác thực phiên (student) & CSRF token;
+:Kiểm tra giới hạn tần suất (RateLimiter: 10 lượt / 60 giây);
+if (Vượt giới hạn Rate Limit?) then (Vượt ngưỡng)
+  :Ép hạ chế độ thực thi về LEXICAL_BM25\nvà đánh dấu fallback_reason = RATE_LIMITED;
+else (Hợp lệ)
+endif
+
+:Lọc ứng viên đề tài theo quyền truy cập trước khi truy hồi\n(AuthorizedTopicCandidateSourceInterface - Actor -> Scope -> Retrieval);
+:Tính mã băm phạm vi ủy quyền AI02-AUTH-SCOPE-V1;
+
+|#FEF3C7|RetrieveRelevantTopics & Policy|
+:Tính điểm từ vựng Okapi BM25 (k1=1.2, b=0.75, titleBoost=1.5)\nhoặc TF-IDF bằng bộ tách từ Unicode + bigram;
+
+if (Chế độ là SEMANTIC_REAL hoặc HYBRID_REAL?) then (Chỉ LEXICAL)
+  :Giữ nguyên kết quả xếp hạng BM25;
+else (Cần Embedding ngữ nghĩa)
+  :Kiểm tra danh sách trắng AiExternalProcessingPolicy::requireAllowed\n(chỉ cho phép student_topic_query & topic_embedding);
+  :Khử HTML và chạy DataRedactionService::redact()\n(Email, CCCD, SĐT, MSSV) + redactNames() -> [USER_REDACTED];
+  :Khởi tạo đồng hồ ngân sách thực thi (MAX_INFERENCE_TIME_MS = 5000 ms)\nvà giới hạn tối đa 20 ứng viên nhúng;
+
+  |#ECFDF5|DefaultSemanticProvider & Gemini|
+  :Nhúng truy vấn đã khử PII qua GeminiEmbeddingAdapter (768 chiều);
+  repeat
+    :Kiểm tra cache topics.description_vector\n(format GEMINI_SEARCH_V1 & content_hash khớp);
+    if (Cache hợp lệ và khác vector không?) then (Cache Hit)
+      :Đọc vector 768 chiều từ CSDL;
+    else (Cache Miss / Stale)
+      :Gọi Gemini API (models/gemini-embedding-2:embedContent);
+      if (Gọi Gemini thành công?) then (Thành công)
+        :Cập nhật cache có điều kiện (WHERE id=? AND title=? AND description=?);
+      else (Lỗi 429 / Timeout / Hết ngân sách)
+        :Bắt ngoại lệ EmbeddingUnavailable (cô lập lỗi);
+      endif
+    endif
+  repeat while (Còn ứng viên trong ngưỡng 20 & còn ngân sách?) is (Tiếp tục)
+  ->Kết thúc pha ngữ nghĩa;
+
+  |#FEF3C7|RetrieveRelevantTopics & Policy|
+  if (Pha ngữ nghĩa thất bại hoặc hết ngân sách?) then (Lỗi Provider)
+    if (Chế độ yêu cầu là HYBRID_REAL?) then (HYBRID)
+      :Hạ cấp an toàn sang LEXICAL_BM25\n(degraded = true, fallback_reason);
+    else (SEMANTIC_REAL)
+      :Trả về trạng thái UNAVAILABLE (HTTP 503)\n(tuyệt đối không mạo danh kết quả BM25 là AI);
+      stop
+    endif
+  else (Thành công)
+    :Chuẩn hóa min-max điểm BM25 và Cosine Similarity;\nTính điểm lai 0.5 * Lex_norm + 0.5 * Sem_norm;
+  endif
+endif
+
+|#F8FAFC|StudentTopicIntelligence & Auth|
+:Gắn nhãn tham khảo ('Gợi ý tham khảo', 'Kỹ năng tự khai báo')\nvà đối tượng RetrievalProvenance (model, degraded, evidence_class);
+:Trả kết quả về UI (không ghi ngược bất kỳ trạng thái học vụ Core);
+stop
+@enduml

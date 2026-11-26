@@ -1,0 +1,106 @@
+{
+  "task": "TRUST-BLOCKCHAIN-FINALIZE-04",
+  "base": "44b20637a61455fbf9b96288dfade3ac2431347c",
+  "network": "sepolia",
+  "chain_id": 11155111,
+  "contract_address": "0xCE95aF32C0fc091aC637eB55b82839aA17733981",
+  "deployment_tx": "0xe347e63cad9a65b5ee8ef4391e22443796706b8601978f02887e073bdbb5fa45",
+  "deployment": {
+    "tx_hash": "0xe347e63cad9a65b5ee8ef4391e22443796706b8601978f02887e073bdbb5fa45",
+    "block_number": 11863859,
+    "block_hash": "0xaaeeef86633cc1bf26222f962f64d9363a659c4011739de36ba42e744e0c2560",
+    "receipt_status": 1,
+    "gas_used": "4699280",
+    "effective_gas_price": "1000017",
+    "actual_fee_wei": "4699359887760",
+    "actual_fee_eth": "0.00000469935988776",
+    "block_timestamp": "2026-10-07T15:24:12.000Z",
+    "timestamp_type": "BLOCKCHAIN_TIMESTAMP",
+    "status": "DEPLOYED",
+    "network": "sepolia",
+    "chain_id": 11155111,
+    "contract_address": "0xCE95aF32C0fc091aC637eB55b82839aA17733981",
+    "wallet_address": "0xD6D7B8a98b1cF4D350f5Ee9b80282109c36C89E7",
+    "evidence_class": "REAL_SEPOLIA_DEPLOYMENT"
+  },
+  "anchor_tx": "0x35bb223a497f59511b5b23b6ece4c2d53e779c38a85cde1a5a99e44157e14876",
+  "block_number": 11863866,
+  "batch_id": 2026100704,
+  "facts": 3,
+  "workload": "SYNTHETIC_FINALIZED_FIXTURE",
+  "pii_on_chain": false,
+  "merkle_root": "0xfd3446b4877c1e1f5522a14c200ea4a32676f76a71a11b65b6069ea6b6d485d1",
+  "read_back_root": "0xfd3446b4877c1e1f5522a14c200ea4a32676f76a71a11b65b6069ea6b6d485d1",
+  "root_match": true,
+  "batch_match": true,
+  "event_verified": true,
+  "receipt_status": 1,
+  "gas_used": "572127",
+  "effective_gas_price": "1000017",
+  "actual_fee_wei": "572136726159",
+  "actual_fee_eth": "0.000000572136726159",
+  "block_timestamp": "2026-10-07T15:25:36.000Z",
+  "timestamp_type": "BLOCKCHAIN_TIMESTAMP",
+  "evidence_class": "MEASURED_REAL_SEPOLIA",
+  "classifications": {
+    "REAL_SEPOLIA_DEPLOYMENT": "PASS",
+    "REAL_SEPOLIA_ANCHOR": "PASS",
+    "REAL_SEPOLIA_RECEIPT": "PASS",
+    "REAL_SEPOLIA_READBACK": "PASS"
+  },
+  "idempotent_retry": {
+    "submission": "ALREADY_ANCHORED",
+    "transaction_hash_unchanged": true,
+    "additional_paid_transactions": 0
+  },
+  "proofs": [
+    {
+      "leaf_hash": "7b282afe90997f0d34eef388173f5136b67800faf82dfebe0a1094775c9057cb",
+      "root_hash": "fd3446b4877c1e1f5522a14c200ea4a32676f76a71a11b65b6069ea6b6d485d1",
+      "leaf_index": 0,
+      "path_depth": 2,
+      "path": [
+        {
+          "sibling": "d41c1edadae6be3e268275f9a45c3eea1066829e5b38a5e23d4111b19e5f1cb0",
+          "direction": "right"
+        },
+        {
+          "sibling": "a328237738b5a161e2d6ace86779697ebbd1e55c411f7917a6b77331c37942fc",
+          "direction": "right"
+        }
+      ]
+    },
+    {
+      "leaf_hash": "d41c1edadae6be3e268275f9a45c3eea1066829e5b38a5e23d4111b19e5f1cb0",
+      "root_hash": "fd3446b4877c1e1f5522a14c200ea4a32676f76a71a11b65b6069ea6b6d485d1",
+      "leaf_index": 1,
+      "path_depth": 2,
+      "path": [
+        {
+          "sibling": "7b282afe90997f0d34eef388173f5136b67800faf82dfebe0a1094775c9057cb",
+          "direction": "left"
+        },
+        {
+          "sibling": "a328237738b5a161e2d6ace86779697ebbd1e55c411f7917a6b77331c37942fc",
+          "direction": "right"
+        }
+      ]
+    },
+    {
+      "leaf_hash": "4c81121ecb2d3fc49efdea5242c9f3a03bea7a8dae703a2284c4ed58ab8940b8",
+      "root_hash": "fd3446b4877c1e1f5522a14c200ea4a32676f76a71a11b65b6069ea6b6d485d1",
+      "leaf_index": 2,
+      "path_depth": 2,
+      "path": [
+        {
+          "sibling": "4c81121ecb2d3fc49efdea5242c9f3a03bea7a8dae703a2284c4ed58ab8940b8",
+          "direction": "right"
+        },
+        {
+          "sibling": "499a3a2d11b548e428c50bcdfb9c4dd2746ce62095c018d5f9d56c9c4741085b",
+          "direction": "left"
+        }
+      ]
+    }
+  ]
+}

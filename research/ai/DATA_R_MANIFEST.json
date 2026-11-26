@@ -1,0 +1,50 @@
+{
+    "dataset_id": "SMARTTHESIS-DATAR-ACAD-2026-01",
+    "version": "1.0.0-PROPOSED",
+    "status": "PROTOCOL_FROZEN_LABELS_PENDING",
+    "source_period": {
+        "corpus_start": "2021-09-01",
+        "corpus_end": "2023-06-30",
+        "query_start": "2023-09-01",
+        "query_end": "2024-06-30"
+    },
+    "source_count": {
+        "target_sampling_size_description": "Approximately/up to 500 records, subject to data availability, privacy approval, sampling protocol and labeling capacity",
+        "target_corpus_documents": 500,
+        "target_evaluation_queries": 100,
+        "total_candidate_pairs": 500,
+        "current_real_records": 0
+    },
+    "selection_criteria": [
+        "Approved Computer Science / Software Engineering undergraduate theses",
+        "Complete Vietnamese abstract text (> 100 words)",
+        "Verified faculty supervisor metadata and department classification"
+    ],
+    "exclusion_criteria": [
+        "Withdrawn, rejected, or unapproved thesis proposals",
+        "Abstracts shorter than 50 words or lacking methodology descriptions",
+        "Exact duplicate drafts from the same student registration"
+    ],
+    "anonymization_version": "PII-VAULT-V2",
+    "anonymization_rules": {
+        "student_name": "REDACTED",
+        "student_id": "REDACTED",
+        "email": "REDACTED",
+        "phone": "REDACTED",
+        "grade_scores": "EXCLUDED"
+    },
+    "label_version": "RUBRIC-4LEVEL-V1",
+    "label_scale": {
+        "0": "Unrelated",
+        "1": "Related field",
+        "2": "Substantially related",
+        "3": "Near-duplicate scope/idea"
+    },
+    "inter_rater_protocol": {
+        "annotators_per_pair": 3,
+        "agreement_guideline": "Measure inter-rater agreement using an appropriate statistic (Fleiss kappa / Krippendorff alpha). Report observed value and interpret it. Preserve raw independent labels without manipulation."
+    },
+    "split_protocol": "TEMPORAL_CHRONOLOGICAL",
+    "dataset_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "boundary_statement": "DATA-R is strictly separated from synthetic DATA-0. Current real DATA-R records = 0. Labeled data collection is pending expert rater completion. Infrastructure implementation is permitted; scientific effectiveness claims are strictly blocked until labels are gathered."
+}

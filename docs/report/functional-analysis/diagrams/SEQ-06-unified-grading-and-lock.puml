@@ -1,0 +1,117 @@
+@startuml
+title Sơ đồ Tuần tự: Chấm điểm Hợp nhất, Kiểm soát Binding & Khóa Bảng điểm (SEQ-06: G11)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+
+actor "Giảng viên / Hội đồng\n(lecturer)" as Lecturer
+actor "Trưởng khoa / Quản trị\n(dean / admin)" as Dean
+boundary "UnifiedGradingController\n& UnifiedGradingForm" as UI
+control "UnifiedGradingWorkflow\n(Application)" as Workflow
+control "GradingPolicyResolver &\nUnifiedGradingContract" as Contract
+entity "UnifiedGradingRepository\n(FOR UPDATE)" as Repo
+control "FinalizeGrade /\nApproveGradeUnlock" as LockUC
+database "MySQL\n(academic_assessment_records /\ngrades / registrations)" as DB
+
+== Pha 1: Tải ngữ cảnh & Băm ràng buộc phạm vi (View) ==
+Lecturer -> UI : GET /lecturer/grading_form.php?registration_id=R
+activate UI
+UI -> Workflow : view(registration=R, actor=L)
+activate Workflow
+Workflow -> DB : BEGIN TRANSACTION
+activate DB
+Workflow -> Repo : context(R, L, lock=true)
+activate Repo
+Repo -> DB : SELECT ... FOR UPDATE (kiểm tra assignment & locked status)
+DB --> Repo : context (scope, assignment, locked)
+Repo --> Workflow : ctx
+deactivate Repo
+Workflow -> Contract : resolve(scope) & fingerprint(R, L, scope, assignment, policy)
+activate Contract
+Contract --> Workflow : ctx['binding'] (SHA-256)
+deactivate Contract
+Workflow -> Repo : history(R, L)
+activate Repo
+Repo --> Workflow : last record (version, binding, draft)
+deactivate Repo
+Workflow -> DB : COMMIT
+deactivate DB
+Workflow --> UI : ViewDTO {binding, record_version, scope_changed, workflow_state: DRAFT/LOCKED}
+deactivate Workflow
+UI --> Lecturer : Render biểu mẫu chấm điểm (kèm binding & version)
+deactivate UI
+
+== Pha 2: Lưu nháp có Idempotency & Chống Xung đột Phiên bản ==
+Lecturer -> UI : POST save_draft {binding, record_version, request_key, draft}
+activate UI
+UI -> Workflow : execute(R, L, 'save_draft', input)
+activate Workflow
+Workflow -> DB : BEGIN TRANSACTION
+activate DB
+Workflow -> Repo : context(R, L, lock=true)
+activate Repo
+Repo --> Workflow : ctx
+deactivate Repo
+
+alt ctx['locked'] == true
+  Workflow -> Repo : audit(R, L, 'GRADING_DENIED', 'LOCKED_RECORD_DENIED')
+  Workflow -> DB : COMMIT
+  Workflow --> UI : {ok: false, code: 'LOCKED_RECORD_DENIED'}
+else !hash_equals(ctx['binding'], input['binding'])
+  Workflow -> Repo : audit(R, L, 'GRADING_DENIED', 'SCOPE_CHANGED')
+  Workflow -> DB : COMMIT
+  Workflow --> UI : {ok: false, code: 'SCOPE_CHANGED'}
+else Đã tồn tại request_hash trong history
+  alt payload_hash khớp bản ghi cũ
+    Workflow -> DB : COMMIT
+    Workflow --> UI : {ok: true, code: 'IDEMPOTENT_REPLAY', record_version}
+  else payload_hash khác (Replay sai dữ liệu)
+    Workflow -> Repo : audit(R, L, 'GRADING_DENIED', 'REPLAY_CONFLICT')
+    Workflow -> DB : COMMIT
+    Workflow --> UI : {ok: false, code: 'REPLAY_CONFLICT'}
+  end
+else last['version'] != input['record_version']
+  Workflow -> Repo : audit(R, L, 'GRADING_DENIED', 'VERSION_CONFLICT')
+  Workflow -> DB : COMMIT
+  Workflow --> UI : {ok: false, code: 'VERSION_CONFLICT'}
+else scope đổi so với bản ghi trước (cần rebind_draft)
+  Workflow --> UI : {ok: false, code: 'REBIND_REQUIRED'}
+else Hợp lệ toàn bộ
+  Workflow -> Repo : append(R, L, assignment, content[workflow_state='DRAFT'])
+  activate Repo
+  Repo -> DB : INSERT academic_assessment_records (version + 1)
+  DB --> Repo : saved version
+  deactivate Repo
+  Workflow -> Repo : audit(R, L, 'GRADING_DRAFT_SAVED')
+  Workflow -> DB : COMMIT
+  Workflow --> UI : {ok: true, code: 'DRAFT_SAVED', record_version: saved.version}
+end
+deactivate DB
+deactivate Workflow
+UI --> Lecturer : Cập nhật trạng thái lưu nháp trên giao diện
+deactivate UI
+
+== Pha 3: Chốt sổ Khóa điểm & Mở khóa ngoại lệ ==
+Dean -> LockUC : FinalizeGrade::execute(R, deanId, ['dean'])
+activate LockUC
+LockUC -> DB : BEGIN TRANSACTION -> findByRegistrationIdForUpdate(R)\n-> GradeRecord::finalize() -> UPDATE grading_status='finalized' -> COMMIT
+activate DB
+DB --> LockUC : LOCKED / Finalized
+deactivate DB
+LockUC --> Dean : Result::success(grading_status='finalized')
+deactivate LockUC
+
+opt Giảng viên xin mở khóa & Trưởng khoa phê duyệt (INV-EVA-04)
+  Dean -> LockUC : ApproveGradeUnlock::execute(R, deanId, ['dean'])
+  activate LockUC
+  LockUC -> DB : findByRegistrationIdForUpdate(R) -> GradeRecord::unlock() -> COMMIT
+  activate DB
+  DB --> LockUC : Unlocked for revision
+  deactivate DB
+  LockUC --> Dean : Result::success('Bảng điểm đã được mở khóa')
+  deactivate LockUC
+end
+@enduml

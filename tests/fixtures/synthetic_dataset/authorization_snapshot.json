@@ -1,0 +1,49 @@
+{
+  "schema_version": "AUTHZ-1",
+  "snapshot_id": "synthetic-topics-authz-1",
+  "grant_source": "AUTHORIZED_FIXTURE",
+  "source_revision": "9597814e86d1151084eeb131874409eaa6c7b805",
+  "policy_reference": "AUTHZ-1; SYNTHETIC_REVIEWED_GRANTS",
+  "corpus_sha256": "7fda7d8a5bc428eedef5ed76b775e66562774db8fed75ade58b56f5415725d17",
+  "queries_sha256": "4ecefcd2204cf0e11ca9057823809d8b2de0b76cf2b7f6da3b5c446702e863f2",
+  "records": [
+    {
+      "query_id": "q1",
+      "query_text_sha256": "c3f925b42bd92582229c45bdf20e82559b2d9cf0d2980fce12fa2e7fa44ad27f",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "synthetic-topics-authz-1",
+        "actor_pseudo_id": "S1",
+        "allowed_scopes": [
+          "L1",
+          "L2"
+        ],
+        "public_access": false,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "doc1",
+        "doc2",
+        "doc3"
+      ]
+    },
+    {
+      "query_id": "q2",
+      "query_text_sha256": "b847d48d24cee6fde713c3d6c0859c9f6c3f276c69d1710188768663b7504926",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "synthetic-topics-authz-1",
+        "actor_pseudo_id": "S2",
+        "allowed_scopes": [
+          "L1"
+        ],
+        "public_access": false,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "doc1",
+        "doc2"
+      ]
+    }
+  ]
+}

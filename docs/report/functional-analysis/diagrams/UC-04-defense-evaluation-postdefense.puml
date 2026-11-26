@@ -1,0 +1,94 @@
+@startuml
+title Sơ đồ Use Case Chi tiết: Nhóm G10 - G12 (Hội đồng, Bảo vệ, Đánh giá & Sau Bảo vệ)
+!pragma layout smetana
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam usecase<<VERIFICATION_ONLY>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+actor "Sinh viên\n(student)" as Student
+actor "Giảng viên\n(lecturer)" as Lecturer
+actor "Trưởng khoa\n(dean)" as Dean
+actor "Thư ký khoa\n(secretary)" as Secretary
+actor "Quản trị viên\n(admin)" as Admin
+actor "Doanh nghiệp\n(enterprise)" as Enterprise
+actor "Hệ thống Trust / Mail\n(Post-Fact / SMTP)" as External
+
+rectangle "Phân hệ G10 - G12 <<SCHOOL_AUTHORITATIVE>>" {
+  package "G10: Quản lý Hội đồng & Lịch bảo vệ" {
+    usecase "FN-G10-01: Kiểm tra điều kiện bảo vệ\n& xác nhận bản mềm hàng loạt" as UC_G10_01
+    usecase "FN-G10-02: Thành lập hội đồng &\nthẩm định thành phần hội đồng" as UC_G10_02
+    usecase "FN-G10-03: Lập lịch bảo vệ CSP\ntự động & điều phối thủ công" as UC_G10_03
+    usecase "FN-G10-04: Phê duyệt nghị quyết lịch\n& phát hành Dean Approval Token" as UC_G10_04
+    usecase "FN-G10-05: Công bố lịch bảo vệ &\nquản lý biên bản hội đồng" as UC_G10_05
+  }
+
+  package "G11: Quản lý Đánh giá & Kết quả" {
+    usecase "FN-G11-01: Nhập điểm, nhận xét &\nUnifiedGradingWorkflow" as UC_G11_01
+    usecase "FN-G11-02: Ký số & xác minh phiếu\nđánh giá của doanh nghiệp" as UC_G11_02
+    usecase "FN-G11-03: Tổng hợp, chốt/khóa điểm\n& xử lý kỷ luật học thuật" as UC_G11_03
+    usecase "FN-G11-04: Yêu cầu & phê duyệt\nmở khóa bảng điểm" as UC_G11_04
+    usecase "FN-G11-05: Xem kết quả học tập &\nkhiếu nại / phúc khảo điểm" as UC_G11_05
+  }
+
+  package "G12: Quản lý Sau bảo vệ" {
+    usecase "FN-G12-01: Nộp & xác minh chỉnh sửa\nluận văn sau bảo vệ" as UC_G12_01
+    usecase "FN-G12-02: Nộp minh chứng hoàn thành\nsau bảo vệ TP3" as UC_G12_02
+    usecase "FN-G12-03: Hoàn tất đánh giá, kích hoạt\nTrust & cấp giấy chứng nhận" <<VERIFICATION_ONLY>> as UC_G12_03
+  }
+}
+
+' G10
+Admin --> UC_G10_01
+Secretary --> UC_G10_01
+Admin --> UC_G10_02
+Dean --> UC_G10_02
+Admin --> UC_G10_03
+Secretary --> UC_G10_03
+Dean --> UC_G10_04
+Student --> UC_G10_05
+Lecturer --> UC_G10_05
+Secretary --> UC_G10_05
+Admin --> UC_G10_05
+UC_G10_05 ..> UC_G10_04 : <<include>>\nChỉ công bố khi đã duyệt token
+UC_G10_04 --> External : Gửi thông báo lịch
+
+' G11
+Lecturer --> UC_G11_01
+Enterprise --> UC_G11_02
+Admin --> UC_G11_02
+Dean --> UC_G11_03
+Admin --> UC_G11_03
+Secretary --> UC_G11_03
+Lecturer --> UC_G11_04
+Dean --> UC_G11_04
+Admin --> UC_G11_04
+Student --> UC_G11_05
+Dean --> UC_G11_05
+Admin --> UC_G11_05
+UC_G11_04 .> UC_G11_03 : <<extend>>\nMở khóa bản ghi LOCKED
+
+' G12
+Student --> UC_G12_01
+Student --> UC_G12_02
+Student --> UC_G12_03
+Lecturer --> UC_G12_01
+Admin --> UC_G12_03
+Dean --> UC_G12_03
+Secretary --> UC_G12_03
+UC_G12_03 ..> UC_G11_03 : <<include>>\nYêu cầu grading_status = finalized
+UC_G12_03 ..> UC_G12_01 : <<include>>\npost_defense = verified/not_required
+UC_G12_03 --> External : Trigger PostFinalizationTrustAdapter
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+title Sơ đồ Trạng thái: Bài nộp (submissions), Đề cương & Báo cáo Tuần (weekly_reports) (STM-03)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+state "Thực thể 1: Hồ sơ Nộp bài & Đề cương (submissions & registrations)" as SubState {
+  [*] --> OutlineNone : Khởi tạo đăng ký\n[outline_status='none', final_submission_status='none']
+
+  state "Chờ nộp bài\n(outline_status = 'none' / 'pending')" as OutlineNone
+  state "Đã nộp chờ thẩm định\n(submissions.status = 'pending',\noutline/final = 'submitted')" as SubPending
+  state "Quét toàn vẹn / Đạo văn\n(plagiarism_status)" as PlagiarismScan {
+    [*] --> ScanPending : pending
+    ScanPending --> Scanning : scanning (OutlineIntegrityScan / scan_code)
+    Scanning --> ScanCompleted : completed (ghi plagiarism_score)
+    Scanning --> ScanFailed : failed (cô lập lỗi scanner)
+  }
+  state "Đã phê duyệt\n(submissions.status = 'approved')" as SubApproved
+  state "Từ chối / Cần sửa lại\n(submissions.status = 'rejected')" as SubRejected
+
+  OutlineNone --> SubPending : SubmitOutline / SubmitFinalThesis\n[!checkDefensePhaseLock() & tệp hợp lệ]\n/ Tạo OutlineReceiptVersion
+  SubPending --> PlagiarismScan : Kích hoạt quét tùy chọn (AI_ADVISORY)
+  SubPending --> SubApproved : ReviewOutline(approve) / ReviewFinalThesis(approve)\n[Cập nhật outline_status='approved' hoặc final_submission_status='approved']
+  SubPending --> SubRejected : ReviewOutline(reject) / ReviewFinalThesis(reject)\n[Bắt buộc rejection_reason]
+  SubRejected --> SubPending : Sinh viên chỉnh sửa & nộp lại phiên bản mới
+  SubApproved --> [*]
+}
+
+state "Thực thể 2: Báo cáo Tiến độ Tuần (weekly_reports.status)" as WeeklyState {
+  [*] --> WeeklyPending : SubmitWeeklyReport\n[Tuần 1..15 nội bộ hoặc 1..12 B2B]\n/ status = 'pending'
+
+  state "Chờ GV / Mentor phản hồi\n(status = 'pending')" as WeeklyPending
+  state "Yêu cầu chỉnh sửa\n(status = 'revision_required')" as WeeklyRevision
+  state "Đã xác nhận đạt tuần\n(status = 'approved')" as WeeklyApproved
+
+  WeeklyPending --> WeeklyApproved : ReviewWeeklyReport(approve)\n[Actor = GVHD hoặc Mentor DN]\n/ Lưu lecturer_comment
+  WeeklyPending --> WeeklyRevision : ReviewWeeklyReport(revision_required)\n/ Yêu cầu bổ sung minh chứng
+  WeeklyRevision --> WeeklyPending : Sinh viên cập nhật lại báo cáo tuần
+  WeeklyApproved --> [*]
+
+  note right of WeeklyPending
+    Trên bảng enterprise_weekly_reports còn có thêm cột
+    enterprise_verified_status: pending -> verified | rejected.
+  end note
+}
+@enduml

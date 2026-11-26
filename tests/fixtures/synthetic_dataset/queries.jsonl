@@ -1,0 +1,2 @@
+{"query_id":"q1","query_text":"Find topic 1","authorization_context":{"schema_version":"AUTHZ-1","snapshot_id":"synthetic-topics-authz-1","actor_pseudo_id":"S1","allowed_scopes":["L1","L2"],"public_access":false,"grant_source":"AUTHORIZED_FIXTURE"},"provenance":"SYNTHETIC"}
+{"query_id":"q2","query_text":"Find topic 3","authorization_context":{"schema_version":"AUTHZ-1","snapshot_id":"synthetic-topics-authz-1","actor_pseudo_id":"S2","allowed_scopes":["L1"],"public_access":false,"grant_source":"AUTHORIZED_FIXTURE"},"provenance":"SYNTHETIC"}

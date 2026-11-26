@@ -1,0 +1,10 @@
+{
+  "dataset_version": "runner-matrix-authz-1",
+  "source_classification": "SYNTHETIC",
+  "hashes": {
+    "corpus.jsonl": "8a62a034854016c3e639a616f532ae9fddbdc9f03395c9d3e600936d31ea498c",
+    "queries.jsonl": "b57af1dd2071f266c41c2d269e9468a21c5d93cf107994aa45f77c363fcde5ab",
+    "qrels.csv": "5364631921ebcfceb6e2bd640fe217914c78ce8f688695fc1eb3eeafacfdc901",
+    "authorization_snapshot.json": "5866ee58e32dfec886d4d1c2b82c3b01217d2e7b0cd1a1e840bf5caf6ab1d2e1"
+  }
+}

@@ -1,0 +1,103 @@
+{
+    "benchmark_date": "2026-11-14 04:22:32",
+    "merkle_scaling": {
+        "1": {
+            "batch_size": 1,
+            "tree_depth": 0,
+            "assembly_time_ms": 0.36,
+            "total_gas": 45437,
+            "amortized_gas_record": 45437,
+            "proof_size_bytes": 0,
+            "proof_verification_ms": 0.0027,
+            "proof_success_rate": 1
+        },
+        "10": {
+            "batch_size": 10,
+            "tree_depth": 4,
+            "assembly_time_ms": 0.23,
+            "total_gas": 45437,
+            "amortized_gas_record": 4543.7,
+            "proof_size_bytes": 128,
+            "proof_verification_ms": 0.0032,
+            "proof_success_rate": 1
+        },
+        "25": {
+            "batch_size": 25,
+            "tree_depth": 5,
+            "assembly_time_ms": 0.569,
+            "total_gas": 45437,
+            "amortized_gas_record": 1817.48,
+            "proof_size_bytes": 160,
+            "proof_verification_ms": 0.0036,
+            "proof_success_rate": 1
+        },
+        "50": {
+            "batch_size": 50,
+            "tree_depth": 6,
+            "assembly_time_ms": 1.167,
+            "total_gas": 45437,
+            "amortized_gas_record": 908.74,
+            "proof_size_bytes": 192,
+            "proof_verification_ms": 0.0041,
+            "proof_success_rate": 1
+        },
+        "100": {
+            "batch_size": 100,
+            "tree_depth": 7,
+            "assembly_time_ms": 2.453,
+            "total_gas": 45437,
+            "amortized_gas_record": 454.37,
+            "proof_size_bytes": 224,
+            "proof_verification_ms": 0.0048,
+            "proof_success_rate": 1
+        },
+        "250": {
+            "batch_size": 250,
+            "tree_depth": 8,
+            "assembly_time_ms": 6.258,
+            "total_gas": 45437,
+            "amortized_gas_record": 181.75,
+            "proof_size_bytes": 256,
+            "proof_verification_ms": 0.0057,
+            "proof_success_rate": 1
+        }
+    },
+    "trust_baselines": {
+        "TRUST-A": {
+            "name": "Centralized PKI + RFC 3161 TSA",
+            "issuance_ms": 120.02,
+            "verify_ms": 80.0442,
+            "network_dependency": "Centralized TSA Server & CA",
+            "storage_overhead_b": 768,
+            "amortized_gas": 0,
+            "censorship_resist": "Low (Depends on external TSA)"
+        },
+        "TRUST-B": {
+            "name": "Decentralized Verifiable Credential (Ed25519)",
+            "issuance_ms": 0.0158,
+            "verify_ms": 0.0379,
+            "network_dependency": "None (Fully Autonomous Offline)",
+            "storage_overhead_b": 64,
+            "amortized_gas": 0,
+            "censorship_resist": "Medium (Issuer public key durability)"
+        },
+        "TRUST-C": {
+            "name": "Single Anchor Blockchain (N = 1)",
+            "issuance_ms": 0.36,
+            "verify_ms": 0.0027,
+            "network_dependency": "Ethereum Node",
+            "storage_overhead_b": 96,
+            "amortized_gas": 45437,
+            "censorship_resist": "High (Ethereum Sepolia)"
+        },
+        "TRUST-D": {
+            "name": "Merkle Batched Blockchain Anchor (N = 100)",
+            "issuance_ms": 0.025,
+            "verify_ms": 0.0048,
+            "network_dependency": "Ethereum Node (for root lookup)",
+            "storage_overhead_b": 288,
+            "amortized_gas": 454.37,
+            "censorship_resist": "High (Ethereum Sepolia)"
+        }
+    }
+}

@@ -1,0 +1,53 @@
+@startuml
+title Sơ đồ Hoạt động: Lập lịch Bảo vệ CSP & Phê duyệt Hội đồng (ACT-05: BP-06 / G10)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#EFF6FF|Quản trị viên / Thư ký (admin / secretary)|
+start
+:Lọc danh sách sinh viên hoàn thành đề cương & nộp cuối\n(ReviewAdministrativeEligibility & BatchVerifySoftCopy);
+:Cấu hình danh sách phòng (vd: 701, 702, Lab1),\nngày bắt đầu, giảng viên khả dụng và kích hoạt lập lịch;
+
+|#F8FAFC|Defense Module (BatchAutoSchedule & CspSchedulePlanner)|
+:Chiếm khóa tương tranh toàn cục\n(acquireLock DEFENSE_SCHEDULE_LOCK);
+if (Chiếm khóa thành công?) then (Thất bại)
+  :Trả về thông báo tiến trình khác đang chạy;
+  stop
+else (Thành công)
+endif
+
+:Khởi tạo CspSchedulePlanner::plan()\n(Ca 45 phút: Sáng 07:30-10:30, Chiều 13:30-16:30);
+repeat
+  :Lấy lô tối đa batchSize = 4 đăng ký tiếp theo;
+  :Loại trừ toàn bộ GVHD của các đăng ký trong lô\nkhỏi tập ứng viên chấm hội đồng (Ràng buộc xung đột lợi ích);
+  if (Số giảng viên còn lại >= 3?) then (Đủ >= 3 TV)
+    :Gán 3+ thành viên (Chủ tịch, Thư ký, Phản biện)\nvà phân bổ phòng + khung giờ trống kế tiếp;
+    :Thêm vào danh sách schedules hợp lệ;
+  else (Thiếu nhân sự)
+    :Đưa đăng ký vào danh sách unscheduled\nkèm lý do vi phạm ràng buộc;
+  endif
+repeat while (Còn đăng ký chưa xét?) is (Tiếp tục)
+->Hoàn tất tính toán CSP;
+
+:PersistScheduledDefenses lưu bản ghi vào defenses\nvới trạng thái nháp (dean_approval_status = pending);
+:Giải phóng khóa tương tranh (releaseLock);
+
+|#FEF3C7|Trưởng khoa (dean)|
+:Rà soát danh sách lịch dự thảo tại manage_schedules.php\n(có thể tham khảo CouncilOptimizer trong DDSS);
+if (Quyết định của Trưởng khoa?) then (Từ chối)
+  :ApproveDefenseResolution(reject)\n-> dean_approval_status = rejected;
+  |#EFF6FF|Quản trị viên / Thư ký (admin / secretary)|
+  :Điều chỉnh nhân sự/phòng thủ công và lập lại lịch;
+  stop
+else (Phê duyệt)
+  :ApproveDefenseResolution(approve)\n-> Sinh Opaque Approval Token (dean_signature_token);
+  :Cập nhật dean_approval_status = approved & approved_at;
+endif
+
+|#ECFDF5|Hệ thống Thông báo & Công bố|
+:Kích hoạt DefenseService::sendNotifications()\n(cô lập lỗi mail khỏi transaction đã commit);
+:Công bố lịch bảo vệ chính thức cho Giảng viên & Sinh viên\nvà mở chức năng quản lý biên bản hội đồng;
+stop
+@enduml

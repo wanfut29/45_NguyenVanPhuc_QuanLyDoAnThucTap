@@ -1,0 +1,63 @@
+{
+    "batch_id": 105,
+    "root": "b60776ae3b11a4c273935d7d89803b9a474be32df74d114eef3b481ecaa4fc6b",
+    "record_count": 2,
+    "proofs": [
+        {
+            "leaf_hash": "76d3df7bdf8ccfefcb9c2ec7d560dff4c37527a1a12c1424d4781b1ee8fbf102",
+            "root_hash": "b60776ae3b11a4c273935d7d89803b9a474be32df74d114eef3b481ecaa4fc6b",
+            "leaf_index": 0,
+            "path_depth": 1,
+            "path": [
+                {
+                    "sibling": "3c3851433ca02568419e869a0a29f46c15c1b97d49463356de1f5dbe796e75a8",
+                    "direction": "right"
+                }
+            ]
+        },
+        {
+            "leaf_hash": "3c3851433ca02568419e869a0a29f46c15c1b97d49463356de1f5dbe796e75a8",
+            "root_hash": "b60776ae3b11a4c273935d7d89803b9a474be32df74d114eef3b481ecaa4fc6b",
+            "leaf_index": 1,
+            "path_depth": 1,
+            "path": [
+                {
+                    "sibling": "76d3df7bdf8ccfefcb9c2ec7d560dff4c37527a1a12c1424d4781b1ee8fbf102",
+                    "direction": "left"
+                }
+            ]
+        }
+    ],
+    "canonical_payloads": [
+        "{\"academic_fact_ref\":\"urn:smart-thesis:academic-fact:hmac-sha256:0ecb957ed3ee97df46015362e56dda0a43f26df8cb25655e187b7bde9391aef5\",\"claims\":{\"completion_status\":\"COMPLETED\",\"track\":\"ACADEMIC_CREDENTIAL\"},\"fact_type\":\"ACADEMIC_CREDENTIAL\",\"schema\":\"TR03-FINALIZED-FACT-V1\",\"source\":\"ACADEMIC_CORE\",\"subject_ref\":\"urn:smart-thesis:subject:hmac-sha256:7ab9447fbdc64fa66ac154d4d573d28b5b70be085891eaa0062966518c887685\"}",
+        "{\"academic_fact_ref\":\"urn:smart-thesis:academic-fact:hmac-sha256:32f0ad579e0d80842b1e5c6d343335f51572c36f9d2136af83d75c930b5fd61f\",\"claims\":{\"completion_status\":\"COMPLETED\",\"track\":\"ACADEMIC_CREDENTIAL\"},\"fact_type\":\"ACADEMIC_CREDENTIAL\",\"schema\":\"TR03-FINALIZED-FACT-V1\",\"source\":\"ACADEMIC_CORE\",\"subject_ref\":\"urn:smart-thesis:subject:hmac-sha256:1e846bd3059af36fba62236d3b1c4049ab949a532af10f5659b63a572a6d1876\"}"
+    ],
+    "workload": "AUTHORITATIVE_FINALIZED_PROJECTION",
+    "finalized_gate": true,
+    "status": "VERIFIED_ON_CHAIN",
+    "evidence": {
+        "status": "VERIFIED_ON_CHAIN",
+        "network": "sepolia",
+        "chain_id": 11155111,
+        "contract_address": "0xEBb9A6CED24f1C14B07D39c6C0e6402677D188Da",
+        "wallet_address": "0xD6D7B8a98b1cF4D350f5Ee9b80282109c36C89E7",
+        "batch_id": 105,
+        "record_count": 2,
+        "merkle_root": "0xb60776ae3b11a4c273935d7d89803b9a474be32df74d114eef3b481ecaa4fc6b",
+        "read_back_root": "0xb60776ae3b11a4c273935d7d89803b9a474be32df74d114eef3b481ecaa4fc6b",
+        "root_match": true,
+        "batch_match": true,
+        "event_verified": true,
+        "tx_hash": "0x145038a9358b227ad7b3281676f1e60aa352db4a494c9f96bf91521e17285bfb",
+        "block_number": 12207511,
+        "block_hash": "0x605fc23cdcb183441b36572f65e27131e4c7eeb61f7958c1f32705566177fb9c",
+        "receipt_status": 1,
+        "gas_used": "572091",
+        "effective_gas_price": "17",
+        "actual_fee_wei": "9725547",
+        "actual_fee_eth": "0.000000000009725547",
+        "block_timestamp": "2026-11-25T05:28:24.000Z",
+        "timestamp_type": "BLOCKCHAIN_TIMESTAMP",
+        "evidence_class": "MEASURED_REAL_SEPOLIA"
+    }
+}

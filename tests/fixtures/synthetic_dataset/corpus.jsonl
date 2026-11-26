@@ -1,0 +1,3 @@
+{"doc_id":"doc1","title":"Topic 1","objective":"Desc 1","authorization_scope":{"visibility":"SCOPED","allowed_scopes":["L1"]},"provenance":{"source":"SYNTHETIC"}}
+{"doc_id":"doc2","title":"Topic 2","objective":"Desc 2","authorization_scope":{"visibility":"SCOPED","allowed_scopes":["L1"]},"provenance":{"source":"SYNTHETIC"}}
+{"doc_id":"doc3","title":"Topic 3","objective":"Desc 3","authorization_scope":{"visibility":"SCOPED","allowed_scopes":["L2"]},"provenance":{"source":"SYNTHETIC"}}

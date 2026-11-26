@@ -1,0 +1,12 @@
+{
+    "experiment_id": "EXP-ALLOC-PROPERTY-50",
+    "execution_mode": "SYNTHETIC_BENCHMARK",
+    "timestamp": "2026-11-26T14:37:49+00:00",
+    "algorithm": "DA-based constraint-aware allocation heuristic (Gale-Shapley)",
+    "formal_stability_theorem": "NOT_PROVED (Coupled quotas violate DA substitutability)",
+    "instances_evaluated": 50,
+    "student_double_assignment_violations": 0,
+    "quota_capacity_violations": 0,
+    "instances_with_zero_blocking_pairs": 50,
+    "safe_claim": "Evaluated 50 randomized synthetic matching markets (20-60 students, 5-15 supervisors). Observed 0 double-assignments and 0 quota violations. 50/50 instances exhibited 0 empirical blocking pairs under independent quotas."
+}

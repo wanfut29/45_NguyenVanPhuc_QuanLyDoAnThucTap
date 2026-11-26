@@ -1,0 +1,42 @@
+@startuml
+title Sơ đồ Trạng thái: Đăng ký Đề tài (registrations) & Yêu cầu Hủy (cancel_requests) (STM-02)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+state "Thực thể 1: Hồ sơ Đăng ký (registrations.status)" as RegState {
+  [*] --> Pending : RegisterTopic\n[Đợt mở & đạt EligibilityChecker]\n/ status = 'pending'
+
+  state "Chờ xét duyệt / Phân bổ\n(status = 'pending')" as Pending
+  state "Đã phê duyệt\n(status = 'approved')" as Approved
+  state "Từ chối / Bị triệt tiêu\n(status = 'rejected')" as Rejected
+  state "Đang thực hiện đề tài\n(status = 'in_progress')" as InProgress
+  state "Đã hủy đăng ký\n(status = 'cancelled')" as Cancelled
+  state "Đã hoàn thành\n(status = 'completed')" as Completed
+
+  Pending --> Approved : ApproveRegistration hoặc AllocateRegistrations\n[Còn slot & quota GV; commit FOR UPDATE]\n/ Triệt tiêu đơn pending khác (INV-REG-07)
+  Pending --> Rejected : RejectRegistration hoặc bị triệt tiêu tự động\n[SV đã trúng tuyển nguyện vọng khác]
+  Approved --> InProgress : RecordProjectStart / ReviewOutline(approve)\n/ Ghi nhận start_date
+  Approved --> Cancelled : ApproveCancellation\n[Đơn hủy hợp lệ]
+  InProgress --> Cancelled : ApproveCancellation\n[Đơn hủy đặc biệt được duyệt]
+  InProgress --> Completed : CompleteProjectEvaluation\n[grading_status='finalized' & appeal rỗng\n& post_defense_status IN ('not_required','verified')]
+
+  Rejected --> [*]
+  Cancelled --> [*]
+  Completed --> [*]
+}
+
+state "Thực thể 2: Yêu cầu Hủy đăng ký (cancel_requests.status)" as CancelState {
+  [*] --> CancelPending : RequestCancellation\n[status = 'pending']
+
+  state "Chờ duyệt hủy\n(status = 'pending')" as CancelPending
+  state "Chấp thuận hủy\n(status = 'approved')" as CancelApproved
+  state "Từ chối hủy\n(status = 'rejected')" as CancelRejected
+
+  CancelPending --> CancelApproved : ApproveCancellation\n[Actor là Admin/Dean]\n/ Chuyển registrations.status = 'cancelled'\n& giải phóng slot đề tài
+  CancelPending --> CancelRejected : RejectCancellation\n[Giữ nguyên registrations.status]
+  CancelApproved --> [*]
+  CancelRejected --> [*]
+}
+@enduml

@@ -1,0 +1,135 @@
+{
+  "schema_version": "AI-EMB-01-EVIDENCE-V1",
+  "generated_at": "2026-10-03T12:14:35.002568+00:00",
+  "evidence_class": "MEASURED",
+  "provider_execution": "REAL_LOCAL_MODEL",
+  "remote_inference": false,
+  "endpoint": "http://127.0.0.1:8000",
+  "model": {
+    "id": "intfloat/multilingual-e5-small",
+    "revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+    "dimension": 384,
+    "pooling": "mean",
+    "normalized": true,
+    "max_tokens": 512,
+    "device": "cpu",
+    "dtype": "float32",
+    "manifest_sha256": "f42861d50ad2ebd9923532e941e9498dd1b8b1d3510db4f6fef2219dbaa60b72",
+    "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "tests": [
+    {
+      "id": "E1",
+      "name": "real pinned model health and provenance",
+      "passed": true,
+      "detail": {
+        "http_status": 200,
+        "model": "intfloat/multilingual-e5-small",
+        "revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+        "manifest_sha256": "f42861d50ad2ebd9923532e941e9498dd1b8b1d3510db4f6fef2219dbaa60b72",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "finite 384-dimensional Vietnamese query embedding",
+      "passed": true,
+      "detail": {
+        "http_status": 200,
+        "dimension": 384,
+        "all_finite": true
+      }
+    },
+    {
+      "id": "E3",
+      "name": "L2 normalized output",
+      "passed": true,
+      "detail": {
+        "l2_norm": 1.0000000233615496
+      }
+    },
+    {
+      "id": "E4",
+      "name": "deterministic repeat inference",
+      "passed": true,
+      "detail": {
+        "max_abs_delta": 0.0
+      }
+    },
+    {
+      "id": "E5",
+      "name": "non-collapsed distinct Vietnamese inputs",
+      "passed": true,
+      "detail": {
+        "cosine_similarity": 0.8239452807952398
+      }
+    },
+    {
+      "id": "E6",
+      "name": "query and passage prefix contract",
+      "passed": true,
+      "detail": {
+        "query_input_type": "query",
+        "passage_input_type": "passage",
+        "max_abs_delta": 0.05432795896194875
+      }
+    },
+    {
+      "id": "E7",
+      "name": "empty input rejected",
+      "passed": true,
+      "detail": {
+        "http_status": 422
+      }
+    },
+    {
+      "id": "E8",
+      "name": "overlength input truncates at 512 tokens",
+      "passed": true,
+      "detail": {
+        "http_status": 200,
+        "token_count": 512,
+        "original_token_count": 7205,
+        "truncated": true
+      }
+    },
+    {
+      "id": "E9",
+      "name": "dimension mismatch rejected",
+      "passed": true,
+      "detail": {
+        "http_status": 422
+      }
+    },
+    {
+      "id": "E10",
+      "name": "model and revision mismatches rejected",
+      "passed": true,
+      "detail": {
+        "wrong_model_http_status": 422,
+        "wrong_revision_http_status": 422
+      }
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "latency_ms": {
+    "client_samples": 10,
+    "client_min": 3.631641000538366,
+    "client_median": 27.599078001003363,
+    "client_p95": 303.50653099958436,
+    "client_max": 303.50653099958436,
+    "inference_samples": 5,
+    "inference_min": 15.949,
+    "inference_median": 94.491,
+    "inference_p95": 276.448,
+    "inference_max": 276.448
+  }
+}

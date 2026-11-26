@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0.0",
+  "policy_id": "POLICY-CTUT-THESIS-2026-V1.1",
+  "version": "1.1.1-reconciled",
+  "status": "CONFLICTING",
+  "effective_from": null,
+  "effective_to": null,
+  "document_number": "339/QĐ-ĐHKTCN",
+  "document_date": "2025-04-03",
+  "source_reference": "src/Quy định thực hiện ĐA-KL-TT_lấy ý kiến (1).docx",
+  "source_document_hash": "48dc095894955e14b1c4a8d0aeb114fa272d6055e6de61bc7ff6de9a8154ad35",
+  "approval_reference": null,
+  "approval_scope": "NONE",
+  "parameters": {
+    "eligibility": {
+      "thesis": {
+        "min_gpa": 2.8,
+        "min_conduct_category": "TOT",
+        "research_aptitude_required": true
+      },
+      "internship": {
+        "min_gpa": 2.2,
+        "min_conduct_category": "KHA"
+      },
+      "mode": "REGISTRATION_NOT_DEFENSE",
+      "institutional_assignment_required": true
+    },
+    "workload": {
+      "quota_scope": "PER_ACADEMIC_COUNCIL",
+      "quotas_by_employment": {
+        "FULL_TIME": {
+          "GS": {
+            "thesis": 9,
+            "internship": 18
+          },
+          "GVCC": {
+            "thesis": 9,
+            "internship": 18
+          },
+          "PGS": {
+            "thesis": 6,
+            "internship": 12
+          },
+          "TS": {
+            "thesis": 6,
+            "internship": 12
+          },
+          "GVC": {
+            "thesis": 6,
+            "internship": 12
+          },
+          "ThS": {
+            "thesis": 3,
+            "internship": 6
+          }
+        },
+        "PART_TIME": {
+          "GS": {
+            "thesis": 6,
+            "internship": 12
+          },
+          "GVCC": {
+            "thesis": 6,
+            "internship": 12
+          },
+          "PGS": {
+            "thesis": 4,
+            "internship": 8
+          },
+          "TS": {
+            "thesis": 4,
+            "internship": 8
+          },
+          "GVC": {
+            "thesis": 4,
+            "internship": 8
+          },
+          "ThS": {
+            "thesis": 2,
+            "internship": 4
+          }
+        }
+      },
+      "exception_authorities": [
+        "RECTOR"
+      ],
+      "legacy_fallback_limits": {},
+      "council_quotas": null,
+      "weights": null,
+      "weights_approval_reference": null
+    },
+    "council": {
+      "thesis_member_count": 3,
+      "thesis_roles": [
+        "president",
+        "secretary",
+        "reviewer"
+      ],
+      "supervisor_excluded_from_all_roles": true,
+      "secretary_faculty_membership_required": true,
+      "internship_board_required": false,
+      "chair_minimum_rank": null,
+      "kinship_clause_scope": "SUPERVISOR_STUDENT_NOT_AUTOMATICALLY_ALL_COUNCIL_MEMBERS"
+    },
+    "warning": {
+      "near_deadline_days": null,
+      "approval_reference": null,
+      "unit": "CALENDAR_DAYS",
+      "basis": "INTERNAL_WARNING_POLICY_REQUIRED"
+    },
+    "academic_timeline": {
+      "duration_weeks_min": 10,
+      "duration_weeks_max": 12,
+      "duration_origin": "ASSIGNMENT_DECISION",
+      "extension_max_working_days": 7,
+      "extension_authority": "FACULTY_ACADEMIC_COUNCIL",
+      "post_defense_submission_calendar_days": 7
+    },
+    "rule_sources": {
+      "eligibility": "local DOCX paragraphs 61-69 (draft); mechanical faculty notice corroborates GPA/conduct only",
+      "quota": "local DOCX paragraphs 95-135 (draft), exact table employment columns",
+      "council": "local DOCX paragraphs 159-168 (draft)",
+      "duration_extension": "local DOCX paragraphs 136-154 (draft)",
+      "weights": "MISSING",
+      "early_warning": "MISSING; extension is not a pre-deadline warning rule"
+    }
+  },
+  "conflict_status": "UNRESOLVED",
+  "source_state": "DRAFT_CONFIRMED",
+  "source_verification_reference": "DOCX bytes hash and paragraphs 7-11; identifies local draft only, not institutional promulgation",
+  "institutional_verification_reference": null,
+  "approval_notes": "Project framework adoption was reported in commit 9d96095, but independently attributable approval and signed regulation were not found in audited artifacts. Retained filename is historical, not activation authority."
+}

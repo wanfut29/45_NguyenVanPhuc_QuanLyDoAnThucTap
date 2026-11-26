@@ -1,0 +1,341 @@
+\chapter{Kết quả và thảo luận}\label{chap3_intro}
+
+Từ thiết kế tổng thể 14 phân hệ chức năng và lược đồ cơ sở dữ liệu mở rộng 62 bảng tại Chương~\ref{chap2_intro}, Chương~\ref{chap3_intro} trình bày kết quả xây dựng Smart-Thesis theo hành trình vận hành thực tế.
+Nội dung bám sát góc nhìn của từng vai trò gồm sinh viên, giảng viên, doanh nghiệp đối tác, giáo vụ, trưởng khoa và người tra cứu công khai.
+Để bảo đảm quyền riêng tư dữ liệu người học theo Nghị định~13/2023/NĐ-CP \cite{nd13_2023}, hệ thống được kiểm chứng trên ba cơ sở dữ liệu tách biệt: (i) tập hồ sơ lịch sử đa khóa đã khử định danh phục vụ kiểm toán quy mô và phát hành chứng nhận Sepolia; (ii) cơ sở dữ liệu đối chứng tốt nghiệp độc lập; và (iii) cơ sở dữ liệu đối chứng tích hợp đồ án học phần tín chỉ cùng văn bản hội đồng ký số (62~bảng). Toàn bộ số liệu hiệu năng, tải thử, chi phí \texttt{gas} và kết quả kiểm thử chi tiết được tổng hợp tại Phụ lục~\ref{app:a6_empirical}.
+
+\section{Sản phẩm/kết quả đạt được}\label{sec:chap3_results}
+
+\subsection{Hệ thống quản lý đồ án và thực tập}\label{subsec:chap3_core_results}
+
+Cổng công khai của hệ thống (Hình~\ref{fig:ch3-public-portal}) hiển thị các chỉ số tổng hợp truy vấn trực tiếp từ cơ sở dữ liệu đối chứng, gồm 84 đề tài, 64 hồ sơ đăng ký, 10 giảng viên hướng dẫn và 13 chứng nhận đang có hiệu lực (\texttt{ACTIVE}).
+Trang chủ đồng thời giới thiệu chuỗi bốn đồ án học phần liên thông đến khóa luận tốt nghiệp (\texttt{KTPM3101} $\to$ \texttt{KTPM3202} $\to$ \texttt{KTPM3303} $\to$ \texttt{KLTN}), ba trụ cột vận hành và lối tắt mở nhanh hai cổng tra cứu công khai không chứa dữ liệu định danh cá nhân (PII).
+Ở khâu định danh, cổng đăng nhập hợp nhất tự động điều hướng đúng vai trò Sinh viên, Giảng viên, Trưởng khoa, Giáo vụ và Quản trị viên vào không gian làm việc tương ứng.
+Cơ chế xác thực kết hợp giới hạn tần suất đăng nhập và kiểm soát đường dẫn trở về, trong khi doanh nghiệp đối tác sử dụng cổng xác thực độc lập.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_00_public_portal_v3.png}
+\caption[Cổng công khai Smart-Thesis và lối vào xác thực hợp nhất]{Cổng công khai Smart-Thesis: giới thiệu chuỗi học vụ liên thông, quy chuẩn kiểm chứng và lối vào xác thực hợp nhất}\label{fig:ch3-public-portal}
+\end{figure}
+
+Ở cấp độ tổ chức đào tạo, Smart-Thesis điều phối đồng thời nhiều đợt học vụ khác nhau (\texttt{registration\_\allowbreak{}rounds}) qua nhiều khoa và nhiều lớp học phần tín chỉ trên nền cơ sở dữ liệu 62 bảng và 121 khóa ngoại.
+Trên Hình~\ref{fig:ch3-common-rounds}, màn hình \emph{Trung tâm Điều phối Đăng ký} của Quản trị viên học vụ (\texttt{ThS. Nguyễn Thanh Bình}) đang mở đợt chuẩn \texttt{HK1 2026-2027} (\texttt{01/09/2026} đến \texttt{15/12/2026}, gồm 33 hồ sơ đồ án và thực tập chuẩn trên tổng số 39 lượt trong đợt).
+Cổng quản trị vận hành song song các đợt đã khóa (\texttt{HK2 2025-2026} với 10 hồ sơ chuẩn/15 tổng lượt và \texttt{HK1 2025-2026} với 5 hồ sơ chuẩn/10 tổng lượt) trên tập 43 sinh viên đủ điều kiện, tách biệt chính xác sĩ số và định mức hướng dẫn của giảng viên theo từng mã đợt \texttt{round\_id}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_01_common_rounds_quota.png}
+\caption[Màn hình điều phối đa đợt học vụ theo \texttt{round\_id}]{Màn hình điều phối đa đợt học vụ tách biệt trạng thái đợt mở/khóa, số sinh viên đủ điều kiện và định mức hướng dẫn theo \texttt{round\_id}}\label{fig:ch3-common-rounds}
+\end{figure}
+
+Khi triển khai chuyển đổi và chuẩn hóa tập hồ sơ học vụ lịch sử đa khóa từ năm học 2022--2023 đến 2025--2026, kết quả tự động đợt đầu ghi nhận 359 đăng ký, 239 hồ sơ hoàn tất và 49 lô neo.
+Sau khi rà soát bổ sung hồ sơ lưu trữ để khôi phục 4 hồ sơ thực tập bị gán nhầm khóa và xác nhận 2 hồ sơ khóa luận hợp lệ, tập hồ sơ lịch sử đã khử định danh đạt 363 đăng ký của 301 mã sinh viên trên 13 đợt học vụ.
+Trong đó, 245 hồ sơ hoàn tất (214 đồ án và 31 thực tập) được bảo toàn nguyên vẹn điểm số gốc, còn 118 hồ sơ chưa đủ điều kiện chốt tiếp tục ở trạng thái chờ hoặc cách ly xác minh (số liệu kiểm toán chi tiết trình bày tại Phụ lục~\ref{app:a6_empirical}).
+
+Để thể hiện đầy đủ các điểm bàn giao nghiệp vụ theo đúng tiến trình học tập từ các học kỳ tín chỉ nền tảng đến khi tốt nghiệp đại học, ba tiểu mục dưới đây trình bày lần lượt: (1) quy trình đồ án học phần tín chỉ đa học kỳ, (2) quy trình thực tập doanh nghiệp B2B, và (3) quy trình hoàn thành đồ án tốt nghiệp trên cơ sở dữ liệu đối chứng tích hợp.
+
+\subsubsection{Quy trình quản lý đồ án học phần theo học kỳ tín chỉ và liên thông đa học kỳ}
+
+Để kiểm chứng tính liên thông của phân hệ đồ án học phần tín chỉ mà không ảnh hưởng đến dữ liệu tốt nghiệp hiện hành, quy trình vận hành được thực nghiệm xuyên suốt ba học kỳ liên tiếp qua sáu bước nghiệp vụ từ thiết lập danh mục học phần đến giám sát cấp khoa (Hình~\ref{fig:ch3-ccp-courses} đến Hình~\ref{fig:ch3-ccp-ddss}):
+\begin{enumerate}
+    \item \textbf{Thiết lập danh mục học phần và chuỗi ràng buộc tiên quyết (Hình~\ref{fig:ch3-ccp-courses}):} Quản trị viên học vụ trên màn hình quản trị danh mục học phần khởi tạo 4 học phần tín chỉ: \texttt{KTPM3101} (Đồ án~1, 2~tín chỉ, \texttt{SUPERVISOR\_\allowbreak{}ONLY}), \texttt{KTPM3202} (Đồ án~2, 3~tín chỉ, \texttt{DUAL\_\allowbreak{}EXAMINER}, tiên quyết \texttt{KTPM3101}), \texttt{KTPM3303} (Đồ án~3, 3~tín chỉ, \texttt{DUAL\_\allowbreak{}EXAMINER}, tiên quyết \texttt{KTPM3202}) và \texttt{CNTT3105} (Đồ án Chuyên ngành, 3~tín chỉ, \texttt{SUPERVISOR\_\allowbreak{}ONLY}). Giao diện hiển thị rõ chuỗi tiên quyết (\texttt{KTPM3101} $\to$ \texttt{KTPM3202} $\to$ \texttt{KTPM3303}) cùng bộ lọc trạng thái không tải lại trang.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.46\textheight,keepaspectratio]{images/ch3/h3_20_ccp_admin_courses.png}
+    \caption[Danh mục học phần đồ án tín chỉ và chuỗi tiên quyết]{Quản trị danh mục học phần đồ án: 4 học phần tín chỉ với chuỗi tiên quyết \texttt{KTPM3101} $\to$ \texttt{KTPM3202} $\to$ \texttt{KTPM3303}}\label{fig:ch3-ccp-courses}
+    \end{figure}
+
+    \item \textbf{Mở lớp học phần theo từng học kỳ và cấu hình tỷ trọng đánh giá (Hình~\ref{fig:ch3-ccp-sections}):} Trên màn hình quản lý lớp học phần đồ án, nhà trường mở 4 lớp trải dài 3 học kỳ gồm \texttt{KTPM3101-01} (\texttt{HK1 2025-2026}, đã đóng, 5 ghi danh), \texttt{KTPM3202-01} (\texttt{HK2 2025-2026}, đã đóng, 5 ghi danh), \texttt{KTPM3303-01} (\texttt{HK1 2026-2027}, đang mở, 5 ghi danh) và \texttt{CNTT3105-01} (\texttt{HK1 2026-2027}, đang mở, 4 ghi danh), tạo thành 19 lượt ghi danh và 4 nhóm đồ án (\texttt{G01}, \texttt{G02} ở mỗi lớp \texttt{KTPM3202-01} và \texttt{KTPM3303-01}). Từng lớp cấu hình rõ chế độ \texttt{60\% HD / 40\% VĐ} hoặc \texttt{100\% GVHD}, ngưỡng sĩ số nhóm \texttt{1--4 SV}, tùy chọn bắt buộc đề cương (\texttt{require\_\allowbreak{}outline}) và kiểm tra môn tiên quyết trước khi lập nhóm.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.46\textheight,keepaspectratio]{images/ch3/h3_21_ccp_admin_sections.png}
+    \caption[Quản lý lớp học phần tín chỉ đa học kỳ và chế độ chấm điểm]{Quản lý lớp học phần đồ án: 4 lớp qua 3 học kỳ (19 ghi danh, 4 nhóm) cùng tỷ trọng \texttt{60\% HD / 40\% VĐ} và giới hạn nhóm}\label{fig:ch3-ccp-sections}
+    \end{figure}
+
+    \item \textbf{Làm việc đa không gian song song, lập nhóm 1--4 sinh viên và kế thừa liên học kỳ (Hình~\ref{fig:ch3-ccp-workspace}):} Tại không gian đồ án học phần của sinh viên, tài khoản \texttt{KTPM2210001} (\texttt{Lê Thanh Thảo}, chưa mở tuyến khóa luận và đã hoàn thành Thực tập B2B) được ghi danh đồng thời hai lớp của \texttt{HK1 2026-2027} gồm \texttt{CNTT3105-01} (đồ án cá nhân bắt buộc duyệt đề cương) và \texttt{KTPM3303-01} (nhóm \texttt{G01} kế thừa đề tài từ \texttt{KTPM3202-01}), bên cạnh hai lớp đã hoàn tất ở kỳ trước (\texttt{KTPM3101-01}, \texttt{KTPM3202-01}). Thanh điều hướng ngữ cảnh cho phép chuyển đổi tức thì giữa 5 chế độ không gian học tập (\emph{đồ án học phần đang học}, \emph{đồ án học phần hoàn tất}, \emph{thực tập}, \emph{khóa luận} và \emph{cựu sinh viên}) mà không tải lại toàn trang. Cổng nộp sản phẩm đồ án học phần được tách biệt hoàn toàn khỏi biểu mẫu tốt nghiệp và tự động khóa thao tác nộp cuối nếu lớp yêu cầu đề cương nhưng chưa được phê duyệt.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.46\textheight,keepaspectratio]{images/ch3/h3_22_ccp_student_workspace.png}
+    \caption[Không gian đồ án học phần tín chỉ và chuyển đổi không gian làm việc của sinh viên]{Không gian đồ án học phần của sinh viên \texttt{KTPM2210001}: chuyển đổi song song các lớp tín chỉ và kiểm soát điều kiện duyệt đề cương trước khi nộp cuối}\label{fig:ch3-ccp-workspace}
+    \end{figure}
+
+    \item \textbf{Chấm điểm phân hóa hai giảng viên và đóng dấu \texttt{RFC~3161~TSA} tự động (Hình~\ref{fig:ch3-ccp-grading}):} Trên giao diện điều phối và chấm điểm lớp học phần của Giảng viên hướng dẫn (\texttt{PGS.TS. Nguyễn Quang Hải}), nhóm \texttt{G01 -- Nhóm Alpha Web Studio} thuộc lớp \texttt{KTPM3202-01} được giảng viên hướng dẫn và giảng viên vấn đáp (\texttt{TS. Trần Minh Tuấn}) chấm độc lập theo trọng số \texttt{60\% / 40\%}, đạt điểm nền nhóm \texttt{8,50}. Sau khi áp dụng mức điều chỉnh cá nhân $+0{,}50 / 0{,}00 / -0{,}50$, bảng điểm chốt sổ (\texttt{Đã chốt sổ}) phân hóa chính xác thành \texttt{9,00} (\texttt{Lê Thanh Thảo}), \texttt{8,50} (\texttt{Phạm Gia Bảo}) và \texttt{8,00} (\texttt{Huỳnh Ngọc Linh}). Ngay khi chốt sổ, phân hệ đánh giá tự động đóng dấu thời gian \texttt{RFC~3161~TSA} không chứa PII cho cả 5 sinh viên của lớp (tổng cộng 16 bản ghi \texttt{TSA} đồ án học phần trên toàn tập đối chứng) mà không phát hành chứng nhận tốt nghiệp hay tạo giao dịch Sepolia.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.46\textheight,keepaspectratio]{images/ch3/h3_23_ccp_lecturer_grading.png}
+    \caption[Bảng chấm điểm phân hóa nhóm và cá nhân của giảng viên trên \texttt{KTPM3202-01}]{Bảng chấm điểm phân hóa của giảng viên trên lớp \texttt{KTPM3202-01}: chế độ \texttt{60\% HD / 40\% VĐ}, trạng thái \texttt{Đã chốt sổ}, điểm nền \texttt{8,50} và điểm chốt \texttt{9,00 / 8,50 / 8,00}}\label{fig:ch3-ccp-grading}
+    \end{figure}
+
+    \item \textbf{Hiển thị Hồ sơ học thuật điện tử đa học kỳ song hành chứng nhận Sepolia (Hình~\ref{fig:ch3-ccp-eprofile}):} Trên màn hình \emph{Hồ sơ học thuật điện tử (E-Profile)} của sinh viên \texttt{Lê Thanh Thảo} (\texttt{KTPM2210001}), bố cục \emph{Executive Dossier} đặt vùng định danh học vụ cạnh thẻ \emph{Con dấu Hậu kiểm Số} tổng hợp trạng thái \texttt{Ed25519}, Ethereum Sepolia, 5 bản ghi \texttt{TSA} (1 thực tập và 4 đồ án học phần) cùng sổ cái bản quyền. Giao diện tích hợp dải tiến độ tín chỉ thực tế và thanh chuyển góc nhìn bốn thẻ không tải lại trang (\emph{Tổng quan Hồ sơ}, \emph{Công trình Tốt nghiệp}, \emph{Chuỗi Đồ án HP}, \emph{Hành trình \& Nguồn gốc}). Khối tốt nghiệp giữ nguyên chứng nhận Thực tập B2B \texttt{9,00/10} kèm bằng chứng Ethereum Sepolia Lô \texttt{\#105} (\texttt{Khối \#12207511}); ngay bên dưới, khối \emph{Đồ án Học phần Tín chỉ Đa Học kỳ} nối trực quan chuỗi kế thừa 4 học phần (\texttt{KTPM3101 8,60} $\to$ \texttt{KTPM3202 9,00} $\to$ \texttt{KTPM3303 9,20} $\to$ \texttt{CNTT3105 8,90}, song hành \texttt{TTTN 9,00}), hiển thị chi tiết điểm trưởng nhóm \texttt{G01} trên \texttt{KTPM3202-01} (\texttt{8,50} $+$ \texttt{0,50} $=$ \texttt{9,00/10}) cùng huy hiệu xác thực \texttt{RFC~3161~TSA} không neo Sepolia.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{images/ch3/h3_24_ccp_eprofile_multisemester.png}
+    \caption[Hồ sơ học thuật điện tử đa học kỳ tích hợp TSA và chứng nhận Sepolia]{Hồ sơ học thuật điện tử đa học kỳ của sinh viên \texttt{KTPM2210001}: kết hợp Thực tập B2B Sepolia Lô \texttt{\#105} với chuỗi 4 đồ án học phần gắn dấu thời gian \texttt{RFC~3161~TSA}}\label{fig:ch3-ccp-eprofile}
+    \end{figure}
+
+    \item \textbf{Giám sát rủi ro lớp đồ án học phần mang tính tham khảo trên DDSS (Hình~\ref{fig:ch3-ccp-ddss}):} Cuối bảng điều hành của Trưởng khoa (\texttt{PGS.TS. Trần Minh Hoàng}), thẻ \emph{Giám sát rủi ro lớp đồ án học phần (Advisory)} theo dõi hai lớp đang mở trong \texttt{HK1 2026-2027} gồm \texttt{KTPM3303-01} (5/45~SV, 2/15~nhóm) và \texttt{CNTT3105-01} (4/45~SV), đều ở trạng thái \texttt{Ổn định}. Khối thông tin gắn rõ huy hiệu \texttt{Chỉ mang tính tham khảo} (\texttt{ADVISORY\_\allowbreak{}SIGNAL\_\allowbreak{}ONLY}), hỗ trợ ban chủ nhiệm đôn đốc tiến độ lớp tín chỉ mà không làm thay đổi các chỉ số tốt nghiệp hay bảng điểm gốc.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.42\textheight,keepaspectratio]{images/ch3/h3_25_ccp_dean_ddss_risk.png}
+    \caption[Thẻ giám sát rủi ro lớp đồ án học phần trên bảng điều hành Trưởng khoa DDSS]{Thẻ giám sát rủi ro lớp Đồ án học phần trên bảng điều hành Trưởng khoa gắn nhãn \texttt{ADVISORY\_SIGNAL\_ONLY} theo dõi hai lớp đang mở trong \texttt{HK1 2026-2027}}\label{fig:ch3-ccp-ddss}
+    \end{figure}
+\end{enumerate}
+
+\subsubsection{Quy trình hoàn thành thực tập doanh nghiệp}
+
+Do liên quan trực tiếp đến đối tác ngoài trường, quy trình thực tập được ghi nhận qua bảy bước phối hợp hai chiều (Hình~\ref{fig:ch3-intern-topic} đến Hình~\ref{fig:ch3-intern-result}).
+Chuỗi thao tác nối tiếp từ công bố tin B2B, cấp giấy giới thiệu QR, tra cứu công khai không PII và tiếp nhận tại doanh nghiệp đến nộp báo cáo gắn TSA, ký số bàn giao phiếu \texttt{BM~2.6.a} và công bố bảng điểm cuối kỳ:
+\begin{enumerate}
+    \item \textbf{Doanh nghiệp công bố vị trí thực tập xác minh B2B (Hình~\ref{fig:ch3-intern-topic}):} Trên cổng quản trị vị trí thực tập, đại diện Doanh nghiệp đối tác Cửu Long Tech (\texttt{Nguyễn Hoàng Minh}) quản lý 2 đề tài đang mở tuyển với tổng cộng 13 lượt ứng tuyển. Tiêu biểu là vị trí \texttt{Chuyên đề thực tập B2B \#01: Phát triển và kiểm thử hệ thống hỗ trợ ra quyết định (DDSS)...} kèm bộ kỹ năng yêu cầu (\texttt{SQL; ETL; BPMN; PYTHON}), mức hỗ trợ \texttt{4.500.000đ} và trạng thái \texttt{Đang mở} sau khi pháp nhân doanh nghiệp đã được xác minh.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_08_intern_b2b_topic.png}
+    \caption[Bước~1 thực tập: doanh nghiệp công bố vị trí \texttt{B2B} đang mở tuyển]{Bước~1 thực tập: Doanh nghiệp đối tác Cửu Long Tech công bố vị trí thực tập \texttt{B2B \#01} đang mở tuyển và bộ kỹ năng kỹ thuật}\label{fig:ch3-intern-topic}
+    \end{figure}
+
+    \item \textbf{Giáo vụ duyệt suất và cấp giấy giới thiệu mã QR kèm phiếu tiếp nhận BM12 (Hình~\ref{fig:ch3-intern-letter}):} Sau khi sinh viên ứng tuyển và được doanh nghiệp cùng khoa duyệt đúng chỉ tiêu trống, Giáo vụ khoa (\texttt{ThS. Lê Ngọc Phương}) quản lý danh mục 7 hồ sơ giấy giới thiệu (gồm 4 giấy đã phát hành, 1 chờ duyệt và 2 báo mất/hủy). Hệ thống theo dõi chi tiết giấy giới thiệu số \texttt{\#L-00060} (\texttt{Lê Thanh Thảo}, \texttt{GGT-CNTT-2026-B01}) và \texttt{\#L-00006} cấp cho sinh viên \texttt{Huỳnh Thu Hiếu (CNTT2311003)} theo lô \texttt{CTUT-GGT-2026-06} ngày \texttt{06/10/2026}, hiển thị trạng thái \texttt{Đã tiếp nhận · 18/10/2026} kèm nút tải biên nhận tiếp nhận \texttt{BM12} song hành cùng \texttt{\#L-00002} và \texttt{\#L-00005}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_09_intern_letter_issued.png}
+    \caption[Bước~2 thực tập: giáo vụ cấp giấy giới thiệu \texttt{\#L-00006} kèm mã QR và biên nhận BM12]{Bước~2 thực tập: Giáo vụ khoa quản lý 7 hồ sơ giấy giới thiệu (4 đã phát hành gồm \texttt{\#L-00060}, \texttt{\#L-00006}, \texttt{\#L-00002}, \texttt{\#L-00005}) kèm nút tải phiếu tiếp nhận \texttt{BM12}}\label{fig:ch3-intern-letter}
+    \end{figure}
+
+    \item \textbf{Tra cứu công khai tính hợp lệ giấy giới thiệu không lộ PII (Hình~\ref{fig:ch3-verify-letter}):} Để bên thứ ba kiểm tra văn bản hành chính mà không nắm quyền tiếp nhận, cổng tra cứu giấy giới thiệu công khai sử dụng mã tra cứu 64 ký tự hex dẫn xuất từ hàm băm một chiều (\texttt{SHA-256}), tách biệt hoàn toàn với mã tiếp nhận nội bộ 32 ký tự hex. Trang tra cứu chỉ hiển thị trạng thái hiệu lực (\texttt{ISSUED}, \texttt{LOST}, \texttt{CANCELED} hoặc \texttt{NOT\_\allowbreak{}FOUND}), mã lô và ngày phát hành dưới nhãn \texttt{KHÔNG HIỂN THỊ PII}, đồng thời ghi rõ phạm vi \texttt{Blockchain: NOT\_\allowbreak{}APPLICABLE} và không thay thế chứng nhận học thuật hay biên nhận \texttt{BM12}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_09b_verify_letter_public.png}
+    \caption[Bước~3 thực tập: cổng tra cứu công khai giấy giới thiệu không PII]{Bước~3 thực tập: cổng tra cứu công khai kiểm tra trạng thái \texttt{ISSUED} của lô \texttt{CTUT-GGT-2026-06} với quy tắc \texttt{KHÔNG HIỂN THỊ PII} và \texttt{Blockchain: NOT\_APPLICABLE}}\label{fig:ch3-verify-letter}
+    \end{figure}
+
+    \item \textbf{Đối chiếu mã QR xác nhận tiếp nhận tại doanh nghiệp (Hình~\ref{fig:ch3-intern-qr}):} Khi sinh viên trình diện tại đơn vị thực tập, cán bộ tiếp nhận quét mã QR mở màn hình \emph{Xác thực Sinh viên} để đối chiếu hồ sơ \texttt{Huỳnh Thu Hiếu (MSSV: CNTT2311003)} thuộc \texttt{Khoa Công nghệ thông tin} tại \texttt{Công ty Cổ phần Phần mềm Cửu Long Tech}. Giao diện xác nhận dấu thời gian \texttt{09:15 18/10/2026} và trạng thái \texttt{ĐÃ HOÀN TẤT TIẾP NHẬN} trước khi doanh nghiệp xuất biên nhận \texttt{BM12}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_10_intern_qr_onboard.png}
+    \caption[Bước~4 thực tập: đối chiếu QR xác nhận tiếp nhận tại doanh nghiệp]{Bước~4 thực tập: màn hình đối chiếu QR xác nhận sinh viên \texttt{Huỳnh Thu Hiếu (CNTT2311003)} đạt trạng thái \texttt{ĐÃ HOÀN TẤT TIẾP NHẬN} tại \texttt{Cửu Long Tech}}\label{fig:ch3-intern-qr}
+    \end{figure}
+
+    \item \textbf{Ghi nhật ký, nộp báo cáo tổng kết kèm chứng chỉ TSA và khóa chỉnh sửa hậu hoàn tất (Hình~\ref{fig:ch3-intern-final-zip}):} Trong thời gian thực tập, sinh viên ghi nhật ký công việc tuần để doanh nghiệp và giảng viên phụ trách theo dõi song song. Cuối đợt, sinh viên \texttt{MMT2210003} (\texttt{Hồ Đình Quỳnh}, mã đăng ký \texttt{\#17}, hồ sơ ở trạng thái \texttt{completed} / \texttt{finalized}) nộp gói nén báo cáo tổng kết \texttt{.ZIP} trên cổng nộp báo cáo thực tập. Khối bên trái ghi nhận trạng thái \texttt{Đã nộp bài} (\texttt{20/09/2026 10:00}) cùng nút \texttt{Xem chứng chỉ TSA} dẫn tới chứng nhận gắn dấu thời gian \texttt{RFC~3161~TSA} \cite{adams2001internet}; đồng thời, ngay sau khi hồ sơ hoàn tất và chốt điểm, vùng biểu mẫu bên phải tự động khóa thao tác nộp lại ở cả giao diện lẫn tầng máy chủ (\texttt{HTTP~409}) để bảo vệ toàn vẹn sản phẩm.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_11_intern_final_zip_tsa.png}
+    \caption[Bước~5 thực tập: báo cáo cuối kỳ gắn TSA và biểu mẫu khóa hậu hoàn tất]{Bước~5 thực tập: hồ sơ \texttt{MMT2210003} (\texttt{Hồ Đình Quỳnh}) hiển thị chứng chỉ \texttt{TSA RFC~3161} và trạng thái tự động khóa nộp lại sau khi hoàn tất}\label{fig:ch3-intern-final-zip}
+    \end{figure}
+
+    \item \textbf{Điểm bàn giao doanh nghiệp chấm 13 tiêu chí và ký khóa PKI (Hình~\ref{fig:ch3-intern-sign}):} Tại cổng đánh giá thực tập của Doanh nghiệp đối tác Cửu Long Tech (gồm 3 thực tập sinh: 2 đã khóa phiếu, 1 chưa khóa là \texttt{Quách Khắc Khôi} và 1 đã xác minh PKI), hệ thống tách bạch dứt khoát giữa việc khóa phiếu nháp với chữ ký số bàn giao về nhà trường. Cụ thể, hồ sơ \texttt{Phạm Phúc Thảo} mới ở mức \texttt{Đã khóa phiếu} nhưng \texttt{LOCKED (CHƯA KÝ SỐ PKI)}; trong khi đó, hồ sơ \texttt{Lê Thanh Thảo (\#INT-1)} đã hoàn tất \emph{Phiếu đánh giá thực tập (BM~2.6.a)} với điểm chốt \texttt{9,10} kèm dấu \texttt{Đã xác minh chữ ký số mật mã (Ed25519)} lúc \texttt{2026-09-18 15:00:00} (mã băm \texttt{1f4fe6e07f8d2212\allowbreak{}eec1899a...}) trước khi bàn giao về khoa.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_12_intern_enterprise_sign.png}
+    \caption[Bước~6 thực tập: điểm bàn giao phiếu 13 tiêu chí \texttt{BM 2.6.a} và chữ ký PKI]{Bước~6 thực tập: điểm bàn giao phiếu 13 tiêu chí \texttt{BM 2.6.a} (\texttt{9,10}) và chữ ký \texttt{Ed25519} của \texttt{Lê Thanh Thảo (\#INT-1)} đối chứng với hồ sơ chưa ký \texttt{PKI}}\label{fig:ch3-intern-sign}
+    \end{figure}
+
+    \item \textbf{Nhà trường tổng hợp kết quả và công bố bảng điểm thực tập (Hình~\ref{fig:ch3-intern-result}):} Sau khi giảng viên chấm báo cáo tổng kết tại trường và trưởng khoa chốt biên bản (\texttt{PHIÊN BẢN QĐ 339 (ĐIỀU 9) · Biên bản số \#46}, công bố \texttt{06/10/2026 07:00}; các đợt theo biểu mẫu \texttt{BM~2.5} của Quyết định \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN} áp dụng công thức \texttt{CT2}), sinh viên \texttt{KTPM2210001} (\texttt{Lê Thanh Thảo}) xem kết quả tại màn hình \emph{Kết quả học tập}. Giao diện cung cấp thanh chuyển nhanh giữa các kết quả đã chốt (\texttt{KTPM3101}, \texttt{KTPM3202}, \texttt{KTPM3303}, \texttt{CNTT3105} và \texttt{Thực tập Tốt nghiệp}), hiển thị thẻ \texttt{CHUYÊN ĐỀ THỰC TẬP}, các điểm thành phần \texttt{TP1 (30\%) = 8,8}, \texttt{TP2 (10\%) = 10,0}, \texttt{TP4 (60\%) = 9,0} và điểm tổng kết \texttt{9,0} (\texttt{ĐẠT}, \texttt{XUẤT SẮC}). Dòng \emph{Hội đồng: Không áp dụng} phân biệt rõ với nhánh đồ án, đi kèm chữ ký thể chế \texttt{Ed25519}, bằng chứng Ethereum Sepolia (Lô \texttt{\#105}, khối \texttt{\#12207511}) và liên kết sang \emph{E-Profile}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_13_intern_final_result.png}
+    \caption[Bước~7 thực tập: bảng điểm chốt \texttt{9,0} (\texttt{XUẤT SẮC}) và chữ ký \texttt{Ed25519}]{Bước~7 thực tập: bảng điểm chốt \texttt{9,0} (\texttt{XUẤT SẮC}) của \texttt{KTPM2210001} (\texttt{Lê Thanh Thảo}), dòng \emph{Hội đồng: Không áp dụng} và chữ ký thể chế \texttt{Ed25519}}\label{fig:ch3-intern-result}
+    \end{figure}
+\end{enumerate}
+
+Hình~\ref{fig:ch3-intern-result} hoàn tất chuỗi liên thông hai phía giữa doanh nghiệp và nhà trường trên quy trình thực tập, trong đó chữ ký bàn giao phiếu \texttt{BM~2.6.a} khóa cấu trúc đánh giá ngoài trường trước khi khoa chốt điểm \texttt{CT2}.
+Song song với xử lý từng hồ sơ, đơn vị quản lý cấp khoa theo dõi tiến độ tổng hợp trên bảng điều hành \texttt{DDSS} đọc dữ liệu từ \emph{read-only snapshot} nhất quán: trưởng khoa theo dõi phễu 6 chặng, cân đối số lượng hướng dẫn ba luồng của giảng viên và chạy thử phân công hội đồng không xung đột hoặc mô phỏng \emph{What-If} mà không làm thay đổi bảng điểm gốc (minh họa giao diện và số liệu hiệu năng \texttt{DDSS} xem tại Phụ lục~\ref{app:a6_empirical}).
+
+\subsubsection{Quy trình hoàn thành đồ án tốt nghiệp}
+
+Ở chặng tổng kết chương trình đào tạo, quy trình hoàn thành đồ án tốt nghiệp được minh họa nối tiếp qua sáu bước nghiệp vụ khép kín (Hình~\ref{fig:ch3-thesis-register} đến Hình~\ref{fig:ch3-thesis-result}):
+\begin{enumerate}
+    \item \textbf{Sinh viên đăng ký đề tài và kích hoạt lộ trình ba giai đoạn (Hình~\ref{fig:ch3-thesis-register}):} Sau khi giáo vụ mở đợt và trưởng khoa duyệt đề tài của giảng viên (hỗ trợ gợi ý xếp cặp ổn định Gale--Shapley \cite{gale1962college} khi phát sinh nhiều nguyện vọng cạnh tranh), sinh viên gửi đăng ký trực tuyến. Trên màn hình \emph{Hồ sơ Đăng ký}, sinh viên \texttt{MMT2311004} (\texttt{Võ Quang An}, mã đăng ký \texttt{\#41}) theo dõi đề tài \emph{Đồ án tốt nghiệp} \texttt{\enquote{Tối ưu hóa luồng xử lý dữ liệu khuyết thiếu đúng ngữ nghĩa (Anti-Fake-Zero)...}} cùng Giảng viên hướng dẫn \texttt{TS. Lê Hoàng Châu}. Lộ trình ba giai đoạn hiển thị rõ \emph{Giai đoạn~01 -- Sàng lọc và duyệt} ở trạng thái \texttt{Đã chấp thuận}, \emph{Giai đoạn~02 -- Nội dung và đề cương} ở trạng thái \texttt{Chưa nộp tệp}, và \emph{Giai đoạn~03 -- Sản phẩm và bảo vệ} ở trạng thái \texttt{Chờ kích hoạt}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_02_thesis_register_pending.png}
+    \caption[Bước~1 đồ án: đăng ký đề tài đạt trạng thái Đã chấp thuận và chờ nộp đề cương]{Bước~1 đồ án: sinh viên \texttt{MMT2311004} (\texttt{Võ Quang An}) với Giảng viên hướng dẫn \texttt{TS. Lê Hoàng Châu} đạt trạng thái \texttt{Đã chấp thuận} ở Giai đoạn~01 và chờ nộp đề cương}\label{fig:ch3-thesis-register}
+    \end{figure}
+
+    \item \textbf{Ghi nhận báo cáo tiến độ hàng tuần và kiểm tra tính liêm chính (Hình~\ref{fig:ch3-thesis-weekly}):} Khi đề cương được duyệt, sinh viên nộp báo cáo định kỳ theo chuẩn \texttt{Tiêu chuẩn 2025 (QĐ 369)}. Trên màn hình \emph{Báo cáo Tiến độ Tuần} của sinh viên \texttt{KTPM2210004} (\texttt{Quách Tuệ Tài}, Giảng viên hướng dẫn \texttt{TS. Lê Hoàng Châu}), giao diện hiển thị tóm tắt \texttt{10/15 (10 đạt)} với mốc \texttt{W10 Báo cáo Mốc Tuần 10} ngày \texttt{29/08/2026} đạt yêu cầu kèm nhận xét của giảng viên. Hệ thống tích hợp chỉ báo kiểm tra tương đồng tự động \texttt{AI Guard} dựa trên kỹ thuật \emph{document fingerprinting} \cite{schleimer2003winnowing} và khối cảnh báo tham khảo \texttt{Sức khỏe tiến độ (AI04)} gắn nhãn \texttt{AI\_SUGGESTED · Tham khảo}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_03_thesis_weekly_progress.png}
+    \caption[Bước~2 đồ án: nộp báo cáo tiến độ tuần và thẻ tham khảo \texttt{AI04}]{Bước~2 đồ án: tiến độ nộp \texttt{10/15} tuần đạt yêu cầu của \texttt{KTPM2210004} (\texttt{Quách Tuệ Tài}), kiểm tra \texttt{AI Guard} và thẻ \texttt{Sức khỏe tiến độ (AI04)}}\label{fig:ch3-thesis-weekly}
+    \end{figure}
+
+    \item \textbf{Nộp sản phẩm cuối kỳ, ghi nhận mã băm SHA-256 và khóa hậu hoàn tất (Hình~\ref{fig:ch3-thesis-final-sub}):} Hoàn tất các mốc tuần, sinh viên đóng gói luận văn và mã nguồn nộp trên cổng nộp sản phẩm cuối kỳ. Với hồ sơ tốt nghiệp \texttt{CNTT2210001} (\texttt{Trần Minh Khôi}, mã đăng ký \texttt{\#1}, nộp lúc \texttt{10:00 - 20/09/2026}), giao diện hiển thị mã băm \texttt{SHA-256} (\texttt{a71132e5...}), tỷ lệ tương đồng Winnowing \texttt{0,00\%} (\emph{AN TOÀN}), yêu cầu bàn giao \texttt{02 Bản cứng + 01 CD} bìa \texttt{Xanh Lá} và nút \texttt{XEM CHỨNG CHỈ BẢN QUYỀN}. Do hồ sơ đã sang trạng thái hoàn tất và chốt điểm, biểu mẫu tự động khóa thao tác nộp lại để bảo toàn nguyên trạng sản phẩm đã chấm. Song hành với sản phẩm sinh viên nộp, phân hệ quản lý văn bản học vụ ký số lưu trữ và xác thực toàn vẹn 154/154 văn bản hội đồng và đợt học vụ đã ký số \texttt{Ed25519}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_04_thesis_final_submit.png}
+    \caption[Bước~3 đồ án: mã băm \texttt{SHA-256}, yêu cầu bản cứng và khóa nộp lại]{Bước~3 đồ án: hồ sơ \texttt{CNTT2210001} (\texttt{Trần Minh Khôi}) hiển thị mã băm \texttt{a71132e5...}, độ tương đồng \texttt{0,00\%}, yêu cầu bản cứng xanh lá và khóa nộp lại hậu hoàn tất}\label{fig:ch3-thesis-final-sub}
+    \end{figure}
+
+    \item \textbf{Giáo vụ thẩm định bản mềm và bản cứng đủ điều kiện bảo vệ (Hình~\ref{fig:ch3-thesis-sec-verify}):} Tại điểm bàn giao chuẩn bị bảo vệ, Giáo vụ khoa (\texttt{ThS. Lê Ngọc Phương}) trên màn hình \emph{Trung tâm quản trị hồ sơ nộp} theo dõi 48 hồ sơ tốt nghiệp và thực tập (\texttt{section\_\allowbreak{}id IS NULL}, với tỷ lệ \texttt{38\% (18/48)} hồ sơ đã thẩm định đủ cả bản mềm lẫn tối thiểu 2 bản cứng). Giáo vụ đối soát trực tiếp hồ sơ \texttt{Trần Minh Khôi (CNTT2210001, CNTT2210A)}, xác nhận đủ hai điều kiện độc lập \emph{File mềm: Đã thẩm định} và \emph{Bản cứng: Đã nhận đủ} để chốt trạng thái \emph{Hoàn tất} trước khi lập lịch bảo vệ.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_05_thesis_sec_verify.png}
+    \caption[Bước~4 đồ án: giáo vụ thẩm định file mềm và 02 bản cứng]{Bước~4 đồ án: Giáo vụ khoa \texttt{ThS. Lê Ngọc Phương} xác nhận đủ file mềm và 02 bản cứng cho \texttt{Trần Minh Khôi (CNTT2210001)}}\label{fig:ch3-thesis-sec-verify}
+    \end{figure}
+
+    \item \textbf{Hội đồng tiếp nhận và đánh giá tách biệt GVHD (Hình~\ref{fig:ch3-thesis-council}):} Trên màn hình \emph{Hội đồng Bảo vệ \& Đánh giá} của Giảng viên (\texttt{TS. Lê Hoàng Châu}, phụ trách 7 hội đồng đồ án và 2 phản biện thực tập), hồ sơ \texttt{Trần Minh Khôi (CNTT2210001)} thuộc đề tài \emph{Clean Architecture} được phân vào phiên \texttt{08:00 - 28/09/2026} tại \texttt{Phòng Hội đồng CNTT-P201} với vai trò \texttt{Thư ký}. Hệ thống tách rạch ròi Giảng viên hướng dẫn (\texttt{PGS.TS. Nguyễn Quang Hải}) khỏi ba vai trò chấm hội đồng (\emph{Chủ tịch}: \texttt{TS. Trần Minh Tuấn}, \emph{Phản biện}: \texttt{PGS.TS. Phạm Minh Đức}, \emph{Thư ký}: \texttt{TS. Lê Hoàng Châu}) ở trạng thái \texttt{Đã chốt điểm} nhằm ngăn xung đột thẩm quyền.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_06_thesis_council_receive.png}
+    \caption[Bước~5 đồ án: hội đồng tiếp nhận chấm tách biệt GVHD]{Bước~5 đồ án: Giảng viên \texttt{TS. Lê Hoàng Châu} tiếp nhận phiên hội đồng cho \texttt{Trần Minh Khôi (CNTT2210001)} với GVHD tách khỏi thành viên hội đồng}\label{fig:ch3-thesis-council}
+    \end{figure}
+
+    \item \textbf{Chốt bảng điểm chính thức, văn bản hội đồng ký số và cấp Hồ sơ học thuật điện tử (Hình~\ref{fig:ch3-thesis-result}):} Khi Trưởng khoa khóa biên bản chấm (\texttt{PHIÊN BẢN QĐ 339 (ĐIỀU 9) · Biên bản số \#35}, công bố lúc \texttt{06/10/2026 07:00}), sinh viên \texttt{CNTT2210001} (\texttt{Trần Minh Khôi}) xem toàn bộ kết quả tại màn hình \emph{Kết quả học tập}. Các điểm thành phần gồm \texttt{TP1 (30\%) = 9,2}, \texttt{TP2 (10\%) = 10,0}, \texttt{TP3 (60\%) = 9,25} (hiển thị làm tròn \texttt{9,3}, đi kèm điểm chấm độc lập GVHD \texttt{9,4} / GVPB \texttt{9,2} / Hội đồng \texttt{9,2}) theo công thức \texttt{Điều~9 / QĐ~339} -- vận hành song hành với bộ quy tắc mới \texttt{CT1}/\texttt{CT2} của Quyết định \texttt{369/\allowbreak{}QĐ-\allowbreak{}ĐHKTCN} -- đạt điểm tổng kết \texttt{9,3} (\texttt{ĐẠT}, \texttt{XUẤT SẮC}). Khối \emph{Xác thực Ký số} hiển thị dấu ký số thể chế \texttt{Ed25519} sau chuẩn hóa \texttt{RFC~8785}, bằng chứng neo Ethereum Sepolia (chứng nhận \texttt{\#6}), đường dẫn sang \emph{Hồ sơ học thuật điện tử} chỉ đọc tách biệt khỏi hồ sơ cá nhân tự khai báo, cùng hệ sinh thái 154/154 văn bản học vụ hội đồng và đợt học vụ đã ký khóa \texttt{Ed25519}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_07_thesis_final_result.png}
+    \caption[Bước~6 đồ án: bảng điểm chốt và chữ ký \texttt{Ed25519} trên \emph{E-Profile}]{Bước~6 đồ án: bảng điểm chốt của \texttt{CNTT2210001} (\texttt{9,3} -- \texttt{XUẤT SẮC}), \texttt{Biên bản số \#35} và chữ ký thể chế \texttt{Ed25519} (\texttt{RFC~8785})}\label{fig:ch3-thesis-result}
+    \end{figure}
+\end{enumerate}
+
+Chuỗi luồng nghiệp vụ theo trình tự tín chỉ (Hình~\ref{fig:ch3-ccp-courses}--\ref{fig:ch3-ccp-ddss}), thực tập B2B (Hình~\ref{fig:ch3-intern-topic}--\ref{fig:ch3-intern-result}) và đồ án tốt nghiệp (Hình~\ref{fig:ch3-thesis-register}--\ref{fig:ch3-thesis-result}) cho thấy mọi hồ sơ đều trải qua đầy đủ cổng kiểm soát điều kiện và chữ ký xác nhận tách biệt giữa các vai trò trước khi dữ liệu chốt xuất hiện dưới dạng chỉ đọc trên \emph{E-Profile}.
+
+\subsection{Ứng dụng trí tuệ nhân tạo trong tìm kiếm và gợi ý}\label{subsec:chap3_ai_results}
+
+Điểm ứng dụng AI tiêu biểu của đề tài được minh họa qua tình huống doanh nghiệp sàng lọc ứng viên thực tập trên \emph{AI Talent Hunter} (Hình~\ref{fig:ch3-ai-talent-hunter}). Trong tình huống này, Doanh nghiệp đối tác Cửu Long Tech chọn vị trí thực tập \texttt{\#6} (\texttt{Chuyên đề thực tập B2B \#06: Phát triển và kiểm thử hệ thống chấm điểm hội đồng theo phiếu tiêu chí (Rubric)...}) với ma trận kỹ năng mục tiêu gồm \texttt{PHP; SQL; JavaScript; UML}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_14_ai_talent_hunter.png}
+\caption[Kết quả gợi ý ứng viên trên \emph{AI Talent Hunter} theo \texttt{E5-384}]{Kết quả gợi ý ứng viên trên \emph{AI Talent Hunter} theo chế độ \texttt{Advisory Embedding Cosine (E5-384)}: hiển thị tối đa 10 ứng viên phù hợp nhất trong 25 sinh viên bật \texttt{B2B OPT-IN}}\label{fig:ch3-ai-talent-hunter}
+\end{figure}
+
+Quy trình gợi ý trên màn hình Hình~\ref{fig:ch3-ai-talent-hunter} vận hành qua bốn bước nhất quán với dịch vụ đối sánh ứng viên và đồng bộ vector doanh nghiệp:
+\begin{enumerate}
+    \item \textbf{Giới hạn đúng nhóm sinh viên đồng ý chia sẻ (\emph{opt-in}):} Hệ thống truy vấn cơ sở dữ liệu lọc duy nhất những sinh viên chủ động bật tùy chọn chia sẻ hồ sơ ứng viên B2B trong bảng cấu hình hệ thống (\texttt{system\_\allowbreak{}settings}). Trên tập dữ liệu đối chứng có 25 sinh viên thỏa điều kiện, giao diện chọn lọc và hiển thị tối đa 10 ứng viên phù hợp nhất. Do dữ liệu kỹ năng tự khai báo được mở có kiểm soát theo sự đồng ý \emph{opt-in}, luồng này xử lý trực tiếp trên tập kỹ năng công khai có sự cho phép của người học.
+    \item \textbf{Mã hóa ngữ nghĩa E5-384 lưu JSON trong MySQL và tính cosine trong bộ nhớ PHP:} Dịch vụ nhúng ngữ nghĩa cục bộ E5 (\texttt{intfloat/\allowbreak{}multilingual-\allowbreak{}e5-\allowbreak{}small}, 384 chiều \cite{wang2024multilinguale5}) mã hóa bộ kỹ năng yêu cầu của vị trí thực tập cùng kỹ năng tự khai báo của ứng viên rồi lưu dạng vector JSON trong MySQL (\texttt{enterprise\_\allowbreak{}topics.\allowbreak{}skills\_\allowbreak{}vector} và \texttt{users.\allowbreak{}expertise\_\allowbreak{}vector}). Khi doanh nghiệp chấm lọc, dịch vụ đối sánh tính độ tương đồng cosine trực tiếp trong bộ nhớ PHP và nhân với hệ số tin cậy doanh nghiệp \texttt{trustWeight = clamp(trust\_\allowbreak{}score / 5.0, 0.5, 1.5)} (với Cửu Long Tech có điểm uy tín \texttt{4,68}, tức \texttt{trustWeight = 0,936}, hệ số này giữ nguyên thứ tự xếp hạng tương đối khi điểm tổng hợp chưa chạm trần \texttt{100,0\%}). Khi thiếu dữ liệu vector, hệ thống tự động hạ cấp sang so khớp từ khóa bất đối xứng (\texttt{BM25\_\allowbreak{}LEXICAL\_\allowbreak{}FALLBACK}); trong khi đó, chỉ mục trên \emph{Vector Database} Qdrant \cite{qdrant2026hybrid} được dành riêng cho bài toán tìm kiếm đề tài học thuật của sinh viên.
+    \item \textbf{Kết quả xếp hạng có giải trình kỹ năng:} Hai ứng viên dẫn đầu danh sách gợi ý minh họa rõ cơ chế xếp hạng ngữ nghĩa: ứng viên thứ nhất (\texttt{Quách Tuệ Tài -- KTPM2210004}) đạt mức khớp tổng hợp \texttt{81,58\%} (\texttt{SIMILARITY: 87,16\%}) nhờ tập kỹ năng \texttt{PHP; SQL; JavaScript; Clean Architecture} bao phủ ba kỹ năng lõi cùng kiến thức kiến trúc hệ thống; ứng viên thứ hai (\texttt{Phan Hải Yến -- KTPM2311002}) đạt \texttt{81,34\%} (\texttt{SIMILARITY: 86,91\%}) với tập kỹ năng \texttt{PHP; SQL; JavaScript; Node.js}, bám sát yêu cầu phát triển dịch vụ phía máy chủ.
+    \item \textbf{Cách người phụ trách sử dụng danh sách gợi ý:} Trên mỗi thẻ ứng viên, doanh nghiệp đối chiếu trực tiếp tỷ lệ phù hợp tham khảo (\texttt{AI\_\allowbreak{}SUGGESTED}) cùng từng nhãn kỹ năng hiển thị bên dưới để chủ động chọn \texttt{XEM CHI TIẾT} hoặc gửi lời mời qua nút \texttt{MỜI ỨNG TUYỂN NGAY}. Lời mời sau đó vẫn cần sinh viên đồng ý và khoa duyệt suất thực tập, bảo đảm mô hình AI không tự động chốt tuyển dụng.
+\end{enumerate}
+
+Ngoài bài toán sàng lọc ứng viên thực tập, lớp AI của Smart-Thesis còn minh họa hai điểm chạm quan trọng nhằm bảo đảm tính liên tục và kiểm soát chất lượng gợi ý trong vận hành:
+\begin{itemize}
+    \item \textbf{Nhánh dự phòng \emph{Lexical Search} BM25 khi \emph{Embedding API} ngoài hoặc Qdrant gián đoạn (Hình~\ref{fig:ch3-ai-bm25}):} Khi sinh viên tìm kiếm đề tài học thuật mà \emph{Embedding API} đám mây Google Gemini hoặc \emph{Vector Database} Qdrant gặp gián đoạn kết nối hay chạm hạn mức (\texttt{HTTP~429}), hệ thống tự động chuyển sang thuật toán \texttt{Okapi BM25} nội bộ \cite{manning2008ir} có lọc từ dừng tiếng Việt. Trên Hình~\ref{fig:ch3-ai-bm25}, khi sinh viên \texttt{CNTT2412004} (\texttt{Phan Vĩnh Trang}) tìm từ khóa \texttt{ETL}, giao diện hiển thị thanh cảnh báo \texttt{CHẾ ĐỘ DỰ PHÒNG TỪ KHÓA BM25 (LEXICAL\_BM25)}, điểm liên quan \texttt{0,495} (\texttt{BM25: 0,4563}, \texttt{bm25-k1.2-b0.75}) cho đề tài kho dữ liệu phân tích tải giảng viên, giải trình khớp kỹ năng \texttt{[SQL]} và thông báo rõ nguồn kỹ năng tự khai mang nhãn \texttt{SELF\_DECLARED}.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_15_ai_bm25_fallback.png}
+    \caption[Tìm kiếm đề tài ở chế độ dự phòng \texttt{LEXICAL\_BM25}]{Tìm kiếm đề tài học thuật ở trạng thái hạ cấp dự phòng \texttt{LEXICAL\_BM25} (\texttt{bm25-k1.2-b0.75}) kèm nhãn kỹ năng \texttt{SELF\_DECLARED}}\label{fig:ch3-ai-bm25}
+    \end{figure}
+
+    \item \textbf{Phân tích sơ bộ đề tài bằng Google Gemini đặt cạnh nút duyệt của con người (Hình~\ref{fig:ch3-ai-gemini}):} Khi cán bộ duyệt đề tài sử dụng tính năng hỗ trợ thẩm định tại \emph{Trung tâm Phê duyệt}, tiêu đề và mô tả đề tài được khử thông tin định danh qua \texttt{Data\allowbreak{}Redaction\allowbreak{}Service} rồi gọi trực tiếp Google Gemini API \cite{google2026gemini_emb}. Hình~\ref{fig:ch3-ai-gemini} minh họa hộp \texttt{GEMINI AI INSIGHTS} trên đề xuất của sinh viên \texttt{Đỗ Tường Linh (KHMT2412001)}, chia ba mục phân tích về tính mới, độ phù hợp chuẩn đầu ra và khuyến nghị hoàn thiện phạm vi đặt cạnh nút quyết định của con người (\texttt{TỪ CHỐI} / \texttt{DUYỆT NGAY}).
+Đặc biệt, dữ liệu phản hồi từ Google Gemini được chuẩn hóa qua bộ lọc tất định \texttt{cleanOutputText} nhằm loại bỏ thẻ HTML, ký tự điều khiển và cú pháp Markdown dư thừa trước khi hiển thị.
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_16_ai_gemini_review.png}
+    \caption[Khối hỗ trợ phân tích \texttt{GEMINI AI INSIGHTS} tách biệt nút duyệt]{Khối hỗ trợ phân tích \texttt{GEMINI AI INSIGHTS} cho đề xuất của \texttt{Đỗ Tường Linh (KHMT2412001)} đặt tách biệt bên cạnh nút \texttt{TỪ CHỐI} và \texttt{DUYỆT NGAY}}\label{fig:ch3-ai-gemini}
+    \end{figure}
+\end{itemize}
+
+Ba tình huống trên Hình~\ref{fig:ch3-ai-talent-hunter} đến Hình~\ref{fig:ch3-ai-gemini} xác nhận lớp AI hỗ trợ xếp hạng và tóm tắt thông tin trên đúng phạm vi dữ liệu được phép, giữ nguyên đầu ra sạch và luôn nhường quyết định cuối cùng cho người sử dụng.
+
+\subsection{Ứng dụng Blockchain trong xác minh chứng nhận học thuật}\label{subsec:chap3_trust_results}
+
+Quy trình chứng nhận học thuật hậu kiểm trên Smart-Thesis vận hành theo hai pha tách biệt nhằm bảo vệ dữ liệu riêng tư ở \emph{off-chain} trong khi vẫn cung cấp bằng chứng bất biến công khai (Hình~\ref{fig:ch3-blockchain-admin} đến Hình~\ref{fig:ch3-blockchain-revoked}):
+
+\begin{enumerate}
+    \item \textbf{Pha phát hành, ký số tổ chức và đóng lô neo \emph{on-chain} lên Sepolia (Hình~\ref{fig:ch3-blockchain-admin}):} Sau khi hồ sơ đồ án hoặc thực tập đạt trạng thái hoàn tất, dữ liệu chứng nhận được khử định danh (ẩn họ tên thật, mã số sinh viên gốc và bảng điểm chi tiết), ẩn danh hóa một chiều bằng mã băm có khóa \texttt{HMAC-SHA-256} và chuẩn hóa cấu trúc JSON tất định theo \texttt{RFC~8785} \cite{rundgren2020jcs}. Tiếp đó, hệ thống ký số tổ chức bằng thuật toán \texttt{Ed25519} \cite{josefsson2017eddsa} rồi gom lô vào \emph{Merkle Tree} \cite{merkle1988digital} để tiến trình độc lập ghi duy nhất \emph{Merkle Root} 32~byte và mã lô lên \emph{Smart Contract} \texttt{AcademicAnchor.sol} trên mạng Ethereum Sepolia \cite{wood2014ethereum}. Trên giao diện quản trị chứng nhận học thuật số (Hình~\ref{fig:ch3-blockchain-admin}), quản trị viên kiểm soát tiêu chí đủ điều kiện, theo dõi trọn vẹn năm bước cấp phát (\emph{1.~Khởi tạo $\to$ 2.~Tổng hợp $\to$ 3.~Thẩm định $\to$ 4.~Ký Ed25519 $\to$ 5.~Kích hoạt}) và đối chiếu bằng chứng neo lô (mã giao dịch, số khối và \emph{Merkle Root}) trên Ethereum Sepolia. Trên tập hồ sơ lịch sử khử định danh gồm 363 ứng viên, toàn bộ 245 chứng nhận đủ điều kiện đã được neo thành công qua 51 lô (\texttt{\#201}--\texttt{\#251}) trên hợp đồng \texttt{0xEBb9A6CED24f1C14B07D\allowbreak{}39c6C0e6402677D188Da} với 0 tiến trình lỗi, tách biệt hoàn toàn khỏi 118 hồ sơ chưa chốt (chi tiết số khối và chi phí \texttt{gas} trình bày tại Phụ lục~\ref{app:a6_empirical}).
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{images/ch3/h3_17_blockchain_admin_batch.png}
+    \caption[Cấp phát và quản trị chứng nhận học thuật số kèm bằng chứng neo Ethereum Sepolia]{Cấp phát và quản trị chứng nhận học thuật số kèm bằng chứng neo Merkle Root trên Ethereum Sepolia}\label{fig:ch3-blockchain-admin}
+    \end{figure}
+
+    \item \textbf{Pha xác minh công khai qua WebCrypto và đối chiếu Sepolia (Hình~\ref{fig:ch3-blockchain-sepolia}):} Khi người nhận hoặc nhà tuyển dụng quét mã QR mở cổng xác thực chứng nhận học thuật công khai cho bản ghi chứng nhận đồ án \texttt{\#82} thuộc Lô \texttt{\#201}, màn hình kiểm chứng trả lời rõ ràng ba lớp tách biệt:
+    \begin{itemize}
+        \item \emph{Lớp 1 -- Hiệu lực học vụ do nhà trường công bố:} Khối trên cùng hiển thị trạng thái \texttt{ACTIVE} (\emph{Hợp lệ \& Đang có hiệu lực}), luồng \texttt{THESIS} và phiên bản \texttt{v1}, nhấn mạnh trạng thái nội bộ này không tự đồng nghĩa đã neo \emph{on-chain}.
+        \item \emph{Lớp 2 -- Chữ ký số tổ chức phát hành:} Đối chiếu chữ ký \texttt{Ed25519} kèm khóa công khai của trường sau khi tái chuẩn hóa tải trọng theo \texttt{RFC~8785}, xác nhận nội dung chưa bị chỉnh sửa sau thời điểm ký.
+        \item \emph{Lớp 3 -- Bằng chứng Merkle trên Sepolia và tự băm tại trình duyệt:} Khối bảo chứng nguồn gốc hiển thị giao dịch \texttt{0x2352dfc4\allowbreak{}...\allowbreak{}2b1753} tại khối \texttt{\#12.194.644} (\texttt{CHAIN\_ANCHOR\_VERIFIED} / \texttt{ON-CHAIN VERIFIED}). Hàm \texttt{WebCrypto} \cite{nist2015sha} chạy cục bộ ngay trên trình duyệt tự băm tải trọng lá, duyệt ngược nhánh băm lên gốc \emph{Merkle} của Lô \texttt{\#201} và đối chiếu với hàm \texttt{verifyProof} trên \emph{Smart Contract} \texttt{AcademicAnchor} để trả kết quả \texttt{[PASS] Xác minh WebCrypto độc lập thành công}.
+    \end{itemize}
+
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_18_blockchain_verify_sepolia.png}
+    \caption[Pha xác minh công khai chứng nhận \#82 Lô \#201 (Ed25519 và WebCrypto)]{Pha xác minh công khai bản ghi chứng nhận đồ án \texttt{\#82} thuộc Lô \texttt{\#201} với trạng thái \texttt{ACTIVE}, chữ ký \texttt{Ed25519} và tự kiểm \texttt{WebCrypto}}\label{fig:ch3-blockchain-sepolia}
+    \end{figure}
+\end{enumerate}
+
+Một tình huống quan trọng trong thực tế là chứng nhận đã ký phát hành hoặc từng neo \emph{on-chain} nhưng sau đó phải thu hồi do điều chỉnh kết quả học vụ hay xử lý vi phạm.
+Hình~\ref{fig:ch3-blockchain-revoked} biểu diễn kết quả tra cứu trên môi trường đối chứng khi quản trị viên học vụ chuyển hiệu lực chứng nhận sang trạng thái thu hồi (\texttt{REVOKED}) kèm lý do quyết định.
+Tại thời điểm tra cứu, giao dịch neo \emph{Merkle Root} lịch sử trên Ethereum Sepolia vẫn tồn tại trên \emph{public ledger} để chứng minh bản ghi từng hiện hữu tại khối cũ.
+Tuy nhiên, lớp hiệu lực do nhà trường công bố lập tức hiển thị cảnh báo đỏ \texttt{Đã thu hồi (REVOKED)} (\texttt{REVOKED\_\allowbreak{}AUTHORITATIVE}) kèm dấu thời gian và vô hiệu hóa giá trị sử dụng hiện hành.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{images/ch3/h3_19_blockchain_verify_revoked.png}
+\caption[Màn hình tra cứu khi chứng nhận đã thu hồi (\texttt{REVOKED\_AUTHORITATIVE})]{Màn hình tra cứu khi chứng nhận đã bị nhà trường thu hồi (\texttt{REVOKED\_AUTHORITATIVE}): hiệu lực sử dụng hiện hành bị vô hiệu dù bằng chứng lịch sử từng tồn tại}\label{fig:ch3-blockchain-revoked}
+\end{figure}
+
+Về ranh giới vận hành của các cổng tra cứu công khai không chứa PII, Smart-Thesis phân tách rõ ba điểm xác minh độc lập tương ứng ba loại đối tượng:
+\begin{itemize}
+    \item \textbf{Cổng xác thực chứng nhận học thuật \texttt{Portable\allowbreak{} Proof\allowbreak{} V1}:} Kiểm chứng đầy đủ hiệu lực \texttt{ACTIVE}/\allowbreak{}\texttt{REVOKED} do nhà trường quản trị, chữ ký \texttt{Ed25519} chuẩn \texttt{RFC~8785} và đối chiếu nhánh \emph{Merkle} trên Ethereum Sepolia ngay tại trình duyệt bằng \texttt{WebCrypto}.
+    \item \textbf{Cổng xác thực ảnh chụp toàn vẹn \emph{E-Profile}:} Đọc gói ảnh chụp toàn vẹn \emph{Merkle} gồm 4 lá có muối ngẫu nhiên (\texttt{academic\_\allowbreak{}summary}, \texttt{course\_\allowbreak{}projects\_\allowbreak{}lineage}, \texttt{capstone\_\allowbreak{}record}, \texttt{integrity\_\allowbreak{}manifest}) đã ký \texttt{Ed25519} trên \texttt{manifest\_\allowbreak{}hash}, kiểm tra toán học nhánh \texttt{MerkleProof} đối chiếu gốc neo Sepolia nhưng không thay thế chứng nhận \texttt{Portable Proof V1} (hiển thị tường minh \texttt{Chứng thư công khai: NOT\_\allowbreak{}AVAILABLE}).
+    \item \textbf{Cổng tra cứu giấy giới thiệu thực tập hành chính (Hình~\ref{fig:ch3-verify-letter}):} Tra cứu bằng mã công khai 64 ký tự hex tách biệt hoàn toàn với mã tiếp nhận QR 32 ký tự hex tại doanh nghiệp, chỉ xác nhận trạng thái \texttt{ISSUED}/\allowbreak{}\texttt{LOST}/\allowbreak{}\texttt{CANCELED}/\allowbreak{}\texttt{NOT\_\allowbreak{}FOUND} không lộ PII và ghi rõ \texttt{Blockchain: NOT\_\allowbreak{}APPLICABLE}.
+\end{itemize}
+Nhờ tách rạch ròi bằng chứng tồn tại lịch sử \emph{on-chain} (Hình~\ref{fig:ch3-blockchain-sepolia}) với thẩm quyền công nhận hoặc thu hồi hiệu lực của cơ sở đào tạo (Hình~\ref{fig:ch3-blockchain-revoked}) cùng ba cổng xác minh chuyên biệt nêu trên, hệ thống giữ được tính minh bạch của Blockchain mà không làm mất quyền kiểm soát học vụ hay phát sinh nhầm lẫn loại hình chứng thư.
+
+\section{Thảo luận}\label{sec:chap3_discussion}
+
+\subsection{Đánh giá mức độ đáp ứng mục tiêu đề tài}\label{subsec:chap3_goals}
+
+Đối chiếu kết quả vận hành thực tế tại Mục~\ref{sec:chap3_results} với bốn mục tiêu đề ra của đề tài, Bảng~\ref{tab:ch3-objectives-summary} tổng hợp các sản phẩm chức năng đã hoàn thiện cùng chuỗi hình minh họa quy trình tương ứng (bộ số liệu đo hiệu năng, tải thử và ma trận kiểm thử tự động được lưu tại Phụ lục~\ref{app:a6_empirical}).
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}@{}}
+\caption[Đối chiếu bốn mục tiêu đề tài với kết quả và minh họa Chương~\ref{chap3_intro}]{Đối chiếu bốn mục tiêu cụ thể của đề tài với kết quả xây dựng và chuỗi hình minh họa trong Chương~\ref{chap3_intro}}\label{tab:ch3-objectives-summary}\\
+\toprule
+\textbf{Mục tiêu cụ thể (Lời mở đầu)} & \textbf{Kết quả đã xây dựng} & \textbf{Hình hoặc tình huống minh họa} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Mục tiêu cụ thể (Lời mở đầu)} & \textbf{Kết quả đã xây dựng} & \textbf{Hình hoặc tình huống minh họa} \\
+\midrule\endhead
+1. Mô hình hóa và số hóa ba luồng nghiệp vụ học vụ liên thông & Số hóa trọn chu trình từ đồ án học phần tín chỉ đa học kỳ (4 học phần, 19 ghi danh, 4 nhóm, kế thừa liên kỳ, chấm \texttt{DUAL\_\allowbreak{}EXAMINER}), thực tập doanh nghiệp B2B (giấy giới thiệu QR, biên nhận \texttt{BM12}, phiếu 13 tiêu chí \texttt{BM~2.6.a/b}) đến khóa luận tốt nghiệp (kèm 154/154 văn bản hội đồng ký số \texttt{Ed25519}); chuyển đổi 245 hồ sơ hoàn tất lịch sử (214 đồ án, 31 thực tập). & Chu trình tín chỉ, thực tập và tốt nghiệp (Hình~\ref{fig:ch3-ccp-courses}--\ref{fig:ch3-ccp-ddss}, \ref{fig:ch3-intern-topic}--\ref{fig:ch3-intern-result}, \ref{fig:ch3-thesis-register}--\ref{fig:ch3-thesis-result}). \\
+2. Tổ chức xử lý và phân quyền RBAC theo khoa và đợt học vụ & Hợp nhất cổng công khai và cơ chế điều hướng đăng nhập theo vai trò; cô lập dữ liệu cùng định mức hướng dẫn theo \texttt{round\_id} và lớp học phần trên lược đồ 62 bảng; khóa \texttt{FOR UPDATE} chống vượt suất, tự động khóa nộp lại sau hoàn tất (\texttt{HTTP~409}), tách GVHD khỏi hội đồng bảo vệ, tách khóa phiếu nháp với chữ ký \texttt{PKI} và hỗ trợ chuyển đổi đa không gian học tập. & Cổng vào, điều phối đợt, không gian tín chỉ, khóa hậu hoàn tất, \texttt{PKI}, thẩm định và hội đồng (Hình~\ref{fig:ch3-public-portal}, \ref{fig:ch3-common-rounds}, \ref{fig:ch3-ccp-workspace}, \ref{fig:ch3-intern-final-zip}, \ref{fig:ch3-intern-sign}, \ref{fig:ch3-thesis-sec-verify}, \ref{fig:ch3-thesis-council}). \\
+3. Tích hợp tìm kiếm, gợi ý bằng AI và điều hành tham khảo & Xếp hạng ngữ nghĩa ứng viên thực tập bật \emph{opt-in} bằng vector \texttt{E5-384} lưu JSON trong MySQL, tính cosine trong bộ nhớ PHP kết hợp \texttt{trustWeight} và dự phòng \texttt{BM25\_\allowbreak{}LEXICAL\_\allowbreak{}FALLBACK}; tìm kiếm đề tài học thuật qua Qdrant kèm dự phòng \texttt{Okapi BM25}; phân tích đề tài Google Gemini khử PII qua \texttt{cleanOutputText} và thẻ giám sát rủi ro \texttt{M12~DDSS} chỉ đọc. & Tình huống \emph{AI Talent Hunter}, dự phòng \texttt{BM25}, Gemini và thẻ rủi ro \texttt{DDSS} (Hình~\ref{fig:ch3-ccp-ddss}, \ref{fig:ch3-ai-talent-hunter}--\ref{fig:ch3-ai-gemini}). \\
+4. Phát hành, tra cứu và xác minh chứng nhận học thuật phân tầng & Phân tầng dấu thời gian \texttt{RFC~3161~TSA} miễn phí \texttt{gas} cho đồ án học phần trên \emph{E-Profile} đa học kỳ với chứng nhận tốt nghiệp chuẩn hóa \texttt{RFC~8785}, ký \texttt{Ed25519}, neo 245 bản ghi trong 51 lô \emph{Merkle Tree} lên Sepolia; tách biệt ba cổng công khai không PII (chứng nhận học thuật, ảnh chụp \emph{E-Profile} và giấy giới thiệu hành chính) cùng cơ chế thu hồi \texttt{REVOKED}. & \emph{E-Profile} đa kỳ, tra cứu giấy giới thiệu, phát hành chứng nhận, xác minh công khai và thu hồi (Hình~\ref{fig:ch3-ccp-eprofile}, \ref{fig:ch3-verify-letter}, \ref{fig:ch3-blockchain-admin}--\ref{fig:ch3-blockchain-revoked}). \\
+\bottomrule
+\end{longtable}
+
+Nhìn chung, bốn nhóm kết quả đối ứng bốn mục tiêu cụ thể trên Bảng~\ref{tab:ch3-objectives-summary} đã liên thông khép kín trên cùng một kiến trúc phần mềm ổn định và giải quyết được các điểm nghẽn chuyển giao chính trong quản lý đồ án, thực tập. Các phép kiểm thử chức năng, hiệu năng nội bộ và kịch bản mô phỏng ở Phụ lục~\ref{app:a6_empirical} xác nhận tính đúng đắn kỹ thuật của từng thành phần, nhưng không được đồng nhất thành kết luận về hiệu quả tuyển dụng hay chất lượng học tập ngoài thực tế khi chưa có số liệu khảo sát sử dụng thực địa.
+
+\subsection{Ưu điểm}\label{subsec:chap3_pros}
+
+Qua quá trình xây dựng và thực nghiệm các hành trình nghiệp vụ trên cả hồ sơ đối chứng lẫn dữ liệu lịch sử chuyển đổi, Smart-Thesis đạt được ba ưu điểm nổi bật:
+\begin{enumerate}
+    \item \textbf{Rõ điểm bàn giao và bảo toàn thẩm quyền con người theo từng vai trò:} Mỗi hồ sơ đồ án hay thực tập đều gắn chặt với mã đợt học vụ (\texttt{round\_id}) và khóa kiểm soát chuyển bước tại cơ sở dữ liệu. Tại các khâu dễ phát sinh nhầm lẫn như thẩm định bản mềm -- bản cứng trước bảo vệ (Hình~\ref{fig:ch3-thesis-sec-verify}), tự động khóa nộp lại sản phẩm sau hoàn tất (Hình~\ref{fig:ch3-intern-final-zip}, \ref{fig:ch3-thesis-final-sub}) hay bàn giao phiếu đánh giá doanh nghiệp \texttt{BM~2.6.a} (Hình~\ref{fig:ch3-intern-sign}), hệ thống phân biệt dứt khoát giữa trạng thái mới khóa biểu mẫu với trạng thái đã ký số xác nhận. Ở khâu đánh giá đồ án tốt nghiệp, hệ thống tách giảng viên hướng dẫn khỏi hội đồng bảo vệ (Hình~\ref{fig:ch3-thesis-council}) và khóa toàn vẹn 154/154 văn bản học vụ bằng chữ ký \texttt{Ed25519}.
+
+    \item \textbf{Gợi ý AI tôn trọng sự đồng ý của sinh viên, cho đầu ra sạch và không làm tắc nghẽn quy trình lõi:} Chức năng sàng lọc ứng viên thực tập chỉ đối chiếu nhóm sinh viên chủ động bật \emph{opt-in} (Hình~\ref{fig:ch3-ai-talent-hunter}) thông qua tính toán cosine trên vector lưu JSON trong MySQL kèm dự phòng so khớp từ khóa. Ở nhánh tìm kiếm đề tài trên Qdrant và thẩm định sơ bộ qua Google Gemini (Hình~\ref{fig:ch3-ai-gemini}), hệ thống gắn nhãn tham khảo minh bạch cạnh nút duyệt của con người và làm sạch ký tự định dạng dư thừa trước khi hiển thị. Khi API hoặc cơ sở dữ liệu vector gián đoạn, hệ thống tự động chuyển về \emph{Lexical Search} \texttt{BM25} nội bộ (Hình~\ref{fig:ch3-ai-bm25}) để sinh viên vẫn đăng ký đúng hạn.
+
+    \item \textbf{Xác minh công khai giữ kín dữ liệu cá nhân, phân tách đúng loại chứng thư và dung hòa với quyền thu hồi:} Đơn vị tiếp nhận mở cổng công khai không đăng nhập để kiểm chứng chữ ký \texttt{Ed25519} trên dữ liệu chuẩn hóa \texttt{RFC~8785} và tự đối chiếu nhánh \emph{Merkle} trên Sepolia bằng \texttt{WebCrypto} (Hình~\ref{fig:ch3-blockchain-sepolia}), tách biệt hoàn toàn với cổng kiểm tra ảnh chụp \emph{E-Profile} và cổng tra cứu giấy giới thiệu hành chính không PII (Hình~\ref{fig:ch3-verify-letter}). Khi nhà trường thu hồi chứng nhận cũ do sai sót hay điều chỉnh học vụ, trạng thái \texttt{REVOKED} (Hình~\ref{fig:ch3-blockchain-revoked}) có hiệu lực tức thì trên cổng tra cứu dù giao dịch gốc \emph{on-chain} vẫn nguyên vẹn. Việc gom nhiều chứng nhận vào một lô \emph{Merkle Tree} kết hợp tách riêng cơ chế dấu thời gian \texttt{RFC~3161~TSA} miễn phí \texttt{gas} cho đồ án học phần tín chỉ đa học kỳ (Hình~\ref{fig:ch3-ccp-eprofile}) giúp tối ưu chi phí vận hành mà vẫn duy trì tính liên tục của hồ sơ người học (Phụ lục~\ref{app:a6_empirical}).
+\end{enumerate}
+
+\subsection{Nhược điểm}\label{subsec:chap3_cons}
+
+Bên cạnh các kết quả đã chứng minh qua kịch bản vận hành, hệ thống vẫn còn ba hạn chế thực tế cần tiếp tục hoàn thiện ở giai đoạn triển khai diện rộng:
+\begin{enumerate}
+    \item \textbf{Chưa có dữ liệu khảo sát sử dụng thực tế để kết luận chất lượng gợi ý AI và tác động quản trị:} Như đã thấy ở tình huống \emph{AI Talent Hunter}, hệ thống tạo được danh sách ứng viên xếp hạng theo độ tương đồng kỹ năng (\texttt{81,58\%} và \texttt{81,34\%}). Tuy nhiên, mức độ phù hợp thực sự theo đánh giá của doanh nghiệp tuyển dụng hoặc giảng viên hướng dẫn sau đợt thực tập hiện chưa thu thập bộ nhãn đồng thuận từ chuyên gia và cần theo dõi qua các học kỳ vận hành chính thức để kết luận khách quan.
+
+    \item \textbf{Đầu vào đối chiếu kỹ năng của AI hiện vẫn dựa vào dữ liệu sinh viên tự khai báo:} Khi sinh viên tự nhập kỹ năng cá nhân để bật gợi ý tìm vị trí thực tập, thông tin này chưa phản ánh mức độ thành thạo đã được kiểm chứng cho tới khi đồ án hoặc kỳ thực tập kết thúc; do đó danh sách gợi ý chỉ nên dùng ở bước sàng lọc sơ bộ kết hợp phỏng vấn trực tiếp.
+
+    \item \textbf{Hạ tầng Blockchain, dữ liệu lịch sử và liên thông danh sách lớp tín chỉ còn cần đồng bộ thêm cho vận hành cấp trường:} Toàn bộ 51 lô chứng nhận hiện mới ghi neo thực nghiệm trên mạng thử nghiệm Ethereum Sepolia với khóa ký \texttt{Ed25519} quản lý ở mức phần mềm ứng dụng; khi triển khai dài hạn cần chuyển sang mạng đích ổn định và quản lý khóa ký bằng thiết bị bảo mật chuyên dụng (\emph{HSM/KMS}). Đồng thời, 118 hồ sơ lịch sử còn thiếu điểm hoặc sai lệch bản lưu trữ vẫn cần giáo vụ đối chiếu sổ gốc trước khi cấp chứng nhận.
+Bên cạnh đó, danh sách sinh viên ghi danh theo từng lớp học phần tín chỉ hiện vẫn nhập trực tiếp bởi quản trị viên thay vì đồng bộ thời gian thực qua API từ cổng đăng ký học phần toàn trường.
+\end{enumerate}

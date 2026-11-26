@@ -1,0 +1,10 @@
+{
+  "dataset_version": "runner-unit-authz-1",
+  "source_classification": "SYNTHETIC",
+  "hashes": {
+    "corpus.jsonl": "cfc288a658c51f9f79f3d97d00aa340c9e10056fc7ddb045a418562b55bce4a4",
+    "queries.jsonl": "dcbf05ba0a64dc56377e2512c4fcbd36ab1a0e2dfe01c7408dd9f1d8b3db9cde",
+    "qrels.csv": "3e78a01a80c45e5116856df339410534ecfeacf2779d921658d0aabc7eaa2184",
+    "authorization_snapshot.json": "ce1211d2942f4b20c0d513cc6b12e4f9bb1d6469d73a2a0fa97b0f92bdeb43ae"
+  }
+}

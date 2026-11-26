@@ -1,0 +1,100 @@
+{
+  "base": "4585d777a92fb38cdc7cc4652e0843ef842b8227",
+  "main_preserved": true,
+  "paths": [
+    {
+      "path": "src/config/google_oauth.php",
+      "sha256": "2b89a077473f573878af2e0787c5d1f849dc93550b855ba339800d7c8bdb7b9a"
+    },
+    {
+      "path": "src/forgot-password.php",
+      "sha256": "279ec9b3531756df6c13d1f2b1ed72a2a8062df0046e444887026ba856483794"
+    },
+    {
+      "path": "src/login.php",
+      "sha256": "dade8a6669170bbd53f23af96e0690b9c10b1a167da98a2f72da0370c2d4c60d"
+    },
+    {
+      "path": "src/modules/Identity/Application/PasswordRecoveryService.php",
+      "sha256": "95b650acb4724403f31cb80044ed10fcf5e2d501a1a239f5723e4357dc733e9c"
+    },
+    {
+      "path": "src/services/DocumentService.php",
+      "sha256": "363c228789b62243088686fb32cb599abdc188667c8a2f42c182bb8448262aad"
+    },
+    {
+      "path": "src/services/GoogleAuth.php",
+      "sha256": "6f0eae6975321f77def2094f4d3a1d372cc95c2da6b0eb7b44730c1cb839afed"
+    },
+    {
+      "path": "src/services/GoogleDriveService.php",
+      "sha256": "6a9b407b7feaf3ecded07359f05d32f1421571bb18843732604f299d205be2fe"
+    },
+    {
+      "path": "src/services/MailService.php",
+      "sha256": "1d9b906662bc5d921a2c6d46653c0d7fcb8c53b9fe12ba1cc8819b42e22d9782"
+    },
+    {
+      "path": "src/services/SmtpService.php",
+      "sha256": "8e79e060f76692880f3fb069d9f8db80fb97a9ce6578bb6f795b0a29891ae314"
+    },
+    {
+      "path": "src/tests/test_m73_operational_readiness.php",
+      "sha256": "288a41b112c40d1dbc7d50033510558f5315c330537cbfc89cb997b6f0099e98"
+    },
+    {
+      "path": "src/services/GoogleIntegrationHttp.php",
+      "sha256": "242b9f0330452a724b2f16743c3195c7785261720663a86f9b76ef944ec626e8"
+    },
+    {
+      "path": "src/services/GoogleOAuthPolicy.php",
+      "sha256": "3271217904c47fd3168c51d4958dba40a39466afd02783a5b7531b84080fd351"
+    },
+    {
+      "path": "src/services/RecaptchaService.php",
+      "sha256": "57d2edec5575fb9d9dff98ebfc1a51e0cbbfa246b2318671e5b842e6f807bc03"
+    },
+    {
+      "path": "src/tests/fixtures/aux_runtime_fixture.php",
+      "sha256": "e335c4cbd491d65688654eb95924805d391c152ac214fe4d78d45f0b196c2432"
+    },
+    {
+      "path": "src/tests/test_aux_integrations_restore.php",
+      "sha256": "2fd0a9b914dd196dcc8ebc4238edfd7e035d55e22087b89f53e49eda31174bef"
+    },
+    {
+      "path": "src/tests/test_aux_local_runtime.php",
+      "sha256": "7c5c6ba118556c60b5f869296d547dfebc59e51003d0b627a038e382c246254b"
+    },
+    {
+      "path": "src/tests/test_aux_tls_contract.php",
+      "sha256": "e7a08512813e7da57756644a0d6100b845767f23044ab6a80b4d8d6f66d2ce27"
+    }
+  ],
+  "schema_tables": 57,
+  "schema_fks": 76,
+  "implementation_commit": "f2bf4024370892fb027f2c485cfb393f70491190",
+  "runner_summary": {
+    "counts": {
+      "MANDATORY": {
+        "total": 37,
+        "passed": 37,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0
+      },
+      "OPTIONAL": {
+        "total": 16,
+        "passed": 7,
+        "failed": 2,
+        "blocked": 2,
+        "skipped": 5
+      }
+    },
+    "registered_total": 53,
+    "runner_error": false,
+    "exit_code": 0
+  },
+  "private_evidence_root": "/home/ducph/Projects/evidence_AUX_INTEGRATIONS_RESTORE_01",
+  "browser_e2e": 5
+}

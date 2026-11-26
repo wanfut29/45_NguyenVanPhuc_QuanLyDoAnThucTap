@@ -1,0 +1,2 @@
+# Inherited editor swap may retain runtime environment values. Never export it.
+/.env.swp export-ignore

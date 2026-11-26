@@ -1,0 +1,91 @@
+@startuml
+title Sơ đồ Use Case Chi tiết: Nhóm G04 - G05 (Đăng ký, Phân bổ & Thực tập Doanh nghiệp B2B)
+!pragma layout smetana
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam usecase<<AI_SUGGESTED>> {
+  BackgroundColor #FEF3C7
+  BorderColor #B45309
+}
+
+actor "Sinh viên\n(student)" as Student
+actor "Giảng viên\n(lecturer)" as Lecturer
+actor "Trưởng khoa\n(dean)" as Dean
+actor "Thư ký khoa\n(secretary)" as Secretary
+actor "Quản trị viên\n(admin)" as Admin
+actor "Doanh nghiệp\n(enterprise)" as Enterprise
+actor "Người tra cứu công khai\n(Public Verifier)" as PublicVerifier
+actor "Hệ thống nền\n(Cron check_deadline)" as Cron
+
+rectangle "Phân hệ G04 - G05" {
+  package "G04: Đăng ký & Phân bổ Đề tài <<SCHOOL_AUTHORITATIVE>>" {
+    usecase "FN-G04-01: Đăng ký nguyện vọng &\ntheo dõi trạng thái hồ sơ" as UC_G04_01
+    usecase "FN-G04-02: GV xét duyệt / từ chối\nhồ sơ đăng ký trực tiếp" as UC_G04_02
+    usecase "FN-G04-03: Giám sát đăng ký, bắt đầu đề tài,\nchuyển GVHD & kết thúc hướng dẫn" as UC_G04_03
+    usecase "FN-G04-04: Phân bổ tự động\nGale-Shapley & xử lý trễ hạn" as UC_G04_04
+    usecase "FN-G04-05: Yêu cầu & phê duyệt\nhủy đăng ký đề tài" as UC_G04_05
+    usecase "Kiểm tra điều kiện học lực &\nquota giảng viên" as UC_CHECK_ELIG
+  }
+
+  package "G05: Quản lý Thực tập Doanh nghiệp B2B" {
+    usecase "FN-G05-01: Quản trị, xác thực DN\n& nhân sự đại diện" as UC_G05_01
+    usecase "FN-G05-02: Quản lý tin & vị trí\nthực tập B2B" as UC_G05_02
+    usecase "FN-G05-03: Ứng tuyển thực tập &\nDN xét duyệt ứng viên" as UC_G05_03
+    usecase "FN-G05-04: Đề nghị, duyệt, in &\ntra cứu công khai giấy giới thiệu" as UC_G05_04
+    usecase "FN-G05-05: Check-in QR/GPS tiếp nhận\nSV & giám sát thực tập" as UC_G05_05
+    usecase "FN-G05-06: Chuyển đơn vị, đình chỉ\n& khảo sát rời đơn vị" as UC_G05_06
+    usecase "FN-G05-07: Đánh giá thực tập, tải con dấu\n& phản hồi đánh giá chiều ngược" as UC_G05_07
+    usecase "FN-G05-08: Săn tìm nhân tài\nAI Talent Hunter" <<AI_SUGGESTED>> as UC_G05_08
+  }
+}
+
+' G04 links
+Student --> UC_G04_01
+Student --> UC_G04_05
+Lecturer --> UC_G04_02
+Admin --> UC_G04_03
+Admin --> UC_G04_04
+Admin --> UC_G04_05
+Dean --> UC_G04_03
+Cron --> UC_G04_04
+
+UC_G04_01 ..> UC_CHECK_ELIG : <<include>>
+UC_G04_02 ..> UC_CHECK_ELIG : <<include>>
+UC_G04_04 ..> UC_G04_01 : <<extend>>\nXử lý đơn pending khi chốt đợt
+
+' G05 links
+Admin --> UC_G05_01
+Dean --> UC_G05_01
+Admin --> UC_G05_04
+Admin --> UC_G05_05
+Secretary --> UC_G05_04
+Enterprise --> UC_G05_02
+Enterprise --> UC_G05_03
+Enterprise --> UC_G05_05
+Enterprise --> UC_G05_07
+Enterprise --> UC_G05_08
+Student --> UC_G05_03
+Student --> UC_G05_04
+Student --> UC_G05_06
+Student --> UC_G05_07
+Lecturer --> UC_G05_06
+PublicVerifier --> UC_G05_04 : Tra cứu verify-letter.php\n(Không PII, Blockchain: NOT_APPLICABLE)
+
+UC_G05_02 ..> UC_G05_01 : <<include>>\nYêu cầu DN đã verified
+UC_G05_05 ..> UC_G05_04 : <<include>>\nDựa trên qr_token hợp lệ
+
+note right of UC_G05_08
+  FN-G05-08 chỉ đọc hồ sơ ứng viên
+  đã opt-in và gắn nhãn AI_SUGGESTED.
+end note
+@enduml

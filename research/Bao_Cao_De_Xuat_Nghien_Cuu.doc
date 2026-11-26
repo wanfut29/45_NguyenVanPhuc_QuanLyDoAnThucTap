@@ -1,0 +1,55 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset='utf-8'>
+    <title>Báo Cáo Đề Xuất Nghiên Cứu</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; font-size: 13pt; line-height: 1.5; padding: 20px; }
+        h1, h2, h3 { font-family: 'Times New Roman', serif; }
+        .center { text-align: center; }
+        .bold { font-weight: bold; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="center bold">
+        CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>
+        Độc lập – Tự do – Hạnh phúc<br>
+        ***
+    </div>
+
+    <h2 class="center mt-20 mb-20">BÁO CÁO ĐỀ XUẤT ĐỀ TÀI NGHIÊN CỨU KHOA HỌC SINH VIÊN</h2>
+
+    <div>
+        <p><span class="bold">Kính gửi:</span> Thầy/Cô [Tên Giảng viên hướng dẫn dự kiến]</p>
+        <p><span class="bold">Nhóm sinh viên thực hiện:</span> [Tên SV 1, Tên SV 2...]</p>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">1. Tên đề tài dự kiến:</p>
+        <p>Nghiên cứu mô hình Sợi chỉ đỏ học thuật (Academic Digital Thread) ứng dụng Trí tuệ nhân tạo và công nghệ Chuỗi khối trong quản lý giáo dục Đại học.</p>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">2. Lý do chọn đề tài:</p>
+        <p>Sự phân mảnh dữ liệu trong các hệ thống LMS gây khó khăn trong việc đánh giá sự tiến hóa kỹ năng của sinh viên. Hơn nữa, việc xác thực tính toàn vẹn và nguồn gốc (Provenance) của các sản phẩm học thuật đặc biệt là các đồ án làm việc nhóm chưa được giải quyết triệt để. Nhóm nghiên cứu đề xuất một mô hình khung (Framework) kết hợp AI RAG và Blockchain Zero-Knowledge để tự động hóa việc phân tích tài liệu và bảo chứng chống chối bỏ.</p>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">3. Mục tiêu nghiên cứu:</p>
+        <p>Đề xuất mô hình lý thuyết kết hợp hệ thống phần mềm trung tâm với LLM và mạng EVM Blockchain. Triển khai đánh giá thực nghiệm (Experimental Research) thông qua việc phân tích độ chính xác của thuật toán gợi ý đề tài và đo lường chi phí/độ trễ của giao dịch Blockchain dựa trên nguyên mẫu hệ thống (Smart-Thesis).</p>
+    </div>
+
+    <div class="mt-20">
+        <p class="bold">4. Dự kiến kết quả đạt được:</p>
+        <p>Bài báo khoa học đánh giá mô hình kiến trúc, tập dữ liệu thực nghiệm (Dataset) và báo cáo phân tích hiệu suất hệ thống.</p>
+    </div>
+
+    <div class="mt-20">
+        <p>Nhóm sinh viên kính mong Thầy/Cô xem xét và đồng ý nhận lời hướng dẫn nhóm thực hiện đề tài nghiên cứu này.</p>
+        <p class="bold">Trân trọng cảm ơn Thầy/Cô!</p>
+    </div>
+
+</body>
+</html>

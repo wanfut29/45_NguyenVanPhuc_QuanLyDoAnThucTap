@@ -1,0 +1,4 @@
+faker
+aiohttp
+tqdm
+colorama

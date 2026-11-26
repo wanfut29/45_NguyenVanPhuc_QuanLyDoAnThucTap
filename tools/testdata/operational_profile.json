@@ -1,0 +1,37 @@
+{
+  "id": "OPERATIONAL_FACULTY_V3.1",
+  "evidence_class": "E3_SYNTHETIC_OPERATIONAL",
+  "seed": 20261006,
+  "as_of": "2026-10-06",
+  "students": 2800,
+  "lecturers": 70,
+  "enterprises": 35,
+  "cohort_counts": [
+    680,
+    710,
+    700,
+    710
+  ],
+  "annual_registrations": 400,
+  "topic_supply_per_year": [
+    420,
+    420,
+    520
+  ],
+  "tier_c": {
+    "ai_suggestions": "Gemini relevance requires external inference; no mock or pseudo score is permitted.",
+    "background_jobs": "Production async handler can dispatch external inference/mail; no offline completed-job oracle is provided.",
+    "jobs": "Production queue payload/handler execution is not frozen offline; pending jobs must not trigger external workers.",
+    "mail_queue": "Sending pipeline requires email transport; no synthetic sent-message evidence is fabricated.",
+    "code_fingerprints": "CodePlagiarismScanner compare reads fingerprints but has no canonical offline persistence path for submission_id fingerprints.",
+    "copyright_ledger": "CopyrightService.notarize incorporates PHP time() into signature; no clock injection exists, so offline signing is not reproducible.",
+    "document_signatures": "Signature workflow requires actual signer image/artifact and chained hashes; no canonical reproducible offline signed-artifact path is supplied.",
+    "internship_placements": "Legacy placement table is not the canonical linked enterprise_internships workflow; no duplicate disconnected placement facts.",
+    "password_resets": "Production recovery token issuance and email dispatch are not an offline fixture pipeline; no fabricated token.",
+    "plagiarism_scans": "Similarity/report requires actual analysis; generation must not invoke providers or invent a plagiarism score.",
+    "security_vault_logs": "Must derive from an actual redaction/audit hash pipeline; no real student content or fabricated hash is used.",
+    "tsa_records": "Production TSAProof requires external timestamp authority; no TSA token/proof is fabricated.",
+    "research_achievements": "Approval points require finalized supported achievement evidence/type relationship; dataset supplies no verified research achievement.",
+    "exit_interviews": "No bounded authorized offline exit-interview production path is in this task."
+  }
+}

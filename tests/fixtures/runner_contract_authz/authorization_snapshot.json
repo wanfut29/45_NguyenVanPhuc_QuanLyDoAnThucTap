@@ -1,0 +1,29 @@
+{
+  "schema_version": "AUTHZ-1",
+  "snapshot_id": "runner-contract-authz-1",
+  "grant_source": "AUTHORIZED_FIXTURE",
+  "source_revision": "9597814e86d1151084eeb131874409eaa6c7b805",
+  "policy_reference": "AUTHZ-1; SYNTHETIC_REVIEWED_GRANTS",
+  "corpus_sha256": "10530cdd01720ea8b986475d70cc3c6d9aeac70675ca0fa65d35857020cf2a4b",
+  "queries_sha256": "09b706b436c2bd07f03ed025a897bdcf50717afa17df46c27693415898563f6a",
+  "records": [
+    {
+      "query_id": "contract-query",
+      "query_text_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "authorization_context": {
+        "schema_version": "AUTHZ-1",
+        "snapshot_id": "runner-contract-authz-1",
+        "actor_pseudo_id": "S1",
+        "allowed_scopes": [
+          "L1"
+        ],
+        "public_access": false,
+        "grant_source": "AUTHORIZED_FIXTURE"
+      },
+      "eligible_doc_ids": [
+        "d1",
+        "d2"
+      ]
+    }
+  ]
+}

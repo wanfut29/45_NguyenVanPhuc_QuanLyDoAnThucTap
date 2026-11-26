@@ -1,0 +1,20 @@
+{
+  "name": "smart-thesis-trust-worker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Existing AcademicAnchor JSON-RPC signer and disposable EVM verification",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ethers": "6.15.0"
+  },
+  "devDependencies": {
+    "solc": "0.8.30",
+    "ganache": "7.9.2"
+  },
+  "scripts": {
+    "compile": "node compile.cjs",
+    "test": "node local-test.cjs"
+  }
+}

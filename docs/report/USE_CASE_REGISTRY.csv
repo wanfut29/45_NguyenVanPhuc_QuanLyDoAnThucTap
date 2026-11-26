@@ -1,0 +1,88 @@
+uc_id,name,domain_id,domain_name,primary_actors,supporting_actors,functions,diagrams,implementation_status
+UC-ID-01,Đăng nhập hệ thống,D01,Định danh và Tài khoản,Người tra cứu công khai,Dịch vụ xác thực ngoài,"FN-G01-01, FN-G01-03","UC-A06, UC-M01",Đã triển khai nhưng còn hạn chế
+UC-ID-02,Đăng xuất và hủy phiên làm việc,D01,Định danh và Tài khoản,Người dùng đã xác thực,Không có,FN-G01-01,"UC-A01, UC-A02, UC-A05, UC-M01",Đã triển khai nhưng còn hạn chế
+UC-ID-03,Khôi phục và đặt lại mật khẩu,D01,Định danh và Tài khoản,Người tra cứu công khai,Dịch vụ Email & Lưu trữ ngoài,FN-G01-04,"UC-A06, UC-M01",Đã triển khai nhưng còn hạn chế
+UC-ID-04,Quản lý hồ sơ cá nhân và đổi mật khẩu,D01,Định danh và Tài khoản,Người dùng đã xác thực,Không có,FN-G01-06,"UC-A01, UC-A02, UC-A05, UC-M01",Đã triển khai nhưng còn hạn chế
+UC-ID-05,Quản lý kỹ năng tự khai báo và chia sẻ ứng viên Opt-in,D01,Định danh và Tài khoản,Sinh viên,Không có,FN-G13-04,"UC-A01, UC-M01",Đã triển khai nhưng còn hạn chế
+UC-ID-06,Đăng ký tài khoản đối tác doanh nghiệp,D01,Định danh và Tài khoản,Doanh nghiệp,Không có,FN-G01-02,"UC-A05, UC-M01",Đang triển khai hoặc chưa hoàn chỉnh
+UC-ID-07,Quản trị tài khoản người dùng và phân quyền RBAC,D01,Định danh và Tài khoản,"Quản trị viên, Quản trị kỹ thuật, Giáo vụ khoa",Không có,FN-G01-05,"UC-A04, UC-A06, UC-M01",Đã triển khai nhưng còn hạn chế
+UC-ACA-01,"Quản lý đợt đăng ký, học kỳ và mốc thời gian",D02,Quản lý Học vụ,"Quản trị viên, Trưởng khoa",Không có,FN-G02-01,"UC-A03, UC-A04, UC-M02",Đã triển khai nhưng còn hạn chế
+UC-ACA-02,Quản lý giảng viên và định mức hướng dẫn,D02,Quản lý Học vụ,"Trưởng khoa, Quản trị viên",Không có,FN-G02-03,"UC-A03, UC-A04, UC-M02",Đã triển khai nhưng còn hạn chế
+UC-ACA-03,Quản lý hồ sơ và điều kiện học vụ sinh viên,D02,Quản lý Học vụ,"Quản trị viên, Giáo vụ khoa",Không có,FN-G02-02,"UC-A04, UC-M02",Đã triển khai nhưng còn hạn chế
+UC-ACA-04,Gửi và phê duyệt yêu cầu ngoại lệ học vụ,D02,Quản lý Học vụ,"Sinh viên, Trưởng khoa",Không có,FN-G02-04,"UC-A01, UC-A03, UC-M02",Đã triển khai nhưng còn hạn chế
+UC-ACA-05,Đồng bộ dữ liệu đào tạo từ hệ thống ERP,D02,Quản lý Học vụ,"Quản trị viên, Quản trị kỹ thuật, Hệ thống ERP",Hệ thống ERP,FN-G02-06,"UC-A04, UC-A06, UC-M02",Đang triển khai hoặc chưa hoàn chỉnh
+UC-ACA-06,Quản lý biểu mẫu và văn bản hành chính học vụ,D02,Quản lý Học vụ,"Quản trị viên, Giáo vụ khoa","Giảng viên, Sinh viên",FN-G02-05,"UC-A04, UC-M02",Đã triển khai nhưng còn hạn chế
+UC-TOP-01,"Tra cứu, lọc và xem chi tiết danh mục đề tài",D03,Quản lý Đề tài,Sinh viên,Không có,FN-G03-03,"UC-A01, UC-M03, UC-M11",Đã triển khai nhưng còn hạn chế
+UC-TOP-02,"Đề xuất, quản lý đề tài và mở đợt đề tài",D03,Quản lý Đề tài,"Giảng viên, Quản trị viên",Không có,FN-G03-01,"UC-A02, UC-A04, UC-M03",Đã triển khai nhưng còn hạn chế
+UC-TOP-03,Sinh viên đề xuất đề tài cá nhân mới,D03,Quản lý Đề tài,Sinh viên,Giảng viên,FN-G03-02,"UC-A01, UC-M03",Đã triển khai nhưng còn hạn chế
+UC-TOP-04,Thẩm định và phê duyệt hoặc từ chối đề tài,D03,Quản lý Đề tài,Trưởng khoa,"Giáo vụ khoa, Quản trị viên",FN-G03-04,"UC-A03, UC-M03",Đã triển khai nhưng còn hạn chế
+UC-TOP-05,Kiểm tra trùng lặp và phân tích chất lượng đề tài,D03,Quản lý Đề tài,"Trưởng khoa, Quản trị viên",Dịch vụ AI & Vector,FN-G03-05,"UC-A03, UC-A04, UC-M03",Đã triển khai nhưng còn hạn chế
+UC-TOP-06,Yêu cầu và phê duyệt chỉnh sửa nội dung đề tài,D03,Quản lý Đề tài,"Sinh viên, Giảng viên",Trưởng khoa,FN-G03-06,"UC-A01, UC-A02, UC-M03",Đã triển khai nhưng còn hạn chế
+UC-TOP-07,Yêu cầu và phê duyệt chuyển đổi đề tài hoặc GVHD,D03,Quản lý Đề tài,"Sinh viên, Giảng viên, Trưởng khoa",Không có,FN-G03-06,"UC-A01, UC-A02, UC-A03, UC-M03",Đã triển khai nhưng còn hạn chế
+UC-REG-01,Đăng ký nguyện vọng đề tài và theo dõi hồ sơ,D04,Đăng ký và Phân bổ Đề tài,Sinh viên,Không có,FN-G04-01,"UC-A01, UC-M04",Đã triển khai nhưng còn hạn chế
+UC-REG-02,Xét duyệt hoặc từ chối đăng ký trực tiếp,D04,Đăng ký và Phân bổ Đề tài,Giảng viên,Không có,FN-G04-02,"UC-A02, UC-M04",Đã triển khai và có bằng chứng hoạt động
+UC-REG-03,Yêu cầu và phê duyệt hủy đăng ký đề tài,D04,Đăng ký và Phân bổ Đề tài,"Sinh viên, Quản trị viên",Giáo vụ khoa,FN-G04-05,"UC-A01, UC-A04, UC-M04",Đã triển khai nhưng còn hạn chế
+UC-REG-04,Phân bổ đề tài tự động bằng thuật toán Gale–Shapley,D04,Đăng ký và Phân bổ Đề tài,"Quản trị viên, Bộ lập lịch hệ thống (Cron)",Không có,FN-G04-04,"UC-A04, UC-M04",Đã triển khai nhưng còn hạn chế
+UC-REG-05,Giám sát đăng ký và điều chuyển người hướng dẫn,D04,Đăng ký và Phân bổ Đề tài,"Trưởng khoa, Quản trị viên","Giáo vụ khoa, Giảng viên",FN-G04-03,"UC-A03, UC-A04, UC-M04",Đã triển khai nhưng còn hạn chế
+UC-ENT-01,Quản lý hồ sơ đơn vị doanh nghiệp đối tác,D05,Hợp tác Doanh nghiệp và Thực tập B2B,Doanh nghiệp,Không có,FN-G05-01,"UC-A05, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-02,"Thẩm định, xác minh doanh nghiệp và gán nhân sự đại diện",D05,Hợp tác Doanh nghiệp và Thực tập B2B,"Quản trị viên, Trưởng khoa",Giáo vụ khoa,FN-G05-01,"UC-A03, UC-A04, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-03,Đăng và quản lý vị trí thực tập doanh nghiệp,D05,Hợp tác Doanh nghiệp và Thực tập B2B,Doanh nghiệp,"Quản trị viên, Trưởng khoa",FN-G05-02,"UC-A05, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-04,Ứng tuyển và xét duyệt hồ sơ thực tập,D05,Hợp tác Doanh nghiệp và Thực tập B2B,"Sinh viên, Doanh nghiệp",Không có,FN-G05-03,"UC-A01, UC-A05, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-05,Cấp phát và quản lý giấy giới thiệu thực tập (QR),D05,Hợp tác Doanh nghiệp và Thực tập B2B,"Quản trị viên, Giáo vụ khoa, Sinh viên",Không có,FN-G05-04,"UC-A01, UC-A04, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-06,Xác minh giấy giới thiệu thực tập công khai (Zero-PII),D05,Hợp tác Doanh nghiệp và Thực tập B2B,Người tra cứu công khai,Không có,FN-G05-04,"UC-A06, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-07,Tiếp nhận sinh viên qua mã QR và giám sát thực tập,D05,Hợp tác Doanh nghiệp và Thực tập B2B,"Doanh nghiệp, Quản trị viên",Sinh viên,FN-G05-05,"UC-A04, UC-A05, UC-M05",Đang triển khai hoặc chưa hoàn chỉnh
+UC-ENT-08,Chuyển đổi hoặc đình chỉ đơn vị thực tập,D05,Hợp tác Doanh nghiệp và Thực tập B2B,"Sinh viên, Giảng viên",Quản trị viên,"FN-G05-06, FN-G20-02","UC-A01, UC-A02, UC-M05",Đang triển khai hoặc chưa hoàn chỉnh
+UC-ENT-09,Đánh giá và ký xác nhận kết quả thực tập,D05,Hợp tác Doanh nghiệp và Thực tập B2B,Doanh nghiệp,"Sinh viên, Trưởng khoa","FN-G05-07, FN-G11-02","UC-A05, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-10,Đánh giá phản hồi chất lượng đơn vị thực tập,D05,Hợp tác Doanh nghiệp và Thực tập B2B,Sinh viên,Không có,FN-G05-07,"UC-A01, UC-M05",Đã triển khai nhưng còn hạn chế
+UC-ENT-11,Gợi ý ứng viên thực tập phù hợp (AI Talent Hunter),D05,Hợp tác Doanh nghiệp và Thực tập B2B,Doanh nghiệp,Không có,FN-G05-08,"UC-A05, UC-M05",Đang triển khai hoặc chưa hoàn chỉnh
+UC-SUB-01,Nộp đề cương chi tiết và kiểm tra tính toàn vẹn,D06,"Đề cương, Tiến độ và Nộp Sản phẩm",Sinh viên,Dịch vụ Email & Lưu trữ ngoài,"FN-G06-01, FN-G06-02","UC-A01, UC-M06",Đã triển khai nhưng còn hạn chế
+UC-SUB-02,Thẩm định và phê duyệt đề cương nghiên cứu,D06,"Đề cương, Tiến độ và Nộp Sản phẩm","Giảng viên, Trưởng khoa",Quản trị viên,FN-G06-03,"UC-A02, UC-A03, UC-M06",Đã triển khai nhưng còn hạn chế
+UC-SUB-03,Nộp nhật ký và báo cáo tiến độ hàng tuần,D06,"Đề cương, Tiến độ và Nộp Sản phẩm",Sinh viên,Không có,FN-G07-01,"UC-A01, UC-M06",Đã triển khai nhưng còn hạn chế
+UC-SUB-04,Phản hồi và xác nhận báo cáo tiến độ tuần,D06,"Đề cương, Tiến độ và Nộp Sản phẩm","Giảng viên, Doanh nghiệp",Không có,FN-G07-02,"UC-A02, UC-A05, UC-M06",Đã triển khai nhưng còn hạn chế
+UC-SUB-05,Nộp khóa luận hoặc hồ sơ thực tập tổng kết cuối kỳ,D06,"Đề cương, Tiến độ và Nộp Sản phẩm",Sinh viên,Dịch vụ Email & Lưu trữ ngoài,"FN-G08-01, FN-G08-04","UC-A01, UC-M06",Đã triển khai nhưng còn hạn chế; Đang triển khai hoặc chưa hoàn chỉnh
+UC-SUB-06,Thẩm định sản phẩm học thuật cuối kỳ,D06,"Đề cương, Tiến độ và Nộp Sản phẩm",Giảng viên,Không có,FN-G08-02,"UC-A02, UC-M06",Đã triển khai nhưng còn hạn chế
+UC-SUB-07,Xử lý ngoại lệ gia hạn nộp muộn,D06,"Đề cương, Tiến độ và Nộp Sản phẩm",Quản trị viên,"Giáo vụ khoa, Trưởng khoa",FN-G08-02,"UC-A04, UC-M06",Đã triển khai nhưng còn hạn chế
+UC-SUP-01,"Gửi yêu cầu hỗ trợ, đánh giá hướng dẫn và leo thang",D07,Hỗ trợ Hướng dẫn Sinh viên,Sinh viên,Không có,FN-G09-01,"UC-A01, UC-M07",Đã triển khai nhưng còn hạn chế
+UC-SUP-02,"Tiếp nhận yêu cầu hỗ trợ, phản hồi và giải trình SLA",D07,Hỗ trợ Hướng dẫn Sinh viên,Giảng viên,Không có,FN-G09-02,"UC-A02, UC-M07",Đã triển khai nhưng còn hạn chế
+UC-SUP-03,Điều phối và giải quyết ca hỗ trợ leo thang,D07,Hỗ trợ Hướng dẫn Sinh viên,Trưởng khoa,"Sinh viên, Giảng viên",FN-G09-03,"UC-A03, UC-M07",Đã triển khai nhưng còn hạn chế
+UC-DEF-01,Thẩm định điều kiện bảo vệ và xác nhận bản mềm,D08,Hội đồng và Lịch Bảo vệ,"Giáo vụ khoa, Quản trị viên",Trưởng khoa,FN-G10-01,"UC-A04, UC-M08",Đã triển khai nhưng còn hạn chế
+UC-DEF-02,Thành lập đợt và hội đồng bảo vệ,D08,Hội đồng và Lịch Bảo vệ,"Giáo vụ khoa, Quản trị viên",Không có,FN-G10-02,"UC-A04, UC-M08",Đã triển khai nhưng còn hạn chế
+UC-DEF-03,Phân công và thẩm định thành viên hội đồng,D08,Hội đồng và Lịch Bảo vệ,Trưởng khoa,Giáo vụ khoa,FN-G10-02,"UC-A03, UC-M08",Đã triển khai nhưng còn hạn chế
+UC-DEF-04,Lập lịch bảo vệ tự động (CSP) và điều phối thủ công,D08,Hội đồng và Lịch Bảo vệ,"Giáo vụ khoa, Quản trị viên",Không có,FN-G10-03,"UC-A04, UC-M08",Đã triển khai nhưng còn hạn chế
+UC-DEF-05,Phê duyệt nghị quyết lịch bảo vệ (Dean Approval Token),D08,Hội đồng và Lịch Bảo vệ,Trưởng khoa,Không có,FN-G10-04,"UC-A03, UC-M08",Đã triển khai nhưng còn hạn chế
+UC-DEF-06,Tra cứu lịch bảo vệ và phân công hội đồng,D08,Hội đồng và Lịch Bảo vệ,"Sinh viên, Giảng viên",Không có,FN-G10-05,"UC-A01, UC-A02, UC-M08",Đã triển khai nhưng còn hạn chế
+UC-DEF-07,Quản lý biên bản và tài liệu hội đồng bảo vệ,D08,Hội đồng và Lịch Bảo vệ,"Giáo vụ khoa, Quản trị viên, Trưởng khoa",Giảng viên,FN-G10-05,"UC-A03, UC-A04, UC-M08",Đã triển khai nhưng còn hạn chế
+UC-EVA-01,Nhập và lưu phiếu chấm điểm đánh giá đa nguồn,D09,"Đánh giá, Phúc khảo và Sau Bảo vệ",Giảng viên,Không có,FN-G11-01,"UC-A02, UC-M09",Đang triển khai hoặc chưa hoàn chỉnh
+UC-EVA-02,"Tổng hợp, chốt khóa bảng điểm và kỷ luật học thuật",D09,"Đánh giá, Phúc khảo và Sau Bảo vệ","Trưởng khoa, Quản trị viên",Giáo vụ khoa,FN-G11-03,"UC-A03, UC-A04, UC-M09",Đang triển khai hoặc chưa hoàn chỉnh
+UC-EVA-03,Tra cứu kết quả điểm tổng kết và nhận xét đánh giá,D09,"Đánh giá, Phúc khảo và Sau Bảo vệ",Sinh viên,Không có,FN-G11-05,"UC-A01, UC-M09",Đã triển khai nhưng còn hạn chế
+UC-EVA-04,Gửi đơn khiếu nại và phúc khảo kết quả đánh giá,D09,"Đánh giá, Phúc khảo và Sau Bảo vệ",Sinh viên,Không có,FN-G11-05,"UC-A01, UC-M09",Đã triển khai nhưng còn hạn chế
+UC-EVA-05,Giải quyết đơn phúc khảo kết quả đánh giá,D09,"Đánh giá, Phúc khảo và Sau Bảo vệ",Trưởng khoa,"Giáo vụ khoa, Quản trị viên",FN-G11-05,"UC-A03, UC-M09",Đã triển khai nhưng còn hạn chế
+UC-EVA-06,Yêu cầu và phê duyệt mở khóa bảng điểm sau khi chốt,D09,"Đánh giá, Phúc khảo và Sau Bảo vệ","Giảng viên, Trưởng khoa, Quản trị viên",Giáo vụ khoa,FN-G11-04,"UC-A02, UC-A03, UC-A04, UC-M09",Đang triển khai hoặc chưa hoàn chỉnh
+UC-EVA-07,Nộp và xác minh chỉnh sửa luận văn sau bảo vệ,D09,"Đánh giá, Phúc khảo và Sau Bảo vệ","Sinh viên, Giảng viên, Trưởng khoa, Quản trị viên",Không có,FN-G12-01,"UC-A01, UC-A02, UC-A03, UC-A04, UC-M09",Đã triển khai nhưng còn hạn chế
+UC-EVA-08,Nộp minh chứng hoàn thành sau bảo vệ (TP3),D09,"Đánh giá, Phúc khảo và Sau Bảo vệ",Sinh viên,Giảng viên,FN-G12-02,"UC-A01, UC-M09",Đang triển khai hoặc chưa hoàn chỉnh
+UC-EVA-09,Xác nhận hoàn tất học vụ và kích hoạt cấp chứng nhận,D09,"Đánh giá, Phúc khảo và Sau Bảo vệ","Trưởng khoa, Quản trị viên","Giáo vụ khoa, Sinh viên",FN-G12-03,"UC-A03, UC-A04, UC-M09",Đã triển khai và có bằng chứng hoạt động
+UC-EPR-01,Xem và xuất bản in Hồ sơ học thuật điện tử (E-Profile),D10,Hồ sơ Học thuật Điện tử (E-Profile),"Sinh viên, Giảng viên, Trưởng khoa, Giáo vụ khoa, Quản trị viên",Không có,"FN-G13-01, FN-G13-02","UC-A01, UC-A02, UC-A03, UC-A04, UC-M10",Đã triển khai và có bằng chứng hoạt động; Đã triển khai nhưng còn hạn chế
+UC-EPR-02,Xem chứng nhận hoàn tất và xác thực công khai E-Profile,D10,Hồ sơ Học thuật Điện tử (E-Profile),"Sinh viên, Người tra cứu công khai",Mạng Blockchain (EVM),FN-G13-03,"UC-A01, UC-A06, UC-M10",Đã triển khai và có bằng chứng hoạt động
+UC-AI-01,Tìm kiếm ngữ nghĩa và truy hồi lai đề tài (BM25–Semantic),D11,Trí tuệ Nhân tạo – Academic Intelligence,Sinh viên,Dịch vụ AI & Vector,FN-G14-02,"UC-A01, UC-M03, UC-M11",Đã triển khai và có bằng chứng hoạt động
+UC-AI-02,Gợi ý đề tài theo kỹ năng tự khai báo và đánh giá phản hồi AI,D11,Trí tuệ Nhân tạo – Academic Intelligence,"Sinh viên, Giảng viên",Dịch vụ AI & Vector,"FN-G14-03, FN-G14-05","UC-A01, UC-A02, UC-M11",Đã triển khai nhưng còn hạn chế
+UC-AI-03,Phân tích sức khỏe tiến độ và cảnh báo rủi ro học thuật,D11,Trí tuệ Nhân tạo – Academic Intelligence,"Giảng viên, Sinh viên",Không có,"FN-G14-04, FN-G07-04","UC-A01, UC-A02, UC-M11",Đang triển khai hoặc chưa hoàn chỉnh
+UC-AI-04,"Khử PII, nhúng văn bản và đồng bộ chỉ mục vector Qdrant",D11,Trí tuệ Nhân tạo – Academic Intelligence,"Quản trị kỹ thuật, Quản trị viên",Dịch vụ AI & Vector,FN-G14-01,"UC-A04, UC-A06, UC-M11",Đã triển khai nhưng còn hạn chế
+UC-DDS-01,Khởi tạo ngữ cảnh DDSS và ảnh chụp dữ liệu nhất quán,D12,Hệ Hỗ trợ Ra quyết định – DDSS,Bao hàm bắt buộc,Không có,FN-G15-01,UC-M12,Đã triển khai nhưng còn hạn chế
+UC-DDS-02,Phân tích phễu tiến độ và tải hướng dẫn theo chính sách,D12,Hệ Hỗ trợ Ra quyết định – DDSS,"Trưởng khoa, Quản trị viên",Không có,"FN-G15-02, FN-G15-03","UC-A03, UC-A04, UC-M12",Đã triển khai và có bằng chứng hoạt động; Đã triển khai nhưng còn hạn chế
+UC-DDS-03,Gợi ý tối ưu hóa phân công hội đồng bảo vệ (DDSS),D12,Hệ Hỗ trợ Ra quyết định – DDSS,Trưởng khoa,Không có,FN-G15-04,"UC-A03, UC-M08, UC-M12",Đã triển khai và có bằng chứng hoạt động
+UC-DDS-04,Phân tích khoảng trống kỹ năng tự khai báo,D12,Hệ Hỗ trợ Ra quyết định – DDSS,"Trưởng khoa, Quản trị viên",Không có,FN-G15-05,"UC-A03, UC-A04, UC-M12",Đã triển khai nhưng còn hạn chế
+UC-DDS-05,Mô phỏng kịch bản What-If và xuất báo cáo DDSS,D12,Hệ Hỗ trợ Ra quyết định – DDSS,Trưởng khoa,Quản trị viên,FN-G15-06,"UC-A03, UC-M12",Đã triển khai nhưng còn hạn chế
+UC-TRU-01,Chuẩn hóa JSON chính tắc RFC 8785 và ký số Ed25519,D13,"Chứng nhận, SHTT và Blockchain",Bao hàm bắt buộc,Không có,FN-G16-01,UC-M13,Đã triển khai và có bằng chứng hoạt động
+UC-TRU-02,Phát hành và quản trị vòng đời chứng chỉ học thuật số,D13,"Chứng nhận, SHTT và Blockchain","Quản trị viên, Trưởng khoa",Không có,FN-G16-03,"UC-A03, UC-A04, UC-M09, UC-M13",Đã triển khai nhưng còn hạn chế
+UC-TRU-03,Gộp lô cây Merkle và neo gốc bằng chứng lên Blockchain EVM,D13,"Chứng nhận, SHTT và Blockchain",Quản trị kỹ thuật,Mạng Blockchain (EVM),FN-G16-04,"UC-A06, UC-M13",Đã triển khai và có bằng chứng hoạt động
+UC-TRU-04,Cấp phát và xác minh dấu thời gian tin cậy RFC 3161 (TSA),D13,"Chứng nhận, SHTT và Blockchain",Quản trị kỹ thuật,Dịch vụ dấu thời gian (TSA),FN-G16-02,"UC-A06, UC-M13",Đã triển khai nhưng còn hạn chế
+UC-TRU-05,Xuất gói Portable Proof V1 và xác thực công khai độc lập,D13,"Chứng nhận, SHTT và Blockchain","Sinh viên, Người tra cứu công khai",Mạng Blockchain (EVM),FN-G16-05,"UC-A01, UC-A06, UC-M13",Đã triển khai và có bằng chứng hoạt động
+UC-TRU-06,Ghi nhận dấu vân tay bản quyền và sổ cái SHTT phi DRM,D13,"Chứng nhận, SHTT và Blockchain","Sinh viên, Giảng viên",Không có,FN-G16-06,"UC-A01, UC-A02, UC-M06, UC-M13",Đã triển khai nhưng còn hạn chế
+UC-OPS-01,Xem bảng điều khiển tổng quan theo vai trò,D14,"Quản trị, Thông báo, Báo cáo và Mở rộng",Người dùng đã xác thực,Không có,"FN-G18-01, FN-G18-02","UC-A01, UC-A02, UC-A03, UC-A05, UC-M14",Đã triển khai nhưng còn hạn chế
+UC-OPS-02,"Xuất báo cáo tổng hợp, biểu mẫu BM22 và hồ sơ hàng loạt",D14,"Quản trị, Thông báo, Báo cáo và Mở rộng","Quản trị viên, Giáo vụ khoa, Trưởng khoa",Không có,"FN-G18-03, FN-G18-04","UC-A03, UC-A04, UC-M14",Đã triển khai nhưng còn hạn chế; Đang triển khai hoặc chưa hoàn chỉnh
+UC-OPS-03,Xem và quản lý hộp thông báo cá nhân,D14,"Quản trị, Thông báo, Báo cáo và Mở rộng",Người dùng đã xác thực,Không có,FN-G17-01,"UC-A01, UC-A02, UC-A03, UC-A05, UC-M14",Đã triển khai nhưng còn hạn chế
+UC-OPS-04,Phát hành thông báo chung toàn khoa và theo đợt,D14,"Quản trị, Thông báo, Báo cáo và Mở rộng","Quản trị viên, Giáo vụ khoa, Trưởng khoa",Không có,FN-G17-02,"UC-A03, UC-A04, UC-M14",Đã triển khai nhưng còn hạn chế
+UC-OPS-05,Xử lý hàng đợi email và nhắc nhở hạn mốc định kỳ,D14,"Quản trị, Thông báo, Báo cáo và Mở rộng",Bộ lập lịch hệ thống (Cron),Dịch vụ Email & Lưu trữ ngoài,"FN-G17-03, FN-G17-04, FN-G07-03",UC-M14,Đã triển khai nhưng còn hạn chế
+UC-OPS-06,"Quản trị cấu hình, nhật ký kiểm toán và chẩn đoán toàn vẹn",D14,"Quản trị, Thông báo, Báo cáo và Mở rộng","Quản trị viên, Quản trị kỹ thuật",Không có,"FN-G19-01, FN-G19-02, FN-G19-03","UC-A04, UC-A06, UC-M14",Đã triển khai nhưng còn hạn chế; Đang triển khai hoặc chưa hoàn chỉnh
+UC-OPS-07,Sao lưu và khôi phục cơ sở dữ liệu qua CLI,D14,"Quản trị, Thông báo, Báo cáo và Mở rộng",Quản trị kỹ thuật,Không có,FN-G19-05,"UC-A06, UC-M14",Đã triển khai nhưng còn hạn chế
+UC-EXT-01,Quản lý thành tích nghiên cứu khoa học sinh viên (TP2),D14,"Quản trị, Thông báo, Báo cáo và Mở rộng",Sinh viên,Trưởng khoa,FN-G20-01,"UC-A01, UC-M14",Đã triển khai nhưng còn hạn chế

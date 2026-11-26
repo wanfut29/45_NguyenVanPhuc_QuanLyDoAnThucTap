@@ -1,0 +1,72 @@
+@startuml
+title Sơ đồ Hoạt động: Thuật toán Phân bổ Đề tài Gale-Shapley Nhiều-Một (ACT-03: FN-G04-04)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+|#EFF6FF|Quản trị viên / Cron (admin / check_deadline)|
+start
+:Kích hoạt phân bổ tự động\n(admin/allocation.php hoặc cron/check_deadline.php);
+
+|#F8FAFC|AllocateRegistrations (Application)|
+:Kiểm tra đợt đăng ký đang mở\n(AcademicGateway::isRegistrationRoundOpen);
+if (Đợt đang mở?) then (Không)
+  :Trả về lỗi từ chối phân bổ;
+  stop
+else (Có)
+endif
+
+:Truy vấn toàn bộ đơn đăng ký\ntrạng thái pending (findAllPending);
+if (Có đơn pending?) then (Rỗng)
+  :Kết thúc với matched = 0;
+  stop
+else (Có dữ liệu)
+endif
+
+:Xây dựng studentPrefs (thứ tự nộp đơn)\nvà nhóm ứng viên theo từng giảng viên;
+:Sắp xếp danh sách ưu tiên giảng viên (lecturerPrefs)\ntheo GPA giảm dần, hòa theo thời gian nộp (FIFO);
+:Tính availableQuota = maxQuota - approvedCount\ntừ AcademicBridge cho từng giảng viên;
+
+|#FEF3C7|GaleShapleyMatcher (Domain Thuần túy)|
+:Tiền xử lý rankMatrix = precalculateRanks(lecturerPrefs)\nđể tra cứu thứ hạng trong O(1);
+:Khởi tạo hàng đợi freeStudents và con trỏ nextProposalIdx;
+
+repeat
+  :Lấy sinh viên S từ đầu hàng đợi freeStudents;
+  if (S còn nguyện vọng chưa đề xuất?) then (Có)
+    :Lấy giảng viên L tiếp theo trong studentPrefs[S]\nvà tăng nextProposalIdx[S];
+    if (lecturerQuotas[L] > 0?) then (Còn hiệu lực)
+      if (Số SV tạm nhận của L < quota?) then (Còn chỗ)
+        :Tạm ghép S vào lecturerMatches[L];
+      else (Đã đầy quota)
+        :Tìm ứng viên kém ưu tiên nhất worst = getWorstMatch(L);
+        if (isBetterMatch(L, S, worst)?) then (S ưu tiên hơn)
+          :Thay thế worst bằng S trong lecturerMatches[L];
+          :Đẩy worst quay lại hàng đợi nếu còn nguyện vọng;
+        else (worst tốt hơn)
+          :Đưa S trở lại hàng đợi nếu còn nguyện vọng;
+        endif
+      endif
+    else (quota <= 0)
+      :Đưa S trở lại hàng đợi nếu còn nguyện vọng;
+    endif
+  endif
+repeat while (Hàng đợi freeStudents còn phần tử?) is (Tiếp tục)
+->Hoàn tất ghép đôi;
+
+:Trả về phương án đề xuất studentMatches\n(Mức NON-AUTHORITATIVE / Bản nháp);
+
+|#EFF6FF|Core DB & Transaction (registrations)|
+if (Quản trị viên xác nhận áp dụng phương án?) then (Chỉ xem thử)
+  :Hiển thị bảng đề xuất dự thảo không ghi CSDL;
+  stop
+else (Xác nhận chốt phân bổ)
+  :Bắt đầu Transaction (SELECT ... FOR UPDATE);
+  :Chuyển đơn trúng tuyển sang approved;
+  :Triệt tiêu các đơn pending còn lại của SV đã ghép\nsang rejected (INV-REG-07);
+  :Cập nhật cờ auto_assignment_executed và ghi audit_logs;
+  :Commit Transaction (SCHOOL_AUTHORITATIVE);
+  stop
+endif
+@enduml

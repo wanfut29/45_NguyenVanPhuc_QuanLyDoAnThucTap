@@ -1,0 +1,22 @@
+form_id,field,source,mode,actor,required,fallback,hardcoded_business_value,notes
+F03-F11,student_name/student_code/class,document snapshot.metadata; legacy users fallback,automatic,authorized viewer,YES,Chưa được lưu,NO,New version2 freezes identity; class blank if absent; legacy document explicitly live fallback
+F03-F11,topic_title VI,document snapshot.metadata.topic_title; legacy topics.title fallback,automatic,authorized viewer,YES,Chưa được lưu,NO,Frozen authoritative VI title; no whole DB serialization
+F03-F11,topic_title EN,NONE,unrepresentable,NONE,NO in supplied source,Thông báo schema chưa hỗ trợ,NO,ENGLISH_TITLE_NOT_SUPPORTED; no fabricated translation
+F03-F11,supervisor,snapshot.metadata supervisor + snapshot.people,automatic,authorized viewer,YES,Chưa được lưu,NO,Frozen assignment/name in new version2; explicit legacy fallback
+F03-F11,council members,document snapshot.assigned + snapshot.people,automatic,authorized viewer,YES,Chưa được lưu,NO,New document freezes assignment IDs and names; not a cryptographic signature
+F03-F11,evaluation date,record.content.summary.evaluation_at / authorized workflow,automatic,authorized viewer,YES,Chưa được lưu,NO,Không lấy ngày export làm ngày bảo vệ
+F03-F11,council name/location,snapshot.metadata.defenses,automatic,authorized viewer,YES,Chưa được lưu,NO,Frozen new document; historical live fallback explicit
+F03-F11,semester/academic_year,registrations.round_id → registration_rounds; topic_offerings; defense_councils.round_id; defenses.round_id; snapshot.metadata,FK-backed explicit mapping,Dean establishes mapping; viewer read-only,YES for mapped READY document,UNMAPPED,NO,Migration20261007_02; no date/latest-period inference; old NULL preserved
+F03-F05,individual score/remark,ASSESSOR.content.score/remark,manual validated,assigned own lecturer role,YES,Không tạo phiếu thay người chấm,NO,Score 0..10; declaration theo workflow
+F09,TP1 TP2 TP3 TP4 final,selected MINUTES.summary.score; FINAL_RESULT snapshot + grades cross-check,automatic,read only,YES,Chưa có biên bản,NO,"Không áp dụng component → NULL, không 0 giả"
+F09,discussion/conclusion,MINUTES.content.remark,manual,assigned council secretary,YES,Chưa có biên bản,NO,Free text; chưa có cột hỏi đáp/kết luận riêng
+F09,quorum,MINUTES.content.quorum_confirmed,manual confirmed,assigned council secretary,YES,Không cho tạo nếu thiếu,NO,Không có danh sách ký điểm danh thực
+F09,approval identity/time,approved_by; approved_ts; content.approval_remark,automatic/manual approval,assigned chair,YES,Chưa duyệt,NO,APPROVAL_RECORD không phải chữ ký số
+F09,linked assessor inputs,MINUTES.summary.inputs → exact record IDs,automatic,read only,YES,Không suy từ latest sau chốt,NO,Multi-student isolation và phiên bản
+F10,faculty decision reference,FACULTY_APPROVAL.content,manual confirmed,Dean,YES,Chặn chốt nếu thiếu,NO,Không sinh quyết định giả
+F11,published status,registrations.grading_status + FINAL_RESULT,automatic,Dean/secretary finalization,YES,Chưa chốt điểm,NO,HTML/PDF đối chiếu tất cả TP với grades
+F17,official final result,grades.final_score iff registrations.grading_status=finalized,automatic,export guards existing,YES,Chưa chốt điểm,NO,Không tính trung bình component trong export
+F12,official rubric/session/question/signature fields,NONE for missing structured fields,unrepresentable,NONE,UNKNOWN session,NOT_IMPLEMENTED,NO,Whole-session source absent; BM25 moved to explicit source projection rows below
+F18,source narrative/questions,ASSESSOR.content.form_fields + frozen source template v1,manual validated,assigned own assessor,as required by BM23A,blank if absent,NO,BM22/BM23A/BM23B/BM24 source fields; partial faculty rubric/max allocation
+F15,source-supported BM25 narrative fields,MINUTES_DRAFT/MINUTES.content.bm25_fields,manual bounded validated,assigned secretary,as source fields apply,blank if absent,NO,decision reading/duration/reviews/discussion/deliberation/resolution/corrections/closing time; existing CAS/CSRF/lock/version guards
+F15,BM25 official score / letter,NONE: SOURCE_CONFLICT,read-only blank,NONE,unresolved source semantics,SOURCE_CONFLICT,NO,"Legacy source formula text preserved, never executed; Article9 final result shown separately only if finalized"

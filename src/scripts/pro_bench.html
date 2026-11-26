@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart-Thesis Advanced Load Tester</title>
+    <style>
+        :root { --bg: #0a0a0a; --card: #141414; --primary: #00f2ff; --text: #e0e0e0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Consolas', monospace; padding: 20px; }
+        .dashboard { max-width: 1200px; margin: 0 auto; }
+        .stage-card { background: var(--card); border: 1px solid #333; padding: 20px; margin-bottom: 20px; border-radius: 4px; }
+        .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 15px; }
+        .metric { border-left: 3px solid var(--primary); padding-left: 10px; }
+        .metric-label { font-size: 0.8rem; color: #888; }
+        .metric-value { font-size: 1.4rem; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.9rem; }
+        th, td { padding: 10px; border: 1px solid #333; text-align: left; }
+        th { background: #1a1a1a; }
+        .btn { background: var(--primary); color: black; border: none; padding: 8px 16px; cursor: pointer; font-weight: bold; }
+        .btn:disabled { background: #444; }
+        .log { height: 150px; overflow-y: auto; background: #000; padding: 10px; margin-top: 10px; font-size: 0.8rem; color: #0f0; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>[SMART-THESIS] LOAD TESTING SUITE v2.0</h1>
+        
+        <div class="stage-card" id="stage1">
+            <h3>STAGE 1: Baseline (Single User, Sequential)</h3>
+            <button class="btn" onclick="runStage1()">Run Stage 1</button>
+            <div class="metric-grid" id="res1"></div>
+        </div>
+
+        <div class="stage-card" id="stage2">
+            <h3>STAGE 2: Multi-Session Concurrency</h3>
+            <div style="margin-bottom: 10px;">
+                <button class="btn" onclick="runStage2(10, 1000)">Test 10 Sessions (1k Req)</button>
+                <button class="btn" onclick="runStage2(50, 5000)">Test 50 Sessions (5k Req)</button>
+                <button class="btn" onclick="runStage2(100, 10000)">Test 100 Sessions (10k Req)</button>
+            </div>
+            <div id="res2">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Users</th>
+                            <th>Total Req</th>
+                            <th>Avg (ms)</th>
+                            <th>P95 (ms)</th>
+                            <th>P99 (ms)</th>
+                            <th>RPS</th>
+                            <th>Errors</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stage2-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="stage-card" id="stage3">
+            <h3>STAGE 3: Session Lock Detection</h3>
+            <button class="btn" onclick="runStage3()">Run Comparison Test</button>
+            <div id="res3"></div>
+        </div>
+
+        <div class="stage-card" id="stage4">
+            <h3>STAGE 4: Stress Test (Scale Up)</h3>
+            <button class="btn" onclick="runStage2(500, 5000)">Test 500 Concurrent</button>
+            <button class="btn" onclick="runStage2(1000, 5000)">Test 1000 Concurrent</button>
+        </div>
+
+        <div class="log" id="console">Initializing benchmark environment...</div>
+    </div>
+
+    <script>
+        const API_URL = '../api/ai_suggest_bench.php';
+        
+        function log(msg) {
+            const el = document.getElementById('console');
+            el.innerHTML += `> ${msg}<br>`;
+            el.scrollTop = el.scrollHeight;
+        }
+
+        async function request(sessionId = null) {
+            const start = performance.now();
+            try {
+                const headers = { 'Content-Type': 'application/json' };
+                if (sessionId) headers['X-Bench-Session'] = sessionId;
+                
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({ text: "Performance Test", type: "topics" })
+                });
+                const end = performance.now();
+                return { success: response.ok, time: end - start };
+            } catch (e) {
+                return { success: false, time: 0 };
+            }
+        }
+
+        function calculateStats(latencies, totalTime) {
+            latencies.sort((a, b) => a - b);
+            const avg = latencies.reduce((a, b) => a + b, 0) / latencies.length;
+            const p95 = latencies[Math.floor(latencies.length * 0.95)] || 0;
+            const p99 = latencies[Math.floor(latencies.length * 0.99)] || 0;
+            const rps = latencies.length / (totalTime / 1000);
+            return { avg, p95, p99, rps };
+        }
+
+        async function runStage1() {
+            log('Starting Stage 1: 100 sequential requests...');
+            let latencies = [];
+            let errors = 0;
+            const startAll = performance.now();
+            
+            for(let i=0; i<100; i++) {
+                const res = await request('baseline_session');
+                if (res.success) latencies.push(res.time);
+                else errors++;
+            }
+            const endAll = performance.now();
+            const stats = calculateStats(latencies, endAll - startAll);
+            
+            document.getElementById('res1').innerHTML = `
+                <div class="metric"><div class="metric-label">Avg Latency</div><div class="metric-value">${stats.avg.toFixed(2)}ms</div></div>
+                <div class="metric"><div class="metric-label">P95</div><div class="metric-value">${stats.p95.toFixed(2)}ms</div></div>
+                <div class="metric"><div class="metric-label">RPS</div><div class="metric-value">${stats.rps.toFixed(2)}</div></div>
+                <div class="metric"><div class="metric-label">Errors</div><div class="metric-value">${errors}</div></div>
+            `;
+            log('Stage 1 Complete.');
+        }
+
+        async function runStage2(concurrency, total) {
+            log(`Starting Stage 2: ${concurrency} users, ${total} requests...`);
+            let latencies = [];
+            let errors = 0;
+            let completed = 0;
+            const sessions = Array.from({length: concurrency}, (_, i) => `session_${i}`);
+            
+            const startAll = performance.now();
+            
+            const worker = async (sessionId) => {
+                while (completed < total) {
+                    completed++;
+                    const res = await request(sessionId);
+                    if (res.success) latencies.push(res.time);
+                    else errors++;
+                }
+            };
+
+            await Promise.all(sessions.map(s => worker(s)));
+            const endAll = performance.now();
+            const stats = calculateStats(latencies, endAll - startAll);
+
+            const tbody = document.getElementById('stage2-body');
+            tbody.innerHTML += `
+                <tr>
+                    <td>${concurrency}</td>
+                    <td>${total}</td>
+                    <td>${stats.avg.toFixed(2)}</td>
+                    <td>${stats.p95.toFixed(2)}</td>
+                    <td>${stats.p99.toFixed(2)}</td>
+                    <td>${stats.rps.toFixed(2)}</td>
+                    <td>${((errors/total)*100).toFixed(1)}%</td>
+                </tr>
+            `;
+            log(`Test with ${concurrency} users complete.`);
+        }
+
+        async function runStage3() {
+            log('Starting Stage 3: Comparison Test...');
+            
+            // Test A: 100 req, 1 session, parallel
+            log('Test A: 1 session (locked), 10 concurrent requests...');
+            let lA = [];
+            const startA = performance.now();
+            await Promise.all(Array(100).fill(0).map(() => request('locked_session').then(r => lA.push(r.time))));
+            const endA = performance.now();
+            const statsA = calculateStats(lA, endA - startA);
+
+            // Test B: 100 req, 100 sessions, parallel
+            log('Test B: 100 sessions (no lock), 10 concurrent requests...');
+            let lB = [];
+            const startB = performance.now();
+            await Promise.all(Array.from({length: 100}, (_, i) => request(`session_b_${i}`).then(r => lB.push(r.time))));
+            const endB = performance.now();
+            const statsB = calculateStats(lB, endB - startB);
+
+            document.getElementById('res3').innerHTML = `
+                <table>
+                    <tr><th>Metric</th><th>1 Session (Locked)</th><th>100 Sessions (Async)</th></tr>
+                    <tr><td>Avg Latency</td><td>${statsA.avg.toFixed(2)}ms</td><td>${statsB.avg.toFixed(2)}ms</td></tr>
+                    <tr><td>RPS</td><td>${statsA.rps.toFixed(2)}</td><td>${statsB.rps.toFixed(2)}</td></tr>
+                    <tr><td>Impact</td><td colspan="2" style="color:var(--primary)">
+                        ${statsB.rps > statsA.rps ? `Async is ${(statsB.rps/statsA.rps).toFixed(1)}x faster` : 'No significant impact detected (check Apache settings)'}
+                    </td></tr>
+                </table>
+            `;
+            log('Stage 3 Complete.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{"doc_id":"d1","text":"apple banana orange","authorization_scope":{"visibility":"SCOPED","allowed_scopes":["L1"]}}
+{"doc_id":"d2","text":"apple apple apple","authorization_scope":{"visibility":"SCOPED","allowed_scopes":["L1"]}}
+{"doc_id":"d3","text":"orange grape","authorization_scope":{"visibility":"SCOPED","allowed_scopes":["L1"]}}
+{"doc_id":"unauth_d","text":"apple apple orange orange","authorization_scope":{"visibility":"SCOPED","allowed_scopes":["L_UNAUTH"]}}

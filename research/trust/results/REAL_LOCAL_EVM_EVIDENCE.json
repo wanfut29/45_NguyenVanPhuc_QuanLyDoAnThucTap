@@ -1,0 +1,47 @@
+{
+  "experiment_id": "EXP-TRUST-LOCAL-EVM-E2",
+  "execution_mode": "REAL_LOCAL_EVM",
+  "timestamp": "2026-09-13T02:54:40.369Z",
+  "chain_id": 1337,
+  "chain_name": "Ganache Local EVM",
+  "contract_name": "AcademicAnchor",
+  "solidity_version": "0.8.20 (compiled with solc 0.8.37)",
+  "contract_address": "0xc89ce4735882c9f0f0fe26686c53074e09b0d550",
+  "deployment": {
+    "tx_hash": "0x67b637435aff7e475e95289dde1babd0cd8898d18f7286bba61c2c5552756c97",
+    "block_number": 6,
+    "gas_used": 604966,
+    "status": "SUCCESS (0x1)"
+  },
+  "transactions": [
+    {
+      "operation": "anchorRoot (Single Credential)",
+      "N": 1,
+      "tx_hash": "0x35221d7bb30a24a6eee4ed27ef39d40b15c41a1929b9f8cb59c4947e0a3e3d8e",
+      "block_number": 7,
+      "measured_gas_used": 115898,
+      "amortized_gas_per_record": 115898,
+      "status": "SUCCESS (0x1)"
+    },
+    {
+      "operation": "anchorRoot (Batch Merkle Root)",
+      "N": 50,
+      "tx_hash": "0x80593538128b241121189ec02e090b88e138ac94b0863f45eb9deb9436ca2806",
+      "block_number": 8,
+      "measured_gas_used": 115898,
+      "amortized_gas_per_record": 2317.96,
+      "status": "SUCCESS (0x1)"
+    }
+  ],
+  "revert_tests": {
+    "duplicate_root_rejection": "PASSED (REVERTED)",
+    "unauthorized_caller_rejection": "PASSED (REVERTED)"
+  },
+  "gas_comparison": {
+    "previous_static_estimate": 45437,
+    "measured_real_gas_used": 115898,
+    "amortized_gas_n50": 2317.96,
+    "gas_reduction_factor": "98.00%"
+  },
+  "safe_claim": "AcademicAnchor.sol was compiled with solc and deployed to real local EVM (Chain ID 1337) at 0xc89ce4735882c9f0f0fe26686c53074e09b0d550. Measured deployment gasUsed was 604966. Measured anchorRoot gasUsed was 115898 gas (N=1) and 115898 gas (N=50, amortized 2317.96 gas/record). Duplicate and unauthorized calls were rejected."
+}
